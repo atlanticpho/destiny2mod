@@ -1,0 +1,100 @@
+{
+  "model": "destiny2_gunpack:gun/mindbendersambition_geo",
+  "texture": "destiny2_gunpack:gun/uv/mindbendersambition",
+  "hud": "destiny2_gunpack:gun/hud/mindbendersambition",
+  "slot": "destiny2_gunpack:gun/slot/mindbendersambition",
+  "ammo_count_style": "normal",
+  "damage_style": "total",
+  "animation": "destiny2_gunpack:mindbendersambition",
+  "use_default_animation": "rifle",
+  "state_machine": "destiny2_gunpack:mindbendersambition_state_machine",
+  "third_person_animation": "default",
+  "player_animator_3rd": "tacz:rifle_default.player_animation",
+  "show_crosshair": false,
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "ground": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "fixed": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "texture": "destiny2mod:flash/common_muzzle_flash",
+    "scale": 0.8
+  },
+  "iron_zoom": 1.2,
+  "shell": {
+    "initial_velocity": [
+      5,
+      0.5,
+      1
+    ],
+    "random_velocity": [
+      1,
+      0.5,
+      0.25
+    ],
+    "acceleration": [
+      0.0,
+      -10,
+      0.0
+    ],
+    "angular_velocity": [
+      360,
+      -960,
+      90
+    ],
+    "living_time": 1.0
+  },
+  "sounds": {
+    "dry_fire": "destiny2_gunpack:dry_fire",
+    "fire_select": "destiny2_gunpack:fire_select",
+    "head_hit": "destiny2_gunpack:head_hit",
+    "flesh_hit": "destiny2_gunpack:flesh_hit",
+    "kill": "destiny2_gunpack:kill",
+    "melee_bayonet": "destiny2_gunpack:melee_bayonet/melee_bayonet_01",
+    "melee_push": "destiny2_gunpack:melee_stock/melee_stock_01",
+    "melee_stock": "destiny2_gunpack:melee_stock/melee_stock_02"
+  },
+  "offhand_show": {
+    "pos": [
+      1,
+      20,
+      3.5
+    ],
+    "rotate": [
+      0,
+      0,
+      60
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "controllable": {
+    "semi": {
+      "low_frequency": 0.25,
+      "high_frequency": 0.5,
+      "time": 100
+    }
+  },
+  "crosshairs": {
+    "sprint": {
+      "source_program_ref": "destiny2_shared:by_content/hud_4a97c968eb44694b13d489cefeb0e4a257096aa77162cb353444902860024de2"
+    }
+  }
+}
