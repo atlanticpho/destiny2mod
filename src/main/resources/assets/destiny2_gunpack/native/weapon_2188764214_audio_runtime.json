@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_2188764214",
+  "local_shot": [
+    "destiny2_gunpack:weapon_2188764214.runtime_shot_local_192975617",
+    "destiny2_gunpack:weapon_2188764214.runtime_shot_local_1028384080"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_2188764214.runtime_shot_remote_31514941",
+    "destiny2_gunpack:weapon_2188764214.runtime_shot_remote_749865277",
+    "destiny2_gunpack:weapon_2188764214.runtime_shot_remote_1028384080"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_2188764214.runtime_dry_local_767324459"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_2188764214.runtime_dry_remote_1055174412"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [],
+      "remote": []
+    },
+    "outside": {
+      "local": [
+        "destiny2_gunpack:weapon_2188764214.runtime_tail_outside_local_627180734"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_2188764214.runtime_tail_outside_remote_627180734"
+      ]
+    }
+  },
+  "remote_reload": [],
+  "reload_length": 0.36666666666666664,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CF8920",
+      "node": {
+        "offset": 19512,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "8117BC0D809C0000",
+        "sound": "80D53F01",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 12640,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D53F00",
+      "sound": "80D53F01",
+      "event": "D006FD64",
+      "play": [
+        808912270,
+        1028384080
+      ],
+      "stop": [
+        808912270
+      ],
+      "source_play_roots": [
+        808912270,
+        1028384080
+      ]
+    },
+    "environment": {
+      "component": "80CF8920",
+      "node": {
+        "offset": 19960,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "28ADC25229C90000",
+        "sound": "80A61115",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 12640,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80A61114",
+      "sound": "80A61115",
+      "event": "FE085B34",
+      "play": [
+        563878754
+      ],
+      "stop": []
+    },
+    "environment_layers": [
+      {
+        "component": "80CF8920",
+        "node": {
+          "offset": 19960,
+          "schema": "80806640",
+          "name": "811C9DC5",
+          "parent": 0,
+          "flags_raw": 0,
+          "start": 0.0,
+          "hash64": "28ADC25229C90000",
+          "sound": "80A61115",
+          "immediate_root": true,
+          "parent_chain": [
+            {
+              "index": 0,
+              "offset": 12640,
+              "schema": "808091E3",
+              "name": "811C9DC5",
+              "parent": -1,
+              "flags_raw": 0,
+              "start": 0.0
+            }
+          ],
+          "dispatch_status": "admitted_immediate_root"
+        },
+        "bank": "80A61114",
+        "sound": "80A61115",
+        "event": "FE085B34",
+        "play": [
+          563878754
+        ],
+        "stop": []
+      }
+    ],
+    "dry_fire": {
+      "component": "80A6DCDB",
+      "node": {
+        "offset": 2912,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "1E2BDE11EE7F0000",
+        "sound": "80D48B31",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2752,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D48B30",
+      "sound": "80D48B31",
+      "event": "B62A5B60",
+      "play": [
+        1061353579
+      ],
+      "stop": [],
+      "source_event_names": [
+        "pw_empty"
+      ]
+    },
+    "no_separate_environment": null
+  },
+  "remote_reload_complete": true,
+  "unresolved_remote_reload": [],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed",
+  "segmented_reload": {
+    "schema": 2,
+    "intro_seconds": 0.30000001192092896,
+    "loop_seconds": 0.5887500047683716,
+    "end_seconds": 1.2,
+    "feed_seconds": 0.47100001083314424,
+    "rounds_per_loop": 2,
+    "actions": {
+      "reload_intro": "reload_enter",
+      "reload_loop": "reload_continue_empty",
+      "reload_end": "chamber_1"
+    },
+    "feed_policy": "MC server uses original loop fraction and final round output",
+    "exit_policy": "Mode 3, actor state 4. MC uses authored time when no translated override is present.",
+    "source_intro_seconds": 0.366667,
+    "source_loop_seconds": 0.633333,
+    "source_end_seconds": 1.2,
+    "feed_fraction": 0.800000011920929,
+    "phase_clock": "native_independent",
+    "rounds_source": {
+      "component": "80CED5A7",
+      "group": "8DF21A25",
+      "sha256": "17a03715832f35c210e3d6c8c2993d72cd6c1569ca8474cd4dd4a206078433ee",
+      "inventory_hash": 2188764214,
+      "offset": 66192
+    },
+    "exit_clock": {
+      "action_hash": "FACB2E5D",
+      "source_clip": "80A8A356",
+      "frames": 37,
+      "property_offset": 224,
+      "translated_override": null,
+      "live_property_verified": false
+    }
+  },
+  "remote_reload_stages": {
+    "reload_intro": [
+      {
+        "time": 0.0333333,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80d53011_319633615"
+      },
+      {
+        "time": 0.1,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80a61b52_641851933"
+      }
+    ],
+    "reload_loop": [
+      {
+        "time": 0.1,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80a61b52_641851933"
+      },
+      {
+        "time": 0.4666667,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80d53019_704639851"
+      }
+    ],
+    "reload_end": [
+      {
+        "time": 0.1,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80a61b52_641851933"
+      },
+      {
+        "time": 0.5333333,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80d53016_87417525"
+      },
+      {
+        "time": 1.1333333,
+        "effect": "destiny2_gunpack:weapon_2188764214.runtime_reload_remote_80a60e88_704509103"
+      }
+    ]
+  },
+  "source_audio_dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [],
+    "external_media": [],
+    "lookups": [],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_1946491241",
+  "local_shot": [
+    "destiny2_gunpack:weapon_1946491241.source_shot_local_0"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_1946491241.source_shot_remote_0",
+    "destiny2_gunpack:weapon_1946491241.source_shot_remote_1"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_1946491241.source_dry_local_0"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_1946491241.source_dry_remote_0"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [
+        "destiny2_gunpack:weapon_1946491241.source_tail_inside_local_0",
+        "destiny2_gunpack:weapon_1946491241.source_tail_inside_local_1"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_1946491241.source_tail_inside_remote_0"
+      ]
+    },
+    "outside": {
+      "local": [
+        "destiny2_gunpack:weapon_1946491241.source_tail_outside_local_0",
+        "destiny2_gunpack:weapon_1946491241.source_tail_outside_local_1"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_1946491241.source_tail_outside_remote_0"
+      ]
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_1946491241.source_reload_remote_80d54d14_0"
+    },
+    {
+      "time": 0.3333333,
+      "effect": "destiny2_gunpack:weapon_1946491241.source_reload_remote_80d54d09_0"
+    },
+    {
+      "time": 1.0,
+      "effect": "destiny2_gunpack:weapon_1946491241.source_reload_remote_80d54d0c_0"
+    },
+    {
+      "time": 1.6666667,
+      "effect": "destiny2_gunpack:weapon_1946491241.source_reload_remote_80d54d0f_0"
+    },
+    {
+      "time": 2.3666667,
+      "effect": "destiny2_gunpack:weapon_1946491241.source_reload_remote_80d54d06_0"
+    }
+  ],
+  "reload_length": 2.933333333333333,
+  "source_roles": {
+    "shoot": {
+      "sound": "80D4BC79",
+      "bank": "80D4BC78",
+      "event": "B47A9D17",
+      "play_roots": [
+        567552282,
+        976020148
+      ],
+      "stop_before_play": [
+        567552282
+      ]
+    },
+    "dry_fire": {
+      "sound": "80D48B31",
+      "bank": "80D48B30",
+      "event": "B62A5B60",
+      "play_roots": [
+        1061353579
+      ]
+    }
+  },
+  "source_mixer_complete": false,
+  "weapon_audio_ready": true,
+  "projectile_audio_ready": true,
+  "projectile": {
+    "ready": true,
+    "flight_sound": "destiny2_gunpack:weapon_1946491241.source_projectile_flight_0_189625459",
+    "impact_sounds": [
+      "destiny2_gunpack:weapon_1946491241.source_projectile_impact_0_992951099",
+      "destiny2_gunpack:weapon_1946491241.source_projectile_impact_1_229941401"
+    ],
+    "source_roles": [
+      {
+        "role": "flight",
+        "sound": "80D48F43",
+        "bank": "80D48F42",
+        "bank_sha256": "10207df96f745b408ecff85c8c16253f9898b661e80d95369be72a279cd941b4",
+        "event": "B11B6B73",
+        "play_roots": [
+          189625459
+        ],
+        "stop_before_play": []
+      },
+      {
+        "role": "impact",
+        "sound": "80D4B91C",
+        "bank": "80D4B91B",
+        "bank_sha256": "61e248e5cdcdfc8072e3e83fea83a4849869eb4f0496a64c0233dda93092c216",
+        "event": "6B097D95",
+        "play_roots": [
+          992951099,
+          67649792
+        ],
+        "stop_before_play": []
+      },
+      {
+        "role": "impact",
+        "sound": "80D4B913",
+        "bank": "80D4B912",
+        "bank_sha256": "9957a0b0dc4c8b69c4c28503966968eac5ac54350b38fd31cb07c9410c711442",
+        "event": "AAACBD7E",
+        "play_roots": [
+          229941401
+        ],
+        "stop_before_play": []
+      }
+    ],
+    "excluded": [
+      {
+        "sound": "80D4B91C",
+        "event": "6B097D95",
+        "root": 67649792,
+        "reason": "Continuous post-impact ambience needs original stop timing"
+      }
+    ],
+    "dispatch": "MC projectile lifetime and detonation; original VFX dispatch/RTPC not executed"
+  },
+  "environment_rule": "Minecraft collider enclosure rays select original inside/outside branches",
+  "mixing": "Simultaneous source layers, MC levels/attenuation; source RTPC/DSP not executed"
+}

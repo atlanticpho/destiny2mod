@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_2149683300",
+  "local_shot": [
+    "destiny2_gunpack:weapon_2149683300.runtime_shot_local_177365197",
+    "destiny2_gunpack:weapon_2149683300.runtime_shot_local_1028384080"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_2149683300.runtime_shot_remote_378652729",
+    "destiny2_gunpack:weapon_2149683300.runtime_shot_remote_455598072",
+    "destiny2_gunpack:weapon_2149683300.runtime_shot_remote_1028384080"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_2149683300.runtime_dry_local_460436619"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_2149683300.runtime_dry_remote_251398891"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_inside_local_611621504",
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_inside_local_732893754"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_inside_remote_540330553"
+      ]
+    },
+    "outside": {
+      "local": [
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_outside_local_223463598",
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_outside_local_568732378"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_2149683300.runtime_tail_outside_remote_772571256"
+      ]
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d557c3_103856764"
+    },
+    {
+      "time": 0.3666667,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d557c0_213614050"
+    },
+    {
+      "time": 1.0,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d557ce_358214485"
+    },
+    {
+      "time": 1.6,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d557d1_346569304"
+    },
+    {
+      "time": 2.1,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d485af_52526922"
+    },
+    {
+      "time": 2.1666667,
+      "effect": "destiny2_gunpack:weapon_2149683300.runtime_reload_remote_80d557c6_890273907"
+    }
+  ],
+  "reload_length": 3.0,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CFD9AC",
+      "node": {
+        "offset": 3008,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 8,
+        "start": 0.0,
+        "hash64": "EF132CA027600000",
+        "sound": "80D5589F",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2848,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D5589E",
+      "sound": "80D5589F",
+      "event": "8C0C0BE6",
+      "play": [
+        142392890,
+        1028384080
+      ],
+      "stop": [],
+      "breaks": [],
+      "properties": [
+        {
+          "target": 142392890,
+          "action_type": 2563,
+          "source_xml": "<object name=\"CAkActionSetAkProp\" index=\"210\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"23822\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"23823\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"23827\" type=\"sid\" name=\"ulID\" value=\"932149990\" />\n\t\t\t\t<field offset=\"23831\" type=\"u16\" name=\"ulActionType\" value=\"2563\" valuefmt=\"0x0A03 [SetVolume_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"23833\" type=\"tid\" name=\"idExt\" value=\"142392890\" />\n\t\t\t\t\t<field offset=\"23837\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"23838\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"23839\" type=\"u8\" name=\"pID\" value=\"59\" valuefmt=\"0x3B [Probability]\" />\n\t\t\t\t\t\t\t\t<field offset=\"23840\" type=\"uni\" name=\"pValue\" value=\"500\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"23844\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"23845\" type=\"u8\" name=\"byBitVector\" value=\"1\" valuefmt=\"0x01\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"1\" valuefmt=\"1 [Sine]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"AkPropActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"23846\" type=\"u8\" name=\"eValueMeaning\" value=\"2\" valuefmt=\"0x02 [Offset]\" />\n\t\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t\t<field offset=\"23847\" type=\"f32\" name=\"base\" value=\"-2.5\" />\n\t\t\t\t\t\t\t\t<field offset=\"23851\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"23855\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"23859\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+        }
+      ],
+      "mc_per_shot_grain": true,
+      "source_end_event": "3B55B926",
+      "adapter": "One original random grain per MC confirmed round; native continuous mixer/fades not executed"
+    },
+    "environment": {
+      "component": "80CFD9AC",
+      "node": {
+        "offset": 3008,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 8,
+        "start": 0.0,
+        "hash64": "EF132CA027600000",
+        "sound": "80D5589F",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2848,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D5589E",
+      "sound": "80D5589F",
+      "event": "3B55B926",
+      "play": [
+        455702693
+      ],
+      "stop": [
+        455702693
+      ],
+      "breaks": [
+        142392890
+      ],
+      "properties": [
+        {
+          "target": 142392890,
+          "action_type": 2819,
+          "source_xml": "<object name=\"CAkActionSetAkProp\" index=\"206\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"23704\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"23705\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"23709\" type=\"sid\" name=\"ulID\" value=\"409031696\" />\n\t\t\t\t<field offset=\"23713\" type=\"u16\" name=\"ulActionType\" value=\"2819\" valuefmt=\"0x0B03 [ResetVolume_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"23715\" type=\"tid\" name=\"idExt\" value=\"142392890\" />\n\t\t\t\t\t<field offset=\"23719\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"23720\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"23721\" type=\"u8\" name=\"pID\" value=\"59\" valuefmt=\"0x3B [Probability]\" />\n\t\t\t\t\t\t\t\t<field offset=\"23722\" type=\"uni\" name=\"pValue\" value=\"500\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"23726\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"23727\" type=\"u8\" name=\"byBitVector\" value=\"4\" valuefmt=\"0x04\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"4\" valuefmt=\"4 [Linear]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"AkPropActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"23728\" type=\"u8\" name=\"eValueMeaning\" value=\"1\" valuefmt=\"0x01 [Independent]\" />\n\t\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t\t<field offset=\"23729\" type=\"f32\" name=\"base\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"23733\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"23737\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"23741\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+        }
+      ]
+    },
+    "environment_layers": [
+      {
+        "component": "80CFD9AC",
+        "node": {
+          "offset": 3008,
+          "schema": "80806640",
+          "name": "811C9DC5",
+          "parent": 0,
+          "flags_raw": 8,
+          "start": 0.0,
+          "hash64": "EF132CA027600000",
+          "sound": "80D5589F",
+          "immediate_root": true,
+          "parent_chain": [
+            {
+              "index": 0,
+              "offset": 2848,
+              "schema": "808091E3",
+              "name": "811C9DC5",
+              "parent": -1,
+              "flags_raw": 0,
+              "start": 0.0
+            }
+          ],
+          "dispatch_status": "admitted_immediate_root"
+        },
+        "bank": "80D5589E",
+        "sound": "80D5589F",
+        "event": "3B55B926",
+        "play": [
+          455702693
+        ],
+        "stop": [
+          455702693
+        ],
+        "breaks": [
+          142392890
+        ],
+        "properties": [
+          {
+            "target": 142392890,
+            "action_type": 2819,
+            "source_xml": "<object name=\"CAkActionSetAkProp\" index=\"206\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"23704\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"23705\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"23709\" type=\"sid\" name=\"ulID\" value=\"409031696\" />\n\t\t\t\t<field offset=\"23713\" type=\"u16\" name=\"ulActionType\" value=\"2819\" valuefmt=\"0x0B03 [ResetVolume_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"23715\" type=\"tid\" name=\"idExt\" value=\"142392890\" />\n\t\t\t\t\t<field offset=\"23719\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"23720\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"23721\" type=\"u8\" name=\"pID\" value=\"59\" valuefmt=\"0x3B [Probability]\" />\n\t\t\t\t\t\t\t\t<field offset=\"23722\" type=\"uni\" name=\"pValue\" value=\"500\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"23726\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"23727\" type=\"u8\" name=\"byBitVector\" value=\"4\" valuefmt=\"0x04\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"4\" valuefmt=\"4 [Linear]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"AkPropActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"23728\" type=\"u8\" name=\"eValueMeaning\" value=\"1\" valuefmt=\"0x01 [Independent]\" />\n\t\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t\t<field offset=\"23729\" type=\"f32\" name=\"base\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"23733\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"23737\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"23741\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+          }
+        ]
+      }
+    ],
+    "dry_fire": {
+      "component": "80CEC5A8",
+      "node": {
+        "offset": 2832,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "4DCAF405448D0000",
+        "sound": "80D4862B",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2672,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D4862A",
+      "sound": "80D4862B",
+      "event": "9762CAFA",
+      "play": [
+        491145282
+      ],
+      "stop": [],
+      "source_event_names": [
+        "ar_empty"
+      ]
+    },
+    "no_separate_environment": null
+  },
+  "remote_reload_complete": true,
+  "unresolved_remote_reload": [],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed",
+  "source_audio_dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [],
+    "external_media": [],
+    "lookups": [],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "gun_id": "destiny2_gunpack:mountaintop",
+  "environment": {
+    "inside": {
+      "local": [
+        "destiny2_gunpack:mountaintop.tail_inside_local_0",
+        "destiny2_gunpack:mountaintop.tail_inside_local_1"
+      ],
+      "remote": [
+        "destiny2_gunpack:mountaintop.tail_inside_remote_0"
+      ]
+    },
+    "outside": {
+      "local": [
+        "destiny2_gunpack:mountaintop.tail_outside_local_0",
+        "destiny2_gunpack:mountaintop.tail_outside_local_1"
+      ],
+      "remote": [
+        "destiny2_gunpack:mountaintop.tail_outside_remote_0"
+      ]
+    }
+  },
+  "remote_shot": [
+    "destiny2_gunpack:mountaintop.shoot_remote_0",
+    "destiny2_gunpack:mountaintop.shoot_remote_1"
+  ],
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:mountaintop.reload1_remote"
+    },
+    {
+      "time": 0.3333333,
+      "effect": "destiny2_gunpack:mountaintop.reload2_remote"
+    },
+    {
+      "time": 1.0,
+      "effect": "destiny2_gunpack:mountaintop.reload3_remote"
+    },
+    {
+      "time": 1.6666667,
+      "effect": "destiny2_gunpack:mountaintop.reload4_remote"
+    },
+    {
+      "time": 2.3666667,
+      "effect": "destiny2_gunpack:mountaintop.reload5_remote"
+    }
+  ],
+  "reload_length": 2.933333333333333,
+  "projectile_flight": "destiny2_gunpack:mountaintop.projectile_flight",
+  "projectile_impact": [
+    "destiny2_gunpack:mountaintop.projectile_impact_0",
+    "destiny2_gunpack:mountaintop.projectile_impact_1"
+  ],
+  "environment_rule": "MC: upward and horizontal collider rays at shooter; source inside/outside media",
+  "mixing": "MC levels/attenuation; source Wwise DSP and custom RTPC parameters not emulated"
+}
