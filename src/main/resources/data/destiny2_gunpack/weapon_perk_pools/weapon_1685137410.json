@@ -1,0 +1,410 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1258693557"
+  ],
+  "barrels": [
+    "destiny2mod:source_1220787353"
+  ],
+  "magazines": [
+    "destiny2mod:source_1946186791"
+  ],
+  "trait1": [
+    "destiny2mod:source_2496039278"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 1685137410,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_1220787353",
+    "magazine": "destiny2mod:source_1946186791"
+  },
+  "source_perks": [
+    {
+      "id": "source_1258693557",
+      "name": "光弹发射器",
+      "description": "此武器发射高威力爆炸光弹。克制势不可挡勇士。",
+      "inventory_hash": 1258693557,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/0de1bcc492f48aba12861b548e200a93.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1220787353",
+      "name": "超轻导轨",
+      "description": "轻量的导轨构造提升了操控性。\n  •  大幅提高操控速度\n  •  降低填装速度",
+      "inventory_hash": 1220787353,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "rails",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 30,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": -10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/a23f6f4eaf6c8f1ce7585907c38ffa1f.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1946186791",
+      "name": "轻型散热器",
+      "description": "轻而灵活的电池，提高操控性与排气速度。",
+      "inventory_hash": 1946186791,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "batteries",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/006ff9fe30b0ef0309b499f364803b6b.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2496039278",
+      "name": "赶牛者",
+      "description": "按住瞄准一段时间可过充下一发射出的光弹。每一级充能都会提高伤害与效果范围。",
+      "inventory_hash": 2496039278,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/27d5fc4d9dcc7401641242ca493f9f6d.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1067908860",
+      "name": "短枪机枪托",
+      "description": "容易抓握。\n  •  大幅提高操控速度",
+      "inventory_hash": 1067908860,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1258693557,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1828
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1258693557,
+          "name": "光弹发射器",
+          "description": "此武器发射高威力爆炸光弹。克制势不可挡勇士。",
+          "icon": "/common/destiny2_content/icons/0de1bcc492f48aba12861b548e200a93.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 1536355127,
+      "initial": 1220787353,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1829
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1220787353,
+          "name": "超轻导轨",
+          "description": "轻量的导轨构造提升了操控性。\n  •  大幅提高操控速度\n  •  降低填装速度",
+          "icon": "/common/destiny2_content/icons/a23f6f4eaf6c8f1ce7585907c38ffa1f.png",
+          "category": "rails",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 30,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": -10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 930927103,
+      "initial": 1946186791,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1830
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1946186791,
+          "name": "轻型散热器",
+          "description": "轻而灵活的电池，提高操控性与排气速度。",
+          "icon": "/common/destiny2_content/icons/006ff9fe30b0ef0309b499f364803b6b.png",
+          "category": "batteries",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 2496039278,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1831
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2496039278,
+          "name": "赶牛者",
+          "description": "按住瞄准一段时间可过充下一发射出的光弹。每一级充能都会提高伤害与效果范围。",
+          "icon": "/common/destiny2_content/icons/27d5fc4d9dcc7401641242ca493f9f6d.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 1067908860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 198
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1067908860,
+          "name": "短枪机枪托",
+          "description": "容易抓握。\n  •  大幅提高操控速度",
+          "icon": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 1231208388,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 3518394867,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1832
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1992979813,
+          "name": "镀金权利",
+          "description": "装备此武器皮肤以改变传家宝的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/a4a5ab1ddf362598f3413856dd84d3f5.jpg",
+          "category": "v950_new_bow0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 905869860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 5
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 905869860,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3244015567,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 2245791923,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1040380121,
+          "name": "传家宝催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/efbabef1e4d381ae4ada30a92be33924.jpg",
+          "category": "v950.new.bow0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_1067908860"
+  ],
+  "fixed_archetype": "destiny2mod:source_1258693557",
+  "fixed_traits": [
+    "destiny2mod:source_2496039278"
+  ]
+}

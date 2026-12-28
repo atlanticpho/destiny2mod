@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "work_count": 1,
+  "sound_event_prefix": "native_skills.arc.storms_edge_arrival.",
+  "output_channels": 1,
+  "sound_definitions": [
+    {
+      "sound": "80D4B517",
+      "bank_version": 150,
+      "binding": {
+        "entry_event": "7EB191E2",
+        "companion_event": null,
+        "bank": "80D4B516"
+      },
+      "nodes": {
+        "7EB191E2": {
+          "id": "7EB191E2",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "2EE23871"
+          ]
+        },
+        "2EE23871": {
+          "id": "2EE23871",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2ADCEC1A",
+          "action_properties": {
+            "58": 200.0
+          },
+          "fade_curve": 4
+        },
+        "2ADCEC1A": {
+          "id": "2ADCEC1A",
+          "kind": "CAkSound",
+          "parent": "0CC9A94A",
+          "properties": {
+            "0": -3.0,
+            "6": 80.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "02338904",
+          "silence": false
+        },
+        "0CC9A94A": {
+          "id": "0CC9A94A",
+          "kind": "CAkActorMixer",
+          "parent": "37E29EA3",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "2ADCEC1A"
+          ]
+        },
+        "37E29EA3": {
+          "id": "37E29EA3",
+          "kind": "CAkActorMixer",
+          "parent": "13880B71",
+          "properties": {
+            "0": -6.0,
+            "6": 79.0,
+            "57": -5.0,
+            "86": 2.833085843175877e-20
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "0CC9A94A"
+          ]
+        },
+        "13880B71": {
+          "id": "13880B71",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "57": -9.0,
+            "86": 3.250785084674135e-05
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 807200214,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 923983927,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 268715161,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 444666276,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 60.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "37E29EA3"
+          ]
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "02338904",
+      "resource": "destiny2mod:sounds/native_skills/arc/storms_edge_arrival/02338904.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\arrival-audio-export\\media\\raw\\80D67F81.bin",
+        "bytes": 3590,
+        "sha256": "ef3c46cf8a7720b718569384f0a12adc39b4ca4d10c9a0a2ae809912524882b2"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\staged\\resources\\assets\\destiny2mod\\sounds\\native_skills\\arc\\storms_edge_arrival\\02338904.ogg",
+        "bytes": 8360,
+        "sha256": "c057f60b354cff8950b44d15e78e4dad210a4628db9809be3d742ca1c8f05377"
+      },
+      "frames": 35968,
+      "channels": 1,
+      "sample_rate": 48000
+    }
+  ],
+  "original_parameter_defaults": {
+    "462B3CA3": {
+      "value": 0.0,
+      "builtin": 6,
+      "ramp": 0
+    }
+  },
+  "works": [
+    {
+      "inventory_hash": 3769507635,
+      "sequence": "80C34AF5",
+      "work": 31,
+      "offset": 33576,
+      "expected_sequence_sha256": "524d082f5349121f8176f9bf69cb654e8148d70a727b7d600c7e9907d0037ad4",
+      "parent_group": 15,
+      "source_start_seconds": 0,
+      "source_ancestry": [
+        0,
+        15,
+        31
+      ],
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\arrival-audio-export\\sequences\\raw\\80C34AF5.bin",
+        "bytes": 34640,
+        "sha256": "524d082f5349121f8176f9bf69cb654e8148d70a727b7d600c7e9907d0037ad4"
+      },
+      "original112": "8cd9b6d100000f00000000000000000000000000000000000000000006000000ff0000000000000000000000000000000000000000000000020000000000000038000000000000000100000000000000ffffffff0000000000003f37c44602bc00000000000000000300000000000000",
+      "routes": [
+        {
+          "offset": 34320,
+          "kind": 9,
+          "socket_name": "811C9DC5",
+          "raw": "090301003f000000c59d1c81ff000000"
+        }
+      ],
+      "parameters": [
+        {
+          "offset": 33712,
+          "name": "E729F6E8",
+          "bound_input": 3,
+          "raw72": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e8f629e70000000001000000000000006000000000000000"
+        },
+        {
+          "offset": 33784,
+          "name": "DC44E70B",
+          "bound_input": 4,
+          "raw72": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000be744dc0000000001000000000000003800000000000000"
+        }
+      ],
+      "sound": "80D4B517",
+      "hash64": "BC0246C4373F0000",
+      "entry_event": "7EB191E2",
+      "companion_event": "811C9DC5"
+    }
+  ],
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "native_DSP_complete": false,
+  "host_policy": {
+    "scope": "Original Storm arrival Work31 unconditional action2EE23871 only",
+    "runtime_admitted": true,
+    "phase": "Actual server-authoritative successful arrival; source303CB actor creation is represented by this explicit MC adapter.",
+    "source_ancestry": [
+      0,
+      15,
+      31
+    ],
+    "source_ancestry_delay_seconds": 0,
+    "source_dynamic_gate": null,
+    "source_reader_version": "245048",
+    "source_resource_version": "245114",
+    "current245114_creator_reader_verified": false,
+    "source_route": "Work6 kind9 uses original actor placement, not its particle route semantics.",
+    "MC_placement": "Fixed actual arrival anchor from the authoritative packet; native related-actor allocation is not executed.",
+    "MC_builtin6": "Actual MC listener collision supplies original occlusion input462B3CA3.",
+    "lifecycle": "A natural body END retains the already emitted source tail; cancellation, owner/world retirement and reload close it. Duplicate or older arrival packets cannot replay.",
+    "delayed_action": "Preserve source property58=200ms delay; property59 absent means zero fade.",
+    "native_DSP_complete": false,
+    "original_event_complete": false,
+    "MC_run": false,
+    "audible_acceptance": false
+  },
+  "selected_event_layer": {
+    "source_event": "7EB191E2",
+    "source_event_actions": [
+      "1D2D7A31",
+      "39DABD24",
+      "2EE23871",
+      "1218BB3F"
+    ],
+    "admitted_actions": [
+      "2EE23871"
+    ],
+    "selected_ancestor_nodes": [
+      "2ADCEC1A",
+      "0CC9A94A",
+      "37E29EA3",
+      "13880B71"
+    ],
+    "selected_rtpc_keys": [
+      "462B3CA3"
+    ],
+    "omitted_actions": {
+      "1D2D7A31": "Original group06E36E29 state writer remains unbound. No bank default is guessed.",
+      "39DABD24": "Original group66C3668A state writer remains unbound. Its selected leaves are silence.",
+      "1218BB3F": "External stop target2FF5261E is outside this source-object subset; no unrelated source is stopped."
+    },
+    "source_bound_keys_omitted": [
+      "E729F6E8",
+      "DC44E70B"
+    ],
+    "omission_reason": "No selected action, audible leaf, or ancestor RTPC consumes either source-bound key.",
+    "original_action_delay_ms": 200,
+    "original_action_fade_ms": 0,
+    "complete_original_event_restored": false,
+    "full_export": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\staged\\resources\\assets\\destiny2mod\\native_skills\\arc\\storms_edge_arrival_audio.json",
+      "bytes": 44148,
+      "sha256": "a31ff07d069596fc5fa3fa394f93b1635c0414921489d14401c47c4d008bc9d6"
+    }
+  }
+}

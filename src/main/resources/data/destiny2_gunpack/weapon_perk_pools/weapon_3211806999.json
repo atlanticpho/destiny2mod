@@ -1,0 +1,440 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1070100196"
+  ],
+  "barrels": [
+    "destiny2mod:source_3661387068"
+  ],
+  "magazines": [
+    "destiny2mod:source_3142289711"
+  ],
+  "trait1": [
+    "destiny2mod:source_2866798147"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 3211806999,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_3661387068",
+    "magazine": "destiny2mod:source_3142289711"
+  },
+  "source_perks": [
+    {
+      "id": "source_1070100196",
+      "name": "砥砺刀锋",
+      "description": "[替换武器动作]  ： 消耗弹匣以填充一枚具有额外射程和伤害的弹药。",
+      "inventory_hash": 1070100196,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/0ae92c1e38b1d8fdfef5764be1649cb8.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3661387068",
+      "name": "枪膛修正钮",
+      "description": "稳定型枪管附件。\n  •  提高稳定性\n  •  可一定程度上控制后坐方向\n  •  略微降低操控速度",
+      "inventory_hash": 3661387068,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2715839340,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": -5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/0b451cbccc7f11f6aec9c153e59474cb.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3142289711",
+      "name": "精确弹药",
+      "description": "射程提高。\n  •  增加射程",
+      "inventory_hash": 3142289711,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2866798147",
+      "name": "心无旁骛",
+      "description": "使用这款武器瞄准可在短时间内减少抖动。",
+      "inventory_hash": 2866798147,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/3f6534e7fd934e0ecfeb1cac9da9c97f.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3465198467",
+      "name": "复合枪托",
+      "description": "为武器配备两用枪托。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+      "inventory_hash": 3465198467,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/7c616b3d2d0e97bf8948b1371b3007bb.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1070100196,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1468
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1070100196,
+          "name": "砥砺刀锋",
+          "description": "[替换武器动作]  ： 消耗弹匣以填充一枚具有额外射程和伤害的弹药。",
+          "icon": "/common/destiny2_content/icons/0ae92c1e38b1d8fdfef5764be1649cb8.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 3661387068,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 850
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3661387068,
+          "name": "枪膛修正钮",
+          "description": "稳定型枪管附件。\n  •  提高稳定性\n  •  可一定程度上控制后坐方向\n  •  略微降低操控速度",
+          "icon": "/common/destiny2_content/icons/0b451cbccc7f11f6aec9c153e59474cb.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2715839340,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": -5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 3142289711,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 210
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3142289711,
+          "name": "精确弹药",
+          "description": "射程提高。\n  •  增加射程",
+          "icon": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 2866798147,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1469
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2866798147,
+          "name": "心无旁骛",
+          "description": "使用这款武器瞄准可在短时间内减少抖动。",
+          "icon": "/common/destiny2_content/icons/3f6534e7fd934e0ecfeb1cac9da9c97f.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 3465198467,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 192
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3465198467,
+          "name": "复合枪托",
+          "description": "为武器配备两用枪托。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+          "icon": "/common/destiny2_content/icons/7c616b3d2d0e97bf8948b1371b3007bb.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 1911264201,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1470
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1904833599,
+          "name": "浪人",
+          "description": "装备此武器皮肤以改变伊邪那岐的重担的外观。解锁皮肤后，此皮肤将能供你帐户中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/2a81e0bd9e5782ce8387210adbd5e554.jpg",
+          "category": "v410_new_sniper_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3844102542,
+          "name": "岛屿之父",
+          "description": "装备此武器皮肤以改变伊邪那岐的重担的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/ffff57ce45f108705196b629c862067f.jpg",
+          "category": "v410_new_sniper_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 4074521886,
+          "name": "世界塑造者",
+          "description": "装备此武器皮肤以改变伊邪那岐的重担的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/0d996a58c6b9c4fe3ad26e77924829d1.jpg",
+          "category": "v410_new_sniper_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2302094943,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 3
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2302094943,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 38912240,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 2554448233,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 529188544,
+          "name": "伊邪那岐的重担催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/d9373b83e799a2d4035d82526ac362f3.jpg",
+          "category": "v410.new.sniper_rifle0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3465198467"
+  ],
+  "fixed_archetype": "destiny2mod:source_1070100196",
+  "fixed_traits": [
+    "destiny2mod:source_2866798147"
+  ]
+}

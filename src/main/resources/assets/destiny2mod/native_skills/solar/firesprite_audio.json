@@ -1,0 +1,573 @@
+{
+ "schema": 1,
+ "work_count": 1,
+ "sound_event_prefix": "native_skills.solar.firesprite.",
+ "output_channels": 2,
+ "host_policy": {
+  "prepare_media": true,
+  "solar_placed_work": true,
+  "owner_items": [
+   1051276351,
+   362132289,
+   362132290
+  ]
+ },
+ "native_DSP_complete": false,
+ "works": [
+  {
+   "inventory_hash": 1051276351,
+   "inventory_hashes": [
+    1051276351,
+    362132289,
+    362132290
+   ],
+   "sequence": "80C34D2D",
+   "work": 1,
+   "offset": 3352,
+   "original112": "c59d1c8100000000000000000000000000000000000000000000000006000000ff0000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000ffffffff000000000000aef3339204b200000000000000000100000000000000",
+   "sound": "80D4B142",
+   "entry_event": "6F1EE241",
+   "companion_event": "811C9DC5",
+   "bound_keys": [],
+   "routes": [
+    {
+     "offset": 3536,
+     "kind": 9,
+     "socket_name": "811C9DC5"
+    }
+   ],
+   "parameters": []
+  }
+ ],
+ "sound_definitions": [
+  {
+   "sound": "80D4B142",
+   "bank_version": 150,
+   "bank_sha256": "ad9e8146280381c9fdcd43bc2154b1a4183250d614f2cab2764a19c1bb957c67",
+   "binding": {
+    "entry_event": "6F1EE241",
+    "companion_event": null,
+    "bank": "80D4B141"
+   },
+   "nodes": {
+    "6F1EE241": {
+     "id": "6F1EE241",
+     "kind": "CAkEvent",
+     "parent": "00000000",
+     "properties": {},
+     "voice_curves": [],
+     "other_source_properties": [],
+     "actions": [
+      "1CB601BF"
+     ]
+    },
+    "1CB601BF": {
+     "id": "1CB601BF",
+     "kind": "CAkActionPlay",
+     "parent": "00000000",
+     "properties": {},
+     "voice_curves": [],
+     "other_source_properties": [],
+     "target": "34123AC0",
+     "action_properties": {
+      "59": 200.0
+     },
+     "fade_curve": 6
+    },
+    "34123AC0": {
+     "id": "34123AC0",
+     "kind": "CAkRanSeqCntr",
+     "parent": "0FB65177",
+     "properties": {
+      "0": -1.0,
+      "5": -2.5,
+      "6": 85.0,
+      "57": -9.0
+     },
+     "voice_curves": [],
+     "other_source_properties": [],
+     "mode": 0,
+     "random_mode": 0,
+     "continuous": false,
+     "loops": 1,
+     "avoid": 1,
+     "transition_mode": 0,
+     "transition_ms": 1000.0,
+     "choices": [
+      {
+       "node": "25D9B4C2",
+       "weight": 50000
+      },
+      {
+       "node": "0CAAB159",
+       "weight": 50000
+      },
+      {
+       "node": "3423734F",
+       "weight": 50000
+      }
+     ]
+    },
+    "25D9B4C2": {
+     "id": "25D9B4C2",
+     "kind": "CAkSound",
+     "parent": "34123AC0",
+     "properties": {
+      "6": 80.0,
+      "12": -9.0,
+      "57": -9.0
+     },
+     "voice_curves": [],
+     "other_source_properties": [],
+     "media": "1E1EF308",
+     "silence": false
+    },
+    "0CAAB159": {
+     "id": "0CAAB159",
+     "kind": "CAkSound",
+     "parent": "34123AC0",
+     "properties": {
+      "6": 80.0,
+      "12": -9.0,
+      "57": -9.0
+     },
+     "voice_curves": [],
+     "other_source_properties": [],
+     "media": "393B57C2",
+     "silence": false
+    },
+    "3423734F": {
+     "id": "3423734F",
+     "kind": "CAkSound",
+     "parent": "34123AC0",
+     "properties": {
+      "6": 80.0,
+      "12": -9.0,
+      "57": -9.0
+     },
+     "voice_curves": [],
+     "other_source_properties": [],
+     "media": "269E0703",
+     "silence": false
+    },
+    "0FB65177": {
+     "id": "0FB65177",
+     "kind": "CAkActorMixer",
+     "parent": "2885F260",
+     "properties": {
+      "12": -9.0,
+      "57": -9.0,
+      "86": 3.250785084674135e-05
+     },
+     "voice_curves": [],
+     "other_source_properties": [],
+     "children": [
+      "34123AC0"
+     ]
+    },
+    "2885F260": {
+     "id": "2885F260",
+     "kind": "CAkActorMixer",
+     "parent": "04F45C7B",
+     "properties": {
+      "0": -4.0,
+      "6": 80.0,
+      "12": -9.0,
+      "57": -9.0,
+      "86": 2771643.0
+     },
+     "voice_curves": [
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "462B3CA3",
+       "parameter_type": 0,
+       "property": 0,
+       "property_name": "volume_db",
+       "accumulation": 2,
+       "scaling": 2,
+       "curve": 604758777,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 25.0,
+         "y": -0.4988127648830414,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": -0.7488113641738892,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "E729F6E8",
+       "parameter_type": 0,
+       "property": 1,
+       "property_name": "pitch_cents",
+       "accumulation": 2,
+       "scaling": 0,
+       "curve": 657162194,
+       "points": [
+        {
+         "x": 0.0,
+         "y": -200.0,
+         "interpolation": 4
+        },
+        {
+         "x": 1.0,
+         "y": 0.0,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "E729F6E8",
+       "parameter_type": 0,
+       "property": 0,
+       "property_name": "volume_db",
+       "accumulation": 2,
+       "scaling": 2,
+       "curve": 184640791,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 9
+        },
+        {
+         "x": 1.0,
+         "y": 0.0,
+         "interpolation": 4
+        }
+       ]
+      }
+     ],
+     "other_source_properties": [
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "E729F6E8",
+       "parameter_type": 0,
+       "property": 3,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 273326816,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 9
+        },
+        {
+         "x": 1.0,
+         "y": 0.0,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "462B3CA3",
+       "parameter_type": 0,
+       "property": 2,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 496988168,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 25.0,
+         "y": 30.0,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": 60.0,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "2DC034AA",
+       "parameter_type": 0,
+       "property": 13,
+       "property_name": "other",
+       "accumulation": 2,
+       "scaling": 2,
+       "curve": 448497331,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 15.0,
+         "y": -0.2056717723608017,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": -0.36904266476631165,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "2DC034AA",
+       "parameter_type": 0,
+       "property": 15,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 641289338,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 15.0,
+         "y": 34.0,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": 50.0,
+         "interpolation": 4
+        }
+       ]
+      }
+     ],
+     "children": [
+      "0FB65177"
+     ]
+    },
+    "04F45C7B": {
+     "id": "04F45C7B",
+     "kind": "CAkActorMixer",
+     "parent": "15798C39",
+     "properties": {},
+     "voice_curves": [
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "002A90B7",
+       "parameter_type": 0,
+       "property": 0,
+       "property_name": "volume_db",
+       "accumulation": 2,
+       "scaling": 2,
+       "curve": 597260398,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 1.0,
+         "y": -1.0,
+         "interpolation": 4
+        }
+       ]
+      }
+     ],
+     "other_source_properties": [
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "F32F7A94",
+       "parameter_type": 0,
+       "property": 2,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 64221235,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 1.0,
+         "y": -50.0,
+         "interpolation": 4
+        }
+       ]
+      }
+     ],
+     "children": [
+      "2885F260"
+     ]
+    },
+    "15798C39": {
+     "id": "15798C39",
+     "kind": "CAkActorMixer",
+     "parent": "00000000",
+     "properties": {
+      "0": -15.0,
+      "6": 80.0,
+      "12": -9.0,
+      "57": -9.0,
+      "86": 0.017568623647093773
+     },
+     "voice_curves": [],
+     "other_source_properties": [
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "2DC034AA",
+       "parameter_type": 0,
+       "property": 15,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 167364767,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 15.0,
+         "y": 34.0,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": 50.0,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "0DAF5669",
+       "parameter_type": 0,
+       "property": 2,
+       "property_name": "other",
+       "accumulation": 6,
+       "scaling": 0,
+       "curve": 1036773925,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 1.0,
+         "y": 50.0,
+         "interpolation": 4
+        }
+       ]
+      },
+      {
+       "schema": 1,
+       "bank_version": 150,
+       "parameter": "2DC034AA",
+       "parameter_type": 0,
+       "property": 13,
+       "property_name": "other",
+       "accumulation": 2,
+       "scaling": 2,
+       "curve": 1033228430,
+       "points": [
+        {
+         "x": 0.0,
+         "y": 0.0,
+         "interpolation": 4
+        },
+        {
+         "x": 15.0,
+         "y": -0.2056717723608017,
+         "interpolation": 4
+        },
+        {
+         "x": 100.0,
+         "y": -0.36904266476631165,
+         "interpolation": 4
+        }
+       ]
+      }
+     ],
+     "children": [
+      "04F45C7B"
+     ]
+    }
+   }
+  }
+ ],
+ "media": [
+  {
+   "id": "1E1EF308",
+   "resource": "destiny2mod:sounds/native_skills/solar/firesprite/1e1ef308.ogg",
+   "original_tag": "80D64CF9",
+   "source_sha256": "1152e91bb1f6b1c642017a372b5009a50df7745b4ab91f0ae69cac6859a5267e",
+   "ogg_sha256": "d15168ec95a91d6a123f2b80b50b97018d369c00005d8543076b6d95b0627340"
+  },
+  {
+   "id": "269E0703",
+   "resource": "destiny2mod:sounds/native_skills/solar/firesprite/269e0703.ogg",
+   "original_tag": "80D64CFA",
+   "source_sha256": "e062cf5c0aa6d181b3629122105f2be1b4564d5bdf1378904c7ea12bc268b498",
+   "ogg_sha256": "19aa3ee5e91841b5e6efcc856aca7815b606901f01aaedb1021927fb7e52c3c2"
+  },
+  {
+   "id": "393B57C2",
+   "resource": "destiny2mod:sounds/native_skills/solar/firesprite/393b57c2.ogg",
+   "original_tag": "80D64CFB",
+   "source_sha256": "f41c60c8788d93487d3baf1195ad2d17a90264d27fbd0bb6202e477a8a2ac3aa",
+   "ogg_sha256": "0f3ddd2b6105dec7870dfbbb88de17897e57a4f7608743316582ea2e73be68df"
+  }
+ ],
+ "original_parameter_defaults": {
+  "002A90B7": {
+   "value": 0.0,
+   "builtin": 0,
+   "ramp": 0
+  },
+  "2DC034AA": {
+   "value": 0.0,
+   "builtin": 5,
+   "ramp": 0
+  },
+  "462B3CA3": {
+   "value": 0.0,
+   "builtin": 6,
+   "ramp": 0
+  },
+  "E729F6E8": {
+   "value": 1.0,
+   "builtin": 0,
+   "ramp": 0
+  }
+ },
+ "unresolved": []
+}

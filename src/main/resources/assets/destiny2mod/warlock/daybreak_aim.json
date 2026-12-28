@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kind": "completed_solar_aim_grid",
+  "inventory_hash": 2274196886,
+  "bank_row": 1458,
+  "route_index": 956,
+  "primary_clip": "80A8AA56",
+  "aim_clip": "80A8ADC2",
+  "source_node_offset": 102456,
+  "source_handle": {
+    "handle_index": 656,
+    "hash64": "C5FC38ED61290000",
+    "clip": "80A8ADC2"
+  },
+  "primary_source_sha256": "f5e76988d5600fa0d42b00653e5657c01a21770f8c88a56c9cae75c7804ad49b",
+  "source_sha256": "3cab23f3ec454c6471598c7c003b8f69645552116abdefb34d1fe3a1a2826253",
+  "resource": "destiny2mod:native/super_motion/f74b410d17cec19408c225220b747fa2a6976c53f983fe7d1a138ee9b8d4c413.bin",
+  "sha256": "f74b410d17cec19408c225220b747fa2a6976c53f983fe7d1a138ee9b8d4c413",
+  "points": 85,
+  "time_ticks": [
+    0.0,
+    0.6666666666666666,
+    1.3333333333333333,
+    2.0,
+    2.6666666666666665,
+    3.3333333333333335,
+    4.0,
+    4.666666666666667,
+    5.333333333333333,
+    6.0,
+    6.666666666666667,
+    7.333333333333333,
+    8.0,
+    8.666666666666666,
+    9.333333333333334,
+    10.0,
+    10.666666666666666
+  ],
+  "aim_coordinates": [
+    -0.6108652353286743,
+    -0.30543261766433716,
+    0.0,
+    0.30543261766433716,
+    0.6108652353286743
+  ],
+  "channels": [
+    "torso.position",
+    "torso.rotation",
+    "torso.joint_rotation",
+    "torso.bend",
+    "head.position",
+    "head.rotation",
+    "leftArm.position",
+    "leftArm.rotation",
+    "leftArm.joint_rotation",
+    "leftArm.bend",
+    "rightArm.position",
+    "rightArm.rotation",
+    "rightArm.joint_rotation",
+    "rightArm.bend",
+    "leftLeg.position",
+    "leftLeg.rotation",
+    "leftLeg.joint_rotation",
+    "leftLeg.bend",
+    "rightLeg.position",
+    "rightLeg.rotation",
+    "rightLeg.joint_rotation",
+    "rightLeg.bend",
+    "weapon.rotation",
+    "weapon.position",
+    "body.bend",
+    "weapon.left_wrist_position",
+    "weapon.wrist_source_contract"
+  ],
+  "neutral_index": 2,
+  "parameter_program": {
+    "parameters": {
+      "1:60": {
+        "key": "1:60",
+        "namespace": 1,
+        "index": 60,
+        "offset": 1520,
+        "hash": "A35489CA",
+        "kind": 21,
+        "value_type_raw": 3,
+        "dependencies": [],
+        "runtime_binding_available": false,
+        "payload_offset": 16984,
+        "payload_schema": "80802816",
+        "status": "property_input",
+        "property_index": 12,
+        "property_hash": "A35489CA"
+      },
+      "1:61": {
+        "key": "1:61",
+        "namespace": 1,
+        "index": 61,
+        "offset": 1544,
+        "hash": "54F4A644",
+        "kind": 23,
+        "value_type_raw": 3,
+        "dependencies": [
+          "1:60"
+        ],
+        "runtime_binding_available": false,
+        "payload_offset": 17000,
+        "payload_schema": "80802814",
+        "auxiliary_velocity_index": null,
+        "interpolation": {
+          "offset": 17192,
+          "schema": "808095B5",
+          "mode": 6,
+          "execution_recovered": true,
+          "bytes_hex": "060000000000000000000000000000000000000000000000cdcc4c3e400ed43d",
+          "compatibility_backend": "SK2999 599020; latest base extension removed",
+          "latest_executable_parity_verified": false,
+          "algorithm": "exponential_half_life",
+          "response_coefficients": [
+            0.20000000298023224
+          ],
+          "half_lives": [
+            0.10354280471801758
+          ],
+          "cached_coefficient_relation_verified": true,
+          "status": "interpolation_decoded",
+          "auxiliary_velocity_index": null
+        },
+        "status": "expression",
+        "bytecode": "4a00420004294b4c00",
+        "constants": [
+          [
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ]
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                {
+                  "op": "input",
+                  "hash": "1:60"
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    10.0,
+                    10.0,
+                    10.0,
+                    10.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 74,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 66,
+            "index": 0
+          },
+          {
+            "offset": 4,
+            "opcode": 4
+          },
+          {
+            "offset": 5,
+            "opcode": 41,
+            "index": 75
+          },
+          {
+            "offset": 7,
+            "opcode": 76,
+            "index": 0
+          }
+        ],
+        "expression_status": "decoded"
+      }
+    }
+  },
+  "complete_source_stack_before_rig_aux_ik": true,
+  "neutral_matches_installed_source_exactly": true,
+  "source_socket": {
+    "policy": "source_owned_weapon_sockets",
+    "native_hold_contact_adapter": [
+      "grip",
+      "support"
+    ]
+  },
+  "source_layer_order": [
+    0,
+    10,
+    32
+  ],
+  "remaining_inputs": [
+    {
+      "kind": "layer_weight",
+      "layer": 14,
+      "parameter": "1:117",
+      "reason": "original failed parameter query returns zero layer weight; MC does not supply the missing source producer"
+    },
+    {
+      "kind": "pose_space_weight",
+      "parameter": "1:98",
+      "reason": "Missing in this adapter; not evidence of normal D2 player input being absent or zero"
+    }
+  ],
+  "mc_input_adapter": "Actual MC view direction history in seconds, original angular filter/clamp; not D2 live input replay.",
+  "mc_output_adapter": "Interpolate completed source-output knots; source nonlinear IK is not reexecuted between grid knots.",
+  "client_verified": false
+}

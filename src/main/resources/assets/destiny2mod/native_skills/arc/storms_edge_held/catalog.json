@@ -1,0 +1,4321 @@
+{
+  "item": 3769507635,
+  "format": 1,
+  "family": "storms_edge_arrival_original_held",
+  "stages": [
+    {
+      "material": "80C35063",
+      "stage": "Vertex",
+      "material_stage": {
+        "tile_inputs": {},
+        "tfx_constants": [],
+        "samplers": [],
+        "textures": [],
+        "buffer_slot": -1,
+        "shader": "80C3A744",
+        "bytecode": [],
+        "cbuffer": [],
+        "cbuffer_u32": [],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {},
+        "bindings": [],
+        "inputs": [],
+        "instructions": [],
+        "bytecode_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "values_evaluated": false,
+        "source_AST_only": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "POSITION0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "NORMAL0",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TANGENT0",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD0",
+            "mask": "xy",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "SV_VERTEXID0",
+            "mask": "x",
+            "register": "4",
+            "system_value": "VERTID",
+            "scalar_kind": "uint",
+            "used_mask": "x",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyz",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourceVertex",
+        "cbuffers": {
+          "C_cb12": 16,
+          "C_cb1": 24
+        },
+        "resources": {
+          "t1": "uint"
+        },
+        "resource_dimensions": {
+          "t1": "Buffer"
+        },
+        "texture_sampler_pairs": {},
+        "loads": {
+          "t1": {
+            "type": "uint",
+            "dimension": "Buffer"
+          }
+        },
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v0.xyzw"
+          },
+          "v1": {
+            "mask": "xyz",
+            "declaration": "dcl_input v1.xyz"
+          },
+          "v2": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v2.xyzw"
+          },
+          "v3": {
+            "mask": "xy",
+            "declaration": "dcl_input v3.xy"
+          },
+          "v4": {
+            "mask": "x",
+            "declaration": "dcl_input_sgv v4.x, vertex_id"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o1.xyzw"
+          },
+          "o2": {
+            "mask": "xyz",
+            "declaration": "dcl_output o2.xyz"
+          },
+          "o3": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o3.xyzw"
+          },
+          "o4": {
+            "mask": "xyz",
+            "declaration": "dcl_output o4.xyz"
+          },
+          "o5": {
+            "mask": "xyzw",
+            "declaration": "dcl_output_siv o5.xyzw, position"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "v0.w",
+              "l(0x46fffe33)"
+            ],
+            "source": "mul r0.x, v0.w, l(0x46fffe33)"
+          },
+          {
+            "opcode": "ftoi",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "ftoi r0.x, r0.x"
+          },
+          {
+            "opcode": "imax",
+            "operands": [
+              "r0.y",
+              "-r0.x",
+              "r0.x"
+            ],
+            "source": "imax r0.y, -r0.x, r0.x"
+          },
+          {
+            "opcode": "ige",
+            "operands": [
+              "r0.z",
+              "r0.y",
+              "l(0x00000800)"
+            ],
+            "source": "ige r0.z, r0.y, l(0x00000800)"
+          },
+          {
+            "opcode": "ilt",
+            "operands": [
+              "r0.w",
+              "r0.x",
+              "l(0x00000000)"
+            ],
+            "source": "ilt r0.w, r0.x, l(0x00000000)"
+          },
+          {
+            "opcode": "ishl",
+            "operands": [
+              "r1.x",
+              "v4.x",
+              "l(0x00000001)"
+            ],
+            "source": "ishl r1.x, v4.x, l(0x00000001)"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r1.x",
+              "r0.w",
+              "r1.x",
+              "v4.x"
+            ],
+            "source": "movc r1.x, r0.w, r1.x, v4.x"
+          },
+          {
+            "opcode": "ishl",
+            "operands": [
+              "r0.y",
+              "r0.y",
+              "l(0x00000003)"
+            ],
+            "source": "ishl r0.y, r0.y, l(0x00000003)"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.y",
+              "r0.y",
+              "l(0xffffc000)"
+            ],
+            "source": "iadd r0.y, r0.y, l(0xffffc000)"
+          },
+          {
+            "opcode": "bfi",
+            "operands": [
+              "r0.y",
+              "l(0x00000003)",
+              "l(0x00000000)",
+              "r1.x",
+              "r0.y"
+            ],
+            "source": "bfi r0.y, l(0x00000003), l(0x00000000), r1.x, r0.y"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(uint,uint,uint,uint)",
+            "operands": [
+              "r1.xyzw",
+              "r0.yyyy",
+              "t1.xyzw"
+            ],
+            "source": "ld_indexable(buffer)(uint,uint,uint,uint) r1.xyzw, r0.yyyy, t1.xyzw"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r0.x",
+              "r0.z",
+              "r1.x",
+              "r0.x"
+            ],
+            "source": "movc r0.x, r0.z, r1.x, r0.x"
+          },
+          {
+            "opcode": "imul",
+            "operands": [
+              "null",
+              "r1.x",
+              "r0.x",
+              "l(0x00000003)"
+            ],
+            "source": "imul null, r1.x, r0.x, l(0x00000003)"
+          },
+          {
+            "opcode": "imad",
+            "operands": [
+              "r2.xy",
+              "l(0x00000003, 0x00000003, 0x00000000, 0x00000000)",
+              "r0.xxxx",
+              "l(0x00000001, 0x00000002, 0x00000000, 0x00000000)"
+            ],
+            "source": "imad r2.xy, l(0x00000003, 0x00000003, 0x00000000, 0x00000000), r0.xxxx, l(0x00000001, 0x00000002, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r0.z"
+            ],
+            "source": "if_nz r0.z"
+          },
+          {
+            "opcode": "utof",
+            "operands": [
+              "r0.xz",
+              "r1.zzwz"
+            ],
+            "source": "utof r0.xz, r1.zzwz"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xz",
+              "r0.xxzx",
+              "l(0x3b808081, 0x00000000, 0x3b808081, 0x00000000)"
+            ],
+            "source": "mul r0.xz, r0.xxzx, l(0x3b808081, 0x00000000, 0x3b808081, 0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.x",
+              "cb1[r1.x + 8].w"
+            ],
+            "source": "mov r3.x, cb1[r1.x + 8].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.y",
+              "cb1[r2.x + 8].w"
+            ],
+            "source": "mov r3.y, cb1[r2.x + 8].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.z",
+              "cb1[r2.y + 8].w"
+            ],
+            "source": "mov r3.z, cb1[r2.y + 8].w"
+          },
+          {
+            "opcode": "imul",
+            "operands": [
+              "null",
+              "r1.z",
+              "r1.y",
+              "l(0x00000003)"
+            ],
+            "source": "imul null, r1.z, r1.y, l(0x00000003)"
+          },
+          {
+            "opcode": "imad",
+            "operands": [
+              "r1.yw",
+              "l(0x00000000, 0x00000003, 0x00000000, 0x00000003)",
+              "r1.yyyy",
+              "l(0x00000000, 0x00000001, 0x00000000, 0x00000002)"
+            ],
+            "source": "imad r1.yw, l(0x00000000, 0x00000003, 0x00000000, 0x00000003), r1.yyyy, l(0x00000000, 0x00000001, 0x00000000, 0x00000002)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xyz",
+              "r0.zzzz",
+              "cb1[r1.z + 8].xyzx"
+            ],
+            "source": "mul r4.xyz, r0.zzzz, cb1[r1.z + 8].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.x",
+              "r0.z",
+              "cb1[r1.z + 8].w"
+            ],
+            "source": "mul r5.x, r0.z, cb1[r1.z + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.y",
+              "r0.z",
+              "cb1[r1.y + 8].w"
+            ],
+            "source": "mul r5.y, r0.z, cb1[r1.y + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.z",
+              "r0.z",
+              "cb1[r1.w + 8].w"
+            ],
+            "source": "mul r5.z, r0.z, cb1[r1.w + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r6.xyz",
+              "r0.zzzz",
+              "cb1[r1.y + 8].xyzx"
+            ],
+            "source": "mul r6.xyz, r0.zzzz, cb1[r1.y + 8].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r0.zzzz",
+              "cb1[r1.w + 8].xxyz"
+            ],
+            "source": "mul r1.yzw, r0.zzzz, cb1[r1.w + 8].xxyz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyz",
+              "cb1[r1.x + 8].xyzx",
+              "r0.xxxx",
+              "r4.xyzx"
+            ],
+            "source": "mad r4.xyz, cb1[r1.x + 8].xyzx, r0.xxxx, r4.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "r0.xxxx",
+              "r5.xyzx"
+            ],
+            "source": "mad r3.xyz, r3.xyzx, r0.xxxx, r5.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "cb1[r2.x + 8].xyzx",
+              "r0.xxxx",
+              "r6.xyzx"
+            ],
+            "source": "mad r5.xyz, cb1[r2.x + 8].xyzx, r0.xxxx, r6.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r6.xyz",
+              "cb1[r2.y + 8].xyzx",
+              "r0.xxxx",
+              "r1.yzwy"
+            ],
+            "source": "mad r6.xyz, cb1[r2.y + 8].xyzx, r0.xxxx, r1.yzwy"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r0.w"
+            ],
+            "source": "if_nz r0.w"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.x",
+              "r0.y",
+              "l(0x00000001)"
+            ],
+            "source": "iadd r0.x, r0.y, l(0x00000001)"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(uint,uint,uint,uint)",
+            "operands": [
+              "r0.xyzw",
+              "r0.xxxx",
+              "t1.xyzw"
+            ],
+            "source": "ld_indexable(buffer)(uint,uint,uint,uint) r0.xyzw, r0.xxxx, t1.xyzw"
+          },
+          {
+            "opcode": "utof",
+            "operands": [
+              "r0.zw",
+              "r0.zzzw"
+            ],
+            "source": "utof r0.zw, r0.zzzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.zw",
+              "r0.zzzw",
+              "l(0x00000000, 0x00000000, 0x3b808081, 0x3b808081)"
+            ],
+            "source": "mul r0.zw, r0.zzzw, l(0x00000000, 0x00000000, 0x3b808081, 0x3b808081)"
+          },
+          {
+            "opcode": "imul",
+            "operands": [
+              "null",
+              "r1.yz",
+              "r0.xxyx",
+              "l(0x00000000, 0x00000003, 0x00000003, 0x00000000)"
+            ],
+            "source": "imul null, r1.yz, r0.xxyx, l(0x00000000, 0x00000003, 0x00000003, 0x00000000)"
+          },
+          {
+            "opcode": "imad",
+            "operands": [
+              "r7.xyzw",
+              "l(0x00000003, 0x00000003, 0x00000003, 0x00000003)",
+              "r0.xxyy",
+              "l(0x00000001, 0x00000002, 0x00000001, 0x00000002)"
+            ],
+            "source": "imad r7.xyzw, l(0x00000003, 0x00000003, 0x00000003, 0x00000003), r0.xxyy, l(0x00000001, 0x00000002, 0x00000001, 0x00000002)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r8.x",
+              "r0.z",
+              "cb1[r1.y + 8].w"
+            ],
+            "source": "mul r8.x, r0.z, cb1[r1.y + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r8.y",
+              "r0.z",
+              "cb1[r7.x + 8].w"
+            ],
+            "source": "mul r8.y, r0.z, cb1[r7.x + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r8.z",
+              "r0.z",
+              "cb1[r7.y + 8].w"
+            ],
+            "source": "mul r8.z, r0.z, cb1[r7.y + 8].w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r9.xyz",
+              "r0.zzzz",
+              "cb1[r1.y + 8].xyzx",
+              "r4.xyzx"
+            ],
+            "source": "mad r9.xyz, r0.zzzz, cb1[r1.y + 8].xyzx, r4.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r8.xyz",
+              "r3.xyzx",
+              "r8.xyzx"
+            ],
+            "source": "add r8.xyz, r3.xyzx, r8.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r10.xyz",
+              "r0.zzzz",
+              "cb1[r7.x + 8].xyzx",
+              "r5.xyzx"
+            ],
+            "source": "mad r10.xyz, r0.zzzz, cb1[r7.x + 8].xyzx, r5.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.zzzz",
+              "cb1[r7.y + 8].xyzx",
+              "r6.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.zzzz, cb1[r7.y + 8].xyzx, r6.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r11.x",
+              "r0.w",
+              "cb1[r1.z + 8].w"
+            ],
+            "source": "mul r11.x, r0.w, cb1[r1.z + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r11.y",
+              "r0.w",
+              "cb1[r7.z + 8].w"
+            ],
+            "source": "mul r11.y, r0.w, cb1[r7.z + 8].w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r11.z",
+              "r0.w",
+              "cb1[r7.w + 8].w"
+            ],
+            "source": "mul r11.z, r0.w, cb1[r7.w + 8].w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyz",
+              "r0.wwww",
+              "cb1[r1.z + 8].xyzx",
+              "r9.xyzx"
+            ],
+            "source": "mad r4.xyz, r0.wwww, cb1[r1.z + 8].xyzx, r9.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.xyz",
+              "r8.xyzx",
+              "r11.xyzx"
+            ],
+            "source": "add r3.xyz, r8.xyzx, r11.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "r0.wwww",
+              "cb1[r7.z + 8].xyzx",
+              "r10.xyzx"
+            ],
+            "source": "mad r5.xyz, r0.wwww, cb1[r7.z + 8].xyzx, r10.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r6.xyz",
+              "r0.wwww",
+              "cb1[r7.w + 8].xyzx",
+              "r0.xyzx"
+            ],
+            "source": "mad r6.xyz, r0.wwww, cb1[r7.w + 8].xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "else",
+            "operands": [],
+            "source": "else"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.xyz",
+              "cb1[r1.x + 8].xyzx"
+            ],
+            "source": "mov r4.xyz, cb1[r1.x + 8].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.x",
+              "cb1[r1.x + 8].w"
+            ],
+            "source": "mov r3.x, cb1[r1.x + 8].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.y",
+              "cb1[r2.x + 8].w"
+            ],
+            "source": "mov r3.y, cb1[r2.x + 8].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.z",
+              "cb1[r2.y + 8].w"
+            ],
+            "source": "mov r3.z, cb1[r2.y + 8].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.xyz",
+              "cb1[r2.x + 8].xyzx"
+            ],
+            "source": "mov r5.xyz, cb1[r2.x + 8].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r6.xyz",
+              "cb1[r2.y + 8].xyzx"
+            ],
+            "source": "mov r6.xyz, cb1[r2.y + 8].xyzx"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "v0.xyzx",
+              "cb1[5].wwww",
+              "cb1[5].xyzx"
+            ],
+            "source": "mad r0.xyz, v0.xyzx, cb1[5].wwww, cb1[5].xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xyz",
+              "r3.xyzx",
+              "cb12[15].xyzx"
+            ],
+            "source": "add r1.xyz, r3.xyzx, cb12[15].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.w",
+              "r1.x"
+            ],
+            "source": "mov r4.w, r1.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "mov r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r2.x",
+              "r4.xyzw",
+              "r0.xyzw"
+            ],
+            "source": "dp4 r2.x, r4.xyzw, r0.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.w",
+              "r1.y"
+            ],
+            "source": "mov r5.w, r1.y"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r2.y",
+              "r5.xyzw",
+              "r0.xyzw"
+            ],
+            "source": "dp4 r2.y, r5.xyzw, r0.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r6.w",
+              "r1.z"
+            ],
+            "source": "mov r6.w, r1.z"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r2.z",
+              "r6.xyzw",
+              "r0.xyzw"
+            ],
+            "source": "dp4 r2.z, r6.xyzw, r0.xyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyzw",
+              "r2.yyyy",
+              "cb12[1].xyzw"
+            ],
+            "source": "mul r0.xyzw, r2.yyyy, cb12[1].xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyzw",
+              "cb12[0].xyzw",
+              "r2.xxxx",
+              "r0.xyzw"
+            ],
+            "source": "mad r0.xyzw, cb12[0].xyzw, r2.xxxx, r0.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyzw",
+              "cb12[2].xyzw",
+              "r2.zzzz",
+              "r0.xyzw"
+            ],
+            "source": "mad r0.xyzw, cb12[2].xyzw, r2.zzzz, r0.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "o5.xyzw",
+              "r0.xyzw",
+              "cb12[14].xyzw"
+            ],
+            "source": "add o5.xyzw, r0.xyzw, cb12[14].xyzw"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.x",
+              "v1.xyzx",
+              "v1.xyzx"
+            ],
+            "source": "dp3 r0.x, v1.xyzx, v1.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "rsq r0.x, r0.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.xxxx",
+              "v1.xyzx"
+            ],
+            "source": "mul r0.xyz, r0.xxxx, v1.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.x",
+              "r4.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r1.x, r4.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.y",
+              "r5.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r1.y, r5.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.z",
+              "r6.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r1.z, r6.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.x",
+              "v2.xyzx",
+              "v2.xyzx"
+            ],
+            "source": "dp3 r0.x, v2.xyzx, v2.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "rsq r0.x, r0.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.xxxx",
+              "v2.xyzx"
+            ],
+            "source": "mul r0.xyz, r0.xxxx, v2.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r3.z",
+              "r4.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r3.z, r4.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r3.x",
+              "r5.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r3.x, r5.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r3.y",
+              "r6.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r3.y, r6.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r1.zxyz",
+              "r3.xyzx"
+            ],
+            "source": "mul r0.xyz, r1.zxyz, r3.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r1.yzxy",
+              "r3.yzxy",
+              "-r0.xyzx"
+            ],
+            "source": "mad r0.xyz, r1.yzxy, r3.yzxy, -r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o2.xyz",
+              "r0.xyzx",
+              "v2.wwww"
+            ],
+            "source": "mul o2.xyz, r0.xyzx, v2.wwww"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o3.xyzw",
+              "v3.xyxy",
+              "cb1[6].xyxy",
+              "cb1[6].zwzw"
+            ],
+            "source": "mad o3.xyzw, v3.xyxy, cb1[6].xyxy, cb1[6].zwzw"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r0.x",
+              "r1.z",
+              "cb1[7].z"
+            ],
+            "source": "mul_sat r0.x, r1.z, cb1[7].z"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "o0.w",
+              "r0.x",
+              "cb1[7].w"
+            ],
+            "source": "add_sat o0.w, r0.x, cb1[7].w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "o4.xyz",
+              "r2.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add o4.xyz, r2.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.xyz",
+              "r1.xyzx"
+            ],
+            "source": "mov o0.xyz, r1.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.xyzw",
+              "r3.zxyy"
+            ],
+            "source": "mov o1.xyzw, r3.zxyy"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "blend_index": -1,
+          "blend_enabled": null,
+          "raw": 0,
+          "blend": null
+        },
+        "original_state_selectors": {
+          "blend": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "depth_stencil": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "rasterizer": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "depth_bias": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          }
+        }
+      },
+      "source_DXBC": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\materials\\80C35063_Vertex.bin",
+        "bytes": 3784,
+        "sha256": "b2125e3c0fa292771f6fef8ac943f58b973777828ee1ab7853de7a0375016482"
+      },
+      "body_sha256": "b622ff1921f969db75ec210030f87d4acb4e4835f1fd43e65ec63cc9c53e1c32",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/shader/80c35063_vertex.glsl",
+        "bytes": 13124,
+        "sha256": "fe20d3a7fcd25f7bcb2db1e7b159caf43a80d3114aa29d546f0a9d5c4726c783"
+      }
+    },
+    {
+      "material": "80C35063",
+      "stage": "Pixel",
+      "material_stage": {
+        "tile_inputs": {
+          "3": {
+            "scale_offset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "tile_count": 1,
+            "tag": "80A68331",
+            "array_size": 6
+          }
+        },
+        "tfx_constants": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10000.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "samplers": [
+          {
+            "index": 0,
+            "max_lod": 3.4028235e+38,
+            "address_u": 1,
+            "filter": 21,
+            "address_w": 1,
+            "tag": "80C3A804",
+            "max_anisotropy": 1,
+            "address_v": 1,
+            "mip_bias": -0.5,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_lod": 0.0
+          },
+          {
+            "index": 1,
+            "max_lod": 3.4028235e+38,
+            "address_u": 3,
+            "filter": 21,
+            "address_w": 3,
+            "tag": "80C3A71C",
+            "max_anisotropy": 1,
+            "address_v": 3,
+            "mip_bias": -0.5,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_lod": 0.0
+          },
+          {
+            "index": 2,
+            "max_lod": 3.4028235e+38,
+            "address_u": 1,
+            "filter": 85,
+            "address_w": 1,
+            "tag": "80C3A2D0",
+            "max_anisotropy": 8,
+            "address_v": 1,
+            "mip_bias": -0.5,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_lod": 0.0
+          },
+          {
+            "index": 3,
+            "max_lod": 6.4330315e-29,
+            "address_u": -521602466,
+            "filter": -1938709228,
+            "address_w": 800044798,
+            "tag": "80A68331",
+            "max_anisotropy": 1347440728,
+            "address_v": 2079298738,
+            "mip_bias": 4.228453e-24,
+            "border_color": [
+              -3.031672e-13,
+              6.392336e-29,
+              0.0,
+              5.131392e-29
+            ],
+            "min_lod": 3.0316488e-13
+          }
+        ],
+        "textures": [
+          {
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "srgb": true,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_dc5facf9f5288ea33b03c206c0c214d76e7bf995f14984f25cd186bc10ce82d9.png",
+            "source_sha256": "dc5facf9f5288ea33b03c206c0c214d76e7bf995f14984f25cd186bc10ce82d9",
+            "native_mips_error": null,
+            "dds": null,
+            "native_mips": {
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "levels": [
+                {
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m0.png",
+                  "mip": 0,
+                  "width": 1024
+                },
+                {
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m1.png",
+                  "mip": 1,
+                  "width": 512
+                },
+                {
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m2.png",
+                  "mip": 2,
+                  "width": 256
+                },
+                {
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m3.png",
+                  "mip": 3,
+                  "width": 128
+                },
+                {
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m4.png",
+                  "mip": 4,
+                  "width": 64
+                },
+                {
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m5.png",
+                  "mip": 5,
+                  "width": 32
+                },
+                {
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m6.png",
+                  "mip": 6,
+                  "width": 16
+                },
+                {
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m7.png",
+                  "mip": 7,
+                  "width": 8
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m8.png",
+                  "mip": 8,
+                  "width": 4
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m9.png",
+                  "mip": 9,
+                  "width": 2
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34912_ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f_native2_m10.png",
+                  "mip": 10,
+                  "width": 1
+                }
+              ],
+              "native_bytes": 174792,
+              "native_mip_count": 11,
+              "source_sha256": "ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f"
+            },
+            "width": 1024,
+            "height": 256,
+            "tag": "80C34912",
+            "slot": 0,
+            "faces": []
+          },
+          {
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "srgb": false,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_cfe272396d8e06375ddc675e1a7514e2b6f7977400e0a98247e1ad4671f69b79.png",
+            "source_sha256": "cfe272396d8e06375ddc675e1a7514e2b6f7977400e0a98247e1ad4671f69b79",
+            "native_mips_error": null,
+            "dds": null,
+            "native_mips": {
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "levels": [
+                {
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m0.png",
+                  "mip": 0,
+                  "width": 1024
+                },
+                {
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m1.png",
+                  "mip": 1,
+                  "width": 512
+                },
+                {
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m2.png",
+                  "mip": 2,
+                  "width": 256
+                },
+                {
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m3.png",
+                  "mip": 3,
+                  "width": 128
+                },
+                {
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m4.png",
+                  "mip": 4,
+                  "width": 64
+                },
+                {
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m5.png",
+                  "mip": 5,
+                  "width": 32
+                },
+                {
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m6.png",
+                  "mip": 6,
+                  "width": 16
+                },
+                {
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m7.png",
+                  "mip": 7,
+                  "width": 8
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m8.png",
+                  "mip": 8,
+                  "width": 4
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m9.png",
+                  "mip": 9,
+                  "width": 2
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34914_e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390_native2_m10.png",
+                  "mip": 10,
+                  "width": 1
+                }
+              ],
+              "native_bytes": 349584,
+              "native_mip_count": 11,
+              "source_sha256": "e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390"
+            },
+            "width": 1024,
+            "height": 256,
+            "tag": "80C34914",
+            "slot": 1,
+            "faces": []
+          },
+          {
+            "exported_mip_levels": 1,
+            "dimension": "CUBE",
+            "srgb": true,
+            "file": null,
+            "source_sha256": "d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344",
+            "native_mips_error": null,
+            "dds": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344.dds",
+            "native_mips": {
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "levels": [
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m0_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 512,
+                  "file": null,
+                  "mip": 0,
+                  "width": 512
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m1_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 256,
+                  "file": null,
+                  "mip": 1,
+                  "width": 256
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m2_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 128,
+                  "file": null,
+                  "mip": 2,
+                  "width": 128
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m3_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 64,
+                  "file": null,
+                  "mip": 3,
+                  "width": 64
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m4_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 32,
+                  "file": null,
+                  "mip": 4,
+                  "width": 32
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m5_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 16,
+                  "file": null,
+                  "mip": 5,
+                  "width": 16
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m6_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 8,
+                  "file": null,
+                  "mip": 6,
+                  "width": 8
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m7_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 4,
+                  "file": null,
+                  "mip": 7,
+                  "width": 4
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m8_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 2,
+                  "file": null,
+                  "mip": 8,
+                  "width": 2
+                },
+                {
+                  "faces": [
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_px.png",
+                      "face": "px"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_nx.png",
+                      "face": "nx"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_py.png",
+                      "face": "py"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_ny.png",
+                      "face": "ny"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_pz.png",
+                      "face": "pz"
+                    },
+                    {
+                      "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7_native2_m9_nz.png",
+                      "face": "nz"
+                    }
+                  ],
+                  "height": 1,
+                  "file": null,
+                  "mip": 9,
+                  "width": 1
+                }
+              ],
+              "native_bytes": 1048656,
+              "native_mip_count": 10,
+              "source_sha256": "c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7"
+            },
+            "width": 512,
+            "height": 512,
+            "tag": "80A68331",
+            "slot": 2,
+            "faces": [
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_px.png",
+                "face": "px"
+              },
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_nx.png",
+                "face": "nx"
+              },
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_py.png",
+                "face": "py"
+              },
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_ny.png",
+                "face": "ny"
+              },
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_pz.png",
+                "face": "pz"
+              },
+              {
+                "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80A68331_d8f195c78f5b8477a54ccf285baee02ac1011ad258b4d17fa804b83cc72c9344_face2_nz.png",
+                "face": "nz"
+              }
+            ]
+          },
+          {
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "srgb": false,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_23ad6642479c710126fa07c7439607f4813d03ee818b6b6f734e545a98ae365d.png",
+            "source_sha256": "23ad6642479c710126fa07c7439607f4813d03ee818b6b6f734e545a98ae365d",
+            "native_mips_error": null,
+            "dds": null,
+            "native_mips": {
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "levels": [
+                {
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m0.png",
+                  "mip": 0,
+                  "width": 1024
+                },
+                {
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m1.png",
+                  "mip": 1,
+                  "width": 512
+                },
+                {
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m2.png",
+                  "mip": 2,
+                  "width": 256
+                },
+                {
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m3.png",
+                  "mip": 3,
+                  "width": 128
+                },
+                {
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m4.png",
+                  "mip": 4,
+                  "width": 64
+                },
+                {
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m5.png",
+                  "mip": 5,
+                  "width": 32
+                },
+                {
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m6.png",
+                  "mip": 6,
+                  "width": 16
+                },
+                {
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m7.png",
+                  "mip": 7,
+                  "width": 8
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m8.png",
+                  "mip": 8,
+                  "width": 4
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m9.png",
+                  "mip": 9,
+                  "width": 2
+                },
+                {
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\textures\\80C34916_f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60_native2_m10.png",
+                  "mip": 10,
+                  "width": 1
+                }
+              ],
+              "native_bytes": 349584,
+              "native_mip_count": 11,
+              "source_sha256": "f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60"
+            },
+            "width": 1024,
+            "height": 256,
+            "tag": "80C34916",
+            "slot": 3,
+            "faces": []
+          }
+        ],
+        "buffer_slot": 0,
+        "shader": "80C33255",
+        "bytecode": [
+          91,
+          0,
+          88,
+          33,
+          91,
+          1,
+          88,
+          34,
+          91,
+          2,
+          88,
+          35,
+          75,
+          1,
+          26,
+          82,
+          2,
+          96,
+          3,
+          255,
+          66,
+          0,
+          2,
+          66,
+          1,
+          2,
+          66,
+          2,
+          9,
+          82,
+          9
+        ],
+        "cbuffer": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            3.0,
+            -6.25,
+            -0.22,
+            0.0
+          ],
+          [
+            20.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.07999998,
+            0.39279988,
+            1.0,
+            0.0
+          ],
+          [
+            2.4902344,
+            -1.25,
+            0.36686656,
+            0.0
+          ]
+        ],
+        "cbuffer_u32": [
+          [
+            1065353216,
+            0,
+            0,
+            0
+          ],
+          [
+            1065353216,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1077936128,
+            3234332672,
+            3194046382,
+            0
+          ],
+          [
+            1101004800,
+            0,
+            0,
+            0
+          ],
+          [
+            1034147592,
+            1053367569,
+            1065353216,
+            0
+          ],
+          [
+            1075798016,
+            3214934016,
+            1052497391,
+            0
+          ]
+        ],
+        "tfx_constants_u32": [
+          [
+            1065353216,
+            0,
+            0,
+            0
+          ],
+          [
+            1176256512,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {
+          "2": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 1,
+              "name": "Frame",
+              "index": 26
+            }
+          },
+          "9": {
+            "type": "vec4",
+            "expression": {
+              "op": "max",
+              "args": [
+                {
+                  "op": "subtract",
+                  "args": [
+                    {
+                      "op": "subtract",
+                      "args": [
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            3,
+                            3,
+                            3,
+                            3
+                          ],
+                          "arg": {
+                            "op": "input",
+                            "kind": "texture_dimensions",
+                            "key": "3"
+                          }
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        10000.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "bindings": [
+          {
+            "kind": "sampler",
+            "encoded_target": 33,
+            "expression": {
+              "op": "sampler",
+              "index": 0
+            }
+          },
+          {
+            "kind": "sampler",
+            "encoded_target": 34,
+            "expression": {
+              "op": "sampler",
+              "index": 1
+            }
+          },
+          {
+            "kind": "sampler",
+            "encoded_target": 35,
+            "expression": {
+              "op": "sampler",
+              "index": 2
+            }
+          }
+        ],
+        "inputs": [
+          {
+            "kind": "vec4",
+            "extern": 1,
+            "name": "Frame",
+            "index": 26
+          },
+          {
+            "kind": "texture_dimensions",
+            "key": "3"
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 91
+          },
+          {
+            "offset": 2,
+            "opcode": 88
+          },
+          {
+            "offset": 4,
+            "opcode": 91
+          },
+          {
+            "offset": 6,
+            "opcode": 88
+          },
+          {
+            "offset": 8,
+            "opcode": 91
+          },
+          {
+            "offset": 10,
+            "opcode": 88
+          },
+          {
+            "offset": 12,
+            "opcode": 75
+          },
+          {
+            "offset": 15,
+            "opcode": 82
+          },
+          {
+            "offset": 17,
+            "opcode": 96
+          },
+          {
+            "offset": 20,
+            "opcode": 66
+          },
+          {
+            "offset": 22,
+            "opcode": 2
+          },
+          {
+            "offset": 23,
+            "opcode": 66
+          },
+          {
+            "offset": 25,
+            "opcode": 2
+          },
+          {
+            "offset": 26,
+            "opcode": 66
+          },
+          {
+            "offset": 28,
+            "opcode": 9
+          },
+          {
+            "offset": 29,
+            "opcode": 82
+          }
+        ],
+        "bytecode_sha256": "7ade9e2eddf1801879edca3fa7f37cacf91ffc1b3889adfae391639d39e2cfe3",
+        "values_evaluated": false,
+        "source_AST_only": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyz",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "SV_isFrontFace0",
+            "mask": "x",
+            "register": "6",
+            "system_value": "FFACE",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_TARGET0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "SV_TARGET1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "SV_TARGET2",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourcePixel",
+        "cbuffers": {
+          "C_cb0": 14,
+          "C_cb12": 8
+        },
+        "resources": {
+          "t0": "float",
+          "t1": "float",
+          "t2": "float",
+          "t3": "float"
+        },
+        "resource_dimensions": {
+          "t0": "2D",
+          "t1": "2D",
+          "t2": "Cube",
+          "t3": "2D"
+        },
+        "texture_sampler_pairs": {
+          "C_t3_s3": {
+            "texture": "t3",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t0_s1": {
+            "texture": "t0",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t1_s1": {
+            "texture": "t1",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t2_s2": {
+            "texture": "t2",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "Cube"
+          }
+        },
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v0.xyzw"
+          },
+          "v1": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v1.xyz"
+          },
+          "v2": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v2.xyz"
+          },
+          "v3": {
+            "mask": "xy",
+            "declaration": "dcl_input_ps linear v3.xy"
+          },
+          "v4": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v4.xyz"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o1.xyzw"
+          },
+          "o2": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o2.xyzw"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyz",
+              "-v4.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add r0.xyz, -v4.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "r0.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r0.w, r0.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "rsq r0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.wwww",
+              "r0.xyzx"
+            ],
+            "source": "mul r0.xyz, r0.wwww, r0.xyzx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r1.xyz",
+              "v3.xyxx",
+              "t3.xyzw",
+              "s3"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r1.xyz, v3.xyxx, t3.xyzw, s3"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xy",
+              "r1.xyxx",
+              "cb0[13].xxxx",
+              "cb0[13].yyyy"
+            ],
+            "source": "mad r1.xy, r1.xyxx, cb0[13].xxxx, cb0[13].yyyy"
+          },
+          {
+            "opcode": "dp2",
+            "operands": [
+              "r0.w",
+              "r1.xyxx",
+              "r1.xyxx"
+            ],
+            "source": "dp2 r0.w, r1.xyxx, r1.xyxx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "-r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r0.w, -r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x00000000)"
+            ],
+            "source": "max r0.w, r0.w, l(0x00000000)"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "sqrt r0.w, r0.w"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "r1.z",
+              "r1.z",
+              "cb0[13].z"
+            ],
+            "source": "add_sat r1.z, r1.z, cb0[13].z"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.w",
+              "r0.xyzx",
+              "v0.xyzx"
+            ],
+            "source": "dp3 r1.w, r0.xyzx, v0.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "add r1.w, r1.w, r1.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "v0.xyzx",
+              "r1.wwww",
+              "-r0.xyzx"
+            ],
+            "source": "mad r0.xyz, v0.xyzx, r1.wwww, -r0.xyzx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r2.xyz",
+              "v3.xyxx",
+              "t0.xyzw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r2.xyz, v3.xyxx, t0.xyzw, s1"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r1.yyyy",
+              "v2.xyzx"
+            ],
+            "source": "mul r3.xyz, r1.yyyy, v2.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyw",
+              "v1.xyxz",
+              "r1.xxxx",
+              "r3.xyxz"
+            ],
+            "source": "mad r1.xyw, v1.xyxz, r1.xxxx, r3.xyxz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyw",
+              "v0.xyxz",
+              "r0.wwww",
+              "r1.xyxw"
+            ],
+            "source": "mad r1.xyw, v0.xyxz, r0.wwww, r1.xyxw"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "r1.xywx",
+              "r1.xywx"
+            ],
+            "source": "dp3 r0.w, r1.xywx, r1.xywx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "rsq r0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyw",
+              "r0.wwww",
+              "r1.xyxw"
+            ],
+            "source": "mul r1.xyw, r0.wwww, r1.xyxw"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r3.xyz",
+              "v3.xyxx",
+              "t1.xyzw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r3.xyz, v3.xyxx, t1.xyzw, s1"
+          },
+          {
+            "opcode": "mov_sat",
+            "operands": [
+              "r3.zw",
+              "r3.yyyz"
+            ],
+            "source": "mov_sat r3.zw, r3.yyyz"
+          },
+          {
+            "opcode": "ne",
+            "operands": [
+              "r0.w",
+              "l(0x00000000)",
+              "cb0[2].x"
+            ],
+            "source": "ne r0.w, l(0x00000000), cb0[2].x"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r0.w"
+            ],
+            "source": "if_nz r0.w"
+          },
+          {
+            "opcode": "deriv_rtx_coarse",
+            "operands": [
+              "r4.xy",
+              "v3.xyxx"
+            ],
+            "source": "deriv_rtx_coarse r4.xy, v3.xyxx"
+          },
+          {
+            "opcode": "dp2",
+            "operands": [
+              "r0.w",
+              "r4.xyxx",
+              "r4.xyxx"
+            ],
+            "source": "dp2 r0.w, r4.xyxx, r4.xyxx"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "sqrt r0.w, r0.w"
+          },
+          {
+            "opcode": "deriv_rty_coarse",
+            "operands": [
+              "r4.xy",
+              "v3.xyxx"
+            ],
+            "source": "deriv_rty_coarse r4.xy, v3.xyxx"
+          },
+          {
+            "opcode": "dp2",
+            "operands": [
+              "r2.w",
+              "r4.xyxx",
+              "r4.xyxx"
+            ],
+            "source": "dp2 r2.w, r4.xyxx, r4.xyxx"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "sqrt r2.w, r2.w"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r2.w"
+            ],
+            "source": "max r0.w, r0.w, r2.w"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r0.w",
+              "l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000)",
+              "r0.w"
+            ],
+            "source": "div r0.w, l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000), r0.w"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "log r0.w, r0.w"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r2.w",
+              "r0.w"
+            ],
+            "source": "round_ni r2.w, r0.w"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "exp r2.w, r2.w"
+          },
+          {
+            "opcode": "round_pi",
+            "operands": [
+              "r4.x",
+              "r0.w"
+            ],
+            "source": "round_pi r4.x, r0.w"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "exp r4.x, r4.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.yz",
+              "r2.wwww",
+              "v3.xxyx"
+            ],
+            "source": "mul r4.yz, r2.wwww, v3.xxyx"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r4.yz",
+              "r4.yyzy"
+            ],
+            "source": "round_ni r4.yz, r4.yyzy"
+          },
+          {
+            "opcode": "dp2",
+            "operands": [
+              "r2.w",
+              "r4.yzyy",
+              "l(0x41880000, 0x3dcccccd, 0x00000000, 0x00000000)"
+            ],
+            "source": "dp2 r2.w, r4.yzyy, l(0x41880000, 0x3dcccccd, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r2.w",
+              "null",
+              "r2.w"
+            ],
+            "source": "sincos r2.w, null, r2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.w",
+              "r2.w",
+              "l(0x461c4000)"
+            ],
+            "source": "mul r2.w, r2.w, l(0x461c4000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.y",
+              "r4.z",
+              "l(0x41500000)",
+              "r4.y"
+            ],
+            "source": "mad r4.y, r4.z, l(0x41500000), r4.y"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r4.y",
+              "null",
+              "r4.y"
+            ],
+            "source": "sincos r4.y, null, r4.y"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.y",
+              "|r4.y|",
+              "l(0x3dcccccd)"
+            ],
+            "source": "add r4.y, |r4.y|, l(0x3dcccccd)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.w",
+              "r2.w",
+              "r4.y"
+            ],
+            "source": "mul r2.w, r2.w, r4.y"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "frc r2.w, r2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xy",
+              "r4.xxxx",
+              "v3.xyxx"
+            ],
+            "source": "mul r4.xy, r4.xxxx, v3.xyxx"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r4.xy",
+              "r4.xyxx"
+            ],
+            "source": "round_ni r4.xy, r4.xyxx"
+          },
+          {
+            "opcode": "dp2",
+            "operands": [
+              "r4.z",
+              "r4.xyxx",
+              "l(0x41880000, 0x3dcccccd, 0x00000000, 0x00000000)"
+            ],
+            "source": "dp2 r4.z, r4.xyxx, l(0x41880000, 0x3dcccccd, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r4.z",
+              "null",
+              "r4.z"
+            ],
+            "source": "sincos r4.z, null, r4.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.z",
+              "r4.z",
+              "l(0x461c4000)"
+            ],
+            "source": "mul r4.z, r4.z, l(0x461c4000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.x",
+              "r4.y",
+              "l(0x41500000)",
+              "r4.x"
+            ],
+            "source": "mad r4.x, r4.y, l(0x41500000), r4.x"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r4.x",
+              "null",
+              "r4.x"
+            ],
+            "source": "sincos r4.x, null, r4.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.x",
+              "|r4.x|",
+              "l(0x3dcccccd)"
+            ],
+            "source": "add r4.x, |r4.x|, l(0x3dcccccd)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.x",
+              "r4.x",
+              "r4.z"
+            ],
+            "source": "mul r4.x, r4.x, r4.z"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "frc r4.x, r4.x"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "frc r0.w, r0.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.x",
+              "-r2.w",
+              "r4.x"
+            ],
+            "source": "add r4.x, -r2.w, r4.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.w",
+              "r0.w",
+              "r4.x",
+              "r2.w"
+            ],
+            "source": "mad r2.w, r0.w, r4.x, r2.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.x",
+              "-r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r4.x, -r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r4.x"
+            ],
+            "source": "min r0.w, r0.w, r4.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.x",
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "mul r4.x, r2.w, r2.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.y",
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "add r4.y, r0.w, r0.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.z",
+              "-r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r4.z, -r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.y",
+              "r4.z",
+              "r4.y"
+            ],
+            "source": "mul r4.y, r4.z, r4.y"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.w",
+              "-r0.w",
+              "l(0x3f000000)",
+              "r2.w"
+            ],
+            "source": "mad r4.w, -r0.w, l(0x3f000000), r2.w"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.xw",
+              "r4.xxxw",
+              "r4.yyyz"
+            ],
+            "source": "div r4.xw, r4.xxxw, r4.yyyz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.x",
+              "-r2.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r5.x, -r2.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.x",
+              "r5.x",
+              "r5.x"
+            ],
+            "source": "mul r5.x, r5.x, r5.x"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.y",
+              "r5.x",
+              "r4.y"
+            ],
+            "source": "div r4.y, r5.x, r4.y"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.y",
+              "-r4.y",
+              "l(0x3f800000)"
+            ],
+            "source": "add r4.y, -r4.y, l(0x3f800000)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r4.z",
+              "r2.w",
+              "r4.z"
+            ],
+            "source": "lt r4.z, r2.w, r4.z"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r0.w",
+              "r2.w",
+              "r0.w"
+            ],
+            "source": "lt r0.w, r2.w, r0.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r4.x",
+              "r4.w"
+            ],
+            "source": "movc r0.w, r0.w, r4.x, r4.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r0.w",
+              "r4.z",
+              "r0.w",
+              "r4.y"
+            ],
+            "source": "movc r0.w, r4.z, r0.w, r4.y"
+          },
+          {
+            "opcode": "ge",
+            "operands": [
+              "r2.w",
+              "l(0x3f000000)",
+              "cb0[1].x"
+            ],
+            "source": "ge r2.w, l(0x3f000000), cb0[1].x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.x",
+              "cb0[1].x",
+              "cb0[1].x"
+            ],
+            "source": "add r4.x, cb0[1].x, cb0[1].x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.x",
+              "r0.w",
+              "-r4.x",
+              "r4.x"
+            ],
+            "source": "mad r4.x, r0.w, -r4.x, r4.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.y",
+              "cb0[1].x",
+              "l(0x40000000)",
+              "l(0xc0000000)"
+            ],
+            "source": "mad r4.y, cb0[1].x, l(0x40000000), l(0xc0000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r4.y",
+              "l(0x3f800000)"
+            ],
+            "source": "mad r0.w, r0.w, r4.y, l(0x3f800000)"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r0.w",
+              "r2.w",
+              "r4.x",
+              "r0.w"
+            ],
+            "source": "movc r0.w, r2.w, r4.x, r0.w"
+          },
+          {
+            "opcode": "else",
+            "operands": [],
+            "source": "else"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.w",
+              "cb0[1].x"
+            ],
+            "source": "mov r0.w, cb0[1].x"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "-r0.w",
+              "cb0[0].x"
+            ],
+            "source": "add r0.w, -r0.w, cb0[0].x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x00000000)"
+            ],
+            "source": "lt r0.w, r0.w, l(0x00000000)"
+          },
+          {
+            "opcode": "discard_nz",
+            "operands": [
+              "r0.w"
+            ],
+            "source": "discard_nz r0.w"
+          },
+          {
+            "opcode": "lod",
+            "operands": [
+              "r0.w",
+              "r0.xyzx",
+              "t2.x",
+              "s2"
+            ],
+            "source": "lod r0.w, r0.xyzx, t2.x, s2"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb0[9].x"
+            ],
+            "source": "max r0.w, r0.w, cb0[9].x"
+          },
+          {
+            "opcode": "sample_l_indexable(texturecube)(float,float,float,float)",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "t2.xyzw",
+              "s2",
+              "r0.w"
+            ],
+            "source": "sample_l_indexable(texturecube)(float,float,float,float) r0.xyz, r0.xyzx, t2.xyzw, s2, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "r3.yyyy"
+            ],
+            "source": "mul r0.xyz, r0.xyzx, r3.yyyy"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "v3.x",
+              "cb0[10].z"
+            ],
+            "source": "add r0.w, v3.x, cb0[10].z"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.w",
+              "cb0[10].y",
+              "|r0.w|",
+              "cb0[10].x"
+            ],
+            "source": "mad_sat r0.w, cb0[10].y, |r0.w|, cb0[10].x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.wwww",
+              "r0.xyzx"
+            ],
+            "source": "mul r0.xyz, r0.wwww, r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "cb0[11].xxxx"
+            ],
+            "source": "mul r0.xyz, r0.xyzx, cb0[11].xxxx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xyz",
+              "r0.xyzx",
+              "cb0[12].xyzx"
+            ],
+            "source": "mul r4.xyz, r0.xyzx, cb0[12].xyzx"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.w",
+              "r4.z",
+              "r4.y"
+            ],
+            "source": "max r0.w, r4.z, r4.y"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r4.x"
+            ],
+            "source": "max r0.w, r0.w, r4.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "cb0[12].xyzx",
+              "r2.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.xyzx, cb0[12].xyzx, r2.xyzx"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.y",
+              "r0.z",
+              "r0.y"
+            ],
+            "source": "max r0.y, r0.z, r0.y"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.x",
+              "r0.y",
+              "r0.x"
+            ],
+            "source": "max r0.x, r0.y, r0.x"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0xbf800000)"
+            ],
+            "source": "add_sat r0.x, r0.x, l(0xbf800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "-r0.x",
+              "l(0x3f800000)"
+            ],
+            "source": "add r0.x, -r0.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r2.xyzx",
+              "r0.xxxx",
+              "r4.xyzx"
+            ],
+            "source": "mad r0.xyz, r2.xyzx, r0.xxxx, r4.xyzx"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r2.x",
+              "r0.z",
+              "r0.y"
+            ],
+            "source": "max r2.x, r0.z, r0.y"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r2.x",
+              "r0.x",
+              "r2.x"
+            ],
+            "source": "max r2.x, r0.x, r2.x"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r2.x",
+              "r2.x",
+              "l(0x3f800000)"
+            ],
+            "source": "max r2.x, r2.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "o0.xyz",
+              "r0.xyzx",
+              "r2.xxxx"
+            ],
+            "source": "div o0.xyz, r0.xyzx, r2.xxxx"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r0.x",
+              "r1.z",
+              "r3.z"
+            ],
+            "source": "min r0.x, r1.z, r3.z"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3e000000)",
+              "l(0x3ec00000)"
+            ],
+            "source": "mad r0.x, r0.x, l(0x3e000000), l(0x3ec00000)"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "o1.xyz",
+              "r1.xywx",
+              "r0.xxxx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+            ],
+            "source": "mad_sat o1.xyz, r1.xywx, r0.xxxx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "r0.w",
+              "l(0x3c000000)"
+            ],
+            "source": "add r0.x, r0.w, l(0x3c000000)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "log r0.x, r0.x"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3d9d89d9)",
+              "l(0x3f09d89e)"
+            ],
+            "source": "mad_sat r0.x, r0.x, l(0x3d9d89d9), l(0x3f09d89e)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "r3.w",
+              "r0.x"
+            ],
+            "source": "add r0.x, r3.w, r0.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o2.y",
+              "r0.x",
+              "l(0x3f000000)"
+            ],
+            "source": "mul o2.y, r0.x, l(0x3f000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "l(0xbf800000)"
+            ],
+            "source": "mov o0.w, l(0xbf800000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.w",
+              "l(0x00000000)"
+            ],
+            "source": "mov o1.w, l(0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o2.x",
+              "r3.x"
+            ],
+            "source": "mov o2.x, r3.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o2.z",
+              "l(0x00000000)"
+            ],
+            "source": "mov o2.z, l(0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o2.w",
+              "v0.w"
+            ],
+            "source": "mov o2.w, v0.w"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": true,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "blend_index": -1,
+          "blend_enabled": null,
+          "raw": 0,
+          "blend": null
+        },
+        "original_state_selectors": {
+          "blend": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "depth_stencil": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "rasterizer": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "depth_bias": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          }
+        }
+      },
+      "source_DXBC": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-material-export\\materials\\80C35063_Pixel.bin",
+        "bytes": 4192,
+        "sha256": "920361a12e7f3d047612bc2af2f70a55c69e291cd6273db421b2f00bdf03cd04"
+      },
+      "body_sha256": "548dbc8e9e113ca22d14d0625b4c8563670e2a4dda8a6570811829d493d94ba5",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/shader/80c35063_pixel.glsl",
+        "bytes": 14030,
+        "sha256": "f645127dc3d7b43df032b97fd2af7cd36f18db82e4b8b1ef1d88bb0875ed8978"
+      }
+    }
+  ],
+  "CPU": {},
+  "particles": [],
+  "textures": {
+    "80C34912": {
+      "tag": "80C34912",
+      "source_header": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\raw\\80C34912.bin",
+        "sha256": "278493c5cbb174c63f18dbf4ad56cfaa29033137910f6f36875cfe724c622eb4",
+        "bytes": 64
+      },
+      "original_native_payload": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\native\\80C34912.native",
+        "sha256": "ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f",
+        "bytes": 174792
+      },
+      "source_receipt": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\receipt.json",
+        "bytes": 9154,
+        "sha256": "84c189f59981a53dbe7b32aa54c3bb4227ddd8bdfc2e2bba57ce055c0bc43e16"
+      },
+      "width": 1024,
+      "height": 256,
+      "depth": 1,
+      "original_DXGI_format": 72,
+      "original_mip_count": 11,
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 256,
+          "depth": 1,
+          "native_offset": 0,
+          "native_bytes": 131072,
+          "upload_offset": 0,
+          "upload_bytes": 131072
+        },
+        {
+          "level": 1,
+          "width": 512,
+          "height": 128,
+          "depth": 1,
+          "native_offset": 131072,
+          "native_bytes": 32768,
+          "upload_offset": 131072,
+          "upload_bytes": 32768
+        },
+        {
+          "level": 2,
+          "width": 256,
+          "height": 64,
+          "depth": 1,
+          "native_offset": 163840,
+          "native_bytes": 8192,
+          "upload_offset": 163840,
+          "upload_bytes": 8192
+        },
+        {
+          "level": 3,
+          "width": 128,
+          "height": 32,
+          "depth": 1,
+          "native_offset": 172032,
+          "native_bytes": 2048,
+          "upload_offset": 172032,
+          "upload_bytes": 2048
+        },
+        {
+          "level": 4,
+          "width": 64,
+          "height": 16,
+          "depth": 1,
+          "native_offset": 174080,
+          "native_bytes": 512,
+          "upload_offset": 174080,
+          "upload_bytes": 512
+        },
+        {
+          "level": 5,
+          "width": 32,
+          "height": 8,
+          "depth": 1,
+          "native_offset": 174592,
+          "native_bytes": 128,
+          "upload_offset": 174592,
+          "upload_bytes": 128
+        },
+        {
+          "level": 6,
+          "width": 16,
+          "height": 4,
+          "depth": 1,
+          "native_offset": 174720,
+          "native_bytes": 32,
+          "upload_offset": 174720,
+          "upload_bytes": 32
+        },
+        {
+          "level": 7,
+          "width": 8,
+          "height": 2,
+          "depth": 1,
+          "native_offset": 174752,
+          "native_bytes": 16,
+          "upload_offset": 174752,
+          "upload_bytes": 16
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 174768,
+          "native_bytes": 8,
+          "upload_offset": 174768,
+          "upload_bytes": 8
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 174776,
+          "native_bytes": 8,
+          "upload_offset": 174776,
+          "upload_bytes": 8
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 174784,
+          "native_bytes": 8,
+          "upload_offset": 174784,
+          "upload_bytes": 8
+        }
+      ],
+      "upload_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34912.bin",
+        "bytes": 174792,
+        "sha256": "ffe497656694eb1ba56565eaa7e350bbbcd1573dadcf908421b005e35175837f"
+      },
+      "upload_storage": "original_native",
+      "original_array_size": 1,
+      "source_dimension": "2D",
+      "source_Canvas_row0_is_GL_row0": true,
+      "no_vertical_flip": true,
+      "generated_mips": false,
+      "all_original_mips_preserved": true,
+      "source_header_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34912_header.bin",
+        "bytes": 64,
+        "sha256": "278493c5cbb174c63f18dbf4ad56cfaa29033137910f6f36875cfe724c622eb4"
+      }
+    },
+    "80C34914": {
+      "tag": "80C34914",
+      "source_header": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\raw\\80C34914.bin",
+        "sha256": "2fd6080068dd879a8e10f20484ee042309da50db9b3a7d1b6793869447a9f72c",
+        "bytes": 64
+      },
+      "original_native_payload": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\native\\80C34914.native",
+        "sha256": "e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390",
+        "bytes": 349584
+      },
+      "source_receipt": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\receipt.json",
+        "bytes": 9154,
+        "sha256": "84c189f59981a53dbe7b32aa54c3bb4227ddd8bdfc2e2bba57ce055c0bc43e16"
+      },
+      "width": 1024,
+      "height": 256,
+      "depth": 1,
+      "original_DXGI_format": 98,
+      "original_mip_count": 11,
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 256,
+          "depth": 1,
+          "native_offset": 0,
+          "native_bytes": 262144,
+          "upload_offset": 0,
+          "upload_bytes": 262144
+        },
+        {
+          "level": 1,
+          "width": 512,
+          "height": 128,
+          "depth": 1,
+          "native_offset": 262144,
+          "native_bytes": 65536,
+          "upload_offset": 262144,
+          "upload_bytes": 65536
+        },
+        {
+          "level": 2,
+          "width": 256,
+          "height": 64,
+          "depth": 1,
+          "native_offset": 327680,
+          "native_bytes": 16384,
+          "upload_offset": 327680,
+          "upload_bytes": 16384
+        },
+        {
+          "level": 3,
+          "width": 128,
+          "height": 32,
+          "depth": 1,
+          "native_offset": 344064,
+          "native_bytes": 4096,
+          "upload_offset": 344064,
+          "upload_bytes": 4096
+        },
+        {
+          "level": 4,
+          "width": 64,
+          "height": 16,
+          "depth": 1,
+          "native_offset": 348160,
+          "native_bytes": 1024,
+          "upload_offset": 348160,
+          "upload_bytes": 1024
+        },
+        {
+          "level": 5,
+          "width": 32,
+          "height": 8,
+          "depth": 1,
+          "native_offset": 349184,
+          "native_bytes": 256,
+          "upload_offset": 349184,
+          "upload_bytes": 256
+        },
+        {
+          "level": 6,
+          "width": 16,
+          "height": 4,
+          "depth": 1,
+          "native_offset": 349440,
+          "native_bytes": 64,
+          "upload_offset": 349440,
+          "upload_bytes": 64
+        },
+        {
+          "level": 7,
+          "width": 8,
+          "height": 2,
+          "depth": 1,
+          "native_offset": 349504,
+          "native_bytes": 32,
+          "upload_offset": 349504,
+          "upload_bytes": 32
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349536,
+          "native_bytes": 16,
+          "upload_offset": 349536,
+          "upload_bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349552,
+          "native_bytes": 16,
+          "upload_offset": 349552,
+          "upload_bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349568,
+          "native_bytes": 16,
+          "upload_offset": 349568,
+          "upload_bytes": 16
+        }
+      ],
+      "upload_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34914.bin",
+        "bytes": 349584,
+        "sha256": "e7196b7cd2bd98f7f19b603ddae37f76ed521f2abf1f01a03e0c11b8f3021390"
+      },
+      "upload_storage": "original_native",
+      "original_array_size": 1,
+      "source_dimension": "2D",
+      "source_Canvas_row0_is_GL_row0": true,
+      "no_vertical_flip": true,
+      "generated_mips": false,
+      "all_original_mips_preserved": true,
+      "source_header_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34914_header.bin",
+        "bytes": 64,
+        "sha256": "2fd6080068dd879a8e10f20484ee042309da50db9b3a7d1b6793869447a9f72c"
+      }
+    },
+    "80A68331": {
+      "tag": "80A68331",
+      "source_header": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\raw\\80A68331.bin",
+        "sha256": "3229e087191d641b46515cca5c9d8756b51e8b857904ecba1f7bf65eb611b895",
+        "bytes": 64
+      },
+      "original_native_payload": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\native\\80A68331.native",
+        "sha256": "c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7",
+        "bytes": 1048656
+      },
+      "source_receipt": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\receipt.json",
+        "bytes": 9154,
+        "sha256": "84c189f59981a53dbe7b32aa54c3bb4227ddd8bdfc2e2bba57ce055c0bc43e16"
+      },
+      "width": 512,
+      "height": 512,
+      "depth": 1,
+      "original_DXGI_format": 72,
+      "original_mip_count": 10,
+      "mips": [
+        {
+          "level": 0,
+          "width": 512,
+          "height": 512,
+          "depth": 1,
+          "native_offset": 0,
+          "native_bytes": 786432,
+          "upload_offset": 0,
+          "upload_bytes": 786432
+        },
+        {
+          "level": 1,
+          "width": 256,
+          "height": 256,
+          "depth": 1,
+          "native_offset": 786432,
+          "native_bytes": 196608,
+          "upload_offset": 786432,
+          "upload_bytes": 196608
+        },
+        {
+          "level": 2,
+          "width": 128,
+          "height": 128,
+          "depth": 1,
+          "native_offset": 983040,
+          "native_bytes": 49152,
+          "upload_offset": 983040,
+          "upload_bytes": 49152
+        },
+        {
+          "level": 3,
+          "width": 64,
+          "height": 64,
+          "depth": 1,
+          "native_offset": 1032192,
+          "native_bytes": 12288,
+          "upload_offset": 1032192,
+          "upload_bytes": 12288
+        },
+        {
+          "level": 4,
+          "width": 32,
+          "height": 32,
+          "depth": 1,
+          "native_offset": 1044480,
+          "native_bytes": 3072,
+          "upload_offset": 1044480,
+          "upload_bytes": 3072
+        },
+        {
+          "level": 5,
+          "width": 16,
+          "height": 16,
+          "depth": 1,
+          "native_offset": 1047552,
+          "native_bytes": 768,
+          "upload_offset": 1047552,
+          "upload_bytes": 768
+        },
+        {
+          "level": 6,
+          "width": 8,
+          "height": 8,
+          "depth": 1,
+          "native_offset": 1048320,
+          "native_bytes": 192,
+          "upload_offset": 1048320,
+          "upload_bytes": 192
+        },
+        {
+          "level": 7,
+          "width": 4,
+          "height": 4,
+          "depth": 1,
+          "native_offset": 1048512,
+          "native_bytes": 48,
+          "upload_offset": 1048512,
+          "upload_bytes": 48
+        },
+        {
+          "level": 8,
+          "width": 2,
+          "height": 2,
+          "depth": 1,
+          "native_offset": 1048560,
+          "native_bytes": 48,
+          "upload_offset": 1048560,
+          "upload_bytes": 48
+        },
+        {
+          "level": 9,
+          "width": 1,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 1048608,
+          "native_bytes": 48,
+          "upload_offset": 1048608,
+          "upload_bytes": 48
+        }
+      ],
+      "upload_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80a68331.bin",
+        "bytes": 1048656,
+        "sha256": "c80d1142fe08b52bcfdad29535c3f3c06827e77a1b12de073a143dd970055bd7"
+      },
+      "upload_storage": "original_native",
+      "original_array_size": 6,
+      "source_dimension": "Cube",
+      "source_Canvas_row0_is_GL_row0": true,
+      "no_vertical_flip": true,
+      "generated_mips": false,
+      "all_original_mips_preserved": true,
+      "source_header_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80a68331_header.bin",
+        "bytes": 64,
+        "sha256": "3229e087191d641b46515cca5c9d8756b51e8b857904ecba1f7bf65eb611b895"
+      }
+    },
+    "80C34916": {
+      "tag": "80C34916",
+      "source_header": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\raw\\80C34916.bin",
+        "sha256": "b2df3e50eec4c82d6fd6af8cbdadba1121e4e44ba2dbbbaf134e03b606681ef5",
+        "bytes": 64
+      },
+      "original_native_payload": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\native\\80C34916.native",
+        "sha256": "f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60",
+        "bytes": 349584
+      },
+      "source_receipt": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\particles\\continuation-20261029\\knife-native-textures\\receipt.json",
+        "bytes": 9154,
+        "sha256": "84c189f59981a53dbe7b32aa54c3bb4227ddd8bdfc2e2bba57ce055c0bc43e16"
+      },
+      "width": 1024,
+      "height": 256,
+      "depth": 1,
+      "original_DXGI_format": 98,
+      "original_mip_count": 11,
+      "mips": [
+        {
+          "level": 0,
+          "width": 1024,
+          "height": 256,
+          "depth": 1,
+          "native_offset": 0,
+          "native_bytes": 262144,
+          "upload_offset": 0,
+          "upload_bytes": 262144
+        },
+        {
+          "level": 1,
+          "width": 512,
+          "height": 128,
+          "depth": 1,
+          "native_offset": 262144,
+          "native_bytes": 65536,
+          "upload_offset": 262144,
+          "upload_bytes": 65536
+        },
+        {
+          "level": 2,
+          "width": 256,
+          "height": 64,
+          "depth": 1,
+          "native_offset": 327680,
+          "native_bytes": 16384,
+          "upload_offset": 327680,
+          "upload_bytes": 16384
+        },
+        {
+          "level": 3,
+          "width": 128,
+          "height": 32,
+          "depth": 1,
+          "native_offset": 344064,
+          "native_bytes": 4096,
+          "upload_offset": 344064,
+          "upload_bytes": 4096
+        },
+        {
+          "level": 4,
+          "width": 64,
+          "height": 16,
+          "depth": 1,
+          "native_offset": 348160,
+          "native_bytes": 1024,
+          "upload_offset": 348160,
+          "upload_bytes": 1024
+        },
+        {
+          "level": 5,
+          "width": 32,
+          "height": 8,
+          "depth": 1,
+          "native_offset": 349184,
+          "native_bytes": 256,
+          "upload_offset": 349184,
+          "upload_bytes": 256
+        },
+        {
+          "level": 6,
+          "width": 16,
+          "height": 4,
+          "depth": 1,
+          "native_offset": 349440,
+          "native_bytes": 64,
+          "upload_offset": 349440,
+          "upload_bytes": 64
+        },
+        {
+          "level": 7,
+          "width": 8,
+          "height": 2,
+          "depth": 1,
+          "native_offset": 349504,
+          "native_bytes": 32,
+          "upload_offset": 349504,
+          "upload_bytes": 32
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349536,
+          "native_bytes": 16,
+          "upload_offset": 349536,
+          "upload_bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349552,
+          "native_bytes": 16,
+          "upload_offset": 349552,
+          "upload_bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "depth": 1,
+          "native_offset": 349568,
+          "native_bytes": 16,
+          "upload_offset": 349568,
+          "upload_bytes": 16
+        }
+      ],
+      "upload_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34916.bin",
+        "bytes": 349584,
+        "sha256": "f78c2dbae0295a3bc8b5b05c48f0964e5221852df1b8e1e66c2e379fbe63fa60"
+      },
+      "upload_storage": "original_native",
+      "original_array_size": 1,
+      "source_dimension": "2D",
+      "source_Canvas_row0_is_GL_row0": true,
+      "no_vertical_flip": true,
+      "generated_mips": false,
+      "all_original_mips_preserved": true,
+      "source_header_payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/texture/80c34916_header.bin",
+        "bytes": 64,
+        "sha256": "b2df3e50eec4c82d6fd6af8cbdadba1121e4e44ba2dbbbaf134e03b606681ef5"
+      }
+    }
+  },
+  "models": {
+    "80C35066": {
+      "resource": "destiny2mod:native_skills/arc/storms_edge_held/model/80c35066.json",
+      "bytes": 3884,
+      "sha256": "626f1fddccac96038f20211142ae8b77973f3eeb7cbaf4edb5320f4efb3ce5f1"
+    }
+  },
+  "model_buffers": {
+    "80C3325C": {
+      "stride": 24,
+      "header": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c3325c_header.bin",
+        "bytes": 12,
+        "sha256": "8ad4543264d8757b4968655d40e61820aca155e0cd3884664d09e523b9ef8ad0"
+      },
+      "payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c3325c_payload.bin",
+        "bytes": 5280,
+        "sha256": "12f68be3807609d0221f963a344321fdb35e6caf34c337c3408a339c3bf6b06f"
+      }
+    },
+    "80C3325D": {
+      "stride": 4,
+      "header": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c3325d_header.bin",
+        "bytes": 12,
+        "sha256": "e4c374d204a1901169404ccdd959b5de4048bb1fd62571cd6e4e2438b3dd8069"
+      },
+      "payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c3325d_payload.bin",
+        "bytes": 880,
+        "sha256": "08e7318c2fac006148d19326a2ad288c6685ef48d6e399bf869e9045345fd26b"
+      }
+    },
+    "80C33260": {
+      "stride": 0,
+      "header": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c33260_header.bin",
+        "bytes": 24,
+        "sha256": "cd86cd609f5f2151beef813f7cf1b5c4ba81210014945ab33e6ee5492f070ed1"
+      },
+      "payload": {
+        "resource": "destiny2mod:native_skills/arc/storms_edge_held/model_buffer/80c33260_payload.bin",
+        "bytes": 948,
+        "sha256": "dde64da5417d44d82c830d1dd2e73d6e1decb1c1c9d3e880ee1515556c850424"
+      }
+    }
+  },
+  "parameters": {
+    "storms_edge_held_model": {
+      "resource": "destiny2mod:native_skills/arc/storms_edge_held/parameter/held_model.json",
+      "bytes": 7114,
+      "sha256": "6379ea13555cc3d565661518268274812c2c9c14960c4a2224da61c9afb69cae"
+    }
+  },
+  "skeletons": {},
+  "scene": {},
+  "dependencies": {
+    "NativeSolarSourceAssetPins": "bcaec7597cc17bbd087b0420f33bc957bce5dc233bb669b10392413e45ca2e06"
+  },
+  "runtime_admitted": true,
+  "source_only": true,
+  "whole_skill_test_allowed": false,
+  "visual_acceptance_passed": false
+}

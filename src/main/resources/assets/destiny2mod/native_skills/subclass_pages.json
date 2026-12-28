@@ -1,0 +1,3857 @@
+{
+  "source_build": "245298.26.11.11.2000.v500_live.main",
+  "sprites": {
+    "tooltip_solid": {
+      "texture": "80A9F496",
+      "layout": "80A9F4FE",
+      "node": 4,
+      "port": 1536,
+      "container": "80A9F497",
+      "size": [
+        1,
+        1
+      ],
+      "rgba_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+      "dds_sha256": "1aabe6370df42f3c79a4997a0f3d61652c4ee5022a6de5b4d8a866bae4acc22b",
+      "composition": "The actual native white bitmap, stretched and tinted by the original tooltip layout. No generated replacement image.",
+      "tooltip_consumer": "80A9F827 inherited local28 title; body and separator bitmap children"
+    },
+    "background": {
+      "texture": "80C245D4",
+      "layout": "80C0E4A3",
+      "node": 2112,
+      "port": 515,
+      "container": "80A9F82B",
+      "size": [
+        1920,
+        1080
+      ],
+      "rgba_sha256": "b7f28d82514a2d3f6f55f24846b4b5f4de078eea805f3826917dd3e08df0698d"
+    },
+    "grid": {
+      "texture": "80C245DA",
+      "layout": "80C0E4A3",
+      "node": 2123,
+      "port": 1536,
+      "container": "80A9F831",
+      "size": [
+        2222,
+        690
+      ],
+      "rgba_sha256": "83864cd2412238b2cc78efc7cb3dab4e7bebe0cc23f088b9c20896f97dbdb439",
+      "source_display_size": [
+        2222,
+        690
+      ],
+      "source_size": [
+        1111,
+        690
+      ],
+      "source_rgba_sha256": "079edf6a0816bf3cfde6a11f13ba2fed5f704ca4f4c1fc8a4760aa661f244f55",
+      "composition": "Native bitmap 1541=true: original left half plus horizontally mirrored right half; current 80C0E4A3 node2123 display2222x690. Final opacity0.3 from3301286C/E8D34C93."
+    },
+    "slot_glow": {
+      "texture": "80A9F832",
+      "layout": "80C0E4A3",
+      "node": 2152,
+      "port": 1536,
+      "container": "80A9F834",
+      "size": [
+        96,
+        96
+      ],
+      "rgba_sha256": "69de0c7c792f5a4f2db3ec78de818c61fe049b6b903189c18e5dd62306d0b74d"
+    },
+    "super_frame": {
+      "texture": "80C245CF",
+      "layout": "80A9F815",
+      "node": 130,
+      "port": 1536,
+      "container": "80A9F814",
+      "size": [
+        404,
+        404
+      ],
+      "rgba_sha256": "2a1e8775be143ceccefb5bd55ab456f8b9ed22661c41a9f7abab453f33b92df3",
+      "source_display_size": [
+        404,
+        404
+      ],
+      "source_quadrants": {
+        "source_size": [
+          202,
+          202
+        ],
+        "display_size": [
+          404,
+          404
+        ],
+        "node_properties": {
+          "1541": true,
+          "1542": true,
+          "1543": true
+        },
+        "placement": [
+          "upper_left",
+          "upper_right_flip_x",
+          "lower_left_flip_y",
+          "lower_right_flip_xy"
+        ]
+      },
+      "source_rgba_sha256": "3aafb01bb1912156c81025a27720c1d9f725125b57dd654b2c348b193b356c83",
+      "source_texture_size": [
+        202,
+        202
+      ],
+      "composition": "Four quadrants baked at conversion from native bitmap flags, preserving runtime UV mirroring without reversing GUI quad winding.",
+      "consumer_evidence": "bitmap-native-quadrants.json; native E72B30 from verified245048 image and current245298 package class/ports"
+    },
+    "lock": {
+      "texture": "80A9F685",
+      "layout": "80A9F816",
+      "node": 326,
+      "port": 1536,
+      "container": "80A9F686",
+      "size": [
+        24,
+        24
+      ],
+      "rgba_sha256": "58b8bd3025569c0123eee45397b7d808f0a99d4bbecdf1894d09ef861066fcb2"
+    },
+    "choice_frame": {
+      "texture": "80C24553",
+      "layout": "80A9F816",
+      "node": 307,
+      "port": 1536,
+      "container": "80A9F692",
+      "size": [
+        105,
+        105
+      ],
+      "rgba_sha256": "bdc8a294f5708397f66a3e7057c498f92d3e6205e15cab4565f99a4e8603611d",
+      "purpose": "Each ordinary socket-choice cell: E9B26B30 node307 repeats 105px image in 7x3 cells; not the dedicated super selector",
+      "source_display_size": [
+        735,
+        315
+      ],
+      "source_repeat_count": [
+        7,
+        3
+      ]
+    },
+    "element_solar": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2160,
+        2161
+      ],
+      "container": "80A9F56A",
+      "index": 1,
+      "texture": "80A9F561",
+      "corner_texture": "80C2454E",
+      "size": [
+        50,
+        50
+      ],
+      "rgba_sha256": "7d1c3d5da957ab8377d3d3e944a5a80994fc0b44508b0b6ed2154b5f000dd5d4",
+      "composition": {
+        "corner_color": [
+          57,
+          14,
+          7,
+          255
+        ],
+        "corner_opacity": 0.5,
+        "glyph_size": [
+          24,
+          24
+        ],
+        "glyph_position": [
+          3,
+          3
+        ]
+      },
+      "color_source": {
+        "node": 2254,
+        "inline_resource": 16,
+        "schema": "80803C7F",
+        "row": 1,
+        "output_column": 1,
+        "consumer": "2157:2561 ->2160:524"
+      },
+      "visibility_source": "item_widget[1024,26,3]:4; variant item_widget[1024,26,3]:11"
+    },
+    "element_arc": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2160,
+        2161
+      ],
+      "container": "80A9F56A",
+      "index": 2,
+      "texture": "80A9F562",
+      "corner_texture": "80C2454E",
+      "size": [
+        50,
+        50
+      ],
+      "rgba_sha256": "5c1243653e54fa0a4059e8e4cde594572b4ac8d7b44a85721257ce102f7681d2",
+      "composition": {
+        "corner_color": [
+          8,
+          37,
+          42,
+          255
+        ],
+        "corner_opacity": 0.5,
+        "glyph_size": [
+          24,
+          24
+        ],
+        "glyph_position": [
+          3,
+          3
+        ]
+      },
+      "color_source": {
+        "node": 2254,
+        "inline_resource": 16,
+        "schema": "80803C7F",
+        "row": 2,
+        "output_column": 1,
+        "consumer": "2157:2561 ->2160:524"
+      },
+      "visibility_source": "item_widget[1024,26,3]:4; variant item_widget[1024,26,3]:11"
+    },
+    "element_void": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2160,
+        2161
+      ],
+      "container": "80A9F56A",
+      "index": 3,
+      "texture": "80A9F564",
+      "corner_texture": "80C2454E",
+      "size": [
+        50,
+        50
+      ],
+      "rgba_sha256": "629c3bd8c2a856a1a3ef149c1a24e3def8ba78e39a46963f35a95d167435a024",
+      "composition": {
+        "corner_color": [
+          45,
+          16,
+          77,
+          255
+        ],
+        "corner_opacity": 0.5,
+        "glyph_size": [
+          24,
+          24
+        ],
+        "glyph_position": [
+          3,
+          3
+        ]
+      },
+      "color_source": {
+        "node": 2254,
+        "inline_resource": 16,
+        "schema": "80803C7F",
+        "row": 3,
+        "output_column": 1,
+        "consumer": "2157:2561 ->2160:524"
+      },
+      "visibility_source": "item_widget[1024,26,3]:4; variant item_widget[1024,26,3]:11"
+    },
+    "element_stasis": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2160,
+        2161
+      ],
+      "container": "80A9F56A",
+      "index": 5,
+      "texture": "80A9F567",
+      "corner_texture": "80C2454E",
+      "size": [
+        50,
+        50
+      ],
+      "rgba_sha256": "b06a837c132813b78673eae6ef4551eaab284f05271a8c885aee36f2913096a6",
+      "composition": {
+        "corner_color": [
+          0,
+          18,
+          54,
+          255
+        ],
+        "corner_opacity": 0.5,
+        "glyph_size": [
+          24,
+          24
+        ],
+        "glyph_position": [
+          3,
+          3
+        ]
+      },
+      "color_source": {
+        "node": 2254,
+        "inline_resource": 16,
+        "schema": "80803C7F",
+        "row": 5,
+        "output_column": 1,
+        "consumer": "2157:2561 ->2160:524"
+      },
+      "visibility_source": "item_widget[1024,26,3]:4; variant item_widget[1024,26,3]:11"
+    },
+    "element_strand": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2160,
+        2161
+      ],
+      "container": "80A9F56A",
+      "index": 6,
+      "texture": "80A9F569",
+      "corner_texture": "80C2454E",
+      "size": [
+        50,
+        50
+      ],
+      "rgba_sha256": "834254a659917c5fc350a336756dae75f0d1e7f0455f4f4ee2be8af994594570",
+      "composition": {
+        "corner_color": [
+          0,
+          38,
+          11,
+          255
+        ],
+        "corner_opacity": 0.5,
+        "glyph_size": [
+          24,
+          24
+        ],
+        "glyph_position": [
+          3,
+          3
+        ]
+      },
+      "color_source": {
+        "node": 2254,
+        "inline_resource": 16,
+        "schema": "80803C7F",
+        "row": 6,
+        "output_column": 1,
+        "consumer": "2157:2561 ->2160:524"
+      },
+      "visibility_source": "item_widget[1024,26,3]:4; variant item_widget[1024,26,3]:11"
+    },
+    "locked_mask": {
+      "texture": "80A9F682",
+      "container": "80A9F683",
+      "layout": "80A9F68E",
+      "node": 64,
+      "port": 1536,
+      "size": [
+        192,
+        192
+      ],
+      "rgba_sha256": "fcfc096b7e2749a99815ca6abd31411957f7a05ed7ec3c2ac4e7fcf6c770eac1",
+      "consumer": {
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "opacity": 0.9,
+        "slot_size": [
+          96,
+          96
+        ],
+        "margins": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "lock_node": 65,
+        "lock_size": [
+          24,
+          24
+        ],
+        "lock_right": 3,
+        "lock_bottom": 5
+      },
+      "MC_adapter": "MOD learned state supplies the enabled/locked input; original inventory status condition is not asserted identical."
+    },
+    "background_regular": {
+      "texture": "80A9F82D",
+      "layout": "80C0E4A3",
+      "node": 2112,
+      "port": 516,
+      "container": "80A9F82E",
+      "size": [
+        256,
+        256
+      ],
+      "rgba_sha256": "9b1cbef873a3f19e73ff16648d87e20eb931aeacd266e343ec31702706c85b96",
+      "dds_sha256": "743ce5125a7d71c329bffb1a4b03e81efba87a3c50423014a3bdf7dba0b358be",
+      "composition": "Exact current-package texture. Node2112 condition=item.subclass.prism selects515 if true and516 if false; normal background receives actual branch card dye from2113."
+    }
+  },
+  "mc_adapter": "Original 1080p parent tree and native layout consumers, uniformly mapped to 640x360. Hit coordinates rounded to integer GUI pixels. Native font metrics and page artwork are source-bound. MC mouse wheel bridges original paginated grids; native menu region filtering is rendered with the source kernels and weights on MC GUI targets.",
+  "super_selector": {
+    "layout": "80A9F815",
+    "choice_layout": "80A9F812",
+    "list_node": 144,
+    "expanded_animation": "457440A3",
+    "collapsed_animation": "061EE501",
+    "item_source_size": [
+      180,
+      180
+    ],
+    "item_tree_order": [
+      18,
+      39,
+      60,
+      81,
+      102
+    ],
+    "expanded_top_left_offsets": [
+      [
+        -188,
+        40
+      ],
+      [
+        -90,
+        138
+      ],
+      [
+        8,
+        40
+      ],
+      [
+        -286,
+        -60
+      ],
+      [
+        106,
+        -60
+      ]
+    ],
+    "source_item_data": "123[2053]:4 ->144:2569; child 800BFB220FAA055B B440A4E64DF215B6; source1030!=1 visibility",
+    "mc_adapter": "The five native fixed child positions are retained in tree order and shifted into the MC left column at 1/3 scale. Existing MC/server choice order is retained; current-game runtime item ordering and enum1030 filtering have not been proven.",
+    "positions_1080p": [
+      [
+        101.4999223947525,
+        507.00005397200584,
+        180,
+        180
+      ],
+      [
+        199.4999223947525,
+        605.0000539720058,
+        180,
+        180
+      ],
+      [
+        297.4999223947525,
+        507.00005397200584,
+        180,
+        180
+      ],
+      [
+        3.4999223947525024,
+        407.00005397200584,
+        180,
+        180
+      ],
+      [
+        395.4999223947525,
+        407.00005397200584,
+        180,
+        180
+      ]
+    ],
+    "parent_base_1080p": [
+      289.4999223947525,
+      467.00005397200584
+    ]
+  },
+  "bounded_exclusions": [
+    {
+      "containers": [
+        "80A9F4E5",
+        "80A9F4E8",
+        "80A9F81A"
+      ],
+      "reason": "Not empty aspect/fragment slots: descendants of source2229, hidden by513=false, with bottom detail selection2230. Do not substitute these into blank loadout slots."
+    },
+    {
+      "container": "80A9F683",
+      "reason": "Shared item material/mask path and hidden animation overlay; not a directly drawn selected sprite."
+    }
+  ],
+  "native_layout": {
+    "source_build": "245298.26.11.11.2000.v500_live.main",
+    "layout": "80C0E4A3",
+    "native_consumer_image_sha256": "504eab2b1dc877414e98b01640622a89cc83b93e9f669e3ae9b596a637e6c75c",
+    "native_consumer_build_boundary": "245048-derived pinned offline image; current package same component hashes and property binding shapes; no game started",
+    "native_consumers": {
+      "layout_mode_528": "1955DB0 ->9A46A0",
+      "layout_defaults": "9A46A0: hints byteA and byteB both1",
+      "529_field0": "22CCA90 table0 ->9A6490 setter writes byteA (vertical)",
+      "529_field1": "22CCA90 table1 ->9A4380 setter writes byteB (horizontal)",
+      "alignment": "72B9E0 vertical,725990 horizontal;1start/2center/3end/4stretch/5offset-center",
+      "autoheight_1538": "29A2C60 ->722BA0 bit14",
+      "autowidth_1539": "29A2CA0 ->722E90 bit15",
+      "stack_2048": "8D6180:0left-to-right,1top-to-bottom,2right-to-left,3bottom-to-top"
+    },
+    "canvas_1080p": {
+      "outer_node": 2121,
+      "stretch_node": 39,
+      "center_node": 40,
+      "resolved_origin": [
+        -8.046627044677734e-05,
+        4.8279762268066406e-05
+      ],
+      "inset_node": 2122,
+      "inset_origin": [
+        191.99992418289185,
+        108.00004988908768
+      ],
+      "content_node": 2138,
+      "content_origin": [
+        261.9999226927757,
+        158.00004824995995
+      ]
+    },
+    "main_super": {
+      "chain": [
+        2144,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        172
+      ],
+      "center": [
+        289.4999223947525,
+        384.50004681944847
+      ],
+      "bounds": [
+        119.49992716312408,
+        214.50005158782005,
+        339.99999046325684,
+        339.99999046325684
+      ],
+      "frame_node": 171,
+      "frame_size": [
+        404,
+        404
+      ]
+    },
+    "super_choices": {
+      "parent_chain": [
+        163,
+        183,
+        49,
+        50,
+        51,
+        184,
+        185
+      ],
+      "base": [
+        289.4999223947525,
+        467.00005397200584
+      ],
+      "expanded_offsets": [
+        [
+          -188,
+          40
+        ],
+        [
+          -90,
+          138
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          -286,
+          -60
+        ],
+        [
+          106,
+          -60
+        ]
+      ],
+      "bounds": [
+        [
+          101.4999223947525,
+          507.00005397200584,
+          180,
+          180
+        ],
+        [
+          199.4999223947525,
+          605.0000539720058,
+          180,
+          180
+        ],
+        [
+          297.4999223947525,
+          507.00005397200584,
+          180,
+          180
+        ],
+        [
+          3.4999223947525024,
+          407.00005397200584,
+          180,
+          180
+        ],
+        [
+          395.4999223947525,
+          407.00005397200584,
+          180,
+          180
+        ]
+      ],
+      "data_order_boundary": "MC network choice order preserved; original list ordering writer not executed"
+    },
+    "title": {
+      "chain": [
+        2122,
+        2129,
+        2130,
+        2133,
+        2135
+      ],
+      "origin": [
+        46.99992410838604,
+        66.00004736334085
+      ],
+      "subtitle_origin": [
+        46.99992410838604,
+        144.0000507608056
+      ],
+      "font": "E9F7F169",
+      "font_pixels": 36,
+      "subtitle_font": "6DFE676D",
+      "subtitle_font_pixels": 22
+    },
+    "category_variants": {
+      "ordinary": {
+        "reverse_stack_origin": [
+          571.999931037426,
+          176.0000491887331
+        ],
+        "reverse_stack_height": 687.9999952316284,
+        "header_origins": {
+          "abilities": [
+            571.999931037426,
+            289.0000491887331
+          ],
+          "aspects": [
+            1096.9999238848686,
+            289.0000491887331
+          ],
+          "fragments": [
+            571.999931037426,
+            532.0000427514315
+          ]
+        },
+        "slot_origins": {
+          "abilities": [
+            571.999931037426,
+            336.0000491887331
+          ],
+          "aspects": [
+            1096.9999238848686,
+            336.0000491887331
+          ],
+          "fragments": [
+            571.999931037426,
+            579.0000427514315
+          ]
+        }
+      },
+      "prismatic": {
+        "reverse_stack_origin": [
+          571.999931037426,
+          176.0000491887331
+        ],
+        "reverse_stack_height": 769.9999952316284,
+        "header_origins": {
+          "abilities": [
+            571.999931037426,
+            371.0000491887331
+          ],
+          "aspects": [
+            1096.9999238848686,
+            371.0000491887331
+          ],
+          "fragments": [
+            571.999931037426,
+            614.0000427514315
+          ],
+          "transcendence": [
+            571.999931037426,
+            176.0000491887331
+          ]
+        },
+        "slot_origins": {
+          "abilities": [
+            571.999931037426,
+            418.0000491887331
+          ],
+          "aspects": [
+            1096.9999238848686,
+            418.0000491887331
+          ],
+          "fragments": [
+            571.999931037426,
+            661.0000427514315
+          ],
+          "transcendence": [
+            571.999931037426,
+            223.0000491887331
+          ]
+        }
+      }
+    },
+    "category_header": {
+      "font": "6DFE676D",
+      "font_pixels": 22,
+      "height": 51,
+      "text_offset": [
+        0,
+        -2
+      ],
+      "text_source": "category provider [2053,0]:0",
+      "localized_hashes": {
+        "abilities": "0E89D9CF",
+        "aspects": "FAFCF729",
+        "fragments": "CB370A13",
+        "transcendence": "54557404"
+      },
+      "line": {
+        "container": "80A9F497",
+        "texture": "80A9F496",
+        "offset": [
+          0,
+          34
+        ],
+        "height": 3,
+        "opacity": 0.5,
+        "width": {
+          "abilities": 410,
+          "aspects": 201,
+          "fragments": 726,
+          "transcendence": 201
+        }
+      }
+    },
+    "ordinary_choices": {
+      "layout": "80A9F816",
+      "parent_node_local": 297,
+      "offset": [
+        -210,
+        116
+      ],
+      "columns": {
+        "abilities": 4,
+        "aspects": 4,
+        "fragments": 7
+      },
+      "rows": 2,
+      "cell": [
+        105,
+        105
+      ],
+      "image": [
+        96,
+        96
+      ],
+      "page_indicators": {
+        "cell_width": 35,
+        "image": [
+          30,
+          3
+        ],
+        "opacity_selected": 1,
+        "opacity_other": 0.3,
+        "parent_x": -57,
+        "parent_width": {
+          "abilities": 524,
+          "aspects": 524,
+          "fragments": 837
+        },
+        "relative_y": 207
+      },
+      "input_adapter": "MC mouse wheel selects native-style pages; native mouse-wheel input binding not asserted"
+    },
+    "mc_adapter": {
+      "uniform_canvas_scale": 0.3333333333333333,
+      "hit_regions": "Source1080p positions rounded to existing640x360 integer tile coordinates; image/line relative spacing retained. No per-group visual repositioning.",
+      "geometry_only": "Full native CUI runtime/animations are not reimplemented."
+    }
+  },
+  "menu_filter": {
+    "source_layout": "80A9F490",
+    "source_sha256": "3d70d4c632c052460ef17598983a1c992664876fa0c0beeaa3ae8398b4ac0217",
+    "native_type": "86B876FE6D16D4BF",
+    "native_snapshot_sha256": "504eab2b1dc877414e98b01640622a89cc83b93e9f669e3ae9b596a637e6c75c",
+    "native_snapshot_build": "245048-derived retained offline image; current package is 245298",
+    "scale_weights": [
+      0,
+      0.05000000074505806,
+      0.550000011920929,
+      0.4000000059604645,
+      0
+    ],
+    "axis_filter_modes": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "filters": {
+      "3": {
+        "source_kernel": [
+          0.9559974670410156,
+          0.666976809501648,
+          0.32465246319770813,
+          0.11025052517652512,
+          0.026121409609913826,
+          0.0
+        ],
+        "sample_weights": [
+          0.03271881490945816,
+          0.2379150390625,
+          0.4587322771549225,
+          0.2379150390625,
+          0.03271881490945816
+        ],
+        "sample_offsets": [
+          -4.191545486450195,
+          -2.327393054962158,
+          -0.5,
+          1.3273929357528687,
+          3.1915454864501953
+        ]
+      },
+      "4": {
+        "source_kernel": [
+          0.8989670872688293,
+          0.653093159198761,
+          0.38343703746795654,
+          0.18192841112613678,
+          0.0697580873966217,
+          0.021616043522953987
+        ],
+        "sample_weights": [
+          0.016866164281964302,
+          0.10435718297958374,
+          0.28648486733436584,
+          0.18458358943462372,
+          0.28648486733436584,
+          0.10435718297958374,
+          0.016866164281964302
+        ],
+        "sample_offsets": [
+          -5.236566543579102,
+          -3.321789026260376,
+          -1.4207911491394043,
+          0,
+          1.4207911491394043,
+          3.321789026260376,
+          5.236566543579102
+        ]
+      }
+    },
+    "source_consumers": [
+      "DCB230",
+      "83D840",
+      "1132F40",
+      "1136500 packet 0x2A",
+      "9EDDF0",
+      "18C1AC0",
+      "18C1740",
+      "19108A0",
+      "18DCF80",
+      "18DCE40"
+    ],
+    "native_kernel_shader_slots": {
+      "4": [
+        "143",
+        "144"
+      ],
+      "3": [
+        "12C",
+        "12D"
+      ],
+      "resample": "131"
+    },
+    "mc_adapter": "MC GUI framebuffer rectangle replaces the native UI render target; GL linear blits implement resampling, then the original kernel coefficients and recursive layer mixing. Six RGBA8 targets persist by GUI viewport dimensions. Native HDR colour target, original render-command interpreter and current executable equivalence are not claimed.",
+    "recursive_weights": [
+      0.0,
+      0.05000000074505806,
+      0.5789473652839661,
+      1.0000001192092896,
+      -1.1920928955078125e-07
+    ],
+    "recursive_weight_consumer": "Original 1132F40 executed with mode arrays [0,4,4,3,0] and current layout weights; store prepared output rather than divide at render time."
+  },
+  "native_item_decoration": {
+    "frame_type": "D6AF778D87CC706A",
+    "frame_consumer_rva": "82D010",
+    "native_snapshot_sha256": "504eab2b1dc877414e98b01640622a89cc83b93e9f669e3ae9b596a637e6c75c",
+    "version_boundary": "Consumer from retained 245048-derived snapshot; current 245298 layout retains this type and ports.",
+    "frame_properties": {
+      "1024": "vertical edge bitmap",
+      "1025": "horizontal edge bitmap",
+      "1026": "corner bitmap",
+      "1027": "border width, object+1AC",
+      "1028": "inset, object+1A8"
+    },
+    "white_texture": "80A9F497 -> 80A9F496",
+    "ordinary_focus": {
+      "layout": "80A9F4CA",
+      "controller": "01E4E6D8",
+      "background_alpha": 0.23,
+      "frame_alpha": 1,
+      "second_frame_alpha": 0.8,
+      "ordinary_override": "80A9F68E node5 border3px",
+      "native_terminal_state_only": true
+    },
+    "super_choice": {
+      "layout": "80A9F812",
+      "frame_node": 17,
+      "frame_size": [
+        127,
+        127
+      ],
+      "frame_border": 3,
+      "rotation_degrees": 45,
+      "frame_always_visible_when_choice_visible": true,
+      "disabled_tint": [
+        0.5411764705882353,
+        0.5411764705882353,
+        0.5411764705882353,
+        1
+      ],
+      "lock_bitmap": null
+    },
+    "equipped_slot_glow": {
+      "layout": "80C0E4A3",
+      "nodes": [
+        2152,
+        2153,
+        2159,
+        2164,
+        2173,
+        2179,
+        2212
+      ],
+      "opacity": 0.4,
+      "order": "before inventory graphic proxy in each equipped item parent"
+    },
+    "removed": "MC arbitrary 0xcc black background, arbitrary 0x66 black lock rectangle, outer renderOutline, super central lock."
+  },
+  "branches": [
+    {
+      "element": "arc",
+      "inventory_hash": 2328211300,
+      "title": "神行",
+      "subtitle": "猎人分支职业",
+      "description": "飞驰如闪电，迅猛如雷霆。",
+      "class": "hunter",
+      "super_perks": [
+        {
+          "super_inventory_hash": 3769507633,
+          "text_source_inventory_hash": 3769507633,
+          "perk_index": 3347,
+          "perk_hash": 3220818400,
+          "name": "电弧法杖",
+          "text": "生成一支充斥着纯粹电弧能量的法杖，华丽地击杀你的敌人。\n\n：按住来用你的电弧法杖抵挡来袭的射弹。\n\n抵挡射弹会为你提供一层电光充能。\n\n重攻击连击和空中猛击重攻击会致盲目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80decede",
+          "native_condition": {
+            "item_offset": 3648,
+            "condition_offset": 3656,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "BDA8B97C",
+            "reference_offset": 133936,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 5,
+            "text_en": "Arc Staff",
+            "text_zh": "电弧法杖"
+          },
+          "native_description_reference": {
+            "string_hash": "EE725179",
+            "reference_offset": 133944,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 6,
+            "text_en": "Form a staff of pure Arc energy and acrobatically take out your foes.\n\n : Hold to deflect incoming projectiles with your Arc staff.\n\nDeflecting a projectile grants you a stack of Bolt Charge.\n\nHeavy attack combos and airborne heavy slams blind targets.",
+            "text_zh": "生成一支充斥着纯粹电弧能量的法杖，华丽地击杀你的敌人。\n\n：按住来用你的电弧法杖抵挡来袭的射弹。\n\n抵挡射弹会为你提供一层电光充能。\n\n重攻击连击和空中猛击重攻击会致盲目标。"
+          },
+          "native_icon": {
+            "perk_index": 3347,
+            "perk_hash": 3220818400,
+            "source_table": "80AA2143",
+            "source_row_offset": 133928,
+            "source_icon_index": 24601,
+            "icon_container": "80DECEE3",
+            "primary_image": "80DECEE2",
+            "primary_image_sha256": "97b26f03dd5912601af456baead441df01dccc94280f8de630c3e64544d065dc",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECEDE",
+            "icon_sprite": "destiny2mod:skill_perk/80decede"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 3769507632,
+          "text_source_inventory_hash": 3769507632,
+          "perk_index": 3348,
+          "perk_hash": 3220818401,
+          "name": "风起云涌",
+          "text": "将你的电弧法杖向前抛出，将其嵌在表面或大型目标上，震颤附近的目标。\n\n短时间后，一道毁灭性的闪电将击中法杖，使其被电弧能量过充。在过充时，你的法杖会对附近的敌人放出闪电。",
+          "icon_sprite": "destiny2mod:skill_perk/80deced8",
+          "native_condition": {
+            "item_offset": 3680,
+            "condition_offset": 3688,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "53D54F7B",
+            "reference_offset": 133976,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 3,
+            "text_en": "Gathering Storm",
+            "text_zh": "风起云涌"
+          },
+          "native_description_reference": {
+            "string_hash": "27879F94",
+            "reference_offset": 133984,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 1,
+            "text_en": "Hurl your Arc Staff forward, embedding it into surfaces or large targets and jolting nearby targets.\n\nAfter a short time, a devastating lightning bolt strikes the staff, overcharging it with Arc energy. While overcharged, your staff discharges lightning at nearby foes.",
+            "text_zh": "将你的电弧法杖向前抛出，将其嵌在表面或大型目标上，震颤附近的目标。\n\n短时间后，一道毁灭性的闪电将击中法杖，使其被电弧能量过充。在过充时，你的法杖会对附近的敌人放出闪电。"
+          },
+          "native_icon": {
+            "perk_index": 3348,
+            "perk_hash": 3220818401,
+            "source_table": "80AA2143",
+            "source_row_offset": 133968,
+            "source_icon_index": 24599,
+            "icon_container": "80DECEDD",
+            "primary_image": "80DECEDC",
+            "primary_image_sha256": "97b7fb58e8f43e1755da2a19671afc10f41f404c1bd1ce72d552cd175dcf9673",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECED8",
+            "icon_sprite": "destiny2mod:skill_perk/80deced8"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2370269388,
+          "text_source_inventory_hash": 2370269388,
+          "perk_index": 3349,
+          "perk_hash": 3220818402,
+          "name": "风暴边缘",
+          "text": "召唤一把透电匕首，朝瞄准的方向投出。\n\n当匕首命中某个表面或目标时，你会瞬移至其位置并施展强力旋风打击，对任何附近目标造成伤害。打击后可重新激活施展额外投掷。\n\n匕首在未命中任何对象的情况下飞行足够远的距离后会引爆，而你将会瞬移至引爆位置。",
+          "icon_sprite": "destiny2mod:skill_perk/80dececc",
+          "native_condition": {
+            "item_offset": 3712,
+            "condition_offset": 3720,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "1C25E562",
+            "reference_offset": 134016,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 0,
+            "text_en": "Storm's Edge",
+            "text_zh": "风暴边缘"
+          },
+          "native_description_reference": {
+            "string_hash": "44842433",
+            "reference_offset": 134024,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 2,
+            "text_en": "Summon an electrified dagger and throw it in your aim direction.\n\nWhen the dagger hits a surface or a target, you blink to its location and perform a powerful whirling strike, damaging any nearby targets. Can be reactivated after the strike to perform additional throws.\n\nIf the dagger flies for long enough without impacting anything, it detonates and you blink to the detonation location.",
+            "text_zh": "召唤一把透电匕首，朝瞄准的方向投出。\n\n当匕首命中某个表面或目标时，你会瞬移至其位置并施展强力旋风打击，对任何附近目标造成伤害。打击后可重新激活施展额外投掷。\n\n匕首在未命中任何对象的情况下飞行足够远的距离后会引爆，而你将会瞬移至引爆位置。"
+          },
+          "native_icon": {
+            "perk_index": 3349,
+            "perk_hash": 3220818402,
+            "source_table": "80AA2143",
+            "source_row_offset": 134008,
+            "source_icon_index": 24597,
+            "icon_container": "80DECECF",
+            "primary_image": "80DECECE",
+            "primary_image_sha256": "baba26148068db9a40c7e8525cde1479bbfba6c5a0809d786d8fe6594457cf59",
+            "variant_index": 0,
+            "variant_count": 1,
+            "texture": "80DECECC",
+            "icon_sprite": "destiny2mod:skill_perk/80dececc"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 3769507635,
+          "text_source_inventory_hash": 3769507635,
+          "perk_index": 3349,
+          "perk_hash": 3220818402,
+          "name": "风暴边缘",
+          "text": "召唤一把透电匕首，朝瞄准的方向投出。\n\n当匕首命中某个表面或目标时，你会瞬移至其位置并施展强力旋风打击，对任何附近目标造成伤害。打击后可重新激活施展额外投掷。\n\n匕首在未命中任何对象的情况下飞行足够远的距离后会引爆，而你将会瞬移至引爆位置。",
+          "icon_sprite": "destiny2mod:skill_perk/80dececc",
+          "native_condition": {
+            "item_offset": 3712,
+            "condition_offset": 3720,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "1C25E562",
+            "reference_offset": 134016,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 0,
+            "text_en": "Storm's Edge",
+            "text_zh": "风暴边缘"
+          },
+          "native_description_reference": {
+            "string_hash": "44842433",
+            "reference_offset": 134024,
+            "container_index": 6280,
+            "container_tag": "80A69E13",
+            "zh_table": "80D3B0B5",
+            "string_index": 2,
+            "text_en": "Summon an electrified dagger and throw it in your aim direction.\n\nWhen the dagger hits a surface or a target, you blink to its location and perform a powerful whirling strike, damaging any nearby targets. Can be reactivated after the strike to perform additional throws.\n\nIf the dagger flies for long enough without impacting anything, it detonates and you blink to the detonation location.",
+            "text_zh": "召唤一把透电匕首，朝瞄准的方向投出。\n\n当匕首命中某个表面或目标时，你会瞬移至其位置并施展强力旋风打击，对任何附近目标造成伤害。打击后可重新激活施展额外投掷。\n\n匕首在未命中任何对象的情况下飞行足够远的距离后会引爆，而你将会瞬移至引爆位置。"
+          },
+          "native_icon": {
+            "perk_index": 3349,
+            "perk_hash": 3220818402,
+            "source_table": "80AA2143",
+            "source_row_offset": 134008,
+            "source_icon_index": 24597,
+            "icon_container": "80DECECF",
+            "primary_image": "80DECECE",
+            "primary_image_sha256": "baba26148068db9a40c7e8525cde1479bbfba6c5a0809d786d8fe6594457cf59",
+            "variant_index": 0,
+            "variant_count": 1,
+            "texture": "80DECECC",
+            "icon_sprite": "destiny2mod:skill_perk/80dececc"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "solar",
+      "inventory_hash": 2240888816,
+      "title": "枪手",
+      "subtitle": "猎人分支职业",
+      "description": "为完美射击而生的孤狼。",
+      "class": "hunter",
+      "super_perks": [
+        {
+          "super_inventory_hash": 375052469,
+          "text_source_inventory_hash": 375052469,
+          "perk_index": 3536,
+          "perk_hash": 2500832533,
+          "name": "黄金枪：死亡射击",
+          "text": "召唤一把速射烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n使用此武器造成最后一击将返还一枚黄金枪弹药，并延长你的超能持续时间。\n\n可从焕光状态中获益。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec616",
+          "native_condition": {
+            "item_offset": 3888,
+            "condition_offset": 3896,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "420A593B",
+            "reference_offset": 141496,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 1,
+            "text_en": "Golden Gun: Deadshot",
+            "text_zh": "黄金枪：死亡射击"
+          },
+          "native_description_reference": {
+            "string_hash": "39E26554",
+            "reference_offset": 141504,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 0,
+            "text_en": "Summon a rapid-fire flaming pistol that scorches and disintegrates targets with Solar Light.\n\nFinal blows with this weapon refund a Golden Gun round and extend your super duration.\n\nBenefits from being radiant.",
+            "text_zh": "召唤一把速射烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n使用此武器造成最后一击将返还一枚黄金枪弹药，并延长你的超能持续时间。\n\n可从焕光状态中获益。"
+          },
+          "native_icon": {
+            "perk_index": 3536,
+            "perk_hash": 2500832533,
+            "source_table": "80AA2143",
+            "source_row_offset": 141488,
+            "source_icon_index": 24108,
+            "icon_container": "80DEC61A",
+            "primary_image": "80DEC619",
+            "primary_image_sha256": "beee100fa1d1379a40287ec8066c202db701d69e47ae1708824fc6e592f9990f",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC616",
+            "icon_sprite": "destiny2mod:skill_perk/80dec616"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 375052468,
+          "text_source_inventory_hash": 375052468,
+          "perk_index": 3537,
+          "perk_hash": 2500832532,
+          "name": "黄金枪：神枪手",
+          "text": "召唤一把精准烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n你的黄金枪可造成大幅增加的精准伤害，穿透目标，并在精准命中时生成能量球。\n\n可从焕光状态中获益。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec62b",
+          "native_condition": {
+            "item_offset": 3920,
+            "condition_offset": 3928,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "950B773C",
+            "reference_offset": 141536,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 4,
+            "text_en": "Golden Gun: Marksman",
+            "text_zh": "黄金枪：神枪手"
+          },
+          "native_description_reference": {
+            "string_hash": "4F01FF39",
+            "reference_offset": 141544,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 2,
+            "text_en": "Summon a precision flaming pistol that scorches and disintegrates targets with Solar Light.\n\nYour Golden Gun deals massively increased precision damage, overpenetrates targets, and creates Orbs of Power on precision hits.\n\nBenefits from being radiant.",
+            "text_zh": "召唤一把精准烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n你的黄金枪可造成大幅增加的精准伤害，穿透目标，并在精准命中时生成能量球。\n\n可从焕光状态中获益。"
+          },
+          "native_icon": {
+            "perk_index": 3537,
+            "perk_hash": 2500832532,
+            "source_table": "80AA2143",
+            "source_row_offset": 141528,
+            "source_icon_index": 24106,
+            "icon_container": "80DEC62F",
+            "primary_image": "80DEC62E",
+            "primary_image_sha256": "4284d50c68c4a6dfd7db1a017ef0ce5a4214515a53d9c9560b7878d7ab7b7e9b",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC62B",
+            "icon_sprite": "destiny2mod:skill_perk/80dec62b"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2370269390,
+          "text_source_inventory_hash": 2370269390,
+          "perk_index": 3537,
+          "perk_hash": 2500832532,
+          "name": "黄金枪：神枪手",
+          "text": "召唤一把精准烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n你的黄金枪可造成大幅增加的精准伤害，穿透目标，并在精准命中时生成能量球。\n\n可从焕光状态中获益。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec62b",
+          "native_condition": {
+            "item_offset": 3920,
+            "condition_offset": 3928,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "950B773C",
+            "reference_offset": 141536,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 4,
+            "text_en": "Golden Gun: Marksman",
+            "text_zh": "黄金枪：神枪手"
+          },
+          "native_description_reference": {
+            "string_hash": "4F01FF39",
+            "reference_offset": 141544,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 2,
+            "text_en": "Summon a precision flaming pistol that scorches and disintegrates targets with Solar Light.\n\nYour Golden Gun deals massively increased precision damage, overpenetrates targets, and creates Orbs of Power on precision hits.\n\nBenefits from being radiant.",
+            "text_zh": "召唤一把精准烈焰手枪，产生烈日之光灼烧并裂解目标。\n\n你的黄金枪可造成大幅增加的精准伤害，穿透目标，并在精准命中时生成能量球。\n\n可从焕光状态中获益。"
+          },
+          "native_icon": {
+            "perk_index": 3537,
+            "perk_hash": 2500832532,
+            "source_table": "80AA2143",
+            "source_row_offset": 141528,
+            "source_icon_index": 24106,
+            "icon_container": "80DEC62F",
+            "primary_image": "80DEC62E",
+            "primary_image_sha256": "4284d50c68c4a6dfd7db1a017ef0ce5a4214515a53d9c9560b7878d7ab7b7e9b",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC62B",
+            "icon_sprite": "destiny2mod:skill_perk/80dec62b"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 375052471,
+          "text_source_inventory_hash": 375052471,
+          "perk_index": 3538,
+          "perk_hash": 2500832535,
+          "name": "利刃弹幕",
+          "text": "跃向空中并释放一连串会爆炸并灼烧目标的烈日能量飞刀。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec630",
+          "native_condition": {
+            "item_offset": 3952,
+            "condition_offset": 3960,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6A67CA09",
+            "reference_offset": 141576,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 3,
+            "text_en": "Blade Barrage",
+            "text_zh": "利刃弹幕"
+          },
+          "native_description_reference": {
+            "string_hash": "F154C556",
+            "reference_offset": 141584,
+            "container_index": 6174,
+            "container_tag": "80A696C1",
+            "zh_table": "80D35267",
+            "string_index": 6,
+            "text_en": "Vault into the air and unleash a volley of Solar-charged knives that explode and scorch targets.",
+            "text_zh": "跃向空中并释放一连串会爆炸并灼烧目标的烈日能量飞刀。"
+          },
+          "native_icon": {
+            "perk_index": 3538,
+            "perk_hash": 2500832535,
+            "source_table": "80AA2143",
+            "source_row_offset": 141568,
+            "source_icon_index": 24104,
+            "icon_container": "80DEC635",
+            "primary_image": "80DEC634",
+            "primary_image_sha256": "6054c4a1d9b1c015f1de193cfaca90a5c1332cbe9611f300eed7e4c566ce228e",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC630",
+            "icon_sprite": "destiny2mod:skill_perk/80dec630"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "void",
+      "inventory_hash": 2453351420,
+      "title": "夜潜",
+      "subtitle": "猎人分支职业",
+      "description": "支配虚空，照亮前路。",
+      "class": "hunter",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2370269389,
+          "text_source_inventory_hash": 2370269389,
+          "perk_index": 3339,
+          "perk_hash": 1950766034,
+          "name": "暗影箭矢：狩猎陷阱",
+          "text": "将敌人束缚在虚空之锚上，为你和友军大幅削弱和压制他们。\n\n暗影箭矢所发射的虚空之锚会将敌人拉向命中位置，随后变成陷阱静候猎物的到来。虚空之锚射程与持续时间均增加。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb77",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6FE693DC",
+            "reference_offset": 133616,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 3,
+            "text_en": "Shadowshot: Deadfall",
+            "text_zh": "暗影箭矢：狩猎陷阱"
+          },
+          "native_description_reference": {
+            "string_hash": "8F91C059",
+            "reference_offset": 133624,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 4,
+            "text_en": "Tether foes to a Void Anchor, dramatically weakening and suppressing them for you and your allies.\n\nThe Void Anchors fired from Shadowshot pull targets toward the impact point, which then become traps and wait for prey. Void Anchors have increased range and last longer.",
+            "text_zh": "将敌人束缚在虚空之锚上，为你和友军大幅削弱和压制他们。\n\n暗影箭矢所发射的虚空之锚会将敌人拉向命中位置，随后变成陷阱静候猎物的到来。虚空之锚射程与持续时间均增加。"
+          },
+          "native_icon": {
+            "perk_index": 3339,
+            "perk_hash": 1950766034,
+            "source_table": "80AA2143",
+            "source_row_offset": 133608,
+            "source_icon_index": 23699,
+            "icon_container": "80DEBB7C",
+            "primary_image": "80DEBB7B",
+            "primary_image_sha256": "a5a34ebe8135dd35f9af56bca5b0c412002d6976ad4a9d57f7bdf9f2b0ab868e",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB77",
+            "icon_sprite": "destiny2mod:skill_perk/80debb77"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2722573683,
+          "text_source_inventory_hash": 2722573683,
+          "perk_index": 3339,
+          "perk_hash": 1950766034,
+          "name": "暗影箭矢：狩猎陷阱",
+          "text": "将敌人束缚在虚空之锚上，为你和友军大幅削弱和压制他们。\n\n暗影箭矢所发射的虚空之锚会将敌人拉向命中位置，随后变成陷阱静候猎物的到来。虚空之锚射程与持续时间均增加。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb77",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6FE693DC",
+            "reference_offset": 133616,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 3,
+            "text_en": "Shadowshot: Deadfall",
+            "text_zh": "暗影箭矢：狩猎陷阱"
+          },
+          "native_description_reference": {
+            "string_hash": "8F91C059",
+            "reference_offset": 133624,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 4,
+            "text_en": "Tether foes to a Void Anchor, dramatically weakening and suppressing them for you and your allies.\n\nThe Void Anchors fired from Shadowshot pull targets toward the impact point, which then become traps and wait for prey. Void Anchors have increased range and last longer.",
+            "text_zh": "将敌人束缚在虚空之锚上，为你和友军大幅削弱和压制他们。\n\n暗影箭矢所发射的虚空之锚会将敌人拉向命中位置，随后变成陷阱静候猎物的到来。虚空之锚射程与持续时间均增加。"
+          },
+          "native_icon": {
+            "perk_index": 3339,
+            "perk_hash": 1950766034,
+            "source_table": "80AA2143",
+            "source_row_offset": 133608,
+            "source_icon_index": 23699,
+            "icon_container": "80DEBB7C",
+            "primary_image": "80DEBB7B",
+            "primary_image_sha256": "a5a34ebe8135dd35f9af56bca5b0c412002d6976ad4a9d57f7bdf9f2b0ab868e",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB77",
+            "icon_sprite": "destiny2mod:skill_perk/80debb77"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2722573682,
+          "text_source_inventory_hash": 2722573682,
+          "perk_index": 3340,
+          "perk_hash": 1950766035,
+          "name": "鬼灵利刃",
+          "text": "召唤一对致命的虚空利刃，然后在暗影笼罩之下潜入战场。\n\n  ：进行一次快速的近战攻击。\n\n  ：进行一次可削弱目标的重攻击，并再次从敌人的视野中消失。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb7d",
+          "native_condition": {
+            "item_offset": 3584,
+            "condition_offset": 3592,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "0940565B",
+            "reference_offset": 133656,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 0,
+            "text_en": "Spectral Blades",
+            "text_zh": "鬼灵利刃"
+          },
+          "native_description_reference": {
+            "string_hash": "570153F4",
+            "reference_offset": 133664,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 2,
+            "text_en": "Summon a pair of deadly Void blades and stalk the battlefield in a veil of shadows.\n\n  : Perform a quick melee attack.\n\n  : Perform a heavy attack that weakens your target, and once again vanish from sight.",
+            "text_zh": "召唤一对致命的虚空利刃，然后在暗影笼罩之下潜入战场。\n\n  ：进行一次快速的近战攻击。\n\n  ：进行一次可削弱目标的重攻击，并再次从敌人的视野中消失。"
+          },
+          "native_icon": {
+            "perk_index": 3340,
+            "perk_hash": 1950766035,
+            "source_table": "80AA2143",
+            "source_row_offset": 133648,
+            "source_icon_index": 23697,
+            "icon_container": "80DEBB82",
+            "primary_image": "80DEBB81",
+            "primary_image_sha256": "52c57a8f3ba27dc31826b89f2e5ea5718fc4262bea45621b8f0b286161dc37d5",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB7D",
+            "icon_sprite": "destiny2mod:skill_perk/80debb7d"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2722573681,
+          "text_source_inventory_hash": 2722573681,
+          "perk_index": 3341,
+          "perk_hash": 1950766032,
+          "name": "暗影箭矢：莫比乌斯箭袋",
+          "text": "将敌人束缚在虚空之锚上，为你和盟友大幅削弱和压制他们。\n\n发射两组三发虚空箭矢，搜寻附近目标。暗影箭矢会使敌人变得不稳定，对已被束缚的目标造成更高伤害。击败被束缚的目标会生成能量球。\n\n在超能启用期间，造成伤害会提升你的虚空箭矢和弓箭武器伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb61",
+          "native_condition": {
+            "item_offset": 3616,
+            "condition_offset": 3624,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "D190EC42",
+            "reference_offset": 133696,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 6,
+            "text_en": "Shadowshot: Moebius Quiver",
+            "text_zh": "暗影箭矢：莫比乌斯箭袋"
+          },
+          "native_description_reference": {
+            "string_hash": "1B459A93",
+            "reference_offset": 133704,
+            "container_index": 6065,
+            "container_tag": "80A698E3",
+            "zh_table": "80D36DCC",
+            "string_index": 1,
+            "text_en": "Tether foes to a Void Anchor, dramatically weakening and suppressing them for you and your allies.\n\nFire two volleys of three Void Arrows that seek nearby targets. Shadowshot makes targets volatile and deals increased damage to tethered targets. Defeating tethered targets creates Orbs of Power.\n\nWhile the Super is active, dealing damage increases the damage of your Void Arrows and Bow weapons.",
+            "text_zh": "将敌人束缚在虚空之锚上，为你和盟友大幅削弱和压制他们。\n\n发射两组三发虚空箭矢，搜寻附近目标。暗影箭矢会使敌人变得不稳定，对已被束缚的目标造成更高伤害。击败被束缚的目标会生成能量球。\n\n在超能启用期间，造成伤害会提升你的虚空箭矢和弓箭武器伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3341,
+            "perk_hash": 1950766032,
+            "source_table": "80AA2143",
+            "source_row_offset": 133688,
+            "source_icon_index": 23695,
+            "icon_container": "80DEBB66",
+            "primary_image": "80DEBB65",
+            "primary_image_sha256": "6287e12b1f210d5d551faac6c911c14d668b5404c74739ffb57c0df143c74892",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB61",
+            "icon_sprite": "destiny2mod:skill_perk/80debb61"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "stasis",
+      "inventory_hash": 873720784,
+      "title": "冰魂",
+      "subtitle": "猎人分支职业",
+      "description": "清幽密语叙沉静，怒涛咆哮话雷鸣。",
+      "class": "hunter",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2370269391,
+          "text_source_inventory_hash": 2370269391,
+          "perk_index": 2701,
+          "perk_hash": 2115357203,
+          "name": "沉默狂啸",
+          "text": "召唤两把冰影镰刃：“沉默”与“狂啸”，并接连掷出。\n\n沉默：制造一场急速冰冻爆炸，冰冻并伤害目标。\n\n狂啸：制造一场冰影风暴以减速和伤害被包裹的目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80de96f7",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108096,
+            "container_index": 5523,
+            "container_tag": "80A68560",
+            "zh_table": "80D28F81",
+            "string_index": 0,
+            "text_en": "Silence and Squall",
+            "text_zh": "沉默狂啸"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108104,
+            "container_index": 5523,
+            "container_tag": "80A68560",
+            "zh_table": "80D28F81",
+            "string_index": 1,
+            "text_en": "Summon two Stasis kamas, Silence and Squall, that you throw one after another.\n\nSilence : Creates a flash-freeze blast that freezes and damages targets.\n\nSquall : Creates a Stasis Storm that slows and damages targets caught inside.",
+            "text_zh": "召唤两把冰影镰刃：“沉默”与“狂啸”，并接连掷出。\n\n沉默：制造一场急速冰冻爆炸，冰冻并伤害目标。\n\n狂啸：制造一场冰影风暴以减速和伤害被包裹的目标。"
+          },
+          "native_icon": {
+            "perk_index": 2701,
+            "perk_hash": 2115357203,
+            "source_table": "80AA2143",
+            "source_row_offset": 108088,
+            "source_icon_index": 21200,
+            "icon_container": "80DE96FC",
+            "primary_image": "80DE96FB",
+            "primary_image_sha256": "85721e633e0faab5e986da3b55b9a11e170994c4ad6f97838e04d1ada474ebc4",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE96F7",
+            "icon_sprite": "destiny2mod:skill_perk/80de96f7"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2625980631,
+          "text_source_inventory_hash": 2625980631,
+          "perk_index": 2701,
+          "perk_hash": 2115357203,
+          "name": "沉默狂啸",
+          "text": "召唤两把冰影镰刃：“沉默”与“狂啸”，并接连掷出。\n\n沉默：制造一场急速冰冻爆炸，冰冻并伤害目标。\n\n狂啸：制造一场冰影风暴以减速和伤害被包裹的目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80de96f7",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108096,
+            "container_index": 5523,
+            "container_tag": "80A68560",
+            "zh_table": "80D28F81",
+            "string_index": 0,
+            "text_en": "Silence and Squall",
+            "text_zh": "沉默狂啸"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108104,
+            "container_index": 5523,
+            "container_tag": "80A68560",
+            "zh_table": "80D28F81",
+            "string_index": 1,
+            "text_en": "Summon two Stasis kamas, Silence and Squall, that you throw one after another.\n\nSilence : Creates a flash-freeze blast that freezes and damages targets.\n\nSquall : Creates a Stasis Storm that slows and damages targets caught inside.",
+            "text_zh": "召唤两把冰影镰刃：“沉默”与“狂啸”，并接连掷出。\n\n沉默：制造一场急速冰冻爆炸，冰冻并伤害目标。\n\n狂啸：制造一场冰影风暴以减速和伤害被包裹的目标。"
+          },
+          "native_icon": {
+            "perk_index": 2701,
+            "perk_hash": 2115357203,
+            "source_table": "80AA2143",
+            "source_row_offset": 108088,
+            "source_icon_index": 21200,
+            "icon_container": "80DE96FC",
+            "primary_image": "80DE96FB",
+            "primary_image_sha256": "85721e633e0faab5e986da3b55b9a11e170994c4ad6f97838e04d1ada474ebc4",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE96F7",
+            "icon_sprite": "destiny2mod:skill_perk/80de96f7"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "strand",
+      "inventory_hash": 3785442599,
+      "title": "丝线跑手",
+      "subtitle": "猎人分支职业",
+      "description": "撩拨丝线，一路高歌，纵享自由。",
+      "class": "hunter",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2370269384,
+          "text_source_inventory_hash": 2370269384,
+          "perk_index": 3750,
+          "perk_hash": 2444676506,
+          "name": "丝线打击",
+          "text": "编织出一根毒辣的绳镖，刺穿你的目标。\n\n  ：向前方投掷绳镖以造成伤害。绳镖尖会造成额外伤害，用镖尖击败目标会使其爆炸。\n\n  ：以圆周运动挥动绳镖，对周围一切造成重创。\n\n  ：使用抓钩来迅速向前移动。",
+          "icon_sprite": "destiny2mod:skill_perk/80dedadf",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150056,
+            "container_index": 6551,
+            "container_tag": "80A69DAE",
+            "zh_table": "80D3ABA3",
+            "string_index": 2,
+            "text_en": "Silkstrike",
+            "text_zh": "丝线打击"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150064,
+            "container_index": 6551,
+            "container_tag": "80A69DAE",
+            "zh_table": "80D3ABA3",
+            "string_index": 0,
+            "text_en": "Weave a vicious rope dart and tear through your targets.\n\n  : Swing the rope dart in front of you to deal damage. The tip of the dart deals bonus damage, and defeating targets with the tip causes them to explode.\n\n  : Swing the rope dart in a circular motion to deal heavy damage all around you.\n\n  : Use the grapple to move forward quickly.",
+            "text_zh": "编织出一根毒辣的绳镖，刺穿你的目标。\n\n  ：向前方投掷绳镖以造成伤害。绳镖尖会造成额外伤害，用镖尖击败目标会使其爆炸。\n\n  ：以圆周运动挥动绳镖，对周围一切造成重创。\n\n  ：使用抓钩来迅速向前移动。"
+          },
+          "native_icon": {
+            "perk_index": 3750,
+            "perk_hash": 2444676506,
+            "source_table": "80AA2143",
+            "source_row_offset": 150048,
+            "source_icon_index": 25638,
+            "icon_container": "80DEDAE6",
+            "primary_image": "80DEDAE5",
+            "primary_image_sha256": "d772fc7484e629463d85d2ff330df9a4a278d54dfe619fa4a8e22fb205333aaa",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEDADF",
+            "icon_sprite": "destiny2mod:skill_perk/80dedadf"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2463983862,
+          "text_source_inventory_hash": 2463983862,
+          "perk_index": 3750,
+          "perk_hash": 2444676506,
+          "name": "丝线打击",
+          "text": "编织出一根毒辣的绳镖，刺穿你的目标。\n\n  ：向前方投掷绳镖以造成伤害。绳镖尖会造成额外伤害，用镖尖击败目标会使其爆炸。\n\n  ：以圆周运动挥动绳镖，对周围一切造成重创。\n\n  ：使用抓钩来迅速向前移动。",
+          "icon_sprite": "destiny2mod:skill_perk/80dedadf",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150056,
+            "container_index": 6551,
+            "container_tag": "80A69DAE",
+            "zh_table": "80D3ABA3",
+            "string_index": 2,
+            "text_en": "Silkstrike",
+            "text_zh": "丝线打击"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150064,
+            "container_index": 6551,
+            "container_tag": "80A69DAE",
+            "zh_table": "80D3ABA3",
+            "string_index": 0,
+            "text_en": "Weave a vicious rope dart and tear through your targets.\n\n  : Swing the rope dart in front of you to deal damage. The tip of the dart deals bonus damage, and defeating targets with the tip causes them to explode.\n\n  : Swing the rope dart in a circular motion to deal heavy damage all around you.\n\n  : Use the grapple to move forward quickly.",
+            "text_zh": "编织出一根毒辣的绳镖，刺穿你的目标。\n\n  ：向前方投掷绳镖以造成伤害。绳镖尖会造成额外伤害，用镖尖击败目标会使其爆炸。\n\n  ：以圆周运动挥动绳镖，对周围一切造成重创。\n\n  ：使用抓钩来迅速向前移动。"
+          },
+          "native_icon": {
+            "perk_index": 3750,
+            "perk_hash": 2444676506,
+            "source_table": "80AA2143",
+            "source_row_offset": 150048,
+            "source_icon_index": 25638,
+            "icon_container": "80DEDAE6",
+            "primary_image": "80DEDAE5",
+            "primary_image_sha256": "d772fc7484e629463d85d2ff330df9a4a278d54dfe619fa4a8e22fb205333aaa",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEDADF",
+            "icon_sprite": "destiny2mod:skill_perk/80dedadf"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "prismatic",
+      "inventory_hash": 4282591831,
+      "title": "棱镜猎人",
+      "subtitle": "猎人分支职业",
+      "description": "本能经过多年磨练，可以在瞬间做出反应。",
+      "class": "hunter",
+      "super_perks": []
+    },
+    {
+      "element": "arc",
+      "inventory_hash": 2932390016,
+      "title": "强袭",
+      "subtitle": "泰坦分支职业",
+      "description": "近身作战时，拳头比枪更快。",
+      "class": "titan",
+      "super_perks": [
+        {
+          "super_inventory_hash": 119041299,
+          "text_source_inventory_hash": 119041299,
+          "perk_index": 3350,
+          "perk_hash": 1692967798,
+          "name": "浩劫之拳",
+          "text": "对双拳进行超级充能，使用漩涡之力猛击地面。激活时：\n\n  ：快速向前冲刺，对任何被撞到的目标造成伤害。\n\n  ：用双拳猛砸地面，致盲目标，对你周围造成伤害并产生余震。从空中砸向地面或冲刺后可造成额外伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80decf02",
+          "native_condition": {
+            "item_offset": 3632,
+            "condition_offset": 3640,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "BDA8B97C",
+            "reference_offset": 134056,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 3,
+            "text_en": "Fists of Havoc",
+            "text_zh": "浩劫之拳"
+          },
+          "native_description_reference": {
+            "string_hash": "EE725179",
+            "reference_offset": 134064,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 4,
+            "text_en": "Supercharge your fists and slam the ground with the force of a maelstrom. While active:\n\n  : Quickly dash forward, dealing damage to any impacted targets.\n\n  : Slam your fists to the ground, blinding targets and dealing damage in an area around you, leaving aftershocks in your wake. Performing a slam from the air or after a dash deals additional damage.",
+            "text_zh": "对双拳进行超级充能，使用漩涡之力猛击地面。激活时：\n\n  ：快速向前冲刺，对任何被撞到的目标造成伤害。\n\n  ：用双拳猛砸地面，致盲目标，对你周围造成伤害并产生余震。从空中砸向地面或冲刺后可造成额外伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3350,
+            "perk_hash": 1692967798,
+            "source_table": "80AA2143",
+            "source_row_offset": 134048,
+            "source_icon_index": 24607,
+            "icon_container": "80DECF07",
+            "primary_image": "80DECF06",
+            "primary_image_sha256": "74c25f8aaf419ce64202a08bef5e970d66f238d3c1605cfdf524dbbb0164127b",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECF02",
+            "icon_sprite": "destiny2mod:skill_perk/80decf02"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 119041298,
+          "text_source_inventory_hash": 119041298,
+          "perk_index": 3351,
+          "perk_hash": 1692967799,
+          "name": "雷霆冲击",
+          "text": "像导弹一样飞速穿过空中并撞进目标群中，造成流星伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80decef8",
+          "native_condition": {
+            "item_offset": 3664,
+            "condition_offset": 3672,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "53D54F7B",
+            "reference_offset": 134096,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 1,
+            "text_en": "Thundercrash",
+            "text_zh": "雷霆冲击"
+          },
+          "native_description_reference": {
+            "string_hash": "27879F94",
+            "reference_offset": 134104,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 0,
+            "text_en": "Hurtle through the air like a missile and crash into targets to inflict meteoric damage.",
+            "text_zh": "像导弹一样飞速穿过空中并撞进目标群中，造成流星伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3351,
+            "perk_hash": 1692967799,
+            "source_table": "80AA2143",
+            "source_row_offset": 134088,
+            "source_icon_index": 24605,
+            "icon_container": "80DECEFC",
+            "primary_image": "80DECEFB",
+            "primary_image_sha256": "8a22718798044ed35ab90fd06960c7bdee282ba1636ca52fce8de6a89c4da8f1",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECEF8",
+            "icon_sprite": "destiny2mod:skill_perk/80decef8"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2529942644,
+          "text_source_inventory_hash": 2529942644,
+          "perk_index": 3351,
+          "perk_hash": 1692967799,
+          "name": "雷霆冲击",
+          "text": "像导弹一样飞速穿过空中并撞进目标群中，造成流星伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80decef8",
+          "native_condition": {
+            "item_offset": 3664,
+            "condition_offset": 3672,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "53D54F7B",
+            "reference_offset": 134096,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 1,
+            "text_en": "Thundercrash",
+            "text_zh": "雷霆冲击"
+          },
+          "native_description_reference": {
+            "string_hash": "27879F94",
+            "reference_offset": 134104,
+            "container_index": 6281,
+            "container_tag": "80A69386",
+            "zh_table": "80D328AC",
+            "string_index": 0,
+            "text_en": "Hurtle through the air like a missile and crash into targets to inflict meteoric damage.",
+            "text_zh": "像导弹一样飞速穿过空中并撞进目标群中，造成流星伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3351,
+            "perk_hash": 1692967799,
+            "source_table": "80AA2143",
+            "source_row_offset": 134088,
+            "source_icon_index": 24605,
+            "icon_container": "80DECEFC",
+            "primary_image": "80DECEFB",
+            "primary_image_sha256": "8a22718798044ed35ab90fd06960c7bdee282ba1636ca52fce8de6a89c4da8f1",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECEF8",
+            "icon_sprite": "destiny2mod:skill_perk/80decef8"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "solar",
+      "inventory_hash": 2550323932,
+      "title": "炎阳",
+      "subtitle": "泰坦分支职业",
+      "description": "聚集永恒炎阳之愤怒。",
+      "class": "titan",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2529942647,
+          "text_source_inventory_hash": 2529942647,
+          "perk_index": 3539,
+          "perk_hash": 886120535,
+          "name": "烈焰战锤",
+          "text": "召唤一把燃烧的战锤对你的敌人造成毁灭打击。\n\n  ：向敌人投掷战锤。\n\n击中时，战锤会碎裂成爆炸熔合碎片。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec63a",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "420A593B",
+            "reference_offset": 141616,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 1,
+            "text_en": "Hammer of Sol",
+            "text_zh": "烈焰战锤"
+          },
+          "native_description_reference": {
+            "string_hash": "39E26554",
+            "reference_offset": 141624,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 0,
+            "text_en": "Summon a flaming hammer and wreak destruction down upon your enemies.\n\n  : Throw your hammer at foes.\n\nUpon impact, your hammers shatter into explosive molten shards.",
+            "text_zh": "召唤一把燃烧的战锤对你的敌人造成毁灭打击。\n\n  ：向敌人投掷战锤。\n\n击中时，战锤会碎裂成爆炸熔合碎片。"
+          },
+          "native_icon": {
+            "perk_index": 3539,
+            "perk_hash": 886120535,
+            "source_table": "80AA2143",
+            "source_row_offset": 141608,
+            "source_icon_index": 24112,
+            "icon_container": "80DEC63F",
+            "primary_image": "80DEC63E",
+            "primary_image_sha256": "26ab52a6ef7d07cee3ce6c816af669834bd4d15056fce1ffaa393ed1a31f55cf",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC63A",
+            "icon_sprite": "destiny2mod:skill_perk/80dec63a"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2747500761,
+          "text_source_inventory_hash": 2747500761,
+          "perk_index": 3539,
+          "perk_hash": 886120535,
+          "name": "烈焰战锤",
+          "text": "召唤一把燃烧的战锤对你的敌人造成毁灭打击。\n\n  ：向敌人投掷战锤。\n\n击中时，战锤会碎裂成爆炸熔合碎片。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec63a",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "420A593B",
+            "reference_offset": 141616,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 1,
+            "text_en": "Hammer of Sol",
+            "text_zh": "烈焰战锤"
+          },
+          "native_description_reference": {
+            "string_hash": "39E26554",
+            "reference_offset": 141624,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 0,
+            "text_en": "Summon a flaming hammer and wreak destruction down upon your enemies.\n\n  : Throw your hammer at foes.\n\nUpon impact, your hammers shatter into explosive molten shards.",
+            "text_zh": "召唤一把燃烧的战锤对你的敌人造成毁灭打击。\n\n  ：向敌人投掷战锤。\n\n击中时，战锤会碎裂成爆炸熔合碎片。"
+          },
+          "native_icon": {
+            "perk_index": 3539,
+            "perk_hash": 886120535,
+            "source_table": "80AA2143",
+            "source_row_offset": 141608,
+            "source_icon_index": 24112,
+            "icon_container": "80DEC63F",
+            "primary_image": "80DEC63E",
+            "primary_image_sha256": "26ab52a6ef7d07cee3ce6c816af669834bd4d15056fce1ffaa393ed1a31f55cf",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC63A",
+            "icon_sprite": "destiny2mod:skill_perk/80dec63a"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2747500760,
+          "text_source_inventory_hash": 2747500760,
+          "perk_index": 3540,
+          "perk_hash": 886120534,
+          "name": "燃烧锻锤",
+          "text": "召唤一支燃烧的大锤，用地震的力量碾碎目标。\n\n  ：在自身周围旋转大锤，对附近目标造成伤害。\n\n  ：朝地面猛击大锤并制造出一股追踪目标的火焰旋风，造成伤害并灼烧他们。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec640",
+          "native_condition": {
+            "item_offset": 3584,
+            "condition_offset": 3592,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "950B773C",
+            "reference_offset": 141656,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 3,
+            "text_en": "Burning Maul",
+            "text_zh": "燃烧锻锤"
+          },
+          "native_description_reference": {
+            "string_hash": "4F01FF39",
+            "reference_offset": 141664,
+            "container_index": 6175,
+            "container_tag": "80A693FB",
+            "zh_table": "80D32E9B",
+            "string_index": 2,
+            "text_en": "Summon a flaming maul and crush targets with the force of an earthquake.\n\n  : Spin the maul in a circle around you, damaging nearby targets.\n\n  : Slam the maul to the ground and create a cyclone of flames that seeks targets, dealing damage and scorching them.",
+            "text_zh": "召唤一支燃烧的大锤，用地震的力量碾碎目标。\n\n  ：在自身周围旋转大锤，对附近目标造成伤害。\n\n  ：朝地面猛击大锤并制造出一股追踪目标的火焰旋风，造成伤害并灼烧他们。"
+          },
+          "native_icon": {
+            "perk_index": 3540,
+            "perk_hash": 886120534,
+            "source_table": "80AA2143",
+            "source_row_offset": 141648,
+            "source_icon_index": 24110,
+            "icon_container": "80DEC645",
+            "primary_image": "80DEC644",
+            "primary_image_sha256": "0ace79f776ecc4bd97117c59148b7a4618d731d5a03af32020d8a6fcdeca511c",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC640",
+            "icon_sprite": "destiny2mod:skill_perk/80dec640"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "void",
+      "inventory_hash": 2842471112,
+      "title": "哨兵",
+      "subtitle": "泰坦分支职业",
+      "description": "勇敢的初衷，毫不动摇的决心。",
+      "class": "titan",
+      "super_perks": [
+        {
+          "super_inventory_hash": 4260353953,
+          "text_source_inventory_hash": 4260353953,
+          "perk_index": 3336,
+          "perk_hash": 3341882564,
+          "name": "黎明护罩",
+          "text": "为你和你的盟友制造一个防护圆顶护罩。\n\n你和你的盟友处在黎明护罩中时，会获得虚空覆盖护盾并且提升武器伤害，护罩内的目标则会被削弱。\n\n护罩的制造者在护罩中时还会获得近战伤害提升，并且可以拾取并投掷护罩核心，以此重新放置护罩，最多两次。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb92",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6FE693DC",
+            "reference_offset": 133496,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 3,
+            "text_en": "Ward of Dawn",
+            "text_zh": "黎明护罩"
+          },
+          "native_description_reference": {
+            "string_hash": "8F91C059",
+            "reference_offset": 133504,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 4,
+            "text_en": "Create a protective dome for you and your allies.\n\nWhile inside Ward of Dawn, allies gain Void overshield and increased weapon damage, while targets inside the Ward are weakened.\n\nThe Ward's owner also gains increased melee damage while inside and can pick up and throw the Ward's core to reposition the Ward up to two times.",
+            "text_zh": "为你和你的盟友制造一个防护圆顶护罩。\n\n你和你的盟友处在黎明护罩中时，会获得虚空覆盖护盾并且提升武器伤害，护罩内的目标则会被削弱。\n\n护罩的制造者在护罩中时还会获得近战伤害提升，并且可以拾取并投掷护罩核心，以此重新放置护罩，最多两次。"
+          },
+          "native_icon": {
+            "perk_index": 3336,
+            "perk_hash": 3341882564,
+            "source_table": "80AA2143",
+            "source_row_offset": 133488,
+            "source_icon_index": 23705,
+            "icon_container": "80DEBB96",
+            "primary_image": "80DEBB95",
+            "primary_image_sha256": "cff91284926c5c4e6891fdf8a49f48cdc4e15b9e3f0301e19bfa738a98929df3",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB92",
+            "icon_sprite": "destiny2mod:skill_perk/80debb92"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 4260353952,
+          "text_source_inventory_hash": 4260353952,
+          "perk_index": 3337,
+          "perk_hash": 3341882565,
+          "name": "哨兵圣盾",
+          "text": "  ：召唤一面虚空光能圣盾。\n哨兵圣盾生效时：\n  ：攻击。\n  ：格挡。\n  ：进行圣盾投掷。\n\n用哨兵圣盾防御来制造一堵可以吸引敌人火力的防护墙。处于护盾后方的盟友将获得更高的生存能力、武器伤害和被动填装。\n\n为盟友防御和阻挡伤害会延长护盾持续时间并提升你的圣盾投掷伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb9d",
+          "native_condition": {
+            "item_offset": 3584,
+            "condition_offset": 3592,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "0940565B",
+            "reference_offset": 133536,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 0,
+            "text_en": "Sentinel Shield",
+            "text_zh": "哨兵圣盾"
+          },
+          "native_description_reference": {
+            "string_hash": "570153F4",
+            "reference_offset": 133544,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 2,
+            "text_en": "  : Summon a shield of Void Light. \nWhile Sentinel Shield is active:\n  : Attack.\n  : Block.\n  : Perform a Shield Throw.\n\nGuard with Sentinel Shield to create a defensive wall that draws hostile fire. Allies behind the shield have increased survivability, weapon damage, and passive reload.\n\nGuarding allies and blocking damage makes the shield last longer and increases your Shield Throw damage.",
+            "text_zh": "  ：召唤一面虚空光能圣盾。\n哨兵圣盾生效时：\n  ：攻击。\n  ：格挡。\n  ：进行圣盾投掷。\n\n用哨兵圣盾防御来制造一堵可以吸引敌人火力的防护墙。处于护盾后方的盟友将获得更高的生存能力、武器伤害和被动填装。\n\n为盟友防御和阻挡伤害会延长护盾持续时间并提升你的圣盾投掷伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3337,
+            "perk_hash": 3341882565,
+            "source_table": "80AA2143",
+            "source_row_offset": 133528,
+            "source_icon_index": 23703,
+            "icon_container": "80DEBB9B",
+            "primary_image": "80DEBBA1",
+            "primary_image_sha256": "0ce60bad8f72192cc5ab056a92b43ae29b61a73633f2840e22aa134042860e25",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB9D",
+            "icon_sprite": "destiny2mod:skill_perk/80debb9d"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2529942646,
+          "text_source_inventory_hash": 2529942646,
+          "perk_index": 3338,
+          "perk_hash": 3341882566,
+          "name": "暮光军火",
+          "text": "  ：召唤三把虚空战斧并依次将其扔向敌人。命中时，战斧会拉近附近的目标，然后造成具有削弱效果的爆炸。爆炸后，战斧可以被你或盟友拾起，在短时间内作为武器使用。\n\n携带一把虚空战斧时：\n  ：向前挥斩，造成伤害并削弱目标。\n  ：投掷战斧，耗尽战斧的剩余弹药。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb87",
+          "native_condition": {
+            "item_offset": 3616,
+            "condition_offset": 3624,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "D190EC42",
+            "reference_offset": 133576,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 6,
+            "text_en": "Twilight Arsenal",
+            "text_zh": "暮光军火"
+          },
+          "native_description_reference": {
+            "string_hash": "1B459A93",
+            "reference_offset": 133584,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 1,
+            "text_en": "  : Summon three Void axes and throw them at your foes one after another. On impact, the axes pull in nearby targets and detonate in a weakening explosion. After exploding, the axes can be picked up by you or your allies and used as a weapon for a short time.\n\nWhile carrying a Void axe:\n  : Slash forward with your axe, dealing damage and weakening targets.\n  : Throw the axe, consuming all remaining ammo.",
+            "text_zh": "  ：召唤三把虚空战斧并依次将其扔向敌人。命中时，战斧会拉近附近的目标，然后造成具有削弱效果的爆炸。爆炸后，战斧可以被你或盟友拾起，在短时间内作为武器使用。\n\n携带一把虚空战斧时：\n  ：向前挥斩，造成伤害并削弱目标。\n  ：投掷战斧，耗尽战斧的剩余弹药。"
+          },
+          "native_icon": {
+            "perk_index": 3338,
+            "perk_hash": 3341882566,
+            "source_table": "80AA2143",
+            "source_row_offset": 133568,
+            "source_icon_index": 23701,
+            "icon_container": "80DEBB8C",
+            "primary_image": "80DEBB8B",
+            "primary_image_sha256": "6e4d3d16ff031cfab9105d58d1f6ef3f23285cbdc4ec9c9cf5a1947c8c6fdbd6",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB87",
+            "icon_sprite": "destiny2mod:skill_perk/80debb87"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 4260353955,
+          "text_source_inventory_hash": 4260353955,
+          "perk_index": 3338,
+          "perk_hash": 3341882566,
+          "name": "暮光军火",
+          "text": "  ：召唤三把虚空战斧并依次将其扔向敌人。命中时，战斧会拉近附近的目标，然后造成具有削弱效果的爆炸。爆炸后，战斧可以被你或盟友拾起，在短时间内作为武器使用。\n\n携带一把虚空战斧时：\n  ：向前挥斩，造成伤害并削弱目标。\n  ：投掷战斧，耗尽战斧的剩余弹药。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb87",
+          "native_condition": {
+            "item_offset": 3616,
+            "condition_offset": 3624,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "D190EC42",
+            "reference_offset": 133576,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 6,
+            "text_en": "Twilight Arsenal",
+            "text_zh": "暮光军火"
+          },
+          "native_description_reference": {
+            "string_hash": "1B459A93",
+            "reference_offset": 133584,
+            "container_index": 6066,
+            "container_tag": "80A69982",
+            "zh_table": "80D375C5",
+            "string_index": 1,
+            "text_en": "  : Summon three Void axes and throw them at your foes one after another. On impact, the axes pull in nearby targets and detonate in a weakening explosion. After exploding, the axes can be picked up by you or your allies and used as a weapon for a short time.\n\nWhile carrying a Void axe:\n  : Slash forward with your axe, dealing damage and weakening targets.\n  : Throw the axe, consuming all remaining ammo.",
+            "text_zh": "  ：召唤三把虚空战斧并依次将其扔向敌人。命中时，战斧会拉近附近的目标，然后造成具有削弱效果的爆炸。爆炸后，战斧可以被你或盟友拾起，在短时间内作为武器使用。\n\n携带一把虚空战斧时：\n  ：向前挥斩，造成伤害并削弱目标。\n  ：投掷战斧，耗尽战斧的剩余弹药。"
+          },
+          "native_icon": {
+            "perk_index": 3338,
+            "perk_hash": 3341882566,
+            "source_table": "80AA2143",
+            "source_row_offset": 133568,
+            "source_icon_index": 23701,
+            "icon_container": "80DEBB8C",
+            "primary_image": "80DEBB8B",
+            "primary_image_sha256": "6e4d3d16ff031cfab9105d58d1f6ef3f23285cbdc4ec9c9cf5a1947c8c6fdbd6",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB87",
+            "icon_sprite": "destiny2mod:skill_perk/80debb87"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "stasis",
+      "inventory_hash": 613647804,
+      "title": "巨兽",
+      "subtitle": "泰坦分支职业",
+      "description": "步履轻踏破浩瀚，铁拳微舒碎苍寰。",
+      "class": "titan",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2021620139,
+          "text_source_inventory_hash": 2021620139,
+          "perk_index": 2702,
+          "perk_hash": 1720064609,
+          "name": "冰川震击",
+          "text": "召唤一个冰影臂铠。当超能激活时：\n\n ：用臂铠猛击地面，制造一次震荡波，冻结目标并射出冰影水晶来冻结其他敌人。\n\n ：对你的战栗打击进行超级充能以获得伤害加成。冲刺穿过冰影水晶或被冻结的目标会立即将其粉碎。",
+          "icon_sprite": "destiny2mod:skill_perk/80de9708",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108136,
+            "container_index": 5524,
+            "container_tag": "80A68567",
+            "zh_table": "80D28FDC",
+            "string_index": 0,
+            "text_en": "Glacial Quake",
+            "text_zh": "冰川震击"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108144,
+            "container_index": 5524,
+            "container_tag": "80A68567",
+            "zh_table": "80D28FDC",
+            "string_index": 1,
+            "text_en": "Summon a  Stasis gauntlet. While your Super is active:\n\n  : Slam your gauntlet down to create a shockwave that freezes targets and sends out  Stasis crystals to freeze additional ones.\n\n  : Supercharge your Shiver Strike for bonus damage. Sprint through  Stasis crystals or frozen targets to shatter them instantly.",
+            "text_zh": "召唤一个冰影臂铠。当超能激活时：\n\n ：用臂铠猛击地面，制造一次震荡波，冻结目标并射出冰影水晶来冻结其他敌人。\n\n ：对你的战栗打击进行超级充能以获得伤害加成。冲刺穿过冰影水晶或被冻结的目标会立即将其粉碎。"
+          },
+          "native_icon": {
+            "perk_index": 2702,
+            "perk_hash": 1720064609,
+            "source_table": "80AA2143",
+            "source_row_offset": 108128,
+            "source_icon_index": 21203,
+            "icon_container": "80DE970D",
+            "primary_image": "80DE970C",
+            "primary_image_sha256": "e23d745cdb5fad5e74754065bcf00657c7b024e5720ef64730c6823c1642f6de",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE9708",
+            "icon_sprite": "destiny2mod:skill_perk/80de9708"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2529942645,
+          "text_source_inventory_hash": 2529942645,
+          "perk_index": 2702,
+          "perk_hash": 1720064609,
+          "name": "冰川震击",
+          "text": "召唤一个冰影臂铠。当超能激活时：\n\n ：用臂铠猛击地面，制造一次震荡波，冻结目标并射出冰影水晶来冻结其他敌人。\n\n ：对你的战栗打击进行超级充能以获得伤害加成。冲刺穿过冰影水晶或被冻结的目标会立即将其粉碎。",
+          "icon_sprite": "destiny2mod:skill_perk/80de9708",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108136,
+            "container_index": 5524,
+            "container_tag": "80A68567",
+            "zh_table": "80D28FDC",
+            "string_index": 0,
+            "text_en": "Glacial Quake",
+            "text_zh": "冰川震击"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108144,
+            "container_index": 5524,
+            "container_tag": "80A68567",
+            "zh_table": "80D28FDC",
+            "string_index": 1,
+            "text_en": "Summon a  Stasis gauntlet. While your Super is active:\n\n  : Slam your gauntlet down to create a shockwave that freezes targets and sends out  Stasis crystals to freeze additional ones.\n\n  : Supercharge your Shiver Strike for bonus damage. Sprint through  Stasis crystals or frozen targets to shatter them instantly.",
+            "text_zh": "召唤一个冰影臂铠。当超能激活时：\n\n ：用臂铠猛击地面，制造一次震荡波，冻结目标并射出冰影水晶来冻结其他敌人。\n\n ：对你的战栗打击进行超级充能以获得伤害加成。冲刺穿过冰影水晶或被冻结的目标会立即将其粉碎。"
+          },
+          "native_icon": {
+            "perk_index": 2702,
+            "perk_hash": 1720064609,
+            "source_table": "80AA2143",
+            "source_row_offset": 108128,
+            "source_icon_index": 21203,
+            "icon_container": "80DE970D",
+            "primary_image": "80DE970C",
+            "primary_image_sha256": "e23d745cdb5fad5e74754065bcf00657c7b024e5720ef64730c6823c1642f6de",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE9708",
+            "icon_sprite": "destiny2mod:skill_perk/80de9708"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "strand",
+      "inventory_hash": 242419885,
+      "title": "狂战士",
+      "subtitle": "泰坦分支职业",
+      "description": "他们眼中出鞘利刃的闪光，你眼中熊熊燃烧的怒火。",
+      "class": "titan",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2529942642,
+          "text_source_inventory_hash": 2529942642,
+          "perk_index": 3751,
+          "perk_hash": 2808684870,
+          "name": "剑刃之怒",
+          "text": "  ：生成两把编织利刃掠过战场。激活时：\n\n  ：对附近的目标进行跃动砍击，击中时割裂他们并对悬停的目标造成额外伤害。每次成功击中可短暂提升你的攻击速度并为你的重攻击提供能量。\n\n  ：发动一次上行重砍击，生成两枚可搜寻目标的悬停射弹。",
+          "icon_sprite": "destiny2mod:skill_perk/80dee0d9",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150096,
+            "container_index": 6552,
+            "container_tag": "80D26173",
+            "zh_table": "80D3DC40",
+            "string_index": 2,
+            "text_en": "Bladefury",
+            "text_zh": "剑刃之怒"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150104,
+            "container_index": 6552,
+            "container_tag": "80D26173",
+            "zh_table": "80D3DC40",
+            "string_index": 0,
+            "text_en": "  : Create two woven blades and roam the battlefield. While active:\n\n  : Perform a leaping slash towards nearby targets, severing them on hit and dealing bonus damage to suspended targets. Each successful hit briefly increases your attack speed and grants energy for your heavy attack.\n\n  : Unleash a heavy upward slash, creating two suspending projectiles that seek out targets.",
+            "text_zh": "  ：生成两把编织利刃掠过战场。激活时：\n\n  ：对附近的目标进行跃动砍击，击中时割裂他们并对悬停的目标造成额外伤害。每次成功击中可短暂提升你的攻击速度并为你的重攻击提供能量。\n\n  ：发动一次上行重砍击，生成两枚可搜寻目标的悬停射弹。"
+          },
+          "native_icon": {
+            "perk_index": 3751,
+            "perk_hash": 2808684870,
+            "source_table": "80AA2143",
+            "source_row_offset": 150088,
+            "source_icon_index": 25644,
+            "icon_container": "80DEE0D7",
+            "primary_image": "80DEE0D6",
+            "primary_image_sha256": "211aa4696534b0a9dadf854cf7839bf0f9b1def8dc7c481c13412f0782964018",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEE0D9",
+            "icon_sprite": "destiny2mod:skill_perk/80dee0d9"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 3574662354,
+          "text_source_inventory_hash": 3574662354,
+          "perk_index": 3751,
+          "perk_hash": 2808684870,
+          "name": "剑刃之怒",
+          "text": "  ：生成两把编织利刃掠过战场。激活时：\n\n  ：对附近的目标进行跃动砍击，击中时割裂他们并对悬停的目标造成额外伤害。每次成功击中可短暂提升你的攻击速度并为你的重攻击提供能量。\n\n  ：发动一次上行重砍击，生成两枚可搜寻目标的悬停射弹。",
+          "icon_sprite": "destiny2mod:skill_perk/80dee0d9",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150096,
+            "container_index": 6552,
+            "container_tag": "80D26173",
+            "zh_table": "80D3DC40",
+            "string_index": 2,
+            "text_en": "Bladefury",
+            "text_zh": "剑刃之怒"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150104,
+            "container_index": 6552,
+            "container_tag": "80D26173",
+            "zh_table": "80D3DC40",
+            "string_index": 0,
+            "text_en": "  : Create two woven blades and roam the battlefield. While active:\n\n  : Perform a leaping slash towards nearby targets, severing them on hit and dealing bonus damage to suspended targets. Each successful hit briefly increases your attack speed and grants energy for your heavy attack.\n\n  : Unleash a heavy upward slash, creating two suspending projectiles that seek out targets.",
+            "text_zh": "  ：生成两把编织利刃掠过战场。激活时：\n\n  ：对附近的目标进行跃动砍击，击中时割裂他们并对悬停的目标造成额外伤害。每次成功击中可短暂提升你的攻击速度并为你的重攻击提供能量。\n\n  ：发动一次上行重砍击，生成两枚可搜寻目标的悬停射弹。"
+          },
+          "native_icon": {
+            "perk_index": 3751,
+            "perk_hash": 2808684870,
+            "source_table": "80AA2143",
+            "source_row_offset": 150088,
+            "source_icon_index": 25644,
+            "icon_container": "80DEE0D7",
+            "primary_image": "80DEE0D6",
+            "primary_image_sha256": "211aa4696534b0a9dadf854cf7839bf0f9b1def8dc7c481c13412f0782964018",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEE0D9",
+            "icon_sprite": "destiny2mod:skill_perk/80dee0d9"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "prismatic",
+      "inventory_hash": 1616346845,
+      "title": "棱镜泰坦",
+      "subtitle": "泰坦分支职业",
+      "description": "光能与暗影凝聚成的坚不可摧的堡垒，紧握在势不可挡的拳头之中。",
+      "class": "titan",
+      "super_perks": []
+    },
+    {
+      "element": "arc",
+      "inventory_hash": 3168997075,
+      "title": "唤雷",
+      "subtitle": "术士分支职业",
+      "description": "心有蔷薇，龙骧虎视。",
+      "class": "warlock",
+      "super_perks": [
+        {
+          "super_inventory_hash": 1081893460,
+          "text_source_inventory_hash": 1081893460,
+          "perk_index": 3353,
+          "perk_hash": 1330059513,
+          "name": "雷霆万钧",
+          "text": "从你的手中释放电弧闪电，用极具破坏力且随着时间增强的电弧光能流来电击目标。施放雷霆万钧会在你脚下产成一道震颤冲击波。\n\n  ：向前传送，消耗少量超能能量。",
+          "icon_sprite": "destiny2mod:skill_perk/80deceea",
+          "native_condition": {
+            "item_offset": 3472,
+            "condition_offset": 3480,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "BDA8B97C",
+            "reference_offset": 134176,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 3,
+            "text_en": "Stormtrance",
+            "text_zh": "雷霆万钧"
+          },
+          "native_description_reference": {
+            "string_hash": "EE725179",
+            "reference_offset": 134184,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 4,
+            "text_en": "Chain Arc Lightning from your hands to electrify targets with devastating streams of Arc Light that intensify over time. Casting Stormtrance creates a jolting shockwave underneath you.\n\n  : Teleport forward, consuming a small amount of Super energy.",
+            "text_zh": "从你的手中释放电弧闪电，用极具破坏力且随着时间增强的电弧光能流来电击目标。施放雷霆万钧会在你脚下产成一道震颤冲击波。\n\n  ：向前传送，消耗少量超能能量。"
+          },
+          "native_icon": {
+            "perk_index": 3353,
+            "perk_hash": 1330059513,
+            "source_table": "80AA2143",
+            "source_row_offset": 134168,
+            "source_icon_index": 24613,
+            "icon_container": "80DECEE8",
+            "primary_image": "80DECEED",
+            "primary_image_sha256": "1b16b049064d45e1b77e16ddc5736fcb358017f10fd7f28e8102f73305694e71",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECEEA",
+            "icon_sprite": "destiny2mod:skill_perk/80deceea"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1869939007,
+          "text_source_inventory_hash": 1869939007,
+          "perk_index": 3353,
+          "perk_hash": 1330059513,
+          "name": "雷霆万钧",
+          "text": "从你的手中释放电弧闪电，用极具破坏力且随着时间增强的电弧光能流来电击目标。施放雷霆万钧会在你脚下产成一道震颤冲击波。\n\n  ：向前传送，消耗少量超能能量。",
+          "icon_sprite": "destiny2mod:skill_perk/80deceea",
+          "native_condition": {
+            "item_offset": 3472,
+            "condition_offset": 3480,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "BDA8B97C",
+            "reference_offset": 134176,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 3,
+            "text_en": "Stormtrance",
+            "text_zh": "雷霆万钧"
+          },
+          "native_description_reference": {
+            "string_hash": "EE725179",
+            "reference_offset": 134184,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 4,
+            "text_en": "Chain Arc Lightning from your hands to electrify targets with devastating streams of Arc Light that intensify over time. Casting Stormtrance creates a jolting shockwave underneath you.\n\n  : Teleport forward, consuming a small amount of Super energy.",
+            "text_zh": "从你的手中释放电弧闪电，用极具破坏力且随着时间增强的电弧光能流来电击目标。施放雷霆万钧会在你脚下产成一道震颤冲击波。\n\n  ：向前传送，消耗少量超能能量。"
+          },
+          "native_icon": {
+            "perk_index": 3353,
+            "perk_hash": 1330059513,
+            "source_table": "80AA2143",
+            "source_row_offset": 134168,
+            "source_icon_index": 24613,
+            "icon_container": "80DECEE8",
+            "primary_image": "80DECEED",
+            "primary_image_sha256": "1b16b049064d45e1b77e16ddc5736fcb358017f10fd7f28e8102f73305694e71",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECEEA",
+            "icon_sprite": "destiny2mod:skill_perk/80deceea"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1081893461,
+          "text_source_inventory_hash": 1081893461,
+          "perk_index": 3354,
+          "perk_hash": 1330059512,
+          "name": "混沌之触",
+          "text": "释放一道由浓缩电弧能量组成的远距离引导光束。对单体目标造成持续伤害可在其位置生成一道震颤闪电打击。激活时\n\n  可以提前终止超能，保留部分超能能量。",
+          "icon_sprite": "destiny2mod:skill_perk/80decf14",
+          "native_condition": {
+            "item_offset": 3504,
+            "condition_offset": 3512,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5647,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "53D54F7B",
+            "reference_offset": 134216,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 1,
+            "text_en": "Chaos Reach",
+            "text_zh": "混沌之触"
+          },
+          "native_description_reference": {
+            "string_hash": "27879F94",
+            "reference_offset": 134224,
+            "container_index": 6282,
+            "container_tag": "80A69543",
+            "zh_table": "80D33F17",
+            "string_index": 0,
+            "text_en": "Unleash a long-range channeled beam of concentrated Arc energy. Sustained damage on a single target creates a jolting lightning strike at their position.\n\n   while active to deactivate your Super early, saving Super energy.",
+            "text_zh": "释放一道由浓缩电弧能量组成的远距离引导光束。对单体目标造成持续伤害可在其位置生成一道震颤闪电打击。激活时\n\n  可以提前终止超能，保留部分超能能量。"
+          },
+          "native_icon": {
+            "perk_index": 3354,
+            "perk_hash": 1330059512,
+            "source_table": "80AA2143",
+            "source_row_offset": 134208,
+            "source_icon_index": 24611,
+            "icon_container": "80DECF18",
+            "primary_image": "80DECF17",
+            "primary_image_sha256": "b83e9bc44b8739b958fe3847ec519f15d49647a01090f339c1353bccf2ab8ed8",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DECF14",
+            "icon_sprite": "destiny2mod:skill_perk/80decf14"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "solar",
+      "inventory_hash": 3941205951,
+      "title": "破晓",
+      "subtitle": "术士分支职业",
+      "description": "展开羽翼，点燃苍穹。",
+      "class": "warlock",
+      "super_perks": [
+        {
+          "super_inventory_hash": 2274196886,
+          "text_source_inventory_hash": 2274196886,
+          "perk_index": 3541,
+          "perk_hash": 1716740468,
+          "name": "黎明",
+          "text": "将烈日之光化作利刃，从空中轰击敌人。\n\n你的黎明射弹在命中时会灼烧目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec64f",
+          "native_condition": {
+            "item_offset": 3712,
+            "condition_offset": 3720,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "420A593B",
+            "reference_offset": 141696,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 1,
+            "text_en": "Daybreak",
+            "text_zh": "黎明"
+          },
+          "native_description_reference": {
+            "string_hash": "39E26554",
+            "reference_offset": 141704,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 0,
+            "text_en": "Fashion Solar Light into blades and smite your foes from the sky.\n\nYour Daybreak projectiles scorch targets on impact.",
+            "text_zh": "将烈日之光化作利刃，从空中轰击敌人。\n\n你的黎明射弹在命中时会灼烧目标。"
+          },
+          "native_icon": {
+            "perk_index": 3541,
+            "perk_hash": 1716740468,
+            "source_table": "80AA2143",
+            "source_row_offset": 141688,
+            "source_icon_index": 24118,
+            "icon_container": "80DEC653",
+            "primary_image": "80DEC652",
+            "primary_image_sha256": "f52656d6fdaec3d6c04d253c731cf4a0815d460bef27da15d795a0d60d69f6ce",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC64F",
+            "icon_sprite": "destiny2mod:skill_perk/80dec64f"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2274196887,
+          "text_source_inventory_hash": 2274196887,
+          "perk_index": 3542,
+          "perk_hash": 1716740469,
+          "name": "光焰之井",
+          "text": "将你的刀剑刺入地面，对附近目标造成伤害和灼烧效果。刀剑会发出持续的光环，为附近盟友提供焕光和恢复效果，使其免受冰影效果的影响。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec654",
+          "native_condition": {
+            "item_offset": 3744,
+            "condition_offset": 3752,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "950B773C",
+            "reference_offset": 141736,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 4,
+            "text_en": "Well of Radiance",
+            "text_zh": "光焰之井"
+          },
+          "native_description_reference": {
+            "string_hash": "4F01FF39",
+            "reference_offset": 141744,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 2,
+            "text_en": "Thrust your Sword into the ground, damaging and scorching nearby targets. The sword projects a continuous aura, granting radiant effects and restoration to nearby allies, protecting them from the effects of Stasis.",
+            "text_zh": "将你的刀剑刺入地面，对附近目标造成伤害和灼烧效果。刀剑会发出持续的光环，为附近盟友提供焕光和恢复效果，使其免受冰影效果的影响。"
+          },
+          "native_icon": {
+            "perk_index": 3542,
+            "perk_hash": 1716740469,
+            "source_table": "80AA2143",
+            "source_row_offset": 141728,
+            "source_icon_index": 24116,
+            "icon_container": "80DEC659",
+            "primary_image": "80DEC658",
+            "primary_image_sha256": "2f176285f518da50ef6e264aecc0232367af49aaf5d958460cd26b64d95a7c2f",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEC654",
+            "icon_sprite": "destiny2mod:skill_perk/80dec654"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1869939005,
+          "text_source_inventory_hash": 1869939005,
+          "perk_index": 3543,
+          "perk_hash": 1716740470,
+          "name": "烈焰之歌",
+          "text": "释放你的内心炽焰，让你装备的武器进入焕光状态并强化你的技能。\n\n  ：释放一记发射额外射弹的超级充能近战攻击。\n\n  ：创造一股灵性的烈焰火苗，自动追踪目标并造成一次灼烧爆炸，然后追踪附近的其他目标。\n\n在烈焰之歌生效时，你和附近的盟友技能回复更快，且对伤害的抗性增加。你的烈日和动能武器会灼烧目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec65e",
+          "native_condition": {
+            "item_offset": 3776,
+            "condition_offset": 3784,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6A67CA09",
+            "reference_offset": 141776,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 3,
+            "text_en": "Song of Flame",
+            "text_zh": "烈焰之歌"
+          },
+          "native_description_reference": {
+            "string_hash": "F154C556",
+            "reference_offset": 141784,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 6,
+            "text_en": "Unleash your inner fire, making your equipped weapons radiant and enhancing your abilities.\n\n  : Release a supercharged melee attack that launches additional projectiles.\n\n  : Create a sentient flame wisp that seeks out targets and detonates in a scorching explosion, then seeks out other nearby targets.\n\nWhile Song of Flame is active, you and nearby allies regenerate abilities more quickly, are more resistant to incoming damage, and your  Solar and Kinetic weapons scorch targets.",
+            "text_zh": "释放你的内心炽焰，让你装备的武器进入焕光状态并强化你的技能。\n\n  ：释放一记发射额外射弹的超级充能近战攻击。\n\n  ：创造一股灵性的烈焰火苗，自动追踪目标并造成一次灼烧爆炸，然后追踪附近的其他目标。\n\n在烈焰之歌生效时，你和附近的盟友技能回复更快，且对伤害的抗性增加。你的烈日和动能武器会灼烧目标。"
+          },
+          "native_icon": {
+            "perk_index": 3543,
+            "perk_hash": 1716740470,
+            "source_table": "80AA2143",
+            "source_row_offset": 141768,
+            "source_icon_index": 24114,
+            "icon_container": "80DEC661",
+            "primary_image": "80DEC660",
+            "primary_image_sha256": "ff2335298f2c27c68bf0e106243846ad582e9d4e1bacb7368e8a1504d894108b",
+            "variant_index": 0,
+            "variant_count": 1,
+            "texture": "80DEC65E",
+            "icon_sprite": "destiny2mod:skill_perk/80dec65e"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 2274196884,
+          "text_source_inventory_hash": 2274196884,
+          "perk_index": 3543,
+          "perk_hash": 1716740470,
+          "name": "烈焰之歌",
+          "text": "释放你的内心炽焰，让你装备的武器进入焕光状态并强化你的技能。\n\n  ：释放一记发射额外射弹的超级充能近战攻击。\n\n  ：创造一股灵性的烈焰火苗，自动追踪目标并造成一次灼烧爆炸，然后追踪附近的其他目标。\n\n在烈焰之歌生效时，你和附近的盟友技能回复更快，且对伤害的抗性增加。你的烈日和动能武器会灼烧目标。",
+          "icon_sprite": "destiny2mod:skill_perk/80dec65e",
+          "native_condition": {
+            "item_offset": 3776,
+            "condition_offset": 3784,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5606,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6A67CA09",
+            "reference_offset": 141776,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 3,
+            "text_en": "Song of Flame",
+            "text_zh": "烈焰之歌"
+          },
+          "native_description_reference": {
+            "string_hash": "F154C556",
+            "reference_offset": 141784,
+            "container_index": 6176,
+            "container_tag": "80A69B00",
+            "zh_table": "80D38922",
+            "string_index": 6,
+            "text_en": "Unleash your inner fire, making your equipped weapons radiant and enhancing your abilities.\n\n  : Release a supercharged melee attack that launches additional projectiles.\n\n  : Create a sentient flame wisp that seeks out targets and detonates in a scorching explosion, then seeks out other nearby targets.\n\nWhile Song of Flame is active, you and nearby allies regenerate abilities more quickly, are more resistant to incoming damage, and your  Solar and Kinetic weapons scorch targets.",
+            "text_zh": "释放你的内心炽焰，让你装备的武器进入焕光状态并强化你的技能。\n\n  ：释放一记发射额外射弹的超级充能近战攻击。\n\n  ：创造一股灵性的烈焰火苗，自动追踪目标并造成一次灼烧爆炸，然后追踪附近的其他目标。\n\n在烈焰之歌生效时，你和附近的盟友技能回复更快，且对伤害的抗性增加。你的烈日和动能武器会灼烧目标。"
+          },
+          "native_icon": {
+            "perk_index": 3543,
+            "perk_hash": 1716740470,
+            "source_table": "80AA2143",
+            "source_row_offset": 141768,
+            "source_icon_index": 24114,
+            "icon_container": "80DEC661",
+            "primary_image": "80DEC660",
+            "primary_image_sha256": "ff2335298f2c27c68bf0e106243846ad582e9d4e1bacb7368e8a1504d894108b",
+            "variant_index": 0,
+            "variant_count": 1,
+            "texture": "80DEC65E",
+            "icon_sprite": "destiny2mod:skill_perk/80dec65e"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "void",
+      "inventory_hash": 2849050827,
+      "title": "虚行",
+      "subtitle": "术士分支职业",
+      "description": "那些盯着虚空的人不受空间和时间法则的束缚。",
+      "class": "warlock",
+      "super_perks": [
+        {
+          "super_inventory_hash": 1656118680,
+          "text_source_inventory_hash": 1656118680,
+          "perk_index": 3333,
+          "perk_hash": 1327164913,
+          "name": "新星折跃",
+          "text": "穿梭于位面之间以颠覆物理定律。\n\n  ：传送一小段距离并放出削弱追踪弹。\n\n  ：释放一次致命虚空爆发。完全充能的攻击可对目标施加不稳定效果。",
+          "icon_sprite": "destiny2mod:skill_perk/80debba7",
+          "native_condition": {
+            "item_offset": 3552,
+            "condition_offset": 3560,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              0
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "6FE693DC",
+            "reference_offset": 133376,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 3,
+            "text_en": "Nova Warp",
+            "text_zh": "新星折跃"
+          },
+          "native_description_reference": {
+            "string_hash": "8F91C059",
+            "reference_offset": 133384,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 4,
+            "text_en": "Step between dimensions to subvert the laws of physics.\n\n  : Teleport a short distance and release weakening seekers.\n\n  : Unleash a deadly Void eruption. A fully charged attack makes targets volatile.",
+            "text_zh": "穿梭于位面之间以颠覆物理定律。\n\n  ：传送一小段距离并放出削弱追踪弹。\n\n  ：释放一次致命虚空爆发。完全充能的攻击可对目标施加不稳定效果。"
+          },
+          "native_icon": {
+            "perk_index": 3333,
+            "perk_hash": 1327164913,
+            "source_table": "80AA2143",
+            "source_row_offset": 133368,
+            "source_icon_index": 23711,
+            "icon_container": "80DEBBAC",
+            "primary_image": "80DEBBAB",
+            "primary_image_sha256": "ac5d3b853c38bfcd10890aec3d77d794cdae1e584f69075a64b14e6abdaa5ef0",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBBA7",
+            "icon_sprite": "destiny2mod:skill_perk/80debba7"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1656118681,
+          "text_source_inventory_hash": 1656118681,
+          "perk_index": 3334,
+          "perk_hash": 1327164912,
+          "name": "新星炸弹：涡流",
+          "text": "向目标抛出可发生爆炸的虚空光束，裂解爆炸范围内的敌人。\n\n新星炸弹可产生一个奇点，将目标拉入其中，并对困在其中的敌人造成持续性伤害。",
+          "icon_sprite": "destiny2mod:skill_perk/80debbb6",
+          "native_condition": {
+            "item_offset": 3584,
+            "condition_offset": 3592,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              1
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "0940565B",
+            "reference_offset": 133416,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 0,
+            "text_en": "Nova Bomb: Vortex",
+            "text_zh": "新星炸弹：涡流"
+          },
+          "native_description_reference": {
+            "string_hash": "570153F4",
+            "reference_offset": 133424,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 2,
+            "text_en": "Hurl an explosive bolt of Void Light at a target, disintegrating those caught within its blast.\n\nNova Bomb creates a singularity that pulls targets inward and continually damages those trapped inside.",
+            "text_zh": "向目标抛出可发生爆炸的虚空光束，裂解爆炸范围内的敌人。\n\n新星炸弹可产生一个奇点，将目标拉入其中，并对困在其中的敌人造成持续性伤害。"
+          },
+          "native_icon": {
+            "perk_index": 3334,
+            "perk_hash": 1327164912,
+            "source_table": "80AA2143",
+            "source_row_offset": 133408,
+            "source_icon_index": 23709,
+            "icon_container": "80DEBBB5",
+            "primary_image": "80DEBBBA",
+            "primary_image_sha256": "41d9f90200c3ab212cf01c28a73b33955b1f27ef1188ce6b7cd7c456ab9c126b",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBBB6",
+            "icon_sprite": "destiny2mod:skill_perk/80debbb6"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1656118682,
+          "text_source_inventory_hash": 1656118682,
+          "perk_index": 3335,
+          "perk_hash": 1327164915,
+          "name": "新星炸弹：灾变",
+          "text": "向目标抛出虚空光能爆炸光束，裂解爆炸范围内的敌人。\n\n新星炸弹会缓慢移动并追踪目标。发生爆炸时会碎裂成较小的追踪性射弹。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb68",
+          "native_condition": {
+            "item_offset": 3616,
+            "condition_offset": 3624,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "D190EC42",
+            "reference_offset": 133456,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 6,
+            "text_en": "Nova Bomb: Cataclysm",
+            "text_zh": "新星炸弹：灾变"
+          },
+          "native_description_reference": {
+            "string_hash": "1B459A93",
+            "reference_offset": 133464,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 1,
+            "text_en": "Hurl an explosive bolt of Void Light at a target, disintegrating those caught within its blast.\n\nNova Bomb travels slowly and seeks targets. Detonations shatter into smaller seeker projectiles.",
+            "text_zh": "向目标抛出虚空光能爆炸光束，裂解爆炸范围内的敌人。\n\n新星炸弹会缓慢移动并追踪目标。发生爆炸时会碎裂成较小的追踪性射弹。"
+          },
+          "native_icon": {
+            "perk_index": 3335,
+            "perk_hash": 1327164915,
+            "source_table": "80AA2143",
+            "source_row_offset": 133448,
+            "source_icon_index": 23707,
+            "icon_container": "80DEBB6D",
+            "primary_image": "80DEBB6C",
+            "primary_image_sha256": "2b81f7a0a3f1b06c11cca5fa7f68e3962fbadf25ac910a210330dbbc9c1af20c",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB68",
+            "icon_sprite": "destiny2mod:skill_perk/80debb68"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1869939004,
+          "text_source_inventory_hash": 1869939004,
+          "perk_index": 3335,
+          "perk_hash": 1327164915,
+          "name": "新星炸弹：灾变",
+          "text": "向目标抛出虚空光能爆炸光束，裂解爆炸范围内的敌人。\n\n新星炸弹会缓慢移动并追踪目标。发生爆炸时会碎裂成较小的追踪性射弹。",
+          "icon_sprite": "destiny2mod:skill_perk/80debb68",
+          "native_condition": {
+            "item_offset": 3616,
+            "condition_offset": 3624,
+            "opcodes": [
+              10,
+              11,
+              8
+            ],
+            "operands": [
+              5478,
+              2
+            ],
+            "semantic": "integer_variable_equals_constant",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "D190EC42",
+            "reference_offset": 133456,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 6,
+            "text_en": "Nova Bomb: Cataclysm",
+            "text_zh": "新星炸弹：灾变"
+          },
+          "native_description_reference": {
+            "string_hash": "1B459A93",
+            "reference_offset": 133464,
+            "container_index": 6067,
+            "container_tag": "80A69C23",
+            "zh_table": "80D397AC",
+            "string_index": 1,
+            "text_en": "Hurl an explosive bolt of Void Light at a target, disintegrating those caught within its blast.\n\nNova Bomb travels slowly and seeks targets. Detonations shatter into smaller seeker projectiles.",
+            "text_zh": "向目标抛出虚空光能爆炸光束，裂解爆炸范围内的敌人。\n\n新星炸弹会缓慢移动并追踪目标。发生爆炸时会碎裂成较小的追踪性射弹。"
+          },
+          "native_icon": {
+            "perk_index": 3335,
+            "perk_hash": 1327164915,
+            "source_table": "80AA2143",
+            "source_row_offset": 133448,
+            "source_icon_index": 23707,
+            "icon_container": "80DEBB6D",
+            "primary_image": "80DEBB6C",
+            "primary_image_sha256": "2b81f7a0a3f1b06c11cca5fa7f68e3962fbadf25ac910a210330dbbc9c1af20c",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEBB68",
+            "icon_sprite": "destiny2mod:skill_perk/80debb68"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "stasis",
+      "inventory_hash": 3291545503,
+      "title": "影宗",
+      "subtitle": "术士分支职业",
+      "description": "现实无序交织混沌虚妄，扭转星辰掌控秩序希望。",
+      "class": "warlock",
+      "super_perks": [
+        {
+          "super_inventory_hash": 1869939006,
+          "text_source_inventory_hash": 1869939006,
+          "perk_index": 2703,
+          "perk_hash": 1507879500,
+          "name": "严冬之怒",
+          "text": "召唤一根冰影法杖。当超能激活时：\n\n ：施放由冰影碎片组成的弹幕，冻结敌人。\n\n ：施放一个震荡波，粉碎所有被冻结的敌人。",
+          "icon_sprite": "destiny2mod:skill_perk/80de970e",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108176,
+            "container_index": 5525,
+            "container_tag": "80A6855E",
+            "zh_table": "80D28F67",
+            "string_index": 0,
+            "text_en": "Winter's Wrath",
+            "text_zh": "严冬之怒"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108184,
+            "container_index": 5525,
+            "container_tag": "80A6855E",
+            "zh_table": "80D28F67",
+            "string_index": 1,
+            "text_en": "Summon a  Stasis staff. While your Super is active:\n\n  : Cast out a barrage of  Stasis shards that freeze targets.\n\n  : Cast out a shockwave that shatters all frozen targets.",
+            "text_zh": "召唤一根冰影法杖。当超能激活时：\n\n ：施放由冰影碎片组成的弹幕，冻结敌人。\n\n ：施放一个震荡波，粉碎所有被冻结的敌人。"
+          },
+          "native_icon": {
+            "perk_index": 2703,
+            "perk_hash": 1507879500,
+            "source_table": "80AA2143",
+            "source_row_offset": 108168,
+            "source_icon_index": 21206,
+            "icon_container": "80DE9713",
+            "primary_image": "80DE9712",
+            "primary_image_sha256": "d95033c7c755ee0625d98bb4f25f09f8343ed5b20d88a2f82d404207a65beea7",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE970E",
+            "icon_sprite": "destiny2mod:skill_perk/80de970e"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 3683904166,
+          "text_source_inventory_hash": 3683904166,
+          "perk_index": 2703,
+          "perk_hash": 1507879500,
+          "name": "严冬之怒",
+          "text": "召唤一根冰影法杖。当超能激活时：\n\n ：施放由冰影碎片组成的弹幕，冻结敌人。\n\n ：施放一个震荡波，粉碎所有被冻结的敌人。",
+          "icon_sprite": "destiny2mod:skill_perk/80de970e",
+          "native_condition": {
+            "item_offset": 3024,
+            "condition_offset": 3032,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "2996A2F3",
+            "reference_offset": 108176,
+            "container_index": 5525,
+            "container_tag": "80A6855E",
+            "zh_table": "80D28F67",
+            "string_index": 0,
+            "text_en": "Winter's Wrath",
+            "text_zh": "严冬之怒"
+          },
+          "native_description_reference": {
+            "string_hash": "44F53D1C",
+            "reference_offset": 108184,
+            "container_index": 5525,
+            "container_tag": "80A6855E",
+            "zh_table": "80D28F67",
+            "string_index": 1,
+            "text_en": "Summon a  Stasis staff. While your Super is active:\n\n  : Cast out a barrage of  Stasis shards that freeze targets.\n\n  : Cast out a shockwave that shatters all frozen targets.",
+            "text_zh": "召唤一根冰影法杖。当超能激活时：\n\n ：施放由冰影碎片组成的弹幕，冻结敌人。\n\n ：施放一个震荡波，粉碎所有被冻结的敌人。"
+          },
+          "native_icon": {
+            "perk_index": 2703,
+            "perk_hash": 1507879500,
+            "source_table": "80AA2143",
+            "source_row_offset": 108168,
+            "source_icon_index": 21206,
+            "icon_container": "80DE9713",
+            "primary_image": "80DE9712",
+            "primary_image_sha256": "d95033c7c755ee0625d98bb4f25f09f8343ed5b20d88a2f82d404207a65beea7",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DE970E",
+            "icon_sprite": "destiny2mod:skill_perk/80de970e"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "strand",
+      "inventory_hash": 4204413574,
+      "title": "虫群织工",
+      "subtitle": "术士分支职业",
+      "description": "受制于思维的局限，现实弯折扭曲，命运束缚锁链。",
+      "class": "warlock",
+      "super_perks": [
+        {
+          "super_inventory_hash": 1869939001,
+          "text_source_inventory_hash": 1869939001,
+          "perk_index": 3752,
+          "perk_hash": 2130277063,
+          "name": "织针风暴",
+          "text": "  ：召唤一阵致命织针风暴。\n\n这些织针融入环境后，会重新编织成大量线虫。\n\n如果你生成的这些线虫无法找到任何附近目标，它们会返回你的位置并息停。使用你的武器或近战对目标造成伤害会派出息停的线虫发动攻击。",
+          "icon_sprite": "destiny2mod:skill_perk/80dee0e1",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150136,
+            "container_index": 6553,
+            "container_tag": "80A69F8C",
+            "zh_table": "80D3C3CD",
+            "string_index": 2,
+            "text_en": "Needlestorm",
+            "text_zh": "织针风暴"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150144,
+            "container_index": 6553,
+            "container_tag": "80A69F8C",
+            "zh_table": "80D3C3CD",
+            "string_index": 0,
+            "text_en": "  : Conjure a hail of deadly woven needles.\n\nAfter embedding themselves in the environment, the needles will re-weave into a host of Threadlings.\n\nThreadlings you create will return to you and perch if they can't find any nearby targets. Damaging targets with your weapons or melee will send out perched Threadlings to attack.",
+            "text_zh": "  ：召唤一阵致命织针风暴。\n\n这些织针融入环境后，会重新编织成大量线虫。\n\n如果你生成的这些线虫无法找到任何附近目标，它们会返回你的位置并息停。使用你的武器或近战对目标造成伤害会派出息停的线虫发动攻击。"
+          },
+          "native_icon": {
+            "perk_index": 3752,
+            "perk_hash": 2130277063,
+            "source_table": "80AA2143",
+            "source_row_offset": 150128,
+            "source_icon_index": 25650,
+            "icon_container": "80DEE0E7",
+            "primary_image": "80DEE0E6",
+            "primary_image_sha256": "cb7daef890573cc0ed063929d8dcb8437ec18f145592a14d4759d05765a3770c",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEE0E1",
+            "icon_sprite": "destiny2mod:skill_perk/80dee0e1"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        },
+        {
+          "super_inventory_hash": 1885339915,
+          "text_source_inventory_hash": 1885339915,
+          "perk_index": 3752,
+          "perk_hash": 2130277063,
+          "name": "织针风暴",
+          "text": "  ：召唤一阵致命织针风暴。\n\n这些织针融入环境后，会重新编织成大量线虫。\n\n如果你生成的这些线虫无法找到任何附近目标，它们会返回你的位置并息停。使用你的武器或近战对目标造成伤害会派出息停的线虫发动攻击。",
+          "icon_sprite": "destiny2mod:skill_perk/80dee0e1",
+          "native_condition": {
+            "item_offset": 3040,
+            "condition_offset": 3048,
+            "opcodes": [],
+            "operands": [],
+            "semantic": "unconditional",
+            "writer_verified": false
+          },
+          "native_name_reference": {
+            "string_hash": "EA6D9106",
+            "reference_offset": 150136,
+            "container_index": 6553,
+            "container_tag": "80A69F8C",
+            "zh_table": "80D3C3CD",
+            "string_index": 2,
+            "text_en": "Needlestorm",
+            "text_zh": "织针风暴"
+          },
+          "native_description_reference": {
+            "string_hash": "4EFD435F",
+            "reference_offset": 150144,
+            "container_index": 6553,
+            "container_tag": "80A69F8C",
+            "zh_table": "80D3C3CD",
+            "string_index": 0,
+            "text_en": "  : Conjure a hail of deadly woven needles.\n\nAfter embedding themselves in the environment, the needles will re-weave into a host of Threadlings.\n\nThreadlings you create will return to you and perch if they can't find any nearby targets. Damaging targets with your weapons or melee will send out perched Threadlings to attack.",
+            "text_zh": "  ：召唤一阵致命织针风暴。\n\n这些织针融入环境后，会重新编织成大量线虫。\n\n如果你生成的这些线虫无法找到任何附近目标，它们会返回你的位置并息停。使用你的武器或近战对目标造成伤害会派出息停的线虫发动攻击。"
+          },
+          "native_icon": {
+            "perk_index": 3752,
+            "perk_hash": 2130277063,
+            "source_table": "80AA2143",
+            "source_row_offset": 150128,
+            "source_icon_index": 25650,
+            "icon_container": "80DEE0E7",
+            "primary_image": "80DEE0E6",
+            "primary_image_sha256": "cb7daef890573cc0ed063929d8dcb8437ec18f145592a14d4759d05765a3770c",
+            "variant_index": 0,
+            "variant_count": 2,
+            "texture": "80DEE0E1",
+            "icon_sprite": "destiny2mod:skill_perk/80dee0e1"
+          },
+          "selection_bridge": "MC_adapter: actual selected super inventory hash to original branch-owned perk through identical current source container AND name/description hashes; native condition-variable writer not claimed"
+        }
+      ]
+    },
+    {
+      "element": "prismatic",
+      "inventory_hash": 3893112950,
+      "title": "棱镜术士",
+      "subtitle": "术士分支职业",
+      "description": "真理就潜藏在光能与暗影的夹缝之间。",
+      "class": "warlock",
+      "super_perks": []
+    }
+  ],
+  "branch_header_source": {
+    "layout": "80C0E4A3",
+    "item_widget": 2131,
+    "title_binding": "2131[1024,26,0]:0 ->2135:1031",
+    "subtitle_binding": "2131[1024,26,2]:8 ->2136:1031",
+    "card_binding": "2131[1024,26,0]:2 ->2132:1540",
+    "source_build": "245298.26.11.11.2000.v500_live.main",
+    "localization": "Current installed Simplified Chinese item name and item type, no invented subtitle",
+    "extraction": "read-current-subclass-header-scene.ps1",
+    "receipt": "current-subclass-header-texts.json",
+    "description": {
+      "field": "ItemFlavourText",
+      "item_strings_offset": 164,
+      "reader_field": 42,
+      "generic_binding": "80A9F72A node1[2053,26,2]:42 ->1510:1031",
+      "subclass_binding": "80C0E32E node1[2053,26,2]:42 ->22:1031",
+      "writer": "245048:675750@676820..67684A reads itemstrings+A4 ->1731C80 ->178F390 ->itemdata+3C8=metadata+108",
+      "getter": "245048:966F70 reads metadata+108",
+      "field30_is_not_description": "metadata+C0 contains conditional requirement text; not the flavor consumer",
+      "extraction": "read-current-subclass-all-text-fields.ps1",
+      "receipt": "native-subclass-flavor-binding.json",
+      "source_font": "DD4B9878",
+      "source_alpha": 0.6000000238418579,
+      "native_reader_build": "245048",
+      "current_package_build": "245298.26.11.11.2000.v500_live.main"
+    }
+  },
+  "background_selection": {
+    "source_layout": "80C0E4A3",
+    "classifier_node": 2109,
+    "classifier_key": "E3B388C9",
+    "classifier_name": "item.subclass.prism",
+    "boolean_input": "2109[2]:1 ->2112:514 and2113:514",
+    "true_sprite": "background",
+    "false_sprite": "background_regular",
+    "true_tint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "false_tint": "Selected branch item icon dye2132[1536,0]:7",
+    "native_reader": "245048 E6F080: condition!=0 selects+D0/port515, zero selects+170/port516; current245298 resource properties verified",
+    "remaining_scene": "global8 cinematic_texture_camera is a separate player scene; this texture does not supply the character, native pose, held elemental object, or its effects"
+  },
+  "labels": {
+    "abilities": {
+      "text": "技能",
+      "hash": "0E89D9CF",
+      "category_index": 27,
+      "category_hash": 309722977,
+      "source_layout": "80C0E4A3",
+      "provider": 778,
+      "text_node": 526,
+      "source_binding": "778[2053,0]:0 -> 526:1031",
+      "container": "80A69E6C",
+      "container_sha256": "21F58A54FD9A7ECB6E35E9097FD40B39405285F29AC8DCCC2FBE4B49042B255F",
+      "zh_table": "80D3B531",
+      "zh_sha256": "9AF015ECD9B9573D88D751A384533927582A855C0FE3D02C17A05C77552298AD",
+      "source_build": "245298.26.11.11.2000.v500_live.main"
+    },
+    "aspects": {
+      "text": "星相",
+      "hash": "FAFCF729",
+      "category_index": 33,
+      "category_hash": 3400923910,
+      "source_layout": "80C0E4A3",
+      "provider": 1104,
+      "text_node": 852,
+      "source_binding": "1104[2053,0]:0 -> 852:1031",
+      "container": "80A69E6C",
+      "container_sha256": "21F58A54FD9A7ECB6E35E9097FD40B39405285F29AC8DCCC2FBE4B49042B255F",
+      "zh_table": "80D3B531",
+      "zh_sha256": "9AF015ECD9B9573D88D751A384533927582A855C0FE3D02C17A05C77552298AD",
+      "source_build": "245298.26.11.11.2000.v500_live.main"
+    },
+    "fragments": {
+      "text": "碎片",
+      "hash": "CB370A13",
+      "category_index": 36,
+      "category_hash": 2819965312,
+      "source_layout": "80C0E4A3",
+      "provider": 452,
+      "text_node": 200,
+      "source_binding": "452[2053,0]:0 -> 200:1031",
+      "container": "80A69E6C",
+      "container_sha256": "21F58A54FD9A7ECB6E35E9097FD40B39405285F29AC8DCCC2FBE4B49042B255F",
+      "zh_table": "80D3B531",
+      "zh_sha256": "9AF015ECD9B9573D88D751A384533927582A855C0FE3D02C17A05C77552298AD",
+      "source_build": "245298.26.11.11.2000.v500_live.main"
+    },
+    "transcendence": {
+      "text": "超凡",
+      "hash": "54557404",
+      "category_index": 38,
+      "category_hash": 1905270138,
+      "source_layout": "80C0E4A3",
+      "provider": 2182,
+      "text_node": 1178,
+      "source_binding": "2182[2053,0]:0 -> 1178:1031",
+      "container": "80A69E6C",
+      "container_sha256": "21F58A54FD9A7ECB6E35E9097FD40B39405285F29AC8DCCC2FBE4B49042B255F",
+      "zh_table": "80D3B531",
+      "zh_sha256": "9AF015ECD9B9573D88D751A384533927582A855C0FE3D02C17A05C77552298AD",
+      "source_build": "245298.26.11.11.2000.v500_live.main"
+    }
+  },
+  "branch_tooltip_perks_source": {
+    "build": "245298.26.11.11.2000.v500_live.main",
+    "table": "80AA2143",
+    "table_sha256": "8E936B28EF3F21C783D0A97518052D1FACD695C5E16B833533F136871DA23BD6",
+    "reader": "675750 ->1975C50 ->1975890 ->196D3A0 -> itemdata+B78 ->[26]:10 ->80A9F715 item[2]:0/1/2",
+    "selection_bridge": "MC_adapter as documented on each entry; no native condition writer inferred",
+    "prismatic_boundary": "Current prismatic parent owns no named display perks. Inserted-plug display-list assembly remains separate and is not substituted with a normal branch row.",
+    "image_variant": "80A9F715 local13 field1540 image, field1542 default0; same proven native perk widget as skill tooltip"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "item": 2747500760,
+  "state_key": "8B399753",
+  "getter": "00B05580",
+  "accessor": "80C3A598",
+  "runtime_component": "80C3B34B",
+  "runtime_schema": "808036AC",
+  "source_field": "signed byte6F0",
+  "native_image": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\native-weapon-third-person-20261019\\native-image\\synthetic-image.bin",
+    "bytes": 158314496,
+    "sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064"
+  },
+  "original_stores_and_readers": [
+    {
+      "rva": "00AFB94D",
+      "instruction": "mov byte ptr [rbx + 0x6f0], 1",
+      "raw": "c683f006000001"
+    },
+    {
+      "rva": "00AFB61F",
+      "instruction": "mov byte ptr [rbx + 0x6f0], 2",
+      "raw": "c683f006000002"
+    },
+    {
+      "rva": "00AFE11B",
+      "instruction": "mov byte ptr [rdi + 0x6f0], 0",
+      "raw": "c687f006000000"
+    },
+    {
+      "rva": "00B05580",
+      "instruction": "movsx eax, byte ptr [rcx + 0x6f0]",
+      "raw": "0fbe81f0060000"
+    },
+    {
+      "rva": "00AFFF05",
+      "instruction": "cmp byte ptr [rcx + 0x6f0], 1",
+      "raw": "80b9f006000001"
+    },
+    {
+      "rva": "00AFFF1D",
+      "instruction": "call 0x140afb5e0",
+      "raw": "e8beb6ffff"
+    },
+    {
+      "rva": "00AFAD9F",
+      "instruction": "cmp byte ptr [rcx + 0x6f0], 2",
+      "raw": "80b9f006000002"
+    },
+    {
+      "rva": "00AFAE58",
+      "instruction": "call 0x140afbab0",
+      "raw": "e8530c0000"
+    }
+  ],
+  "MC_adapter": {
+    "CAST": 1,
+    "actual_paid_HELD_release": 2,
+    "actual_END_or_STOP": 0,
+    "release_is_not_CAST_END": true,
+    "no_default_or_unknown_gate_assigned": true
+  },
+  "particle_works": [
+    44,
+    45
+  ],
+  "works": [
+    {
+      "sequence": "80C3B374",
+      "work_index": 44,
+      "source_offset": 43288,
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261026b\\titan\\body-source\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original56": "a4767b22000016002000000000000000000000000000a0400000a04004000000ff000000000000000100000000000000e800000000000000",
+      "runtime40": "00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000",
+      "runtime_schema": "808067B8",
+      "particles": [
+        {
+          "ordinal": 0,
+          "source_offset": 43584,
+          "pose_definition_offset": 43624,
+          "original24": "02000000000000001800000000000000bc2dc380ffffffff",
+          "source_location_count": 2,
+          "selectors": [
+            1,
+            3
+          ],
+          "particle": "80C32DBC",
+          "dynamic_index": -1
+        }
+      ]
+    },
+    {
+      "sequence": "80C3B374",
+      "work_index": 45,
+      "source_offset": 43880,
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261026b\\titan\\body-source\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original56": "74821677000016002000000000000000000000000000a0400000a04004000000ff000000000000000100000000000000e800000000000000",
+      "runtime40": "00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000",
+      "runtime_schema": "808067B8",
+      "particles": [
+        {
+          "ordinal": 0,
+          "source_offset": 44176,
+          "pose_definition_offset": 44216,
+          "original24": "02000000000000001800000000000000c12dc380ffffffff",
+          "source_location_count": 2,
+          "selectors": [
+            1,
+            3
+          ],
+          "particle": "80C32DC1",
+          "dynamic_index": -1
+        }
+      ]
+    }
+  ],
+  "withheld": {
+    "W39": "Own80C37F7B/80C37F76 still needs parent A7A7FE43/B2EBA402/270E8F60 and logical5033FF29; no substitute W30",
+    "W40": "Parent5C6FEDF6 unavailable",
+    "W41_W43": "Actual logical5033FF29 plus mode inputs not assembled",
+    "W38": "Own newly admitted state-branch sound not exported in prior profile"
+  },
+  "visual_acceptance_passed": false
+}

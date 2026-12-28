@@ -1,0 +1,692 @@
+{
+  "format": 1,
+  "family": "native_world_field_water_slope_1c5",
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "runtime_admitted": false,
+  "whole_skill_test_allowed": false,
+  "native_world_receiver_restored": false,
+  "original_pipeline_index": 453,
+  "original_pipeline_name": "compute_slope",
+  "stages": [
+    {
+      "material": "80C0D5B9",
+      "stage": "Vertex",
+      "material_stage": {
+        "bytecode": [],
+        "samplers": [],
+        "buffer_slot": -1,
+        "tfx_constants": [],
+        "cbuffer": [],
+        "shader": "80A9F263",
+        "tile_inputs": {},
+        "textures": [],
+        "cbuffer_u32": [],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {},
+        "bindings": [],
+        "inputs": [],
+        "instructions": [],
+        "bytecode_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "opaque_binding_present": false,
+        "binding_semantics_complete": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "SV_VERTEXID0",
+            "mask": "x",
+            "register": "0",
+            "system_value": "VERTID",
+            "scalar_kind": "uint",
+            "used_mask": "x",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourceVertex",
+        "cbuffers": {
+          "C_cb12": 10
+        },
+        "resources": {},
+        "resource_dimensions": {},
+        "texture_sampler_pairs": {},
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "x",
+            "declaration": "dcl_input_sgv v0.x, vertex_id"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output_siv o0.xyzw, position"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "utof",
+            "operands": [
+              "r0.x",
+              "v0.x"
+            ],
+            "source": "utof r0.x, v0.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xy",
+              "r0.xxxx",
+              "l(0x3e800000, 0x3f000000, 0x00000000, 0x00000000)",
+              "l(0x3e000000, 0x3e800000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad r0.xy, r0.xxxx, l(0x3e800000, 0x3f000000, 0x00000000, 0x00000000), l(0x3e000000, 0x3e800000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx"
+            ],
+            "source": "frc r0.xy, r0.xyxx"
+          },
+          {
+            "opcode": "ge",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx",
+              "l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "ge r0.xy, r0.xyxx, l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx",
+              "l(0x3f800000, 0x3f800000, 0x00000000, 0x00000000)"
+            ],
+            "source": "and r0.xy, r0.xyxx, l(0x3f800000, 0x3f800000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o0.xy",
+              "r0.xyxx",
+              "l(0x40000000, 0x40000000, 0x00000000, 0x00000000)",
+              "l(0xbf800000, 0xbf800000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad o0.xy, r0.xyxx, l(0x40000000, 0x40000000, 0x00000000, 0x00000000), l(0xbf800000, 0xbf800000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.z",
+              "cb12[9].x"
+            ],
+            "source": "mov o0.z, cb12[9].x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "mov o0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "raw": 0,
+          "blend_index": -1,
+          "blend": null,
+          "blend_enabled": null
+        }
+      },
+      "source_DXBC": {
+        "resource": "destiny2mod:native_skills/world_fields/source/80c0d5b9_vertex.dxbc",
+        "sha256": "14cba200ae2fedbbfef309c9284bd605c359a72c14d1ed563ab0b1046431aaea",
+        "bytes": 512
+      },
+      "body_sha256": "2a89693ce59a377edd0129beedc2ef12d2c207926716dd16bd05cc97caceae4c",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/world_fields/shader/80c0d5b9_vertex.glsl",
+        "sha256": "016651120385fe0400b0d8ef22148b0605aaaf3d1bff9875a00fd9d5d2981a0a",
+        "bytes": 3023
+      }
+    },
+    {
+      "material": "80C0D5B9",
+      "stage": "Pixel",
+      "material_stage": {
+        "bytecode": [
+          91,
+          0,
+          88,
+          33,
+          77,
+          38,
+          0,
+          86,
+          32,
+          75,
+          38,
+          6,
+          82,
+          1,
+          75,
+          38,
+          5,
+          82,
+          2
+        ],
+        "samplers": [
+          {
+            "index": 0,
+            "filter": 0,
+            "max_anisotropy": 1,
+            "address_v": 3,
+            "min_lod": 0.0,
+            "tag": "80C0C4FC",
+            "address_w": 3,
+            "address_u": 3,
+            "mip_bias": -0.5,
+            "max_lod": 3.4028235e+38,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "buffer_slot": 0,
+        "tfx_constants": [],
+        "cbuffer": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shader": "80C0D5B8",
+        "tile_inputs": {},
+        "textures": [],
+        "cbuffer_u32": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {
+          "1": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 38,
+              "name": null,
+              "index": 6
+            }
+          },
+          "2": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 38,
+              "name": null,
+              "index": 5
+            }
+          }
+        },
+        "bindings": [
+          {
+            "kind": "sampler",
+            "encoded_target": 33,
+            "expression": {
+              "op": "sampler",
+              "index": 0
+            }
+          },
+          {
+            "kind": "texture",
+            "encoded_target": 32,
+            "expression": {
+              "op": "input",
+              "kind": "texture",
+              "extern": 38,
+              "name": null,
+              "index": 0
+            }
+          }
+        ],
+        "inputs": [
+          {
+            "kind": "texture",
+            "extern": 38,
+            "name": null,
+            "index": 0
+          },
+          {
+            "kind": "vec4",
+            "extern": 38,
+            "name": null,
+            "index": 6
+          },
+          {
+            "kind": "vec4",
+            "extern": 38,
+            "name": null,
+            "index": 5
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 91
+          },
+          {
+            "offset": 2,
+            "opcode": 88
+          },
+          {
+            "offset": 4,
+            "opcode": 77
+          },
+          {
+            "offset": 7,
+            "opcode": 86
+          },
+          {
+            "offset": 9,
+            "opcode": 75
+          },
+          {
+            "offset": 12,
+            "opcode": 82
+          },
+          {
+            "offset": 14,
+            "opcode": 75
+          },
+          {
+            "offset": 17,
+            "opcode": 82
+          }
+        ],
+        "bytecode_sha256": "294c9c62dcc38a2c3509d4c7aa13c52927136ab1c90f1502e6602652e8955e0d",
+        "opaque_binding_present": false,
+        "binding_semantics_complete": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_TARGET0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourcePixel",
+        "cbuffers": {
+          "C_cb0": 3
+        },
+        "resources": {
+          "t0": "float"
+        },
+        "resource_dimensions": {
+          "t0": "2D"
+        },
+        "texture_sampler_pairs": {
+          "C_t0_s1": {
+            "texture": "t0",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "xy",
+            "declaration": "dcl_input_ps_siv linear noperspective v0.xy, position"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xy",
+              "v0.xyxx",
+              "cb0[2].zwzz"
+            ],
+            "source": "mul r0.xy, v0.xyxx, cb0[2].zwzz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyzw",
+              "cb0[1].zwzw",
+              "l(0x3f800000, 0x00000000, 0x00000000, 0x3f800000)",
+              "r0.xyxy"
+            ],
+            "source": "mad r1.xyzw, cb0[1].zwzw, l(0x3f800000, 0x00000000, 0x00000000, 0x3f800000), r0.xyxy"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx",
+              "t0.xyzw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.xy, r0.xyxx, t0.xyzw, s1"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "-r0.y",
+              "r0.x"
+            ],
+            "source": "add r0.x, -r0.y, r0.x"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.yz",
+              "r1.xyxx",
+              "t0.zxyw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.yz, r1.xyxx, t0.zxyw, s1"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r1.xy",
+              "r1.zwzz",
+              "t0.xyzw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r1.xy, r1.zwzz, t0.xyzw, s1"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "-r1.y",
+              "r1.x"
+            ],
+            "source": "add r0.w, -r1.y, r1.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.y",
+              "-r0.z",
+              "r0.y"
+            ],
+            "source": "add r0.y, -r0.z, r0.y"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xy",
+              "-r0.xxxx",
+              "r0.ywyy"
+            ],
+            "source": "add r1.xy, -r0.xxxx, r0.ywyy"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.xy",
+              "r1.xyxx",
+              "l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)",
+              "l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad_sat r0.xy, r1.xyxx, l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000), l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx",
+              "l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "add r0.xy, r0.xyxx, l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xy",
+              "v0.xyxx",
+              "cb0[2].zwzz",
+              "l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad r1.xy, v0.xyxx, cb0[2].zwzz, l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xy",
+              "-|r1.xyxx|",
+              "l(0x3efe76c9, 0x3efe76c9, 0x00000000, 0x00000000)"
+            ],
+            "source": "add r1.xy, -|r1.xyxx|, l(0x3efe76c9, 0x3efe76c9, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r1.xy",
+              "r1.xyxx",
+              "l(0x42c80000, 0x42c80000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mul_sat r1.xy, r1.xyxx, l(0x42c80000, 0x42c80000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "r1.x"
+            ],
+            "source": "min r1.x, r1.y, r1.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.zw",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r0.zw, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o0.xyzw",
+              "r1.xxxx",
+              "r0.xyzw",
+              "l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad o0.xyzw, r1.xxxx, r0.xyzw, l(0x3f000000, 0x3f000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "raw": 0,
+          "blend_index": -1,
+          "blend": null,
+          "blend_enabled": null
+        }
+      },
+      "source_DXBC": {
+        "resource": "destiny2mod:native_skills/world_fields/source/80c0d5b9_pixel.dxbc",
+        "sha256": "d7e11d048d0cafc4f6c3561d581a4fb5ad83b0bbce549bfbd922b2184db723d8",
+        "bytes": 940
+      },
+      "body_sha256": "5d79e609abe0e00844ae7ec0f0389e12e4aaccb2d2ef1dfccada18a96642f216",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/world_fields/shader/80c0d5b9_pixel.glsl",
+        "sha256": "02aa4c2edaa5f373dc7b81fac2bd384ad90c79ea71cda5a8d891fae63eb83f58",
+        "bytes": 3816
+      }
+    }
+  ],
+  "particles": [],
+  "CPU": {},
+  "parameters": {},
+  "textures": {},
+  "scene": {},
+  "models": {},
+  "model_buffers": {},
+  "skeletons": {},
+  "original_sources": {
+    "source_lock": {
+      "resource": "destiny2mod:native_skills/world_fields/source/source_lock.json",
+      "sha256": "b3ac684e628b034ce61743c82f562f51cdd0367f4b7a8fc78fde4da90e4ef2c9",
+      "bytes": 3636
+    },
+    "source_verification": {
+      "resource": "destiny2mod:native_skills/world_fields/source/source_verification.json",
+      "sha256": "fcab2454de12463ab29f7172bebc52d27cb4e15ca01c2734c39574caf1d2caf2",
+      "bytes": 1586
+    },
+    "material_verification": {
+      "resource": "destiny2mod:native_skills/world_fields/source/material_verification.json",
+      "sha256": "c0a4a53e41eb922924ba4ff77cc463a334237260aca61a6494b3a356d6e84a45",
+      "bytes": 885
+    },
+    "material": {
+      "resource": "destiny2mod:native_skills/world_fields/source/80c0d5b9.bin",
+      "sha256": "0eeacaa8756a666ea1690cca8eddfb987f5961ab3cc711e9520ae0a55aa0073d",
+      "bytes": 1152
+    },
+    "80A9F263": {
+      "resource": "destiny2mod:native_skills/world_fields/source/80a9f263.bin",
+      "sha256": "2a8543d8cc9b053877fa8e618ff3e1bfc73d61beac58824c2c378ba7a81ef235",
+      "bytes": 40
+    },
+    "80C0D5B8": {
+      "resource": "destiny2mod:native_skills/world_fields/source/80c0d5b8.bin",
+      "sha256": "8817399724a4ed87ffd2873f7905808bdd8ba33c13e5e14938c70ac12ca1bce9",
+      "bytes": 40
+    }
+  },
+  "source_evidence": {
+    "current_native_image_sha256": "504eab2b1dc877414e98b01640622a89cc83b93e9f669e3ae9b596a637e6c75c",
+    "actual_current_caller": "9F6670@9F6785 index1C5 ->9F67AF source fullscreen draw",
+    "actual_current_water_scope_publication": "9F6868 scope68;actualheight4/slope5/mappingvec5",
+    "extraction_exe_sha256": "fe69488ddedeba5b5c99c93ec439246e8f3c1122700fd16159ae70887c305cfb",
+    "source_lock_namespaces": [
+      "014f",
+      "0206"
+    ],
+    "source_only_lowering_tool_sha256": "15da8fbe080993b6ef3be9758c1b638e460c0b21e348904356756f16f377e460"
+  },
+  "boundary": "Discrete original source programs only. No world particle raster, water receiver, GL execution or native visual acceptance is claimed."
+}

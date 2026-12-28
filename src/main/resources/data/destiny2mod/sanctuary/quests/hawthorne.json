@@ -1,0 +1,217 @@
+{
+  "quests": [
+    {
+      "id": "hawthorne_farm",
+      "vendor": "hawthorne",
+      "kind": "daily",
+      "title": "农场收成",
+      "description": "在自己的农场收获成熟作物并重新种植，收成保留。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "harvest",
+          "text": "收获成熟作物",
+          "target": 64,
+          "any_of": [
+            "crop"
+          ]
+        },
+        {
+          "event": "place",
+          "text": "重新种植作物",
+          "target": 32,
+          "any_of": [
+            "crop"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 100,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:bone_meal",
+            "count": 8
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "hawthorne_supply",
+      "vendor": "hawthorne",
+      "kind": "daily",
+      "title": "社区补给",
+      "description": "提交熟牛肉和橡木原木；本期订单使用明确材料，交付时扣除。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "deliver",
+          "text": "交付熟牛肉",
+          "target": 16,
+          "any_of": [
+            "minecraft:cooked_beef"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "交付橡木原木",
+          "target": 16,
+          "any_of": [
+            "minecraft:oak_log"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 100,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:glass",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "hawthorne_lights",
+      "vendor": "hawthorne",
+      "kind": "daily",
+      "title": "夜间照明",
+      "description": "在设施附近验收至少4处光源；到现场打开任务日志进行验收。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "inspect_lighting",
+          "text": "验收照明设施",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 100,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:torch",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "hawthorne_road",
+      "vendor": "hawthorne",
+      "kind": "daily",
+      "title": "连接道路",
+      "description": "验收连续16格、上方两格可通行的道路，附近有4处光源；支持土径、砂砾、石砖、木板。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "inspect_road",
+          "text": "验收道路",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 200,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:stone_bricks",
+            "count": 32
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "hawthorne_room",
+      "vendor": "hawthorne",
+      "kind": "daily",
+      "title": "避难设施",
+      "description": "验收至少3×3两格高内部空间的小屋，具备屋顶、门、床、箱子、工作台和2处光源。可验收尚未领奖的已有房屋。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "inspect_room",
+          "text": "验收避难小屋",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 200,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:glass",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "hawthorne_weekly",
+      "vendor": "hawthorne",
+      "kind": "weekly",
+      "title": "聚居地支援",
+      "description": "本期固定补给订单：小麦32和橡木32，再验收1间避难小屋。交付消耗物资，房屋保留。",
+      "icon": "bounty_hawthorne",
+      "objectives": [
+        {
+          "event": "deliver",
+          "text": "交付小麦",
+          "target": 32,
+          "any_of": [
+            "minecraft:wheat"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "交付橡木原木",
+          "target": 32,
+          "any_of": [
+            "minecraft:oak_log"
+          ]
+        },
+        {
+          "event": "inspect_room",
+          "text": "验收避难小屋",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 400,
+        "glimmer": 600,
+        "dust": 75,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 2
+          },
+          {
+            "item": "minecraft:oak_log",
+            "count": 64
+          },
+          {
+            "item": "minecraft:stone_bricks",
+            "count": 128
+          },
+          {
+            "item": "minecraft:glass",
+            "count": 32
+          }
+        ],
+        "armor": false
+      }
+    }
+  ]
+}
+

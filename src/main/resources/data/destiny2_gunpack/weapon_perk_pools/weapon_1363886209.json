@@ -1,0 +1,456 @@
+{
+  "archetypes": [
+    "destiny2mod:source_2962361451"
+  ],
+  "barrels": [
+    "destiny2mod:source_1478423395"
+  ],
+  "magazines": [
+    "destiny2mod:source_2985827016"
+  ],
+  "trait1": [
+    "destiny2mod:source_3874977694"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 1363886209,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_1478423395",
+    "magazine": "destiny2mod:source_2985827016"
+  },
+  "source_perks": [
+    {
+      "id": "source_2962361451",
+      "name": "狼群弹药",
+      "description": "发射出的弹药引爆时会分裂成追踪微型导弹。",
+      "inventory_hash": 2962361451,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/9581a5329d9eff75cb770180cc644ced.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1478423395",
+      "name": "高爆弹药",
+      "description": "经优化改善武器的爆炸有效载荷。\n  •  大幅扩大爆炸范围\n  •  略微降低操控速度\n  •  略微降低弹头速度",
+      "inventory_hash": 1478423395,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "tubes",
+      "source_stats": [
+        {
+          "statTypeHash": 3614673599,
+          "value": 15,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2523465841,
+          "value": -5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": -5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2985827016",
+      "name": "合金外壳",
+      "description": "重量减轻，以提高填装速度。\n  •  大幅提高填装速度\n  •  降低稳定性",
+      "inventory_hash": 2985827016,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines_gl",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": -10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": 30,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/e02a542e5162c002112c21b6fdf2e86b.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3874977694",
+      "name": "集群猎人",
+      "description": "站在友军附近时，提高操控性和填装速度。使用此武器也能让附近使用非异域火箭发射器的友军获得狼群弹药。",
+      "inventory_hash": 3874977694,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/5e8be152a38c4acd61b2a9e56671cc83.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1067908860",
+      "name": "短枪机枪托",
+      "description": "容易抓握。\n  •  大幅提高操控速度",
+      "inventory_hash": 1067908860,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 2962361451,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 312
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2962361451,
+          "name": "狼群弹药",
+          "description": "发射出的弹药引爆时会分裂成追踪微型导弹。",
+          "icon": "/common/destiny2_content/icons/9581a5329d9eff75cb770180cc644ced.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 1656112293,
+      "initial": 1478423395,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 313
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1478423395,
+          "name": "高爆弹药",
+          "description": "经优化改善武器的爆炸有效载荷。\n  •  大幅扩大爆炸范围\n  •  略微降低操控速度\n  •  略微降低弹头速度",
+          "icon": "/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+          "category": "tubes",
+          "stats": [
+            {
+              "statTypeHash": 3614673599,
+              "value": 15,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2523465841,
+              "value": -5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": -5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": "volatile_launch",
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 4246926293,
+      "initial": 2985827016,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 218
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2985827016,
+          "name": "合金外壳",
+          "description": "重量减轻，以提高填装速度。\n  •  大幅提高填装速度\n  •  降低稳定性",
+          "icon": "/common/destiny2_content/icons/e02a542e5162c002112c21b6fdf2e86b.png",
+          "category": "magazines_gl",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": -10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": 30,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 3874977694,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 314
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3874977694,
+          "name": "集群猎人",
+          "description": "站在友军附近时，提高操控性和填装速度。使用此武器也能让附近使用非异域火箭发射器的友军获得狼群弹药。",
+          "icon": "/common/destiny2_content/icons/5e8be152a38c4acd61b2a9e56671cc83.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 1067908860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 198
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1067908860,
+          "name": "短枪机枪托",
+          "description": "容易抓握。\n  •  大幅提高操控速度",
+          "icon": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 1231208388,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 1706683771,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 315
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2768498167,
+          "name": "GJNKR",
+          "description": "装备此武器皮肤以改变加拉尔号角的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/6e948a6e8f28ae201b9895c70dfa1c6a.jpg",
+          "category": "v540_repackage_rocket_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2768498166,
+          "name": "吞尸者",
+          "description": "装备此武器皮肤以改变加拉尔号角的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/cb8dae90f0b8207583fa61a0815472b3.jpg",
+          "category": "v540_repackage_rocket_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2173404085,
+          "name": "加拉尔泡沫",
+          "description": "装备此武器皮肤以改变加拉尔号角的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/15b224935965fdffb785eeafc5af7aae.jpg",
+          "category": "v540_repackage_rocket_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2417206937,
+          "name": "华纳魔怪",
+          "description": "装备此武器皮肤以改变加拉尔号角的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/58423eab229749d6b6bf8eec6043df6e.jpg",
+          "category": "v540_repackage_rocket_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2240097604,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 7
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2240097604,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2285636663,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 708652038,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2526801077,
+          "name": "加拉尔号角催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/cb7b28517f147274efe68112a637bc94.jpg",
+          "category": "v540.repackage.rocket_launcher0.masterwork",
+          "stats": [
+            {
+              "statTypeHash": 3871231066,
+              "value": 20,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_1067908860"
+  ],
+  "fixed_archetype": "destiny2mod:source_2962361451",
+  "fixed_traits": [
+    "destiny2mod:source_3874977694"
+  ]
+}

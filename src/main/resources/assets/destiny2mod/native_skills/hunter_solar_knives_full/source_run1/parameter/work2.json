@@ -1,0 +1,128 @@
+{
+  "channels": [
+    {
+      "sequence": "80C3DCFD",
+      "index": 0,
+      "key": "5572C77E",
+      "definition_offset": 6544,
+      "state_offset": 2128,
+      "initial_value_bits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "initial_active_references": 0
+    }
+  ],
+  "works": [
+    {
+      "sequence": "80C3DCFD",
+      "work": 2,
+      "source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C3DCFD.bin",
+        "bytes": 7192,
+        "sha256": "31d8df30a9e6e92e35dfeea226a924087f40fc6bb971abe67e1c01e0907f7c10"
+      },
+      "raw112": "7ec77255000001002000000000000000000000000000803f0000803f02000000ff0000000000000000000000c59d1c810f000000000000004000000000000000010000000000000060000000000000000100000000000000010000000000000000000000000000000000000000000000",
+      "target": 0,
+      "key": "5572C77E",
+      "expression": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "arg": {
+          "op": "saturate",
+          "arg": {
+            "op": "cubic",
+            "args": [
+              {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "input",
+                      "key": "original_progress_input0"
+                    }
+                  }
+                }
+              },
+              {
+                "op": "constant_bits",
+                "words": [
+                  0,
+                  0,
+                  1065353216,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "bytecode": "4a0029002a290042000f2a29004c00",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 74,
+          "operand": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 41,
+          "operand": 0
+        },
+        {
+          "offset": 4,
+          "opcode": 42
+        },
+        {
+          "offset": 5,
+          "opcode": 41,
+          "operand": 0
+        },
+        {
+          "offset": 7,
+          "opcode": 66,
+          "operand": 0
+        },
+        {
+          "offset": 9,
+          "opcode": 15
+        },
+        {
+          "offset": 10,
+          "opcode": 42
+        },
+        {
+          "offset": 11,
+          "opcode": 41,
+          "operand": 0
+        },
+        {
+          "offset": 13,
+          "opcode": 76,
+          "operand": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "inventory_hash": 2625980631,
+  "particle": "80C31EB2",
+  "program": "80C31EAC",
+  "material": "80C31EB1",
+  "program_sha256": "2f047481747a31ca25d76c69a8d769dd0f09d18f4ff0db7c7881154b50847eb4",
+  "pixel_sha256": "b33cd9a8e303a30110d8ab4e5a5559a27f0229c0102b3c2722b33526e6622e4a",
+  "vertex_sha256": "dfd6dbb228b9961dac44e4825c39c0fae6dbfa3017fd783851d3c0c1e66075c6",
+  "lifetime_seconds": 6.0,
+  "half_size": 0.5,
+  "point_expressions": {
+    "opacity": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "constant",
+          "value": [
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "op": "saturate",
+          "arg": {
+            "op": "spline4",
+            "constants": [
+              [
+                -283.320556640625,
+                3.727447986602783,
+                0.0,
+                0.0
+              ],
+              [
+                84.41986083984375,
+                -6.642459869384766,
+                0.0,
+                0.0
+              ],
+              [
+                -0.550000011920929,
+                2.1025760173797607,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.8124359846115112,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.20333300530910492,
+                1.0,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "skill_input",
+                  "key": "normalized_age"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "textures": [],
+  "source_evidence": {
+    "program": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\native_vfx_port_20261012\\silence_program_run1\\output_run2\\80C31EAC_runtime_curves.json",
+      "bytes": 13334,
+      "sha256": "0d4c39934c4d03734e6615e333e83942019e5a972f216dbf0541839186b3f1aa"
+    },
+    "material": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\native_vfx_port_20261012\\silence_radial_material_run1\\material.json",
+      "bytes": 3299,
+      "sha256": "b7f11706ee5da95a2cf48bd12acdfd16e2b5a480ab40c2aecf0370e7c362e8b8"
+    }
+  },
+  "mc_adapter": {
+    "birth": "One layer birth per actual MC projectile birthGameTime; no repeated emitter. Native sequence live activation/count/distribution unbound.",
+    "role": "Same inventory/source entity owns both layers; native first/second sickle roles are not identified.",
+    "frame": "Smoke local native+X follows actual MC projectile velocity; native+Z uses projected world-up; source metre maps1:1 to MC block.",
+    "age": "Actual unpaused MC world age since synchronized server projectile birth; source lifetime controls each layer.",
+    "smoke_seed": "One of8 actual native DXBC seed variants selected by MC entityId; original host seed policy unbound.",
+    "smoke_fields": "All10 vec4 from current native GPU prepare. v5.z is source birth particle ordinal0, NOT clock; v2.w is elapsed seconds.",
+    "smoke_interpolation": "Continuous sample lanes linear; exact source v7.z step restored from v3.w>=.354999989 selecting1 else5. Source strict deadage>.999000013 retained.",
+    "visibility": "Generic2y and particle visibility1. Source106=.3 corresponds to original ParticleExtern71=0. Original distance/phase gates retained.",
+    "lighting": "Actual sampled MC SceneLightmap irradiance at real projectile block/sky light; directColor0/directPower0, occlusion1, exposure1,colorScale1.",
+    "depth": "Current MC linear scene depth from copied depth and inverse projection; same depth in two source lanes,coverage1,coverageScale1.",
+    "fog": "No original scene fog: additive0/transmittance1; radial neutral exposure/emissive/colorScale1.",
+    "compositing": "Only original MRT target0 enters MC premultiplied ONE/ONE_MINUS_SRC_ALPHA; original compositor unbound.",
+    "cleanup": "No independently retained particles: draw only actual alive/not resting/not invisible projectiles; world exit clears depth state.",
+    "unsupported": "Iris shader-pack rendering path remains unsupported and skipped; no authored visual fallback."
+  },
+  "native_emitter_complete": false,
+  "native_sickle_role_verified": false,
+  "visual_acceptance": false,
+  "full_skill_acceptance": false
+}

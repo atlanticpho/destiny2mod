@@ -1,0 +1,554 @@
+{
+  "item": 2747500761,
+  "sequence": "80C3D664",
+  "work": 0,
+  "source": {
+    "path": "E:\\A2\\solar_hammer_full_20261018_run1\\contact_components\\raw\\80C3D664.bin",
+    "bytes": 16976,
+    "sha256": "117fe71dd74271dc9351aa77ae8d23626729967ee3076e139f3cf239d4b033d3"
+  },
+  "offset": 7424,
+  "query_shape": {
+    "schema": "80809138",
+    "offset": 8744,
+    "raw16": "02000000333353401000000000000000",
+    "kind": 2,
+    "radius_source": 3.299999952316284,
+    "flags": 16
+  },
+  "falloff": {
+    "profile": "latest",
+    "offset": 7576,
+    "bytecode": [
+      74,
+      0,
+      41,
+      0,
+      42,
+      41,
+      0,
+      69,
+      0,
+      42,
+      41,
+      0,
+      76,
+      0
+    ],
+    "normalized_bytecode": [
+      74,
+      0,
+      41,
+      0,
+      42,
+      41,
+      0,
+      69,
+      0,
+      42,
+      41,
+      0,
+      76,
+      0
+    ],
+    "constants": [
+      [
+        0.0,
+        7.111111164093018,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -13.777776718139648,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        6.2222208976745605,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.44444501399993896,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5,
+        1.0,
+        1.0
+      ]
+    ],
+    "expression": {
+      "op": "swizzle",
+      "components": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "args": [
+        {
+          "op": "saturate",
+          "args": [
+            {
+              "op": "spline4_const",
+              "constants": [
+                [
+                  0.0,
+                  7.111111164093018,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -13.777776718139648,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  6.2222208976745605,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.44444501399993896,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              ],
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "args": [
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "args": [
+                            {
+                              "op": "input",
+                              "hash": "normalized_distance"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 74,
+        "index": 0
+      },
+      {
+        "offset": 2,
+        "opcode": 41,
+        "index": 0
+      },
+      {
+        "offset": 4,
+        "opcode": 42
+      },
+      {
+        "offset": 5,
+        "opcode": 41,
+        "index": 0
+      },
+      {
+        "offset": 7,
+        "opcode": 69,
+        "index": 0
+      },
+      {
+        "offset": 9,
+        "opcode": 42
+      },
+      {
+        "offset": 10,
+        "opcode": 41,
+        "index": 0
+      },
+      {
+        "offset": 12,
+        "opcode": 76,
+        "index": 0
+      }
+    ]
+  },
+  "query_scale": {
+    "profile": "latest",
+    "offset": 7624,
+    "bytecode": [
+      74,
+      1,
+      76,
+      0
+    ],
+    "normalized_bytecode": [
+      74,
+      1,
+      76,
+      0
+    ],
+    "constants": [],
+    "expression": {
+      "op": "input",
+      "hash": "bound"
+    },
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 74,
+        "index": 1
+      },
+      {
+        "offset": 2,
+        "opcode": 76,
+        "index": 0
+      }
+    ]
+  },
+  "spatial_scale": {
+    "profile": "latest",
+    "offset": 7688,
+    "bytecode": [
+      66,
+      0,
+      76,
+      0
+    ],
+    "normalized_bytecode": [
+      66,
+      0,
+      76,
+      0
+    ],
+    "constants": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "expression": {
+      "op": "constant",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66,
+        "index": 0
+      },
+      {
+        "offset": 2,
+        "opcode": 76,
+        "index": 0
+      }
+    ]
+  },
+  "direct_component": {
+    "path": "E:\\A2\\solar_hammer_full_20261018_run1\\contact_components\\raw\\80C2FAAF.bin",
+    "bytes": 1600,
+    "sha256": "d4dcb914732e3c61d346bd72ba53386a34cdb54019852cbf528c44409e76e7d3"
+  },
+  "region_component": {
+    "path": "E:\\A2\\solar_hammer_full_20261018_run1\\child_wrapper\\raw\\80C36DC8.bin",
+    "bytes": 1280,
+    "sha256": "96c70a42d6078c515aef61b037a1b3734268a9251b4db5db3e19142ce2eb5761"
+  },
+  "component_fields": {
+    "80C2FAAF": {
+      "source": {
+        "path": "E:\\A2\\solar_hammer_full_20261018_run1\\contact_components\\raw\\80C2FAAF.bin",
+        "bytes": 1600,
+        "sha256": "d4dcb914732e3c61d346bd72ba53386a34cdb54019852cbf528c44409e76e7d3"
+      },
+      "definition": 224,
+      "original_definition": "affac2806f3f8080b000000000000000000000000000a0400000a0400000000001000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000e03f00000000000100000000000000000000000000000200000000000000b00000000000000000000000000000000000000000000000110000000000803f0400000000000000e800000000000000000100000000000000000000000000000000000000000000000000000000000001000000000000005803000000000000010000000000000078030000000000000000803f0000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000b89f8080020000000000000087978080000000003cb09bb700000000000000000000000013a7c3800100000000000000000000003878192a00000000000000000000000013a7c380010000000000000000000000000000000000000000000000b89f80800400000000000000ad3f80800000000024000000000000002c0000000000000030000000000000004002000000000000c63f8080010000000000c8420000c842af3f80800100000000000000b63f808005000000000000001800000000000000000000000000000000000000b89f80800500000000000000b83f8080000000000000000000000000ffffffff0000000000006dc9de9e3b310000000000000000ffffffff0100000000000000000000000000000000000000ffffffff0100000000000000000000000104420100000000000000000000000000000000000000000000000000000000ffffffff0000000000006dc9de9e3b310000000000000000ffffffff0100000000000000000000000000000000000000ffffffff0100000000000000000000000102420100000000000000000000000000000000000000000000000000000000ffffffff0000000000006dc9de9e3b310000000000000000ffffffff0100000000000000000000000000000000000000ffffffff0100000000000000000000000108420100000000000000000000000000000000000000000000000000000000ffffffff0000000000006ea05cf075720000000000000000ffffffff0100000000000000000000000000000000000000ffffffff0100000000000000000000000004410000000000000000000000000000000000000000000000000000000000ffffffff000000000000a853c2f118f50000000000000000ffffffff0100000000000000000000000000000000000000ffffffff01000000000000000000000000084100000000000000000000000000000000000000000000000000c73f8080000000000000000000000000000000000000803f000080bf0000000000000000ffffffff01000000000000000000000000000000b89f808001000000000000001e218080000000000000000000000000ffffffff0000000000000017abd592fe00000000b89f808001000000000000007b3f808000000000100000000000000000000000773f80800000000000000000ffffffff000000000000a3b3a7c3e17700000000b89f808014000000000000006e90808000000000a0fcffffffffffffb8fcffffffffffff58fdffffffffffff68fdffffffffffff78fdffffffffffffa0fdffffffffffffb0fdffffffffffffc0fdffffffffffffe8fdfffffffffffff8fdffffffffffff08feffffffffffff30feffffffffffff40feffffffffffff50feffffffffffff78feffffffffffff88feffffffffffff98feffffffffffffe0feffffffffffff08ffffffffffffff40ffffffffffffff",
+      "damage4_raw": "000000000000a0400000a04000000000",
+      "mode_word": 1,
+      "primary_labels": [
+        {
+          "hash": "B79BB03C",
+          "offset": 560,
+          "registry": "80C3A713",
+          "registry_offset": 576,
+          "reference_kind": 1
+        },
+        {
+          "hash": "2A197838",
+          "offset": 592,
+          "registry": "80C3A713",
+          "registry_offset": 608,
+          "reference_kind": 1
+        }
+      ],
+      "secondary_labels": [],
+      "health_conversion_proven": false
+    },
+    "80C36DC8": {
+      "source": {
+        "path": "E:\\A2\\solar_hammer_full_20261018_run1\\child_wrapper\\raw\\80C36DC8.bin",
+        "bytes": 1280,
+        "sha256": "96c70a42d6078c515aef61b037a1b3734268a9251b4db5db3e19142ce2eb5761"
+      },
+      "definition": 224,
+      "original_definition": "c86dc3806f3f8080b0000000000000000000000000000000000087430000000001000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100004000000000000000000000000000000000000000000000000000000e03f00000000000100000000000000000000000000000300000000000000b00000000000000000000000000000000000000000000000110000000000803f04000000000000000801000000000000000100000000000000000000000000000000000000000000000000000000000001000000000000005802000000000000010000000000000078020000000000000000803f0000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000b89f8080030000000000000087978080000000003cb09bb700000000000000000000000013a7c3800100000000000000000000003878192a00000000000000000000000013a7c38001000000000000000000000018fd890900000000000000000000000013a7c380010000000000000000000000000000000000000000000000b89f80800400000000000000ad3f80800000000024000000000000002c0000000000000030000000000000006000000000000000c63f8080010000000000c8420000c842af3f80800100000000000000c73f808000000000000000000000c040cdcccc3e00000000000080bf0000000000000000ffffffff01000000000000000000000000000000b63f80800200000000000000100000000000000000000000b89f80800200000000000000b83f8080000000000000000000000000ffffffff0000000000006ea05cf075720000000000000000ffffffff0100000000000000000000000000000000000000ffffffff0100000000000000000000000004410000000000000000000000000000000000000000000000000000000000ffffffff00000000000013193f6afa120000000000000000ffffffff0100000000000000000000000000000000000000ffffffff010000000000000000000000000841000000000000000000000000000000000000000000000000000000000000000000b89f808001000000000000001e218080000000000000000000000000ffffffff00000000000032c69d26e4ca00000000b89f808001000000000000007b3f808000000000100000000000000000000000773f80800000000000000000ffffffff000000000000a3b3a7c3e17700000000b89f80800c000000000000006e90808000000000a0fdffffffffffffb8fdffffffffffffd0fdffffffffffff58feffffffffffff98feffffffffffffa8feffffffffffffb8feffffffffffffe0fefffffffffffff0feffffffffffff00ffffffffffffff48ffffffffffffff80ffffffffffffff",
+      "damage4_raw": "00000000000000000000874300000000",
+      "mode_word": 1,
+      "primary_labels": [
+        {
+          "hash": "B79BB03C",
+          "offset": 560,
+          "registry": "80C3A713",
+          "registry_offset": 576,
+          "reference_kind": 1
+        },
+        {
+          "hash": "2A197838",
+          "offset": 592,
+          "registry": "80C3A713",
+          "registry_offset": 608,
+          "reference_kind": 1
+        },
+        {
+          "hash": "0989FD18",
+          "offset": 624,
+          "registry": "80C3A713",
+          "registry_offset": 640,
+          "reference_kind": 1
+        }
+      ],
+      "secondary_labels": [],
+      "health_conversion_proven": false
+    }
+  },
+  "falloff_ast": {
+    "op": "swizzle",
+    "args": [
+      {
+        "op": "saturate",
+        "args": [
+          {
+            "op": "spline4",
+            "args": [
+              {
+                "op": "swizzle",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "args": [
+                          {
+                            "op": "input",
+                            "index": 0
+                          }
+                        ],
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "constants": [
+              [
+                0,
+                1088654905,
+                0,
+                0
+              ],
+              [
+                0,
+                3244061126,
+                0,
+                0
+              ],
+              [
+                0,
+                1086790767,
+                0,
+                0
+              ],
+              [
+                1065353216,
+                1055100492,
+                0,
+                0
+              ],
+              [
+                0,
+                1056964608,
+                1065353216,
+                1065353216
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "components": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "falloff_code": "4a0029002a290045002a29004c00",
+  "falloff_constant_bits": [
+    [
+      0,
+      1088654905,
+      0,
+      0
+    ],
+    [
+      0,
+      3244061126,
+      0,
+      0
+    ],
+    [
+      0,
+      1086790767,
+      0,
+      0
+    ],
+    [
+      1065353216,
+      1055100492,
+      0,
+      0
+    ],
+    [
+      0,
+      1056964608,
+      1065353216,
+      1065353216
+    ]
+  ],
+  "falloff_instructions": [
+    {
+      "at": 0,
+      "opcode": 74,
+      "arg": 0
+    },
+    {
+      "at": 2,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 4,
+      "opcode": 42
+    },
+    {
+      "at": 5,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 7,
+      "opcode": 69,
+      "arg": 0
+    },
+    {
+      "at": 9,
+      "opcode": 42
+    },
+    {
+      "at": 10,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 12,
+      "opcode": 76,
+      "arg": 0
+    }
+  ],
+  "converted_java": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\java\\com\\atlanticpho\\destiny2mod\\ability\\NativeHammerOfSolDamageCurves.java",
+    "bytes": 5004,
+    "sha256": "a26e0c618f1310091d6676351148a451aab9acafa293a565d0a8831cb43c7c80"
+  },
+  "actual_query_scale_key": "9D6F1C04",
+  "query_scale_sequence_bound": 0,
+  "query_scale_graph_channel": 2,
+  "query_scale_provider": {
+    "wrapper": "80C2FAEF",
+    "graph": "80C3D665",
+    "binding": 960,
+    "provider": "80C2FADD",
+    "interface": 944,
+    "accessor": "80C3A659",
+    "runtime_schema": "80808768",
+    "selector": 1,
+    "reader": "16CAD70 runtime+20 broadcasts scalar; constructor1649BD0 copies definition+40. Later named-message/creation producer not closed; offline template zero is not live semantics."
+  },
+  "MC_inputs": {
+    "metric": "NativeSkillMetric.SOURCE_UNITS_PER_BLOCK",
+    "health_values": "Existing NativeRoamingSupers profile damage16 remains MC maximum; DIRECT profile.damage, REGION profile.damage*.35. Not original3F70 health conversion.",
+    "recipient_mapping": "Ordinary MC Living/construct interface remains separate from native actor kinds",
+    "query_scale": {
+      "policy": "MC_BASE_QUERY_SCALE",
+      "value": 1,
+      "native_default_proven": false
+    },
+    "region_direct_recipient": "Preserve existing MC finite projectile policy: direct recipient is excluded from region health delivery; no native actor-kind/3F70 exclusion is claimed",
+    "line_of_sight": "Snapshot all original-shape candidates and MC block/other Barricade occlusion before any damage callback; tested Barricade is excluded only from its own visibility segment."
+  }
+}

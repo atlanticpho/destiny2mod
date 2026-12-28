@@ -1,0 +1,200 @@
+{
+  "archetypes": [
+    "destiny2mod:source_2353477480"
+  ],
+  "barrels": [
+    "destiny2mod:volatile_launch",
+    "destiny2mod:source_3798852852"
+  ],
+  "magazines": [
+    "destiny2mod:sticky_grenades"
+  ],
+  "trait1": [],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 2936850734,
+  "initial_plugs": {
+    "barrel": "destiny2mod:volatile_launch",
+    "magazine": "destiny2mod:sticky_grenades"
+  },
+  "source_perks": [
+    {
+      "id": "source_2353477480",
+      "name": "速射框架",
+      "description": "更多弹药储备。弹匣打空时可略微提高填装速度。",
+      "inventory_hash": 2353477480,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/801d62d1f9783bee81d5700c54c24fda.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/692ddf983bc1d95590b12b91eee83c90a67a8184bb5b809e678d17328124f844.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3798852852",
+      "name": "智能浮动控制",
+      "description": "经优化大幅提高射击控制的枪管。\n  •  可一定程度上控制后坐方向\n  •  提高稳定性\n  •  提高操控速度\n  •  略微提高弹头速度",
+      "inventory_hash": 3798852852,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "tubes",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2523465841,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2715839340,
+          "value": 15,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/5c9fe3f49086b4d6cecc3431751edc02.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/bba76d098fbb578a0738dead418d24b335ae3b299b12ef923e98dc65f962e9d9.png",
+      "icon_width": 96,
+      "icon_height": 96
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 2353477480,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 18
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2353477480,
+          "name": "速射框架",
+          "description": "更多弹药储备。弹匣打空时可略微提高填装速度。",
+          "icon": "/common/destiny2_content/icons/801d62d1f9783bee81d5700c54c24fda.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 1656112293,
+      "initial": 1478423395,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 839
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1478423395,
+          "name": "高爆弹药",
+          "description": "经优化改善武器的爆炸有效载荷。\n  •  大幅扩大爆炸范围\n  •  略微降低操控速度\n  •  略微降低弹头速度",
+          "icon": "/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+          "category": "tubes",
+          "stats": [
+            {
+              "statTypeHash": 3614673599,
+              "value": 15,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2523465841,
+              "value": -5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": -5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": "volatile_launch",
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3798852852,
+          "name": "智能浮动控制",
+          "description": "经优化大幅提高射击控制的枪管。\n  •  可一定程度上控制后坐方向\n  •  提高稳定性\n  •  提高操控速度\n  •  略微提高弹头速度",
+          "icon": "/common/destiny2_content/icons/5c9fe3f49086b4d6cecc3431751edc02.png",
+          "category": "tubes",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2523465841,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2715839340,
+              "value": 15,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 4246926293,
+      "initial": 3373736292,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1040
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3373736292,
+          "name": "粘性榴弹",
+          "description": "可发射在碰撞时粘附的榴弹，当敌人接近时会引爆。",
+          "icon": "/common/destiny2_content/icons/c2daa7ba870ad24bca0c6c1d2ac5db74.png",
+          "category": "magazines_gl",
+          "stats": [],
+          "implementation": "sticky_grenades",
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": []
+}

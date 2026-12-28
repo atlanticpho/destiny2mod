@@ -1,0 +1,367 @@
+{
+  "source_sha256": "a8314f12e45524ac3b9303c2eb29fd66e9b143a3b9e988f00b26d4f8282af3a5",
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 37,
+      "values": [
+        92,
+        176,
+        23,
+        72,
+        218,
+        41,
+        26,
+        92,
+        176,
+        23,
+        72,
+        218,
+        41,
+        26,
+        66,
+        0,
+        14,
+        66,
+        1,
+        11,
+        14,
+        92,
+        147,
+        62,
+        56,
+        244,
+        41,
+        0,
+        40,
+        3,
+        41,
+        26,
+        66,
+        2,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "5c",
+        "b0",
+        "17",
+        "48",
+        "da",
+        "29",
+        "1a",
+        "5c",
+        "b0",
+        "17",
+        "48",
+        "da",
+        "29",
+        "1a",
+        "42",
+        "00",
+        "0e",
+        "42",
+        "01",
+        "0b",
+        "0e",
+        "5c",
+        "93",
+        "3e",
+        "38",
+        "f4",
+        "29",
+        "00",
+        "28",
+        "03",
+        "29",
+        "1a",
+        "42",
+        "02",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 3,
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.30000001192092896,
+          0.5899999737739563,
+          0.10999999940395355,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "9a99993e3d0a173fae47e13d00000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 4,
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "arg": {
+                "op": "multiply",
+                "args": [
+                  {
+                    "op": "merge",
+                    "count": 3,
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          1,
+                          2,
+                          2
+                        ],
+                        "arg": {
+                          "op": "input",
+                          "kind": "object_channel",
+                          "key": "B01748DA",
+                          "name": null
+                        }
+                      },
+                      {
+                        "op": "dot",
+                        "args": [
+                          {
+                            "op": "merge",
+                            "count": 3,
+                            "args": [
+                              {
+                                "op": "swizzle",
+                                "components": [
+                                  0,
+                                  1,
+                                  2,
+                                  2
+                                ],
+                                "arg": {
+                                  "op": "input",
+                                  "kind": "object_channel",
+                                  "key": "B01748DA",
+                                  "name": null
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.30000001192092896,
+                              0.5899999737739563,
+                              0.10999999940395355,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "input",
+                        "kind": "object_channel",
+                        "key": "933E38F4",
+                        "name": null
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "object_channel",
+        "key": "B01748DA",
+        "name": null
+      },
+      {
+        "kind": "object_channel",
+        "key": "933E38F4",
+        "name": null
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 92
+      },
+      {
+        "offset": 5,
+        "opcode": 41
+      },
+      {
+        "offset": 7,
+        "opcode": 92
+      },
+      {
+        "offset": 12,
+        "opcode": 41
+      },
+      {
+        "offset": 14,
+        "opcode": 66
+      },
+      {
+        "offset": 16,
+        "opcode": 14
+      },
+      {
+        "offset": 17,
+        "opcode": 66
+      },
+      {
+        "offset": 19,
+        "opcode": 11
+      },
+      {
+        "offset": 20,
+        "opcode": 14
+      },
+      {
+        "offset": 21,
+        "opcode": 92
+      },
+      {
+        "offset": 26,
+        "opcode": 41
+      },
+      {
+        "offset": 28,
+        "opcode": 40
+      },
+      {
+        "offset": 29,
+        "opcode": 3
+      },
+      {
+        "offset": 30,
+        "opcode": 41
+      },
+      {
+        "offset": 32,
+        "opcode": 66
+      },
+      {
+        "offset": 34,
+        "opcode": 14
+      },
+      {
+        "offset": 35,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "9c0b346bc06c9ce76386dd33433dc9c19332d81009c126bf2ec8aef632507f36",
+    "values_evaluated": false,
+    "source_AST_only": true
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "item": 2946990961,
+  "selected_path": [
+    "C38F73/Work2",
+    "C3BA57/C31066",
+    "G6/Work4 kind16",
+    "C3BA81/C3106B"
+  ],
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "source_auto_start": {
+    "definition_flags": 9,
+    "mode342": 0,
+    "readers": [
+      "10EE680",
+      "10EAF00"
+    ]
+  },
+  "guardian_tags": {
+    "component": "80C3035E",
+    "definition_schema": "80809775",
+    "definition_offset": 360,
+    "vector": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "80000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "required": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "80000002",
+      "00000200",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "excluded": [
+      "08DF0000",
+      "02020108",
+      "00008502",
+      "014E0200",
+      "20000000",
+      "11186086",
+      "8133C012",
+      "D60244FD",
+      "5FFFF9C6",
+      "6DEFEFFD",
+      "00001D5F",
+      "00000000",
+      "00080000",
+      "00000000"
+    ],
+    "mask_offset": 12956,
+    "runtime30_68_not_recovered": true
+  },
+  "E0862153": {
+    "graph": "80C30362",
+    "channel": 172,
+    "export": {
+      "offset": 108604,
+      "namespace": "811C9DC5",
+      "hash": "E0862153",
+      "channel_index": 172,
+      "target_hash": "E0862153"
+    },
+    "bytecode": "42004c00",
+    "value": 1
+  },
+  "window": {
+    "component": "80C31069",
+    "getter": "4003 mode2 /1724420",
+    "parent10": "live writer unresolved; not silently attached to MC health",
+    "hold_source_bits": "3D088889",
+    "decay_source_bits": "40800000",
+    "reader_denominator_bits": "3C23D70A",
+    "MC_amount": "min(1,dHP/maxHP + dGuardianShield/50 + dOvershield/actualPreOvershield) * .01; absent overshield contributes no delta",
+    "MC_amount_is_native_damage": false
+  },
+  "named_inputs": {
+    "source414_bytecode": "420042014a000203420242034a010302034c00",
+    "source414_expression": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                14.0,
+                14.0,
+                14.0,
+                14.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "op": "input",
+                  "kind": "object_channel",
+                  "key": "066031AE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    0.550000011920929,
+                    0.550000011920929,
+                    0.550000011920929,
+                    0.550000011920929
+                  ]
+                },
+                {
+                  "op": "input",
+                  "kind": "object_channel",
+                  "key": "E0862153"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E0862153": "actual Guardian exported constant1",
+    "value23F78DB7": "C310A4 computed constant1",
+    "value9EAFCBCF": "MC actual viewer/caster relation; original parent producer unknown",
+    "D3583E54": "C310A4 literal local initial0; MC emits no receiver update; original dynamic message producer unknown"
+  },
+  "MC_recipient": "Only real ownC2E137 accepted positive actual HP/Guardian shield/overshield decrease on CLASS_CHOSEN ServerPlayer; Pre HIGHEST snapshot then Post LOWEST; never allLiving or a forged Guardian NPC bitvector",
+  "MC_response": "Real target pose and actual captured rendered Guardian body; original Work clocks/repeat flags preserved inside one explicit MC response window, then stop heads and retain existing original CPU tails; target death/removal/level loss also stops this MC response",
+  "MC_lifecycle": {
+    "head_window_source_seconds": 5,
+    "original_repeating_groups": [
+      2,
+      3
+    ],
+    "native_component_expiry": "Unknown scene5EA770+1BF8 timer0/4/8 producer; original C31069 expiry is not recovered and Work duration is not component lifetime",
+    "window_origin": "Explicit MC single-response policy, not original native total lifetime",
+    "late_receipt": "Keep actual cast simulation time; advance original damage window in <=1/60 source steps to actual elapsed, initialize original timeline at actual elapsed; do not replay historical poses or expired MC windows",
+    "retirement": "Stop source heads at MC response window; existing CPU tails drain before whole cast source_tail_retired"
+  },
+  "blocked": {
+    "C3109E": "Source12 admits only the three proven selector0 TP HEAD leaves via tripmine_head_contract; Work3/FF04497C and all other unprovided branches remain blocked. Native FP body factory/HEAD bone identity and world orange producer remain unresolved.",
+    "G23": "original NPC tag mapping to Minecraft actors unprovided"
+  },
+  "native_readers": [
+    {
+      "rva": "010E8781",
+      "instruction": "mov edx, dword ptr [rdx + 0x2c]",
+      "bytes": "8b522c"
+    },
+    {
+      "rva": "017244B0",
+      "instruction": "cmp qword ptr [rdi + 0x10], 0",
+      "bytes": "48837f1000"
+    }
+  ],
+  "sources": {
+    "80C3106B": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C3106B.bin",
+      "bytes": 8008,
+      "sha256": "8ce444c7840ea784c0cafa146f335d9ea06145e9bf757d9b0ab3bbc007ae5795"
+    },
+    "80C31066": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\visual_components\\raw\\80C31066.bin",
+      "bytes": 42104,
+      "sha256": "aa09bc06e55ecdb7ea6357a02115289e43453dac8661d03d3d5379b85c9ee2df"
+    },
+    "80C310A4": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C310A4.bin",
+      "bytes": 9472,
+      "sha256": "9bd718ce141d5f675a5661feacb15b8da78dedd05480cc3ff51ca2243ab4f154"
+    },
+    "80C30362": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C30362.bin",
+      "bytes": 112752,
+      "sha256": "323022c80e94c58ff5e9db479f23ae46b71ddf4d3a5d997df13de1f56ae24bce"
+    },
+    "80C3035E": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C3035E.bin",
+      "bytes": 672,
+      "sha256": "47d95e76236eff2fc598e8868133b4443fd1bf220f302fd5bdadfb901548a46b"
+    },
+    "80C304B0": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C304B0.bin",
+      "bytes": 65496,
+      "sha256": "0e024b9be3a40209f4842f550ac419f4b6b246b8d1794e38f7cbcd3ec63b20e1"
+    }
+  },
+  "orange_world_producer_found": false,
+  "visual_acceptance_passed": false,
+  "native_full_runtime_restored": false
+}

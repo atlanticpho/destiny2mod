@@ -1,0 +1,10 @@
+{
+  "vertex": "destiny2mod:native_skill_mrt_resolve",
+  "fragment": "destiny2mod:native_skill_mrt_resolve",
+  "samplers": [{"name":"SceneColor"},{"name":"EncodedOffset"},{"name":"SceneDepth"}],
+  "uniforms": [
+    {"name":"ResolveScale","type":"float","count":2,"values":[0,0]},
+    {"name":"DepthGuardBlocks","type":"float","count":1,"values":[0]},
+    {"name":"InverseProjection","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+  ]
+}

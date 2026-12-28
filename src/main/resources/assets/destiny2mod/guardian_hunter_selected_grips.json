@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "scope": "Light4016776974 / Proximity4016776973 exact selected projectile owners only",
+  "policy": "OWN_AUTHORED_NAMED_GRIP_INVERSE_TO_EXPLICIT_MC_PALM_SLOT",
+  "source_grip_recovered": true,
+  "native_held_factory_recovered": false,
+  "native_held_locator_selection_recovered": false,
+  "native_FP_locator_selection_recovered": false,
+  "source_actions_changed": false,
+  "source_geometry_resized": false,
+  "name": {
+    "text": "grip",
+    "hash": "2E085C75",
+    "algorithm": "FNV-1, exact installed source dictionary word",
+    "dictionary": {
+      "path": "D:\\download\\Charm_Latest\\wordlist.txt.gz",
+      "bytes": 16104238,
+      "sha256": "3f8fd25c3be2a0c4e4e5524387446b915accb45771f89046172f53a9152155ce"
+    }
+  },
+  "named_reader": {
+    "native_image": {
+      "path": "build\\divinity-world-cage-20261008\\current-native-review\\current-metadata-stage2-image.bin",
+      "bytes": 158314496,
+      "sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031"
+    },
+    "instructions": [
+      {
+        "rva": "00B9F266",
+        "instruction": "call 0x140635df0",
+        "bytes": "e8856ba9ff"
+      },
+      {
+        "rva": "00B9F2F6",
+        "instruction": "call 0x140b9df90",
+        "bytes": "e895ecffff"
+      },
+      {
+        "rva": "00B9C5CC",
+        "instruction": "call 0x1416463a0",
+        "bytes": "e8cf9daa00"
+      },
+      {
+        "rva": "0164640C",
+        "instruction": "mov edx, dword ptr [rdx + rcx + 0x38]",
+        "bytes": "8b540a38"
+      },
+      {
+        "rva": "00B9C6DC",
+        "instruction": "call 0x140b9cd60",
+        "bytes": "e87f060000"
+      },
+      {
+        "rva": "00B9CDC1",
+        "instruction": "mov edx, dword ptr [rbx + 0x20]",
+        "bytes": "8b5320"
+      },
+      {
+        "rva": "00B9CDC7",
+        "instruction": "call 0x1400dee10",
+        "bytes": "e8442054ff"
+      },
+      {
+        "rva": "00B9CE05",
+        "instruction": "call 0x141646680",
+        "bytes": "e87698aa00"
+      },
+      {
+        "rva": "00644F0B",
+        "instruction": "call 0x14079c230",
+        "bytes": "e820731500"
+      }
+    ],
+    "query": "B9F230 ->635DF0(entity,3) ->B9DF90 ->B9C510 ->16463A0 unsigned named bounds ->B9CD60 ->1646680 pose0 plus authored local",
+    "provider": "Actual wrapper9A9D field binds C3A559:9AA9@E8 (entity pose provider644ED0/79C230). The local grip below does not assume an offline/live entity pose.",
+    "condition": "row+20 condition0 is a real root-bit query viaDEE10. Its live bit/value is not inferred from0. B9C510 also writes the first matching authored row through its forced-first fallback when none is admitted; positive live query count is not asserted."
+  },
+  "source_to_loaded_mesh_rows": [
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "formula": "M_mesh_to_locator = C * inverse(G_authored_source_grip) * inverse(C); scale only the resulting translation by1/NativeSkillMetric.SOURCE_UNITS_PER_BLOCK at the existing loader. Actual MC palm and original body/socket action rotations remain unchanged.",
+  "models": {
+    "4016776974": {
+      "model": "80C33F25",
+      "wrapper": "80C34628",
+      "wrapper_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_wrappers\\raw\\80C34628.bin",
+        "bytes": 10276,
+        "sha256": "a0691b02bc6f54fae4a88b4bec087d1ec61d58816a00eb4ebd7f851917f5ddb3"
+      },
+      "extraction": {
+        "wrapper": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_wrappers\\raw\\80C34628.bin",
+            "bytes": 10276,
+            "sha256": "a0691b02bc6f54fae4a88b4bec087d1ec61d58816a00eb4ebd7f851917f5ddb3"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_wrappers\\raw\\80C34628.json",
+            "bytes": 440,
+            "sha256": "f3cd231c9bd58df1beb6d42c59dfc841d4fc5e4ca88876179f89fc57a2d866d3"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_wrappers\\source_freeze_tags.json",
+            "bytes": 884,
+            "sha256": "7dca1588394ab857096ed70a1efe3bf6f7b2e93fe611262c31fbafee6fa6e0b9"
+          }
+        },
+        "model_component": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C33F26.bin",
+            "bytes": 2544,
+            "sha256": "ce64a4cdb363649c74ab1a6fa697f528df5bcec38e86ac943fb199a761f0507f"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C33F26.json",
+            "bytes": 439,
+            "sha256": "88ff78f50f93cb636f756db5873ba46d0718ed1e366286dfac1fc6523f0aa641"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\source_freeze_tags.json",
+            "bytes": 886,
+            "sha256": "d3cf618bb1a383056ceab8b484ddd1b5fbcc286cfe4cde675ddb492085409e38"
+          }
+        },
+        "socket": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C3781F.bin",
+            "bytes": 1008,
+            "sha256": "e1b6c37eda397142ba244f8bdae91ed62284619f7ffe4782c33ae34e8e3aadd1"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C3781F.json",
+            "bytes": 439,
+            "sha256": "de38c366c8f0362438d3844c9c53fd4d190dd4cd048924625830fd527481f7be"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\source_freeze_tags.json",
+            "bytes": 886,
+            "sha256": "d3cf618bb1a383056ceab8b484ddd1b5fbcc286cfe4cde675ddb492085409e38"
+          }
+        }
+      },
+      "model_component": "80C33F26",
+      "model_component_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C33F26.bin",
+        "bytes": 2544,
+        "sha256": "ce64a4cdb363649c74ab1a6fa697f528df5bcec38e86ac943fb199a761f0507f"
+      },
+      "model_field_file_offset": 1812,
+      "model_field": "EntityModelParent.GetModel -> actual Reader.Model at6D8F source+0x264; exact raw model field and same wrapper owner checked",
+      "socket_component": "80C3781F",
+      "socket_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\remaining_components\\raw\\80C3781F.bin",
+        "bytes": 1008,
+        "sha256": "e1b6c37eda397142ba244f8bdae91ed62284619f7ffe4782c33ae34e8e3aadd1"
+      },
+      "embedded8202_offset": 528,
+      "row_offset": 768,
+      "raw48": "2ebd3bb32cbd3b33000080bf00008033cdccccbdb8b1d8b100000000feff7f3f0000000000000000755c082ed91b0584",
+      "local_pose_bits": [
+        "B33BBD2E",
+        "333BBD2C",
+        "BF800000",
+        "33800000",
+        "BDCCCCCD",
+        "B1D8B1B8",
+        "00000000",
+        "3F7FFFFE"
+      ],
+      "condition20": 0,
+      "pose_selector24": 0,
+      "name28": "2E085C75",
+      "pose_requirement": [
+        1,
+        -1,
+        0
+      ],
+      "wrapper_bindings": [
+        {
+          "offset": 1712,
+          "raw56": "1f78c3809d9a80802002000000000000c59d1c810900000059a5c380a99a8080e800000000000000c59d1c81000002000000000000000000",
+          "source_provider": "80C3A559:80809AA9@E8"
+        }
+      ],
+      "source_grip_affine_rows": [
+        [
+          -0.9999998807906996,
+          1.1920927151855668e-07,
+          8.742277136267085e-08,
+          -0.10000000149011612
+        ],
+        [
+          -1.192092791612964e-07,
+          -0.9999998807906996,
+          -8.742274673021283e-08,
+          -6.3066316613458184e-09
+        ],
+        [
+          8.74227609410667e-08,
+          -8.742275715181867e-08,
+          0.9999998807907176,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "loaded_mesh_grip_affine_rows": [
+        [
+          -0.9999998807906996,
+          8.742274673021283e-08,
+          1.192092791612964e-07,
+          -6.3066316613458184e-09
+        ],
+        [
+          8.742275715181867e-08,
+          0.9999998807907176,
+          8.74227609410667e-08,
+          0.0
+        ],
+        [
+          -1.1920927151855668e-07,
+          8.742277136267085e-08,
+          -0.9999998807906996,
+          0.10000000149011612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inverse_grip_mesh_to_locator_column_major": [
+        -1.0000001192092927,
+        8.742276757342232e-08,
+        1.192093075830084e-07,
+        0.0,
+        8.742277799503063e-08,
+        1.0000001192092811,
+        8.742278178427956e-08,
+        0.0,
+        -1.192092999402669e-07,
+        8.74227922058862e-08,
+        -1.0000001192092927,
+        0.0,
+        5.614297758507469e-09,
+        -8.742278799515536e-09,
+        0.1000000134110463,
+        1.0
+      ],
+      "mesh_grip_point_source_lengths": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "inverse_times_grip_max_error": 2.220446049250313e-16,
+      "MC_policy": "Both independently selected FP and accepted TP use this same own source grip in the explicit MC palm slot; native held factory, source FP locator and material choice remain unverified."
+    },
+    "4016776973": {
+      "model": "80C3E523",
+      "wrapper": "80C3464B",
+      "wrapper_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_projectile\\raw\\80C3464B.bin",
+        "bytes": 13044,
+        "sha256": "0fdac234b2a56fb65bf3430407f2e99bc00e27a993fc437a6f86949f39c2f843"
+      },
+      "extraction": {
+        "wrapper": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_projectile\\raw\\80C3464B.bin",
+            "bytes": 13044,
+            "sha256": "0fdac234b2a56fb65bf3430407f2e99bc00e27a993fc437a6f86949f39c2f843"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_projectile\\raw\\80C3464B.json",
+            "bytes": 440,
+            "sha256": "b874b080ec91863fcfe558be4d1c1c0f698c8f756bbdcc3d56865860778e9725"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_projectile\\source_freeze_tags.json",
+            "bytes": 874,
+            "sha256": "6c3d8206b52194766d3539eb38752de7e213141c595ee844c7b55f238a1ad565"
+          }
+        },
+        "model_component": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C3E52B.bin",
+            "bytes": 2544,
+            "sha256": "860bc71997fe47ce68a963a06ce0bb1daab0fe90c3d8c8b87206e40f0899be65"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C3E52B.json",
+            "bytes": 439,
+            "sha256": "0c24f021c2a952be9e72ec60319d9f31078cff8e4ebeffc37bcc06dc10700dc7"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\source_freeze_tags.json",
+            "bytes": 874,
+            "sha256": "699e0084abd208c8dd2a6edb97895ee88647bcbbab75324efdaef48ded2a5890"
+          }
+        },
+        "socket": {
+          "source": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C34648.bin",
+            "bytes": 1008,
+            "sha256": "5e172b6a204bf9b636ec84c7cf7eeb6914875c5d660dc589c378e480ab462332"
+          },
+          "metadata": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C34648.json",
+            "bytes": 439,
+            "sha256": "3eaf5ece011b6551b8644ec418de9706bfa14077260cc3558f7bfad30aa484bd"
+          },
+          "freeze_receipt": {
+            "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\source_freeze_tags.json",
+            "bytes": 874,
+            "sha256": "699e0084abd208c8dd2a6edb97895ee88647bcbbab75324efdaef48ded2a5890"
+          }
+        }
+      },
+      "model_component": "80C3E52B",
+      "model_component_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C3E52B.bin",
+        "bytes": 2544,
+        "sha256": "860bc71997fe47ce68a963a06ce0bb1daab0fe90c3d8c8b87206e40f0899be65"
+      },
+      "model_field_file_offset": 1812,
+      "model_field": "EntityModelParent.GetModel -> actual Reader.Model at6D8F source+0x264; exact raw model field and same wrapper owner checked",
+      "socket_component": "80C34648",
+      "socket_source": {
+        "path": "E:\\A2\\solar_hunter_knife_20261017_run1\\prox_components\\raw\\80C34648.bin",
+        "bytes": 1008,
+        "sha256": "5e172b6a204bf9b636ec84c7cf7eeb6914875c5d660dc589c378e480ab462332"
+      },
+      "embedded8202_offset": 528,
+      "row_offset": 768,
+      "raw48": "30bd3bb32abd3b33000080bf00000034cdccccbdb8b1d8b100000000feff7f3f0000000000000000755c082ed91b0584",
+      "local_pose_bits": [
+        "B33BBD30",
+        "333BBD2A",
+        "BF800000",
+        "34000000",
+        "BDCCCCCD",
+        "B1D8B1B8",
+        "00000000",
+        "3F7FFFFE"
+      ],
+      "condition20": 0,
+      "pose_selector24": 0,
+      "name28": "2E085C75",
+      "pose_requirement": [
+        1,
+        -1,
+        0
+      ],
+      "wrapper_bindings": [
+        {
+          "offset": 2080,
+          "raw56": "4846c3809d9a80802002000000000000c59d1c810b00000059a5c380a99a8080e800000000000000c59d1c81000002000000000000000000",
+          "source_provider": "80C3A559:80809AA9@E8"
+        }
+      ],
+      "source_grip_affine_rows": [
+        [
+          -0.9999998807906783,
+          2.384185468584832e-07,
+          8.742279078432425e-08,
+          -0.10000000149011612
+        ],
+        [
+          -2.3841855450122291e-07,
+          -0.9999998807906783,
+          -8.74227273085552e-08,
+          -6.3066316613458184e-09
+        ],
+        [
+          8.742276994111934e-08,
+          -8.742274815177027e-08,
+          0.9999998807907389,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "loaded_mesh_grip_affine_rows": [
+        [
+          -0.9999998807906783,
+          8.74227273085552e-08,
+          2.3841855450122291e-07,
+          -6.3066316613458184e-09
+        ],
+        [
+          8.742274815177027e-08,
+          0.9999998807907389,
+          8.742276994111934e-08,
+          0.0
+        ],
+        [
+          -2.384185468584832e-07,
+          8.742279078432425e-08,
+          -0.9999998807906783,
+          0.10000000149011612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inverse_grip_mesh_to_locator_column_major": [
+        -1.0000001192092713,
+        8.742274815175818e-08,
+        2.3841861134464604e-07,
+        0.0,
+        8.74227689949782e-08,
+        1.0000001192092598,
+        8.742279078433248e-08,
+        0.0,
+        -2.384186037019045e-07,
+        8.742281162754236e-08,
+        -1.0000001192092713,
+        0.0,
+        1.7535228312307067e-08,
+        -8.742280741681303e-09,
+        0.10000001341104493,
+        1.0
+      ],
+      "mesh_grip_point_source_lengths": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "inverse_times_grip_max_error": 2.220446049250313e-16,
+      "MC_policy": "Both independently selected FP and accepted TP use this same own source grip in the explicit MC palm slot; native held factory, source FP locator and material choice remain unverified."
+    }
+  }
+}

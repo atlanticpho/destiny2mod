@@ -1,0 +1,234 @@
+{
+  "archetypes": [
+    "destiny2mod:precision_frame"
+  ],
+  "barrels": [
+    "destiny2mod:source_1332244541",
+    "destiny2mod:source_1300023272"
+  ],
+  "magazines": [
+    "destiny2mod:source_2420895100"
+  ],
+  "trait1": [],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 4138415948,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_1332244541",
+    "magazine": "destiny2mod:source_2420895100"
+  },
+  "source_perks": [
+    {
+      "id": "source_1332244541",
+      "name": "膛线枪管",
+      "description": "远程霰弹枪枪管。\n  •  增加射程\n  •  大幅降低操控速度",
+      "inventory_hash": 1332244541,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": -15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/79d5f1f469d3290cfb849f4b3e6fc16b.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/26a9d68015c7e6ea81616659d5f25beccedc15811c65319c6424a7cdaf06ee5f.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_1300023272",
+      "name": "枪管套筒",
+      "description": "均衡型霰弹枪枪管。\n  •  提高稳定性\n  •  提高操控速度",
+      "inventory_hash": 1300023272,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d9e5e8fa07a84c29252b78b0e7b3106d.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/50e88cfde95946b4251f91fe6a3ce0972bc8b1d9c78ebe557914b3da1efee2bd.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_2420895100",
+      "name": "加大弹匣",
+      "description": "弹匣容量大幅提高。填装速度降低。\n  •  大幅增大弹匣容量\n  •  大幅降低填装速度\n  • 增加空中效率",
+      "inventory_hash": 2420895100,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 3871231066,
+          "value": 30,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": -20,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2714457168,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/66cfea124e24e73cca1ce6370b44ca7e.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/e021b1fee084a56d089d3337122f49a67dcdb637ba6c0e25d6e22dd420abf1fc.png",
+      "icon_width": 96,
+      "icon_height": 96
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1636108362,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 17
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1636108362,
+          "name": "精密框架",
+          "description": "在垂直方向上的后坐轨迹更加规则。",
+          "icon": "/common/destiny2_content/icons/e9dd736124e8ef94048901a279a5bb18.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 1332244541,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 815
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1332244541,
+          "name": "膛线枪管",
+          "description": "远程霰弹枪枪管。\n  •  增加射程\n  •  大幅降低操控速度",
+          "icon": "/common/destiny2_content/icons/79d5f1f469d3290cfb849f4b3e6fc16b.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": -15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1300023272,
+          "name": "枪管套筒",
+          "description": "均衡型霰弹枪枪管。\n  •  提高稳定性\n  •  提高操控速度",
+          "icon": "/common/destiny2_content/icons/d9e5e8fa07a84c29252b78b0e7b3106d.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 2420895100,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 851
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2420895100,
+          "name": "加大弹匣",
+          "description": "弹匣容量大幅提高。填装速度降低。\n  •  大幅增大弹匣容量\n  •  大幅降低填装速度\n  • 增加空中效率",
+          "icon": "/common/destiny2_content/icons/66cfea124e24e73cca1ce6370b44ca7e.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 3871231066,
+              "value": 30,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": -20,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2714457168,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": []
+}

@@ -1,0 +1,187 @@
+{
+  "item": 852252789,
+  "source": {
+    "path": "E:\\A2\\throwing_hammer_source_20261017_run1\\child_components\\raw\\80C34299.bin",
+    "bytes": 12768,
+    "sha256": "662ad2c7e7438dd13390fbb53e6a41d5cebb80fe904ea926f8747c12428f31f9"
+  },
+  "sequence": "80C34299",
+  "work": 7,
+  "offset": 8128,
+  "source_shape": {
+    "kind": 2,
+    "radius": 5,
+    "flags": 16,
+    "original": "020000000000a0401000000000000000"
+  },
+  "component": "80C38BCE",
+  "falloff_code": "4a0029002a290045002a29004c00",
+  "constant_bits": [
+    [
+      0,
+      1085970116,
+      0,
+      0
+    ],
+    [
+      0,
+      3241536664,
+      0,
+      0
+    ],
+    [
+      0,
+      1084747288,
+      0,
+      0
+    ],
+    [
+      1065353216,
+      1049970019,
+      0,
+      0
+    ],
+    [
+      0,
+      1050253722,
+      1065353216,
+      1065353216
+    ]
+  ],
+  "ast": {
+    "op": "swizzle",
+    "args": [
+      {
+        "op": "saturate",
+        "args": [
+          {
+            "op": "spline4",
+            "args": [
+              {
+                "op": "swizzle",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "args": [
+                          {
+                            "op": "input",
+                            "index": 0
+                          }
+                        ],
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "constants": [
+              [
+                0,
+                1085970116,
+                0,
+                0
+              ],
+              [
+                0,
+                3241536664,
+                0,
+                0
+              ],
+              [
+                0,
+                1084747288,
+                0,
+                0
+              ],
+              [
+                1065353216,
+                1049970019,
+                0,
+                0
+              ],
+              [
+                0,
+                1050253722,
+                1065353216,
+                1065353216
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "components": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "instructions": [
+    {
+      "at": 0,
+      "opcode": 74,
+      "arg": 0
+    },
+    {
+      "at": 2,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 4,
+      "opcode": 42
+    },
+    {
+      "at": 5,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 7,
+      "opcode": 69,
+      "arg": 0
+    },
+    {
+      "at": 9,
+      "opcode": 42
+    },
+    {
+      "at": 10,
+      "opcode": 41,
+      "arg": 0
+    },
+    {
+      "at": 12,
+      "opcode": 76,
+      "arg": 0
+    }
+  ],
+  "java": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\java\\com\\atlanticpho\\destiny2mod\\ability\\NativeThrowingHammerDamageCurves.java",
+    "bytes": 5277,
+    "sha256": "b8132904a116f720bbfb15072699cf21a41e73c85a196b14b4c6ddfa0625eeb5"
+  },
+  "direct_component": "80C38B8D",
+  "mc": {
+    "source_units_per_block": 2,
+    "maximum_health": 7,
+    "recipient": "hostile living actors plus actual barricade slabs; original actor-kind correspondence unknown",
+    "line_of_sight": "MC colliders and other actual barricade clips"
+  }
+}

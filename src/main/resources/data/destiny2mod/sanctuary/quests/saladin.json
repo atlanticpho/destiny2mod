@@ -1,0 +1,265 @@
+{
+  "quests": [
+    {
+      "id": "saladin_supply",
+      "vendor": "saladin",
+      "kind": "daily",
+      "title": "军备筹措",
+      "description": "交付铁锭和煤炭，为铁卫准备军备。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "deliver",
+          "text": "交付铁锭",
+          "target": 12,
+          "any_of": [
+            "minecraft:iron_ingot"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "交付煤炭",
+          "target": 16,
+          "any_of": [
+            "minecraft:coal"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 8
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "saladin_melee",
+      "vendor": "saladin",
+      "kind": "daily",
+      "title": "钢铁近卫",
+      "description": "使用原版剑或斧击败真实敌对生物。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "近战击杀",
+          "target": 16,
+          "all_of": [
+            "hostile",
+            "melee"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "saladin_clear",
+      "vendor": "saladin",
+      "kind": "daily",
+      "title": "边境清剿",
+      "description": "击败原版或MOD敌对生物。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "击败敌对生物",
+          "target": 24,
+          "all_of": [
+            "hostile"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "saladin_defense",
+      "vendor": "saladin",
+      "kind": "daily",
+      "title": "修筑防线",
+      "description": "验收围栏/围墙/铁栏杆共24个以及光源4处。前往登记地点通过任务日志验收。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "inspect_defense",
+          "text": "验收防线",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 150,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:coal",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "saladin_patrol",
+      "vendor": "saladin",
+      "kind": "activity",
+      "title": "铁卫巡防",
+      "description": "可重复的原版巡防支线：交付军备，击退敌人并完成近战考核。完整据点攻防另行开放。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "deliver",
+          "text": "交付铁锭",
+          "target": 8,
+          "any_of": [
+            "minecraft:iron_ingot"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "交付橡木原木",
+          "target": 16,
+          "any_of": [
+            "minecraft:oak_log"
+          ]
+        },
+        {
+          "event": "kill",
+          "text": "击败敌对生物",
+          "target": 24,
+          "all_of": [
+            "hostile"
+          ]
+        },
+        {
+          "event": "kill",
+          "text": "其中近战击杀",
+          "target": 8,
+          "all_of": [
+            "hostile",
+            "melee"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 600,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      },
+      "completion_activity": "iron_patrol"
+    },
+    {
+      "id": "saladin_weekly",
+      "vendor": "saladin",
+      "kind": "weekly",
+      "title": "铁卫巡防周常",
+      "description": "本期原版支线：完成1次铁卫巡防，再验收24个防线构件和4处光源。铁旗PvP和多波据点攻防另行开放。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成铁卫巡防",
+          "target": 1,
+          "any_of": [
+            "iron_patrol"
+          ]
+        },
+        {
+          "event": "inspect_defense",
+          "text": "验收防线",
+          "target": 1
+        }
+      ],
+      "reward": {
+        "reputation": 400,
+        "glimmer": 600,
+        "dust": 75,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 2
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 24
+          },
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 32
+          },
+          {
+            "item": "minecraft:coal",
+            "count": 32
+          }
+        ],
+        "armor": true
+      }
+    },
+    {
+      "id": "saladin_iron_banner",
+      "vendor": "saladin",
+      "kind": "weekly",
+      "title": "铁旗战绩",
+      "description": "完成5场正式铁旗比赛。",
+      "icon": "bounty_saladin",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成铁旗比赛",
+          "target": 5,
+          "any_of": [
+            "iron_banner"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 750,
+        "dust": 50,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_prism",
+            "count": 1
+          }
+        ],
+        "armor": true
+      },
+      "unavailable_reason": "正式铁旗比赛尚未开放"
+    }
+  ]
+}
+

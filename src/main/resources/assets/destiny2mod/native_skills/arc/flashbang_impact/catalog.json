@@ -1,0 +1,5880 @@
+{
+  "format": 1,
+  "item": 2909720723,
+  "family": "arc_flashbang_exact_43D9B_W3_W4_W5",
+  "runtime_admitted": true,
+  "whole_skill_test_allowed": false,
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "dependencies": {
+    "NativeSolarSourceAssetPins": "bcaec7597cc17bbd087b0420f33bc957bce5dc233bb669b10392413e45ca2e06",
+    "NativeFusionSourceAssetPins": "9a69156c4162595acf92134caae9962add6db8f16b4dae67088614cfe77b76e0"
+  },
+  "CPU": {
+    "80C43D68": {
+      "source": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/cpu/80c43d68.bin",
+        "bytes": 1120,
+        "sha256": "dece3358a901daba9261202d5913a2ad8422f8a14c3321546c65010f1084b02e"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/cpu/80c43d68.json",
+        "bytes": 20575,
+        "sha256": "4cea50c5ed0a15596ec115573b706cec02f323a34a65b42f012a591ae3e3b630"
+      }
+    },
+    "80C43D70": {
+      "source": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/cpu/80c43d70.bin",
+        "bytes": 1248,
+        "sha256": "f8cf17c5813b52c5100b74a04340e5a205091b05f5101eaa820dc5cf29f5587d"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/cpu/80c43d70.json",
+        "bytes": 22579,
+        "sha256": "207cd5a5f047ddb281618b7d7678f756871558a0844bfac368864b3dfe3adb80"
+      }
+    }
+  },
+  "particles": [
+    {
+      "tag": "80C43D6B",
+      "source": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/particle/80c43d6b.bin",
+        "bytes": 72,
+        "sha256": "f49ba2d168c7915ddb92c8e670df84f3a326716c3243eb4553f4c5b266b8e81a"
+      },
+      "slots": {
+        "0": "80C43D68",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C3051D"
+      }
+    },
+    {
+      "tag": "80C43D71",
+      "source": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/particle/80c43d71.bin",
+        "bytes": 72,
+        "sha256": "35449b23db531214886ffc4364923bbb5fbc57d2da3a72abc28c7cfcf8266e53"
+      },
+      "slots": {
+        "0": "80C43D70",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C3051E"
+      }
+    },
+    {
+      "tag": "80C30529",
+      "source": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/particle/80c30529.bin",
+        "bytes": 72,
+        "sha256": "26de4bd6d9001826ed9c6728cda8c9441949bfebf45a65b849e1aba068b6d04e"
+      },
+      "slots": {
+        "0": "80C30525",
+        "8": "80A5AE06",
+        "12": "80A5AE03",
+        "20": "80C30526",
+        "24": "80C30521"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "material": "80C3051D",
+      "stage": "Pixel",
+      "material_stage": {
+        "bytecode": [
+          91,
+          0,
+          88,
+          33,
+          91,
+          1,
+          88,
+          34
+        ],
+        "shader": "80C3B883",
+        "samplers": [
+          {
+            "max_lod": 3.4028235e+38,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "index": 0,
+            "min_lod": 0.0,
+            "filter": 21,
+            "address_u": 1,
+            "address_w": 1,
+            "max_anisotropy": 1,
+            "address_v": 1,
+            "tag": "80C3A804",
+            "mip_bias": -0.5
+          },
+          {
+            "max_lod": 3.4028235e+38,
+            "border_color": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "index": 1,
+            "min_lod": 0.0,
+            "filter": 20,
+            "address_u": 3,
+            "address_w": 3,
+            "max_anisotropy": 1,
+            "address_v": 3,
+            "tag": "80C3A7FB",
+            "mip_bias": -0.5
+          }
+        ],
+        "textures": [
+          {
+            "native_mips_error": null,
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "native_mips": {
+              "native_mip_count": 10,
+              "levels": [
+                {
+                  "width": 512,
+                  "faces": [],
+                  "height": 512,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m0.png",
+                  "mip": 0
+                },
+                {
+                  "width": 256,
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m1.png",
+                  "mip": 1
+                },
+                {
+                  "width": 128,
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m2.png",
+                  "mip": 2
+                },
+                {
+                  "width": 64,
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m3.png",
+                  "mip": 3
+                },
+                {
+                  "width": 32,
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m4.png",
+                  "mip": 4
+                },
+                {
+                  "width": 16,
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m5.png",
+                  "mip": 5
+                },
+                {
+                  "width": 8,
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m6.png",
+                  "mip": 6
+                },
+                {
+                  "width": 4,
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m7.png",
+                  "mip": 7
+                },
+                {
+                  "width": 2,
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m8.png",
+                  "mip": 8
+                },
+                {
+                  "width": 1,
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30_native2_m9.png",
+                  "mip": 9
+                }
+              ],
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "native_bytes": 174776,
+              "source_sha256": "113571fe3a69c96a5f5629d19cf3aca83f095a732203a1c729acb62835c73a30"
+            },
+            "faces": [],
+            "srgb": true,
+            "slot": 0,
+            "height": 512,
+            "dds": null,
+            "width": 512,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A42A_d2bcc57fde90869a756fd7677f46dac5006fcdf918c1316cd26836d7e23840ab.png",
+            "source_sha256": "d2bcc57fde90869a756fd7677f46dac5006fcdf918c1316cd26836d7e23840ab",
+            "tag": "80D8A42A"
+          },
+          {
+            "native_mips_error": null,
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "native_mips": {
+              "native_mip_count": 9,
+              "levels": [
+                {
+                  "width": 256,
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m0.png",
+                  "mip": 0
+                },
+                {
+                  "width": 128,
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m1.png",
+                  "mip": 1
+                },
+                {
+                  "width": 64,
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m2.png",
+                  "mip": 2
+                },
+                {
+                  "width": 32,
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m3.png",
+                  "mip": 3
+                },
+                {
+                  "width": 16,
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m4.png",
+                  "mip": 4
+                },
+                {
+                  "width": 8,
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m5.png",
+                  "mip": 5
+                },
+                {
+                  "width": 4,
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m6.png",
+                  "mip": 6
+                },
+                {
+                  "width": 2,
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m7.png",
+                  "mip": 7
+                },
+                {
+                  "width": 1,
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170_native2_m8.png",
+                  "mip": 8
+                }
+              ],
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "native_bytes": 43704,
+              "source_sha256": "da1d24c6e7d1973acbeb1e78b881ada68bae482a0e5caf9ae84f2cb6bc7e4170"
+            },
+            "faces": [],
+            "srgb": false,
+            "slot": 1,
+            "height": 256,
+            "dds": null,
+            "width": 256,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A300_b14a8796a936d1a5076d2e710c63eac73474c9234150e8ca26b8b371bc11f81b.png",
+            "source_sha256": "b14a8796a936d1a5076d2e710c63eac73474c9234150e8ca26b8b371bc11f81b",
+            "tag": "80D8A300"
+          },
+          {
+            "native_mips_error": null,
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "native_mips": {
+              "native_mip_count": 10,
+              "levels": [
+                {
+                  "width": 512,
+                  "faces": [],
+                  "height": 512,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m0.png",
+                  "mip": 0
+                },
+                {
+                  "width": 256,
+                  "faces": [],
+                  "height": 256,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m1.png",
+                  "mip": 1
+                },
+                {
+                  "width": 128,
+                  "faces": [],
+                  "height": 128,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m2.png",
+                  "mip": 2
+                },
+                {
+                  "width": 64,
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m3.png",
+                  "mip": 3
+                },
+                {
+                  "width": 32,
+                  "faces": [],
+                  "height": 32,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m4.png",
+                  "mip": 4
+                },
+                {
+                  "width": 16,
+                  "faces": [],
+                  "height": 16,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m5.png",
+                  "mip": 5
+                },
+                {
+                  "width": 8,
+                  "faces": [],
+                  "height": 8,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m6.png",
+                  "mip": 6
+                },
+                {
+                  "width": 4,
+                  "faces": [],
+                  "height": 4,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m7.png",
+                  "mip": 7
+                },
+                {
+                  "width": 2,
+                  "faces": [],
+                  "height": 2,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m8.png",
+                  "mip": 8
+                },
+                {
+                  "width": 1,
+                  "faces": [],
+                  "height": 1,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m9.png",
+                  "mip": 9
+                }
+              ],
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "native_bytes": 174776,
+              "source_sha256": "fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7"
+            },
+            "faces": [],
+            "srgb": true,
+            "slot": 2,
+            "height": 512,
+            "dds": null,
+            "width": 512,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A475_ff0074aa662016a0296dcc1d540385a5c8435ed2bde4b3a4a3efb05309bb0c00.png",
+            "source_sha256": "ff0074aa662016a0296dcc1d540385a5c8435ed2bde4b3a4a3efb05309bb0c00",
+            "tag": "80D8A475"
+          },
+          {
+            "native_mips_error": null,
+            "exported_mip_levels": 1,
+            "dimension": "D2",
+            "native_mips": {
+              "native_mip_count": 1,
+              "levels": [
+                {
+                  "width": 256,
+                  "faces": [],
+                  "height": 64,
+                  "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A435_5f975206fd915d5a61b24a3d37608491c810612d7ee590e6e3ac0c80e46a9d6d_native2_m0.png",
+                  "mip": 0
+                }
+              ],
+              "layout": "mip-major, face-contiguous; exact header DataSize and full small-mip buffer",
+              "native_bytes": 8192,
+              "source_sha256": "5f975206fd915d5a61b24a3d37608491c810612d7ee590e6e3ac0c80e46a9d6d"
+            },
+            "faces": [],
+            "srgb": true,
+            "slot": 3,
+            "height": 64,
+            "dds": null,
+            "width": 256,
+            "file": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\textures\\80D8A435_dcb3d888f2c4028cff7aa2dd06b94f939445e82ace453fbe157f74964d970faa.png",
+            "source_sha256": "dcb3d888f2c4028cff7aa2dd06b94f939445e82ace453fbe157f74964d970faa",
+            "tag": "80D8A435"
+          }
+        ],
+        "buffer_slot": -1,
+        "cbuffer": [],
+        "tfx_constants": [],
+        "tile_inputs": {},
+        "cbuffer_u32": [],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {},
+        "bindings": [
+          {
+            "kind": "sampler",
+            "encoded_target": 33,
+            "expression": {
+              "op": "sampler",
+              "index": 0
+            }
+          },
+          {
+            "kind": "sampler",
+            "encoded_target": 34,
+            "expression": {
+              "op": "sampler",
+              "index": 1
+            }
+          }
+        ],
+        "inputs": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 91
+          },
+          {
+            "offset": 2,
+            "opcode": 88
+          },
+          {
+            "offset": 4,
+            "opcode": 91
+          },
+          {
+            "offset": 6,
+            "opcode": 88
+          }
+        ],
+        "bytecode_sha256": "4c517e5e1c9251ef54187aded11cb7a6746a3a34ab7434cb13a4e65bfd2093bd",
+        "values_evaluated": false,
+        "source_AST_only": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD6",
+            "mask": "w",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "TEXCOORD5",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "6",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v7",
+            "semantic": "SV_isFrontFace0",
+            "mask": "x",
+            "register": "7",
+            "system_value": "FFACE",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_TARGET0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourcePixel",
+        "cbuffers": {
+          "C_cb13": 2,
+          "C_cb12": 13,
+          "C_cb2": 1,
+          "C_cb8": 8
+        },
+        "resources": {
+          "t0": "float",
+          "t1": "float",
+          "t2": "float",
+          "t3": "float",
+          "t10": "float"
+        },
+        "resource_dimensions": {
+          "t0": "2D",
+          "t1": "2D",
+          "t2": "2D",
+          "t3": "2D",
+          "t10": "2D"
+        },
+        "texture_sampler_pairs": {
+          "C_t0_s1": {
+            "texture": "t0",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t1_s1": {
+            "texture": "t1",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t2_s1": {
+            "texture": "t2",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t3_s2": {
+            "texture": "t3",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "loads": {
+          "t10": {
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v0.xyzw"
+          },
+          "v1": {
+            "mask": "w",
+            "declaration": "dcl_input_ps linear v1.w"
+          },
+          "v2": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v2.xyz"
+          },
+          "v3": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v3.xyzw"
+          },
+          "v5": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v5.xyzw"
+          },
+          "v6": {
+            "mask": "xy",
+            "declaration": "dcl_input_ps_siv linear noperspective v6.xy, position"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.x",
+              "v1.xyzx",
+              "v1.xyzx"
+            ],
+            "source": "dp3 r0.x, v1.xyzx, v1.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "rsq r0.x, r0.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r0.xxxx",
+              "v1.xyzx"
+            ],
+            "source": "mul r0.xyz, r0.xxxx, v1.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "v2.xyzx",
+              "v2.xyzx"
+            ],
+            "source": "dp3 r0.w, v2.xyzx, v2.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r1.x",
+              "r0.w"
+            ],
+            "source": "rsq r1.x, r0.w"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "sqrt r0.w, r0.w"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x3eba2e7f)",
+              "l(0xbdba2e7f)"
+            ],
+            "source": "mad_sat r0.w, r0.w, l(0x3eba2e7f), l(0xbdba2e7f)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xxxx",
+              "v2.xyzx"
+            ],
+            "source": "mul r1.xyz, r1.xxxx, v2.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.x",
+              "r1.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r0.x, r1.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "mul r0.x, r0.x, r0.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x40aa3676)"
+            ],
+            "source": "mul r0.x, r0.x, l(0x40aa3676)"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3f800000)"
+            ],
+            "source": "min r0.x, r0.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r0.w"
+            ],
+            "source": "mul r0.x, r0.x, r0.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.yz",
+              "v0.xxyx",
+              "v0.xxyx"
+            ],
+            "source": "add r0.yz, v0.xxyx, v0.xxyx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.y",
+              "r0.yzyy",
+              "t0.yxzw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.y, r0.yzyy, t0.yxzw, s1"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.z",
+              "v0.xyxx",
+              "t1.yzxw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.z, v0.xyxx, t1.yzxw, s1"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.y",
+              "r0.z",
+              "r0.y"
+            ],
+            "source": "mul r0.y, r0.z, r0.y"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r0.y"
+            ],
+            "source": "mul r0.x, r0.x, r0.y"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "v5.w"
+            ],
+            "source": "mul_sat r0.x, r0.x, v5.w"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.yz",
+              "v0.xyxx",
+              "t2.zxyw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.yz, v0.xyxx, t2.zxyw, s1"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.yz",
+              "r0.yyzy",
+              "v5.xxxx",
+              "v0.xxyx"
+            ],
+            "source": "mad r0.yz, r0.yyzy, v5.xxxx, v0.xxyx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.yz",
+              "v5.xxxx",
+              "l(0x00000000, 0xbf000000, 0xbf000000, 0x00000000)",
+              "r0.yyzy"
+            ],
+            "source": "mad r0.yz, v5.xxxx, l(0x00000000, 0xbf000000, 0xbf000000, 0x00000000), r0.yyzy"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.yz",
+              "r0.yyzy",
+              "v3.xxyx",
+              "v3.zzwz"
+            ],
+            "source": "mad r0.yz, r0.yyzy, v3.xxyx, v3.zzwz"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.y",
+              "r0.yzyy",
+              "t2.zxyw",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r0.y, r0.yzyy, t2.zxyw, s1"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xy",
+              "v6.xyxx",
+              "cb12[12].zwzz"
+            ],
+            "source": "mul r1.xy, v6.xyxx, cb12[12].zwzz"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xy",
+              "r1.xyxx",
+              "cb12[12].xyxx"
+            ],
+            "source": "mul r1.xy, r1.xyxx, cb12[12].xyxx"
+          },
+          {
+            "opcode": "ftoi",
+            "operands": [
+              "r1.xy",
+              "r1.xyxx"
+            ],
+            "source": "ftoi r1.xy, r1.xyxx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.zw",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r1.zw, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "ld_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r0.w",
+              "r1.xyzw",
+              "t10.yzwx"
+            ],
+            "source": "ld_indexable(texture2d)(float,float,float,float) r0.w, r1.xyzw, t10.yzwx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb2[0].y",
+              "cb2[0].x"
+            ],
+            "source": "mad r0.w, r0.w, cb2[0].y, cb2[0].x"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r0.w",
+              "l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000)",
+              "r0.w"
+            ],
+            "source": "div r0.w, l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000), r0.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "-v0.w"
+            ],
+            "source": "add r0.w, r0.w, -v0.w"
+          },
+          {
+            "opcode": "div_sat",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "v5.z"
+            ],
+            "source": "div_sat r0.w, r0.w, v5.z"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.z",
+              "-r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r0.z, -r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r1.xyz",
+              "r0.yzyy",
+              "t3.xyzw",
+              "s2"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r1.xyz, r0.yzyy, t3.xyzw, s2"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.y",
+              "-r0.z",
+              "l(0x3f800000)"
+            ],
+            "source": "add r0.y, -r0.z, l(0x3f800000)"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.z",
+              "v5.y",
+              "l(0x3a83126f)"
+            ],
+            "source": "max r0.z, v5.y, l(0x3a83126f)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r0.z",
+              "r0.z"
+            ],
+            "source": "log r0.z, r0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "l(0x400ccccd)"
+            ],
+            "source": "mul r0.z, r0.z, l(0x400ccccd)"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r0.z",
+              "r0.z"
+            ],
+            "source": "exp r0.z, r0.z"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xyz",
+              "-r0.zzzz",
+              "r1.xyzx"
+            ],
+            "source": "add r1.xyz, -r0.zzzz, r1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.z",
+              "-r0.z",
+              "l(0x3f800000)"
+            ],
+            "source": "add r0.z, -r0.z, l(0x3f800000)"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "l(0x3727c5ac)"
+            ],
+            "source": "max r0.z, r0.z, l(0x3727c5ac)"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "r0.zzzz"
+            ],
+            "source": "div r1.xyz, r1.xyzx, r0.zzzz"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "max r1.xyz, r1.xyzx, l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyz",
+              "r0.xxxx",
+              "r1.xyzx"
+            ],
+            "source": "mul r2.xyz, r0.xxxx, r1.xyzx"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "v0.z"
+            ],
+            "source": "mul_sat r0.x, r0.x, v0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.x",
+              "r0.y",
+              "r0.x"
+            ],
+            "source": "mul r0.x, r0.y, r0.x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r0.yzw",
+              "r2.xxyz",
+              "l(0x00000000, 0x358637bd, 0x358637bd, 0x358637bd)"
+            ],
+            "source": "lt r0.yzw, r2.xxyz, l(0x00000000, 0x358637bd, 0x358637bd, 0x358637bd)"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r0.y",
+              "r0.z",
+              "r0.y"
+            ],
+            "source": "and r0.y, r0.z, r0.y"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r0.y",
+              "r0.w",
+              "r0.y"
+            ],
+            "source": "and r0.y, r0.w, r0.y"
+          },
+          {
+            "opcode": "discard_nz",
+            "operands": [
+              "r0.y"
+            ],
+            "source": "discard_nz r0.y"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r2.x",
+              "v1.w"
+            ],
+            "source": "mov r2.x, v1.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r2.z",
+              "l(0x3f800000)"
+            ],
+            "source": "mov r2.z, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.yzw",
+              "r1.xxyz",
+              "r2.xxxz"
+            ],
+            "source": "mul r0.yzw, r1.xxyz, r2.xxxz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.x",
+              "cb13[1].w"
+            ],
+            "source": "mov r1.x, cb13[1].w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.z",
+              "v1.w"
+            ],
+            "source": "mov r1.z, v1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.yzw",
+              "r0.yyzw",
+              "r1.xxxz"
+            ],
+            "source": "mul r0.yzw, r0.yyzw, r1.xxxz"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.yzw",
+              "r0.yyzw",
+              "cb13[1].xxxw"
+            ],
+            "source": "mul r0.yzw, r0.yyzw, cb13[1].xxxw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.yz",
+              "r0.yyzy",
+              "cb8[7].xxyx"
+            ],
+            "source": "mul r0.yz, r0.yyzy, cb8[7].xxyx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb13[1].x"
+            ],
+            "source": "mul r0.w, r0.w, cb13[1].x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.z",
+              "r0.w",
+              "cb8[7].z"
+            ],
+            "source": "mul r1.z, r0.w, cb8[7].z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xy",
+              "r0.yzyy",
+              "l(0x3dedf8b1, 0x3f087ffe, 0x00000000, 0x00000000)"
+            ],
+            "source": "mul r1.xy, r0.yzyy, l(0x3dedf8b1, 0x3f087ffe, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o0.xyz",
+              "r0.xxxx",
+              "r1.xyzx"
+            ],
+            "source": "mul o0.xyz, r0.xxxx, r1.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "l(0x00000000)"
+            ],
+            "source": "mov o0.w, l(0x00000000)"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "blend": {
+            "AlphaToCoverageEnable": false,
+            "IndependentBlendEnable": true,
+            "BlendDesc": [
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              }
+            ]
+          },
+          "raw": 8454280,
+          "blend_enabled": true,
+          "blend_index": 8
+        },
+        "original_state_selectors": {
+          "blend": {
+            "selected": true,
+            "index": 8,
+            "inherited_from_original_pass": false
+          },
+          "depth_stencil": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "rasterizer": {
+            "selected": true,
+            "index": 1,
+            "inherited_from_original_pass": false
+          },
+          "depth_bias": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          }
+        }
+      },
+      "source_DXBC": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\materials\\80C3051D_Pixel.bin",
+        "bytes": 2628,
+        "sha256": "b03f3d46dd06b12ec0244ca24e7dce611451a0097094bf2f366ad150d9733a53"
+      },
+      "body_sha256": "d85dac1462161ac3fc8a8164331b3c4171588ddae4d402fc6144e1ea976a3b7f",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/shader/80c3051d_pixel.glsl",
+        "bytes": 8880,
+        "sha256": "c1c8c3039f0abd31ef3a30a56797bd49b7a7113005d68ed3b9b22d3ebb0d77b8"
+      }
+    },
+    {
+      "material": "80C3051D",
+      "stage": "Vertex",
+      "material_stage": {
+        "bytecode": [
+          75,
+          26,
+          0,
+          82,
+          9,
+          75,
+          26,
+          1,
+          82,
+          10,
+          74,
+          27,
+          77,
+          82,
+          104
+        ],
+        "shader": "80C3B881",
+        "samplers": [],
+        "textures": [],
+        "buffer_slot": 0,
+        "cbuffer": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "tfx_constants": [],
+        "tile_inputs": {},
+        "cbuffer_u32": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {
+          "9": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 26,
+              "name": null,
+              "index": 0
+            }
+          },
+          "10": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 26,
+              "name": null,
+              "index": 1
+            }
+          },
+          "104": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "float",
+              "extern": 27,
+              "name": null,
+              "index": 77
+            }
+          }
+        },
+        "bindings": [],
+        "inputs": [
+          {
+            "kind": "vec4",
+            "extern": 26,
+            "name": null,
+            "index": 0
+          },
+          {
+            "kind": "vec4",
+            "extern": 26,
+            "name": null,
+            "index": 1
+          },
+          {
+            "kind": "float",
+            "extern": 27,
+            "name": null,
+            "index": 77
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 75
+          },
+          {
+            "offset": 3,
+            "opcode": 82
+          },
+          {
+            "offset": 5,
+            "opcode": 75
+          },
+          {
+            "offset": 8,
+            "opcode": 82
+          },
+          {
+            "offset": 10,
+            "opcode": 74
+          },
+          {
+            "offset": 13,
+            "opcode": 82
+          }
+        ],
+        "bytecode_sha256": "b0891e9ea6180865a5274300ff1f14aea6534f2ed0b6edd93706109e921b551c",
+        "values_evaluated": false,
+        "source_AST_only": true
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy w",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "TEXCOORD5",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "POSITION0",
+            "mask": "xyz",
+            "register": "6",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v7",
+            "semantic": "POSITION1",
+            "mask": "xy",
+            "register": "7",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v8",
+            "semantic": "POSITION2",
+            "mask": "xyz",
+            "register": "8",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v9",
+            "semantic": "SV_VERTEXID0",
+            "mask": "x",
+            "register": "9",
+            "system_value": "VERTID",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v10",
+            "semantic": "SV_InstanceID0",
+            "mask": "x",
+            "register": "10",
+            "system_value": "INSTID",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD6",
+            "mask": "w",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o5",
+            "semantic": "TEXCOORD5",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o6",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "6",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourceVertex",
+        "cbuffers": {
+          "C_cb0": 105,
+          "C_cb12": 8,
+          "C_cb1": 7
+        },
+        "resources": {},
+        "resource_dimensions": {},
+        "texture_sampler_pairs": {},
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v0.xyzw"
+          },
+          "v1": {
+            "mask": "w",
+            "declaration": "dcl_input v1.w"
+          },
+          "v2": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v2.xyzw"
+          },
+          "v3": {
+            "mask": "xyw",
+            "declaration": "dcl_input v3.xyw"
+          },
+          "v4": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v4.xyzw"
+          },
+          "v5": {
+            "mask": "xy",
+            "declaration": "dcl_input v5.xy"
+          },
+          "v6": {
+            "mask": "xyz",
+            "declaration": "dcl_input v6.xyz"
+          },
+          "v7": {
+            "mask": "xy",
+            "declaration": "dcl_input v7.xy"
+          },
+          "v8": {
+            "mask": "xyz",
+            "declaration": "dcl_input v8.xyz"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "w",
+            "declaration": "dcl_output o1.w"
+          },
+          "o2": {
+            "mask": "xyz",
+            "declaration": "dcl_output o2.xyz"
+          },
+          "o3": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o3.xyzw"
+          },
+          "o4": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o4.xyzw"
+          },
+          "o5": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o5.xyzw"
+          },
+          "o6": {
+            "mask": "xyzw",
+            "declaration": "dcl_output_siv o6.xyzw, position"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.w",
+              "l(0x00000000)"
+            ],
+            "source": "mov r0.w, l(0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "v6.xyzx",
+              "cb1[4].xyzx",
+              "cb1[5].xyzx"
+            ],
+            "source": "mad r1.xyz, v6.xyzx, cb1[4].xyzx, cb1[5].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "v4.wwww"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, v4.wwww"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.w",
+              "cb0[10].x",
+              "l(0x40c90625)",
+              "v2.w"
+            ],
+            "source": "mad r1.w, cb0[10].x, l(0x40c90625), v2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "l(0x3f000000)"
+            ],
+            "source": "mul r1.w, r1.w, l(0x3f000000)"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r2.x",
+              "r3.x",
+              "r1.w"
+            ],
+            "source": "sincos r2.x, r3.x, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r1.xyzx",
+              "r3.xxxx"
+            ],
+            "source": "mul r0.xyz, r1.xyzx, r3.xxxx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyz",
+              "r2.xxxx",
+              "l(0x3f800000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mul r2.xyz, r2.xxxx, l(0x3f800000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xyzw",
+              "r1.yzxx",
+              "-r2.zxzx"
+            ],
+            "source": "mul r4.xyzw, r1.yzxx, -r2.zxzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "-r1.zxyz",
+              "-r2.zzxz",
+              "r4.xyzx"
+            ],
+            "source": "mad r1.xyz, -r1.zxyz, -r2.zzxz, r4.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.w",
+              "-r4.w"
+            ],
+            "source": "mov r1.w, -r4.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyzw",
+              "r0.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "add r0.xyzw, r0.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r0.yzxy",
+              "r2.zxzz"
+            ],
+            "source": "mul r1.xyz, r0.yzxy, r2.zxzz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "r2.zzxz",
+              "r0.zxyz",
+              "-r1.xyzx"
+            ],
+            "source": "mad r1.xyz, r2.zzxz, r0.zxyz, -r1.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r3.xxxx",
+              "r0.xyzx",
+              "r1.xyzx"
+            ],
+            "source": "mad r0.xyz, r3.xxxx, r0.xyzx, r1.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.wwww",
+              "r2.xzzx",
+              "r0.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.wwww, r2.xzzx, r0.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "v2.xyzx"
+            ],
+            "source": "add r0.xyz, r0.xyzx, v2.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r0.yyyy",
+              "cb1[1].xyzx"
+            ],
+            "source": "mul r1.xyz, r0.yyyy, cb1[1].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyw",
+              "cb1[0].xyxz",
+              "r0.xxxx",
+              "r1.xyxz"
+            ],
+            "source": "mad r0.xyw, cb1[0].xyxz, r0.xxxx, r1.xyxz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "cb1[2].xyzx",
+              "r0.zzzz",
+              "r0.xywx"
+            ],
+            "source": "mad r0.xyz, cb1[2].xyzx, r0.zzzz, r0.xywx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "cb1[3].xyzx"
+            ],
+            "source": "add r0.xyz, r0.xyzx, cb1[3].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyzw",
+              "r0.yyyy",
+              "cb12[1].xyzw"
+            ],
+            "source": "mul r1.xyzw, r0.yyyy, cb12[1].xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyzw",
+              "cb12[0].xyzw",
+              "r0.xxxx",
+              "r1.xyzw"
+            ],
+            "source": "mad r1.xyzw, cb12[0].xyzw, r0.xxxx, r1.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyzw",
+              "cb12[2].xyzw",
+              "r0.zzzz",
+              "r1.xyzw"
+            ],
+            "source": "mad r1.xyzw, cb12[2].xyzw, r0.zzzz, r1.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "o2.xyz",
+              "-r0.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add o2.xyz, -r0.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyzw",
+              "r1.xyzw",
+              "cb12[3].xyzw"
+            ],
+            "source": "add r0.xyzw, r1.xyzw, cb12[3].xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "r0.w"
+            ],
+            "source": "mov o0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.x",
+              "cb0[9].y",
+              "cb0[104].x"
+            ],
+            "source": "mul r1.x, cb0[9].y, cb0[104].x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.y",
+              "l(0x3f7fbe77)",
+              "v1.w"
+            ],
+            "source": "lt r1.y, l(0x3f7fbe77), v1.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "l(0x00000000)",
+              "r1.x"
+            ],
+            "source": "movc r1.x, r1.y, l(0x00000000), r1.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.z",
+              "r1.x"
+            ],
+            "source": "mov o0.z, r1.x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.x",
+              "r1.x",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r1.x, r1.x, l(0x358637bd)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o0.xy",
+              "v7.xyxx",
+              "cb1[6].xyxx",
+              "cb1[6].zwzz"
+            ],
+            "source": "mad o0.xy, v7.xyxx, cb1[6].xyxx, cb1[6].zwzz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.xyz",
+              "v8.xyzx"
+            ],
+            "source": "mov r4.xyz, v8.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.w",
+              "l(0x00000000)"
+            ],
+            "source": "mov r4.w, l(0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xyzw",
+              "-r2.zxzx",
+              "v8.yzxx"
+            ],
+            "source": "mul r5.xyzw, -r2.zxzx, v8.yzxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r6.xyz",
+              "-v8.zxyz",
+              "-r2.zzxz",
+              "r5.xyzx"
+            ],
+            "source": "mad r6.xyz, -v8.zxyz, -r2.zzxz, r5.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r6.w",
+              "-r5.w"
+            ],
+            "source": "mov r6.w, -r5.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyzw",
+              "r3.xxxx",
+              "r4.xyzw",
+              "r6.xyzw"
+            ],
+            "source": "mad r4.xyzw, r3.xxxx, r4.xyzw, r6.xyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r2.zzxz",
+              "r4.yyzx"
+            ],
+            "source": "mul r1.yzw, r2.zzxz, r4.yyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.yzw",
+              "r2.zzzx",
+              "r4.zzxy",
+              "-r1.yyzw"
+            ],
+            "source": "mad r1.yzw, r2.zzzx, r4.zzxy, -r1.yyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.yzw",
+              "r3.xxxx",
+              "r4.xxyz",
+              "r1.yyzw"
+            ],
+            "source": "mad r1.yzw, r3.xxxx, r4.xxyz, r1.yyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.yzw",
+              "r4.wwww",
+              "r2.xxyz",
+              "r1.yyzw"
+            ],
+            "source": "mad r1.yzw, r4.wwww, r2.xxyz, r1.yyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyz",
+              "r1.zzzz",
+              "cb1[1].xyzx"
+            ],
+            "source": "mul r2.xyz, r1.zzzz, cb1[1].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "cb1[0].xyzx",
+              "r1.yyyy",
+              "r2.xyzx"
+            ],
+            "source": "mad r2.xyz, cb1[0].xyzx, r1.yyyy, r2.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o1.xyz",
+              "cb1[2].xyzx",
+              "r1.wwww",
+              "r2.xyzx"
+            ],
+            "source": "mad o1.xyz, cb1[2].xyzx, r1.wwww, r2.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.w",
+              "v5.y"
+            ],
+            "source": "mov o1.w, v5.y"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.xyzw",
+              "v0.xyzw"
+            ],
+            "source": "mov o3.xyzw, v0.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.xyz",
+              "v3.xywx"
+            ],
+            "source": "mov o4.xyz, v3.xywx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.w",
+              "v4.x"
+            ],
+            "source": "mov o4.w, v4.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o5.xyz",
+              "v4.yzwy"
+            ],
+            "source": "mov o5.xyz, v4.yzwy"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o5.w",
+              "v5.x"
+            ],
+            "source": "mov o5.w, v5.x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.y",
+              "v5.x",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r1.y, v5.x, l(0x358637bd)"
+          },
+          {
+            "opcode": "or",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "r1.x"
+            ],
+            "source": "or r1.x, r1.y, r1.x"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "o6.xyzw",
+              "r1.xxxx",
+              "l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000)",
+              "r0.xyzw"
+            ],
+            "source": "movc o6.xyzw, r1.xxxx, l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000), r0.xyzw"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "blend": {
+            "AlphaToCoverageEnable": false,
+            "IndependentBlendEnable": true,
+            "BlendDesc": [
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              }
+            ]
+          },
+          "raw": 8454280,
+          "blend_enabled": true,
+          "blend_index": 8
+        },
+        "original_state_selectors": {
+          "blend": {
+            "selected": true,
+            "index": 8,
+            "inherited_from_original_pass": false
+          },
+          "depth_stencil": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "rasterizer": {
+            "selected": true,
+            "index": 1,
+            "inherited_from_original_pass": false
+          },
+          "depth_bias": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          }
+        }
+      },
+      "source_DXBC": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-materials\\materials\\80C3051D_Vertex.bin",
+        "bytes": 2628,
+        "sha256": "6c7d0b8a5bf7c14bd6e811951ac61750384ac374f36cc21f85c32a4abb1dd668"
+      },
+      "body_sha256": "f142a8931a52873ea221cd4f83c3d8e218a1b4642de6de611caef14b394c7031",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/shader/80c3051d_vertex.glsl",
+        "bytes": 8239,
+        "sha256": "8e66c3113ac1f918e9cbfa5e20f6058caf39a5732d2cf0cf5cd026f861ee84dc"
+      }
+    },
+    {
+      "material": "80C30526",
+      "stage": "Compute",
+      "material_stage": {
+        "cbuffer": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "textures": [],
+        "shader": "80C3B89F",
+        "buffer_slot": 0,
+        "samplers": [],
+        "tile_inputs": {},
+        "bytecode": [
+          77,
+          80,
+          0,
+          87,
+          160,
+          79,
+          80,
+          7,
+          89,
+          160,
+          75,
+          26,
+          2,
+          82,
+          2,
+          74,
+          80,
+          32,
+          82,
+          88,
+          75,
+          80,
+          5,
+          41,
+          0,
+          82,
+          89,
+          75,
+          80,
+          5,
+          41,
+          170,
+          82,
+          90
+        ],
+        "tfx_constants": [],
+        "cbuffer_u32": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "tfx_constants_u32": []
+      },
+      "TFX": {
+        "status": "decoded",
+        "outputs": {
+          "2": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "vec4",
+              "extern": 26,
+              "name": null,
+              "index": 2
+            }
+          },
+          "88": {
+            "type": "vec4",
+            "expression": {
+              "op": "input",
+              "kind": "float",
+              "extern": 80,
+              "name": null,
+              "index": 32
+            }
+          },
+          "89": {
+            "type": "vec4",
+            "expression": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "input",
+                "kind": "vec4",
+                "extern": 80,
+                "name": null,
+                "index": 5
+              }
+            }
+          },
+          "90": {
+            "type": "vec4",
+            "expression": {
+              "op": "swizzle",
+              "components": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "arg": {
+                "op": "input",
+                "kind": "vec4",
+                "extern": 80,
+                "name": null,
+                "index": 5
+              }
+            }
+          }
+        },
+        "bindings": [
+          {
+            "kind": "native_buffer_SRV",
+            "encoded_target": 160,
+            "expression": {
+              "op": "input",
+              "kind": "texture",
+              "extern": 80,
+              "name": null,
+              "index": 0
+            }
+          },
+          {
+            "kind": "uav",
+            "encoded_target": 160,
+            "expression": {
+              "op": "input",
+              "kind": "uav",
+              "extern": 80,
+              "name": null,
+              "index": 7
+            }
+          }
+        ],
+        "inputs": [
+          {
+            "kind": "texture",
+            "extern": 80,
+            "name": null,
+            "index": 0
+          },
+          {
+            "kind": "uav",
+            "extern": 80,
+            "name": null,
+            "index": 7
+          },
+          {
+            "kind": "vec4",
+            "extern": 26,
+            "name": null,
+            "index": 2
+          },
+          {
+            "kind": "float",
+            "extern": 80,
+            "name": null,
+            "index": 32
+          },
+          {
+            "kind": "vec4",
+            "extern": 80,
+            "name": null,
+            "index": 5
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 77
+          },
+          {
+            "offset": 3,
+            "opcode": 87
+          },
+          {
+            "offset": 5,
+            "opcode": 79
+          },
+          {
+            "offset": 8,
+            "opcode": 89
+          },
+          {
+            "offset": 10,
+            "opcode": 75
+          },
+          {
+            "offset": 13,
+            "opcode": 82
+          },
+          {
+            "offset": 15,
+            "opcode": 74
+          },
+          {
+            "offset": 18,
+            "opcode": 82
+          },
+          {
+            "offset": 20,
+            "opcode": 75
+          },
+          {
+            "offset": 23,
+            "opcode": 41
+          },
+          {
+            "offset": 25,
+            "opcode": 82
+          },
+          {
+            "offset": 27,
+            "opcode": 75
+          },
+          {
+            "offset": 30,
+            "opcode": 41
+          },
+          {
+            "offset": 32,
+            "opcode": 82
+          }
+        ],
+        "bytecode_sha256": "ecb56918f14daaf9bb173d7b87391b56d13e8f17d1b973f19169cc9760dec8fd",
+        "values_evaluated": false,
+        "source_AST_only": true
+      },
+      "ABI": {
+        "signature": [],
+        "function": "d2SourceCompute",
+        "cbuffers": {
+          "C_cb0": 91
+        },
+        "resources": {
+          "t0": "float"
+        },
+        "resource_dimensions": {
+          "t0": "Buffer"
+        },
+        "texture_sampler_pairs": {},
+        "loads": {
+          "t0": {
+            "type": "float",
+            "dimension": "Buffer"
+          }
+        },
+        "inputs": {
+          "vThreadID": {
+            "mask": "x",
+            "declaration": "dcl_input vThreadID.x"
+          }
+        },
+        "outputs": {},
+        "original_typed_UAVs": {
+          "u0": {
+            "scalar_kind": "float",
+            "dimension": "Buffer",
+            "source_binding": 0
+          }
+        },
+        "original_typed_UAV_loads": {},
+        "original_thread_group": [
+          64,
+          1,
+          1
+        ],
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "l(0x3f000000)",
+              "cb0[88].x"
+            ],
+            "source": "add r0.x, l(0x3f000000), cb0[88].x"
+          },
+          {
+            "opcode": "ftou",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "ftou r0.x, r0.x"
+          },
+          {
+            "opcode": "ult",
+            "operands": [
+              "r0.x",
+              "vThreadID.x",
+              "r0.x"
+            ],
+            "source": "ult r0.x, vThreadID.x, r0.x"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r0.x"
+            ],
+            "source": "if_nz r0.x"
+          },
+          {
+            "opcode": "ftou",
+            "operands": [
+              "r0.x",
+              "cb0[90].x"
+            ],
+            "source": "ftou r0.x, cb0[90].x"
+          },
+          {
+            "opcode": "ftou",
+            "operands": [
+              "r0.y",
+              "cb0[89].x"
+            ],
+            "source": "ftou r0.y, cb0[89].x"
+          },
+          {
+            "opcode": "ishl",
+            "operands": [
+              "r0.z",
+              "vThreadID.x",
+              "l(0x00000002)"
+            ],
+            "source": "ishl r0.z, vThreadID.x, l(0x00000002)"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.y",
+              "r0.z",
+              "r0.y"
+            ],
+            "source": "iadd r0.y, r0.z, r0.y"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(float,float,float,float)",
+            "operands": [
+              "r1.xyzw",
+              "r0.yyyy",
+              "t0.xyzw"
+            ],
+            "source": "ld_indexable(buffer)(float,float,float,float) r1.xyzw, r0.yyyy, t0.xyzw"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.yzw",
+              "r0.yyyy",
+              "l(0x00000000, 0x00000001, 0x00000002, 0x00000003)"
+            ],
+            "source": "iadd r0.yzw, r0.yyyy, l(0x00000000, 0x00000001, 0x00000002, 0x00000003)"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(float,float,float,float)",
+            "operands": [
+              "r2.xyzw",
+              "r0.yyyy",
+              "t0.xyzw"
+            ],
+            "source": "ld_indexable(buffer)(float,float,float,float) r2.xyzw, r0.yyyy, t0.xyzw"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(float,float,float,float)",
+            "operands": [
+              "r3.xyzw",
+              "r0.zzzz",
+              "t0.zwxy"
+            ],
+            "source": "ld_indexable(buffer)(float,float,float,float) r3.xyzw, r0.zzzz, t0.zwxy"
+          },
+          {
+            "opcode": "ld_indexable(buffer)(float,float,float,float)",
+            "operands": [
+              "r4.xyzw",
+              "r0.wwww",
+              "t0.zwxy"
+            ],
+            "source": "ld_indexable(buffer)(float,float,float,float) r4.xyzw, r0.wwww, t0.zwxy"
+          },
+          {
+            "opcode": "mov_sat",
+            "operands": [
+              "r0.y",
+              "r3.y"
+            ],
+            "source": "mov_sat r0.y, r3.y"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "r0.yyyy",
+              "l(0x3dcccccc, 0xbe588e37, 0xc0047dbf, 0x00000000)",
+              "l(0x3e19999a, 0x3fa40d45, 0x3f800000, 0x00000000)"
+            ],
+            "source": "mad r5.xyz, r0.yyyy, l(0x3dcccccc, 0xbe588e37, 0xc0047dbf, 0x00000000), l(0x3e19999a, 0x3fa40d45, 0x3f800000, 0x00000000)"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "r0.z",
+              "l(0xc0000000)",
+              "cb0[2].y"
+            ],
+            "source": "add_sat r0.z, l(0xc0000000), cb0[2].y"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "l(0x3f59999a)",
+              "l(0x3e19999a)"
+            ],
+            "source": "mad r0.z, r0.z, l(0x3f59999a), l(0x3e19999a)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r6.y",
+              "r0.z",
+              "r5.x"
+            ],
+            "source": "mul r6.y, r0.z, r5.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.z",
+              "r0.y",
+              "r0.y"
+            ],
+            "source": "mul r0.z, r0.y, r0.y"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.z",
+              "r5.y",
+              "r0.z",
+              "r5.z"
+            ],
+            "source": "mad_sat r0.z, r5.y, r0.z, r5.z"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "l(0x3c23d70a)",
+              "l(0x3ba3d70a)"
+            ],
+            "source": "mad r0.z, r0.z, l(0x3c23d70a), l(0x3ba3d70a)"
+          },
+          {
+            "opcode": "mov_sat",
+            "operands": [
+              "r0.w",
+              "r1.w"
+            ],
+            "source": "mov_sat r0.w, r1.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyzw",
+              "r0.wwww",
+              "l(0xc62da000, 0x3f14fe8b, 0x415ccccd, 0xbfc9b5af)",
+              "l(0x4429e666, 0xbdae410b, 0x00000000, 0x3f8a1a7a)"
+            ],
+            "source": "mad r5.xyzw, r0.wwww, l(0xc62da000, 0x3f14fe8b, 0x415ccccd, 0xbfc9b5af), l(0x4429e666, 0xbdae410b, 0x00000000, 0x3f8a1a7a)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r7.x",
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "mul r7.x, r0.w, r0.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "r7.xxxx",
+              "r5.zwzz"
+            ],
+            "source": "mad r5.xy, r5.xyxx, r7.xxxx, r5.zwzz"
+          },
+          {
+            "opcode": "ge",
+            "operands": [
+              "r7.yzw",
+              "r0.wwww",
+              "l(0x00000000, 0x00000000, 0x3d4ccccd, 0x3f800000)"
+            ],
+            "source": "ge r7.yzw, r0.wwww, l(0x00000000, 0x00000000, 0x3d4ccccd, 0x3f800000)"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r7.yzw",
+              "r7.yyzw",
+              "l(0x00000000, 0x3f800000, 0x3f800000, 0x3f800000)"
+            ],
+            "source": "and r7.yzw, r7.yyzw, l(0x00000000, 0x3f800000, 0x3f800000, 0x3f800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.zw",
+              "r7.zzzw",
+              "r7.yyyz"
+            ],
+            "source": "add r5.zw, r7.zzzw, r7.yyyz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.zw",
+              "r5.zzzw",
+              "l(0x00000000, 0x00000000, 0x358637bd, 0x358637bd)"
+            ],
+            "source": "add r5.zw, r5.zzzw, l(0x00000000, 0x00000000, 0x358637bd, 0x358637bd)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.zw",
+              "r5.zzzw",
+              "l(0x00000000, 0x00000000, 0x3f000000, 0x3f000000)"
+            ],
+            "source": "mul r5.zw, r5.zzzw, l(0x00000000, 0x00000000, 0x3f000000, 0x3f000000)"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r5.zw",
+              "r5.zzzw"
+            ],
+            "source": "frc r5.zw, r5.zzzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "r5.zwzz"
+            ],
+            "source": "mul r5.xy, r5.xyxx, r5.zwzz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "r5.xyxx"
+            ],
+            "source": "add r5.xy, r5.xyxx, r5.xyxx"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "r5.x",
+              "r5.y",
+              "r5.x"
+            ],
+            "source": "add_sat r5.x, r5.y, r5.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "r5.x"
+            ],
+            "source": "mul r0.z, r0.z, r5.x"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r5.x",
+              "cb0[2].y",
+              "l(0x3e4ccccd)",
+              "l(0xbf800000)"
+            ],
+            "source": "mad_sat r5.x, cb0[2].y, l(0x3e4ccccd), l(0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.x",
+              "r5.x",
+              "l(0x3f400000)",
+              "l(0x3e800000)"
+            ],
+            "source": "mad r5.x, r5.x, l(0x3f400000), l(0x3e800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r6.z",
+              "r0.z",
+              "r5.x"
+            ],
+            "source": "mul r6.z, r0.z, r5.x"
+          },
+          {
+            "opcode": "mov_sat",
+            "operands": [
+              "r0.z",
+              "r4.z"
+            ],
+            "source": "mov_sat r0.z, r4.z"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xy",
+              "r0.zzzz",
+              "l(0x3e2b4d05, 0x41039ce6, 0x00000000, 0x00000000)",
+              "l(0x00000000, 0xc0e739cb, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad r5.xy, r0.zzzz, l(0x3e2b4d05, 0x41039ce6, 0x00000000, 0x00000000), l(0x00000000, 0xc0e739cb, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "ge",
+            "operands": [
+              "r7.yzw",
+              "r0.zzzz",
+              "l(0x00000000, 0x00000000, 0x3f658bf8, 0x3f800000)"
+            ],
+            "source": "ge r7.yzw, r0.zzzz, l(0x00000000, 0x00000000, 0x3f658bf8, 0x3f800000)"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r8.xyw",
+              "r7.yzyw",
+              "l(0x3f800000, 0x3f800000, 0x00000000, 0x3f800000)"
+            ],
+            "source": "and r8.xyw, r7.yzyw, l(0x3f800000, 0x3f800000, 0x00000000, 0x3f800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r7.yzw",
+              "r8.yyww",
+              "r8.xxyw"
+            ],
+            "source": "add r7.yzw, r8.yyww, r8.xxyw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r7.yzw",
+              "r7.yyzw",
+              "l(0x00000000, 0x358637bd, 0x358637bd, 0x358637bd)"
+            ],
+            "source": "add r7.yzw, r7.yyzw, l(0x00000000, 0x358637bd, 0x358637bd, 0x358637bd)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r7.yzw",
+              "r7.yyzw",
+              "l(0x00000000, 0x3f000000, 0x3f000000, 0x3f000000)"
+            ],
+            "source": "mul r7.yzw, r7.yyzw, l(0x00000000, 0x3f000000, 0x3f000000, 0x3f000000)"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r7.yzw",
+              "r7.yyzw"
+            ],
+            "source": "frc r7.yzw, r7.yyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "r7.yzyy"
+            ],
+            "source": "mul r5.xy, r5.xyxx, r7.yzyy"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "l(0x40000000, 0x40000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mul r5.xy, r5.xyxx, l(0x40000000, 0x40000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.z",
+              "r5.y",
+              "r5.x"
+            ],
+            "source": "add r0.z, r5.y, r5.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "r7.w",
+              "l(0x40000000)",
+              "r0.z"
+            ],
+            "source": "mad r0.z, r7.w, l(0x40000000), r0.z"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.z",
+              "r8.w",
+              "l(0x3f800000)",
+              "r0.z"
+            ],
+            "source": "mad_sat r0.z, r8.w, l(0x3f800000), r0.z"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "r0.z",
+              "l(0x42700000)",
+              "l(0x41a00000)"
+            ],
+            "source": "mad r0.z, r0.z, l(0x42700000), l(0x41a00000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyzw",
+              "r0.wwww",
+              "l(0xc7541a3e, 0x430d1475, 0xbeaba861, 0x3f64c198)",
+              "l(0x4529fe22, 0xc269f28b, 0x3fa62329, 0xc03065c3)"
+            ],
+            "source": "mad r5.xyzw, r0.wwww, l(0xc7541a3e, 0x430d1475, 0xbeaba861, 0x3f64c198), l(0x4529fe22, 0xc269f28b, 0x3fa62329, 0xc03065c3)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r7.y",
+              "r0.w",
+              "l(0x4037355d)"
+            ],
+            "source": "mul r7.y, r0.w, l(0x4037355d)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r8.xyz",
+              "r0.wwww",
+              "l(0xbea9ac9b, 0x405b7269, 0xbfd09585, 0x00000000)",
+              "l(0x00000000, 0x3f7209ff, 0x3f2ab8e9, 0x00000000)"
+            ],
+            "source": "mad r8.xyz, r0.wwww, l(0xbea9ac9b, 0x405b7269, 0xbfd09585, 0x00000000), l(0x00000000, 0x3f7209ff, 0x3f2ab8e9, 0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "r5.xyzx",
+              "r7.xxxx",
+              "r8.xyzx"
+            ],
+            "source": "mad r5.xyz, r5.xyzx, r7.xxxx, r8.xyzx"
+          },
+          {
+            "opcode": "ge",
+            "operands": [
+              "r8.xyzw",
+              "r0.wwww",
+              "l(0x00000000, 0x3d08882f, 0x3e6b851f, 0x3f800000)"
+            ],
+            "source": "ge r8.xyzw, r0.wwww, l(0x00000000, 0x3d08882f, 0x3e6b851f, 0x3f800000)"
+          },
+          {
+            "opcode": "and",
+            "operands": [
+              "r8.xyzw",
+              "r8.xyzw",
+              "l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000)"
+            ],
+            "source": "and r8.xyzw, r8.xyzw, l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r8.xyz",
+              "r8.yzwy",
+              "r8.xyzx"
+            ],
+            "source": "add r8.xyz, r8.yzwy, r8.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r8.xyz",
+              "r8.xyzx",
+              "l(0x358637bd, 0x358637bd, 0x358637bd, 0x00000000)"
+            ],
+            "source": "add r8.xyz, r8.xyzx, l(0x358637bd, 0x358637bd, 0x358637bd, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r8.xyz",
+              "r8.xyzx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+            ],
+            "source": "mul r8.xyz, r8.xyzx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r8.xyz",
+              "r8.xyzx"
+            ],
+            "source": "frc r8.xyz, r8.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xyz",
+              "r5.xyzx",
+              "r8.xyzx"
+            ],
+            "source": "mul r5.xyz, r5.xyzx, r8.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.xy",
+              "r5.xyxx",
+              "r5.xyxx"
+            ],
+            "source": "add r5.xy, r5.xyxx, r5.xyxx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "r5.y",
+              "r5.x"
+            ],
+            "source": "add r0.w, r5.y, r5.x"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.w",
+              "r5.z",
+              "l(0x40000000)",
+              "r0.w"
+            ],
+            "source": "mad_sat r0.w, r5.z, l(0x40000000), r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r6.w",
+              "r0.w",
+              "r0.z"
+            ],
+            "source": "mul r6.w, r0.w, r0.z"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.z",
+              "r5.w",
+              "r7.x",
+              "r7.y"
+            ],
+            "source": "mad_sat r0.z, r5.w, r7.x, r7.y"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "r0.yyyy",
+              "l(0xbe18387e, 0xbe9e5908, 0x00000000, 0x00000000)",
+              "l(0xbe6ecd07, 0xbdfc7580, 0x00000000, 0x00000000)"
+            ],
+            "source": "mad r5.xyz, r0.yyyy, l(0xbe18387e, 0xbe9e5908, 0x00000000, 0x00000000), l(0xbe6ecd07, 0xbdfc7580, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyz",
+              "r0.zzzz",
+              "r5.xyzx",
+              "l(0x3eec955b, 0x3f3737a8, 0x3f800000, 0x00000000)"
+            ],
+            "source": "mad r5.xyz, r0.zzzz, r5.xyzx, l(0x3eec955b, 0x3f3737a8, 0x3f800000, 0x00000000)"
+          },
+          {
+            "opcode": "imad",
+            "operands": [
+              "r0.x",
+              "l(0x00000006)",
+              "vThreadID.x",
+              "r0.x"
+            ],
+            "source": "imad r0.x, l(0x00000006), vThreadID.x, r0.x"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r0.xxxx",
+              "r1.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r0.xxxx, r1.xyzw"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r1.xyzw",
+              "r0.xxxx",
+              "l(0x00000001, 0x00000002, 0x00000003, 0x00000004)"
+            ],
+            "source": "iadd r1.xyzw, r0.xxxx, l(0x00000001, 0x00000002, 0x00000003, 0x00000004)"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r1.xxxx",
+              "r2.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r1.xxxx, r2.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.w",
+              "r3.z"
+            ],
+            "source": "mov r5.w, r3.z"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r1.yyyy",
+              "r5.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r1.yyyy, r5.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r6.x",
+              "r3.w"
+            ],
+            "source": "mov r6.x, r3.w"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r1.zzzz",
+              "r6.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r1.zzzz, r6.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r3.zw",
+              "r4.zzzw"
+            ],
+            "source": "mov r3.zw, r4.zzzw"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r1.wwww",
+              "r3.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r1.wwww, r3.xyzw"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.y",
+              "r0.x",
+              "l(0x00000005)"
+            ],
+            "source": "iadd r0.y, r0.x, l(0x00000005)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.zw",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r4.zw, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "store_uav_typed",
+            "operands": [
+              "u0.xyzw",
+              "r0.yyyy",
+              "r4.xyzw"
+            ],
+            "source": "store_uav_typed u0.xyzw, r0.yyyy, r4.xyzw"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      },
+      "original_metadata": {
+        "render_states": {
+          "blend": {
+            "AlphaToCoverageEnable": false,
+            "IndependentBlendEnable": true,
+            "BlendDesc": [
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              },
+              {
+                "IsBlendEnabled": {},
+                "SourceBlend": 2,
+                "DestinationBlend": 6,
+                "BlendOperation": 1,
+                "SourceAlphaBlend": 2,
+                "DestinationAlphaBlend": 6,
+                "AlphaBlendOperation": 1,
+                "RenderTargetWriteMask": 15
+              }
+            ]
+          },
+          "raw": 8519816,
+          "blend_enabled": true,
+          "blend_index": 8
+        },
+        "original_state_selectors": {
+          "blend": {
+            "selected": true,
+            "index": 8,
+            "inherited_from_original_pass": false
+          },
+          "depth_stencil": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          },
+          "rasterizer": {
+            "selected": true,
+            "index": 2,
+            "inherited_from_original_pass": false
+          },
+          "depth_bias": {
+            "selected": false,
+            "index": null,
+            "inherited_from_original_pass": true
+          }
+        }
+      },
+      "source_DXBC": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-effects-native-20261029\\flashbang-compute-20261029\\materials\\materials\\80C30526_Compute.bin",
+        "bytes": 2936,
+        "sha256": "17e1cdd22c8d061ff28cedc4c32f9d1d3d9a4a2887d69d003e024494f68788fa"
+      },
+      "body_sha256": "2d018ae2eb4f13cec9c8b8ad4763016d25568121eae0d563212f6037e05717ff",
+      "exact_material_bits_present": true,
+      "wrapper": {
+        "resource": "destiny2mod:native_skills/arc/flashbang_impact/shader/80c30526_compute.glsl",
+        "sha256": "3a78dbb9cf3b4f2df19e3cc838dc21021dbff6c14062080d0ce9ebacd98284f9",
+        "bytes": 12515
+      }
+    }
+  ],
+  "textures": {},
+  "parameters": {
+    "arc_flashbang_admission": {
+      "resource": "destiny2mod:native_skills/arc/flashbang_impact/parameter/admission.json",
+      "bytes": 1391,
+      "sha256": "347b417c3b9841d4f11034a13b5cebcb6bfc17b574b4b24819256a4ba23934ab"
+    },
+    "arc_flashbang_timeline": {
+      "resource": "destiny2mod:native_skills/arc/flashbang_impact/parameter/timeline.json",
+      "bytes": 7267,
+      "sha256": "f043557a16b812c505a4623efcc0d876eb95196f959dfe64d2009c1cd6e05049"
+    },
+    "arc_flashbang_emitters": {
+      "resource": "destiny2mod:native_skills/arc/flashbang_impact/parameter/emitters.json",
+      "bytes": 3273,
+      "sha256": "65a556b72d20c14550460cf06dd7cb9e20af4dbf0fc2d070a29f7a6e4f72a607"
+    },
+    "arc_flashbang_routes": {
+      "resource": "destiny2mod:native_skills/arc/flashbang_impact/parameter/routes.json",
+      "bytes": 1525,
+      "sha256": "a55bc2cb913c7e8764cc88e921ab3066fdb7a74d05e21f1d905bf03a73b8f3c5"
+    },
+    "arc_flashbang_geometry": {
+      "resource": "destiny2mod:native_skills/arc/flashbang_impact/parameter/geometry.json",
+      "bytes": 352,
+      "sha256": "adf061e9290ee89f9acb078cc4cd78fbcc9e1959532cfacbdf5d6f4237a65b46"
+    }
+  }
+}

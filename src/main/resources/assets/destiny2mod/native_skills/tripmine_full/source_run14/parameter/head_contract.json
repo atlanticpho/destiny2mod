@@ -1,0 +1,877 @@
+{
+  "schema": 1,
+  "item": 2946990961,
+  "sequence": "80C3109E",
+  "source": {
+    "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C3109E.bin",
+    "bytes": 20480,
+    "sha256": "0498def62dcdb30a3c1da791ac8bf4ffb9187ef9092c71b858752785332d0d68"
+  },
+  "source11_catalog_sha256": "4b260aa1ff24cffed25bce413de8ad2ce6c36c9afc4d08132d2a55473788d14f",
+  "original_autostart": {
+    "definition_offset": 6776,
+    "definition_flag_offset": 7712,
+    "definition_flags": 9,
+    "runtime_offset": 208,
+    "runtime_mode_offset": 1042,
+    "runtime_mode": 0,
+    "readers": [
+      "10EE680",
+      "10EAF00"
+    ]
+  },
+  "guardian_static_predicate": {
+    "group": 1,
+    "predicate_offset": 8600,
+    "mask_schema": "8080976E",
+    "mask_offset": 8628,
+    "required": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "excluded": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000040",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "mode_skip_required": true,
+    "mode_skip_excluded": false,
+    "excluded_bit": 326,
+    "actual_Guardian_source": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C3035E.bin",
+      "bytes": 672,
+      "sha256": "47d95e76236eff2fc598e8868133b4443fd1bf220f302fd5bdadfb901548a46b"
+    },
+    "actual_Guardian_authored_vector": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "80000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "MC_mapping": "Only the authoritative already accepted CLASS_CHOSEN Guardian recipient packet, not arbitrary MC Living tags; actual authored Guardian vector satisfies the source static test"
+  },
+  "routes": {
+    "groups": [
+      {
+        "offset": 20016,
+        "values": [
+          0,
+          1,
+          0,
+          1,
+          60
+        ]
+      },
+      {
+        "offset": 20022,
+        "values": [
+          1,
+          6,
+          1,
+          1,
+          60
+        ]
+      },
+      {
+        "offset": 20028,
+        "values": [
+          7,
+          1,
+          2,
+          1,
+          63
+        ]
+      },
+      {
+        "offset": 20034,
+        "values": [
+          8,
+          1,
+          3,
+          1,
+          63
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "offset": 20064,
+        "kind": 2,
+        "first": 0,
+        "count": 1,
+        "flags": 60,
+        "name": "CD887E07",
+        "actor": 255
+      },
+      {
+        "offset": 20080,
+        "kind": 2,
+        "first": 1,
+        "count": 6,
+        "flags": 60,
+        "name": "A44CFC92",
+        "actor": 255
+      },
+      {
+        "offset": 20096,
+        "kind": 9,
+        "first": 7,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "offset": 20112,
+        "kind": 0,
+        "first": 8,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      }
+    ],
+    "selected_selector": 0,
+    "selected_count": 1,
+    "selected_name": "CD887E07"
+  },
+  "socket": {
+    "component": "80C3ACBF",
+    "source": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C3ACBF.bin",
+      "bytes": 2992,
+      "sha256": "a99e9cdd5e9009e3b27440bb16006117a9dc2ed63a0ee7f1342317650dc6e0a9"
+    },
+    "offset": 2560,
+    "pose_selector": 18,
+    "name": "CD887E07",
+    "row48": "0100003f0000003fffffff3efeffff3e000000000000000000000000feff7f3f0000000012000000077e88cd31f82584",
+    "local_bits": [
+      "3F000001",
+      "3F000000",
+      "3EFFFFFF",
+      "3EFFFFFE",
+      "00000000",
+      "00000000",
+      "00000000",
+      "3F7FFFFE"
+    ],
+    "MC_role": "Actual final TP PlayerModel.head matrix from same target, frame, level and current action instance/kind; compose the unchanged original local transform. This is an explicit MC character role mapping, not a recovered native HEAD bone name or native FP body factory",
+    "fallback": "Absent HEAD means no location. No CHEST, eye, root, previous-frame or identity substitution"
+  },
+  "actual_wrapper_bindings": [
+    {
+      "offset": 1144,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19664,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1200,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19704,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1256,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19744,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1312,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19784,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1368,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19824,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1424,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19864,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1480,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19904,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1536,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 19944,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1592,
+      "source": "80C3109E",
+      "source_schema": "80809A9F",
+      "source_runtime": 7640,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095B3",
+        3568,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1648,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 20208,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1704,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 20248,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    },
+    {
+      "offset": 1760,
+      "source": "80C3109E",
+      "source_schema": "80809591",
+      "source_runtime": 20288,
+      "source_ordinal": 6,
+      "target": [
+        "80C310A4",
+        "808095CF",
+        3600,
+        "811C9DC5",
+        8
+      ]
+    }
+  ],
+  "selected_leaves": [
+    {
+      "work": 0,
+      "work_offset": 11864,
+      "particle": "80C31073",
+      "cpu": "80C3106F",
+      "source": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c3106f.bin",
+        "bytes": 1176,
+        "sha256": "d4ac4a237c7c3625cf75d1b0a305e4a40936d4d1b102e1adc62e397601a269f6"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c3106f.json",
+        "bytes": 21558,
+        "sha256": "5bde8271259660874ff2353a2b4fb1fbe416c378b09ffd4372aaff6ee089bf73"
+      },
+      "actual_named_keys": [
+        "066031AE",
+        "414428AF"
+      ],
+      "geometry_mode": 0,
+      "birth_transform": 0,
+      "render_transform": 0,
+      "CPU_location_selectors": [
+        0,
+        0
+      ],
+      "birth_span": [
+        0,
+        1
+      ],
+      "render_span": [
+        1,
+        1
+      ],
+      "derived_count": 0,
+      "actual_Work_location_count": 1,
+      "source_cpu_128_tail_seconds": 2.049999952316284,
+      "source_cpu_128_bits": "33330340",
+      "source_defaults": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.3490658402442932,
+          20.0,
+          0.009999999776482582,
+          2.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          10.0
+        ]
+      ],
+      "work_clock": {
+        "group": "work",
+        "index": 0,
+        "offset": 11864,
+        "schema": "808067B9",
+        "name_hash": "19AE242D",
+        "parent": 3,
+        "start": 0.0,
+        "particle_references": [
+          "80C31073"
+        ],
+        "particles": [
+          "80C31073"
+        ],
+        "kind": 4,
+        "flags": "00000020",
+        "configured_delay_range": [
+          0.0,
+          0.0
+        ],
+        "configured_duration_range": [
+          1.0,
+          1.0
+        ],
+        "parent_packed": 196608,
+        "runtime": {
+          "offset": 4472,
+          "schema": "808067B8",
+          "raw": "0000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "work": 1,
+      "work_offset": 12456,
+      "particle": "80C31078",
+      "cpu": "80C31074",
+      "source": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c31074.bin",
+        "bytes": 1192,
+        "sha256": "c3696852e22faec8a63ef344ed6297be9b883550cc77584bf7565cb4f94a9579"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c31074.json",
+        "bytes": 22794,
+        "sha256": "5bcfde142ffec2423cfcbbc6688a017421a8bf6c75362ecb271d305449128abc"
+      },
+      "actual_named_keys": [
+        "066031AE",
+        "414428AF"
+      ],
+      "geometry_mode": 0,
+      "birth_transform": 0,
+      "render_transform": 0,
+      "CPU_location_selectors": [
+        0,
+        0
+      ],
+      "birth_span": [
+        0,
+        1
+      ],
+      "render_span": [
+        1,
+        1
+      ],
+      "derived_count": 0,
+      "actual_Work_location_count": 1,
+      "source_cpu_128_tail_seconds": 5.050000190734863,
+      "source_cpu_128_bits": "9a99a140",
+      "source_defaults": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.10000000149011612
+        ],
+        [
+          5.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "work_clock": {
+        "group": "work",
+        "index": 1,
+        "offset": 12456,
+        "schema": "808067B9",
+        "name_hash": "5175D12E",
+        "parent": 7,
+        "start": 0.0,
+        "particle_references": [
+          "80C31078"
+        ],
+        "particles": [
+          "80C31078"
+        ],
+        "kind": 4,
+        "flags": "00000020",
+        "configured_delay_range": [
+          0.0,
+          0.0
+        ],
+        "configured_duration_range": [
+          9.999999747378752e-05,
+          9.999999747378752e-05
+        ],
+        "parent_packed": 458752,
+        "runtime": {
+          "offset": 4520,
+          "schema": "808067B8",
+          "raw": "0000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "work": 2,
+      "work_offset": 13048,
+      "particle": "80C3107F",
+      "cpu": "80C31079",
+      "source": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c31079.bin",
+        "bytes": 948,
+        "sha256": "7d7b9c2379ee118516462f1ea43d33b5b9e95351d3bc5e7dca588661972f9f7a"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/solar_full/source_run12/cpu/80c31079.json",
+        "bytes": 14116,
+        "sha256": "ce73177f3a41624f43054cf6f585165c40a11840f1d22f64b602f586a76dd093"
+      },
+      "actual_named_keys": [
+        "066031AE"
+      ],
+      "geometry_mode": 0,
+      "birth_transform": 0,
+      "render_transform": 0,
+      "CPU_location_selectors": [
+        0,
+        0
+      ],
+      "birth_span": [
+        0,
+        1
+      ],
+      "render_span": [
+        1,
+        1
+      ],
+      "derived_count": 0,
+      "actual_Work_location_count": 1,
+      "source_cpu_128_tail_seconds": 5.050000190734863,
+      "source_cpu_128_bits": "9a99a140",
+      "source_defaults": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.10000000149011612
+        ],
+        [
+          5.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          5.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "work_clock": {
+        "group": "work",
+        "index": 2,
+        "offset": 13048,
+        "schema": "808067B9",
+        "name_hash": "DA6A7C26",
+        "parent": 7,
+        "start": 0.0,
+        "particle_references": [
+          "80C3107F"
+        ],
+        "particles": [
+          "80C3107F"
+        ],
+        "kind": 4,
+        "flags": "00000020",
+        "configured_delay_range": [
+          0.0,
+          0.0
+        ],
+        "configured_duration_range": [
+          9.999999747378752e-05,
+          9.999999747378752e-05
+        ],
+        "parent_packed": 458752,
+        "runtime": {
+          "offset": 4568,
+          "schema": "808067B8",
+          "raw": "0000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ],
+  "selected_shader_inputs": [
+    {
+      "material": "80C31072",
+      "stage": "Pixel",
+      "body_sha256": "e4f5ac5f357e5f6424a8e2043641e1f8136d32a40c1d9b17ddc0603ac706b31e",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 0
+        },
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 5
+        }
+      ]
+    },
+    {
+      "material": "80C31072",
+      "stage": "Vertex",
+      "body_sha256": "4ab1fad04113a36d726f2801f57f5988248ae90bb09dd70d2b0641fe85f67515",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 3
+        },
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 5
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 77
+        }
+      ]
+    },
+    {
+      "material": "80C31075",
+      "stage": "Pixel",
+      "body_sha256": "59ec5091677fbf8542dba67f7dfe5b971d6cdb5dcdab55c2ae006a8d8def55eb",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 3
+        },
+        {
+          "kind": "global_channel",
+          "key": "41"
+        },
+        {
+          "kind": "global_channel",
+          "key": "37"
+        }
+      ]
+    },
+    {
+      "material": "80C31075",
+      "stage": "Vertex",
+      "body_sha256": "dbfe87504c66506ea99499ed490f97141539e19ec1ddfe2b15e7f84b82dceb0f",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 3
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 77
+        }
+      ]
+    },
+    {
+      "material": "80C3107A",
+      "stage": "Pixel",
+      "body_sha256": "5204a58cb745b1c4d7bb74d7b6dbb3dd698e2661ba6dd2532c11229bdd966a7f",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 2
+        },
+        {
+          "kind": "global_channel",
+          "key": "41"
+        },
+        {
+          "kind": "global_channel",
+          "key": "37"
+        }
+      ]
+    },
+    {
+      "material": "80C3107A",
+      "stage": "Vertex",
+      "body_sha256": "1867eb41b73e00e0c7bb05a7ffff8f60a265599e4f75b83c8e144aa49081f2ab",
+      "TFX_inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 2
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 77
+        }
+      ]
+    }
+  ],
+  "MC_existing_scene_providers": {
+    "CPU_host_scalar_0_1": "Current actual cast scene source simulation seconds, existing explicit MC clock bridge; native clock authority is not recovered",
+    "extern26": "Actual each selected CPU bank5 initialized/evaluated rows, not arbitrary constant vec4",
+    "extern27_77": "Existing explicit MC no-extra-draw-opacity-fade policy=1; independent authored CPU distance/lifetime fades remain",
+    "global37_41": "Actual current MC fog start/range in common source space"
+  },
+  "runtime_selection": {
+    "root_group": 0,
+    "selected_root_children": [
+      65536
+    ],
+    "static_satisfied_group": 1,
+    "selected_group5_children": [
+      458752
+    ],
+    "selected_particle_works": [
+      0,
+      1,
+      2
+    ],
+    "blocked_works": [
+      {
+        "work": 3,
+        "particle": "80C31087",
+        "cpu": "80C31080",
+        "reason": "FF04497C is an imported parent input whose actual producer is unresolved; no zero/one supplied"
+      }
+    ],
+    "other_subtrees": "G9 actual bit326 mask fails authored Guardian; root G15..24 and unselected route1 left unexecuted, no predicate or source byte changed",
+    "original_repeat_groups": [
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "runtime_view_only": true
+  },
+  "lifecycle": {
+    "MC_response_seconds": 5,
+    "native_component_expiry_recovered": false,
+    "source_work_and_repeat_clocks": "Unchanged original timeline. W0 1s; W1/W2 .0001s; G7 authored 5s, not component expiry",
+    "source_record_lifetime": "Own CPU source default record lifetimes remain unchanged; CPU128 tails are 2.05/5.05/5.05 and are not 2s/5s component lifetime",
+    "MC_expiry": "Stop original heads at same explicit source11 MC recipient window, then retain original CPU tails; future remains queued, late starts at actual elapsed without historical pose replay"
+  },
+  "precapture": {
+    "policy": "MC_PRECAPTURE_VALIDATED_PENDING_RECIPIENT_ONLY",
+    "constraints": [
+      "existing accepted same-cast start packet",
+      "same live level",
+      "target id+UUID exact",
+      "target CLASS_CHOSEN receipt validated",
+      "actual target alive/not removed",
+      "no tombstone"
+    ],
+    "effect": "Only request actual rendered mesh capture before scene.advance/admit; never create a Phase, start a source Work, draw, or consume a future event"
+  },
+  "native_full_runtime_restored": false,
+  "native_FP_body_factory_recovered": false,
+  "world_orange_explosion_completed": false,
+  "visual_acceptance_passed": false
+}

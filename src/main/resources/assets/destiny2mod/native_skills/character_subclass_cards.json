@@ -1,0 +1,191 @@
+{
+  "elements": {
+    "arc": "80deca81",
+    "solar": "80dec225",
+    "void": "80deb75b",
+    "stasis": "80de92e8",
+    "strand": "80dedad8"
+  },
+  "prismatic": {
+    "background": "80df00b8",
+    "titan": "80df00bf",
+    "hunter": "80df00bb",
+    "warlock": "80df00b3"
+  },
+  "markers": {
+    "normal": "80c0e2a2",
+    "titan": "80c0e29b",
+    "hunter": "80c0e29e",
+    "warlock": "80c0e2a0"
+  },
+  "decorations": {
+    "dark_lattice": "80c248b8",
+    "dark_outline": "80c248bb",
+    "dark_double": "80c248bc",
+    "light_orbits": "80c248be",
+    "light_ticks": "80c248c0",
+    "light_rings": "80c248c3",
+    "light_dotted": "80c248c4",
+    "light_radial": "80c248c6",
+    "light_arcs": "80c248c8",
+    "flyout_outline": "80c248cc",
+    "collapsed_diamond": "80a9f9e6",
+    "prism_glow": "80a9f49e",
+    "prism_halo": "80c248aa",
+    "tooltip_element_0": "80A9F51C",
+    "tooltip_element_1": "80A9F51D",
+    "tooltip_element_2": "80A9F520",
+    "tooltip_element_3": "80A9F521",
+    "tooltip_element_4": "80A9F523",
+    "tooltip_element_5": "80A9F526",
+    "tooltip_element_6": "80A9F527",
+    "tooltip_prism_titan": "80A9F52B",
+    "tooltip_prism_hunter": "80A9F52D",
+    "tooltip_prism_warlock": "80A9F52F",
+    "tooltip_banner_gradient": "80A9F4AB"
+  },
+  "light_layers": [
+    {
+      "role": "light_orbits",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    },
+    {
+      "role": "light_ticks",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": -1,
+      "clip_half": 1,
+      "source_duration_word": 144458
+    },
+    {
+      "role": "light_rings",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": -1,
+      "clip_half": -1,
+      "source_duration_word": 144458
+    },
+    {
+      "role": "light_dotted",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": -1,
+      "clip_half": 0,
+      "source_duration_word": 180000
+    },
+    {
+      "role": "light_radial",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": 1,
+      "clip_half": 0,
+      "source_duration_word": 239782
+    },
+    {
+      "role": "light_arcs",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.08,
+      "turn": -1,
+      "clip_half": 0,
+      "source_duration_word": 119627
+    }
+  ],
+  "dark_layers": [
+    {
+      "role": "dark_lattice",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.1,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    },
+    {
+      "role": "dark_outline",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.1,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    },
+    {
+      "role": "dark_double",
+      "size": 440,
+      "rgb": 16777215,
+      "alpha": 0.1,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    }
+  ],
+  "prism_switch_layers": [
+    {
+      "role": "prism_glow",
+      "size": 104,
+      "rgb": 4327714,
+      "alpha": 1,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    },
+    {
+      "role": "prism_halo",
+      "size": 100,
+      "rgb": 16777215,
+      "alpha": 1,
+      "turn": 0,
+      "clip_half": 0,
+      "source_duration_word": 0
+    }
+  ],
+  "source": {
+    "layout": "80C0E2B0",
+    "light": "80C0E298",
+    "dark": "80C0E291",
+    "prism_switch": "80C0E2A5 -> 80C0E299",
+    "backdrop_gate": "inline 0/1: !is_prismatic && is_dark/is_light",
+    "flyout": "node602 layout margin(-192,32), pivot(192,48); card96; expanded scale1; collapsed scale.325",
+    "native_time_units": "Duration words retained as raw source evidence. Native clock-to-seconds conversion remains unproven; renderer uses source phase zero without a fabricated period.",
+    "boundary": "Entry/exit easing and native procedural rectangle material80C0E276 are separate from these extracted bitmap layers.",
+    "tooltip": "80C0E2A6 itemwidget37.tooltip=3BFD3F80 -> 80A9F799 node3447 -> 80A9F72A -> 80A9F534; element image table80A9F529 enum0..6; prism class image table80A9F530 index0..2; banner gradient80A9F4AD[0]=80A9F4AB"
+  },
+  "prism_outline": {
+    "width": 174,
+    "height": 324,
+    "radius": 1,
+    "border": 8,
+    "scale": 0.25,
+    "alpha": 0.3,
+    "rotations": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "source": {
+      "layout": "80C0E299",
+      "material": "80C0E276",
+      "pixel": "80C0E274",
+      "texture": "80A9F496",
+      "state": "source_default_loop_F463098E",
+      "radius_input": "node22.alpha -> material524 -> CuiStandard[3].x",
+      "width_input": "material526 -> CuiStandard[3].z",
+      "native_reader": "1134B00 -> 9F2FE0 command1C -> 9F20A0 -> 9F1560 -> 18C0A00 extern21",
+      "unresolved": "Original clock delta producer/pause gates; reader245048 versus package245298 boundary; GPU visual acceptance",
+      "image_container": "80A9F497",
+      "animation": "subclass_transitions.json/80C0E299;14 tracks; initialized once per display owner",
+      "clock_adapter": "MC monotonic milliseconds, explicit adapter shared with other menu tracks"
+    }
+  }
+}

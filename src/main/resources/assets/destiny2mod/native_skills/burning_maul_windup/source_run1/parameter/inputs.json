@@ -1,0 +1,193 @@
+{
+  "auxiliary": [
+    {
+      "tag": "80C3855E",
+      "inputs": [
+        {
+          "kind": "float",
+          "extern": 69,
+          "name": null,
+          "index": 21
+        }
+      ]
+    },
+    {
+      "tag": "80C38635",
+      "inputs": [
+        {
+          "kind": "float",
+          "extern": 4,
+          "name": null,
+          "index": 68
+        },
+        {
+          "kind": "float",
+          "extern": 1,
+          "name": "Frame",
+          "index": 7
+        },
+        {
+          "kind": "float",
+          "extern": 1,
+          "name": "Frame",
+          "index": 0
+        },
+        {
+          "kind": "float",
+          "extern": 4,
+          "name": null,
+          "index": 70
+        }
+      ]
+    },
+    {
+      "tag": "80C38636",
+      "inputs": [
+        {
+          "kind": "float",
+          "extern": 1,
+          "name": "Frame",
+          "index": 0
+        },
+        {
+          "kind": "float",
+          "extern": 4,
+          "name": null,
+          "index": 70
+        }
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "component": "80A5BBCC",
+      "sha256": "247e157f21073b2afb63946e1d8542a59a58393c35b390d0595ad88e623bf769",
+      "channels": {
+        "E729F6E8": {
+          "index": 0,
+          "offset": 2448,
+          "hash": "E729F6E8",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000028000000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            1
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "runtime_binding_available": false,
+          "status": "engine_leaf"
+        }
+      },
+      "namespace_tables": {
+        "local": [],
+        "parent": [
+          {
+            "offset": 2624,
+            "namespace": "811C9DC5",
+            "hash": "E729F6E8",
+            "channel_index": 0,
+            "target_hash": "E729F6E8"
+          }
+        ],
+        "external": []
+      }
+    },
+    {
+      "component": "80C3B4A4",
+      "sha256": "7d7f04749bb8b451ac10a201bdfa96dbb65609856e2fe5660e4836a2be69abf0",
+      "channels": {
+        "C6DF5426": {
+          "index": 0,
+          "offset": 2672,
+          "hash": "C6DF5426",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff000000000000010000000000000098000000000000000000000000000000fffe000000000000",
+          "dependency_mask_words": [
+            1
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 0,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 2992,
+              "namespace": "811C9DC5",
+              "hash": "C6DF5426",
+              "channel_index": 0,
+              "target_hash": "C6DF5426"
+            }
+          },
+          "runtime_binding_available": false,
+          "status": "engine_leaf"
+        },
+        "E729F6E8": {
+          "index": 1,
+          "offset": 2784,
+          "hash": "E729F6E8",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000048000000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            2
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "runtime_binding_available": false,
+          "status": "engine_leaf"
+        }
+      },
+      "namespace_tables": {
+        "local": [
+          {
+            "offset": 2992,
+            "namespace": "811C9DC5",
+            "hash": "C6DF5426",
+            "channel_index": 0,
+            "target_hash": "C6DF5426"
+          }
+        ],
+        "parent": [
+          {
+            "offset": 3024,
+            "namespace": "811C9DC5",
+            "hash": "E729F6E8",
+            "channel_index": 1,
+            "target_hash": "E729F6E8"
+          }
+        ],
+        "external": [
+          {
+            "offset": 3056,
+            "namespace": "811C9DC5",
+            "hash": "C6DF5426",
+            "channel_index": 0,
+            "target_hash": "C6DF5426"
+          }
+        ]
+      }
+    }
+  ],
+  "bound_E729_declared_but_not_read_by_visible_auxiliary": true,
+  "unknown_fallback": false,
+  "shared_original_frame_inputs_required": true
+}

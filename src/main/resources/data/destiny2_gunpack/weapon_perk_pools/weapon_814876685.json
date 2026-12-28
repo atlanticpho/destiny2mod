@@ -1,0 +1,436 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1573888036"
+  ],
+  "barrels": [],
+  "magazines": [],
+  "trait1": [
+    "destiny2mod:source_200829441"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 814876685,
+  "initial_plugs": {},
+  "source_perks": [
+    {
+      "id": "source_1573888036",
+      "name": "分裂电子",
+      "description": "发射一支释放后会分裂的箭矢。瞄准和满弓均可减小扩散范围。",
+      "inventory_hash": 1573888036,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/e3d693fc9f3f8e88a70731e3a603c59f.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/7697808a0b5fc30b18b474b2abbe61af44e3d8c272a9067e109f88ee24ee2352.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3371775011",
+      "name": "高弹力弓弦",
+      "description": "弓弦收紧。\n  •  大幅提高精度\n • 略微增加蓄力时间\n  •  略微降低稳定性",
+      "inventory_hash": 3371775011,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "bowstrings",
+      "source_stats": [
+        {
+          "statTypeHash": 1591432999,
+          "value": 15,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 155624089,
+          "value": -5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 447667954,
+          "value": -10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2961396640,
+          "value": -10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/347e9dbe7a237097160dcf797bcac19a.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/526541b1ef7598841b35bdf43a8608baa9ae3a16cdce9258040c6e3ac59c3db6.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_16392701",
+      "name": "精巧箭杆",
+      "description": "更细的箭可以提高搭箭速度和武器操控性。\n  •  提高操控速度\n  •  提高填装速度",
+      "inventory_hash": 16392701,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "arrows",
+      "source_stats": [
+        {
+          "statTypeHash": 4188031367,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/92192e1f865a985b853ca28f5321c1ba.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/4ddbe9382d3befe761de7a19d53a5939e98d151b83b0b7530bc3fcbc9104ec35.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_200829441",
+      "name": "避雷针",
+      "description": "精准击杀提供下次射击连锁闪电的能力。",
+      "inventory_hash": 200829441,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/e85736b898adb2aaf2f97cf585578d8d.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/076c47f610b71f1e47b046d6c296c705ed094e5749dc7a33ce72ec25a7e980a4.png",
+      "icon_width": 96,
+      "icon_height": 96
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1573888036,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1413
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1573888036,
+          "name": "分裂电子",
+          "description": "发射一支释放后会分裂的箭矢。瞄准和满弓均可减小扩散范围。",
+          "icon": "/common/destiny2_content/icons/e3d693fc9f3f8e88a70731e3a603c59f.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3546774010,
+      "initial": 3371775011,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1394
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3371775011,
+          "name": "高弹力弓弦",
+          "description": "弓弦收紧。\n  •  大幅提高精度\n • 略微增加蓄力时间\n  •  略微降低稳定性",
+          "icon": "/common/destiny2_content/icons/347e9dbe7a237097160dcf797bcac19a.png",
+          "category": "bowstrings",
+          "stats": [
+            {
+              "statTypeHash": 1591432999,
+              "value": 15,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 155624089,
+              "value": -5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 447667954,
+              "value": -10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2961396640,
+              "value": -10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 1829212646,
+      "initial": 16392701,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1414
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 16392701,
+          "name": "精巧箭杆",
+          "description": "更细的箭可以提高搭箭速度和武器操控性。\n  •  提高操控速度\n  •  提高填装速度",
+          "icon": "/common/destiny2_content/icons/92192e1f865a985b853ca28f5321c1ba.png",
+          "category": "arrows",
+          "stats": [
+            {
+              "statTypeHash": 4188031367,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 200829441,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1415
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 200829441,
+          "name": "避雷针",
+          "description": "精准击杀提供下次射击连锁闪电的能力。",
+          "icon": "/common/destiny2_content/icons/e85736b898adb2aaf2f97cf585578d8d.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 5,
+      "type_hash": 1405523466,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1416
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3977461550,
+          "name": "纷争护卫",
+          "description": "装备此武器皮肤以改变三体坐观者的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/83fcf9ef6a0cbebf3b186585b8a799dd.jpg",
+          "category": "v400_new_bow1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 287295296,
+          "name": "三期目标",
+          "description": "装备此武器皮肤以改变三体坐观者的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/6618e0dbda648dd5dd551a358b4b0a18.jpg",
+          "category": "v400_new_bow1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3046205073,
+          "name": "骨火",
+          "description": "装备此武器皮肤以改变三体坐观者的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/10fc0fadabc74c760f96626ce5a7e761.jpg",
+          "category": "v400_new_bow1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2972088291,
+          "name": "三束晨光",
+          "description": "装备此武器皮肤以改变三体坐观者的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/75f0b4967f06572536b8ae9ba782e2ae.jpg",
+          "category": "v400_new_bow1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 7,
+      "type_hash": 1231208388,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 905869860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 5
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 905869860,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3244015567,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 547748569,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3457865914,
+          "name": "三体坐观者催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/b2b684b8ef316b5b16df9a2a0b3b7c66.jpg",
+          "category": "v400.new.bow1.masterwork",
+          "stats": [
+            {
+              "statTypeHash": 2961396640,
+              "value": 30,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 447667954,
+              "value": 30,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3371775011",
+    "destiny2mod:source_16392701"
+  ],
+  "fixed_archetype": "destiny2mod:source_1573888036",
+  "fixed_traits": [
+    "destiny2mod:source_200829441"
+  ]
+}

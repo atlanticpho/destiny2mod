@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "inventory_hash": 852252789,
+  "source_model": "80C34258",
+  "original_model_sha256": "c540fe9dcb38bc4fd42913dbc1e999b2d8879ec531bd80900f24d67e10427170",
+  "source_geometry": [
+    {
+      "path": "src/main/resources/assets/destiny2mod/native_skills/throwing_hammer_full/source_run1/model/80c34258.json",
+      "bytes": 6126,
+      "sha256": "4826c5f780ccbaa5160ecf80409926067c54f88d6ead6baedd9326b01bf4ffae"
+    },
+    {
+      "path": "src/main/resources/assets/destiny2mod/native_skills/throwing_hammer_full/source_run1/model_buffer/80c38b82_payload.bin",
+      "bytes": 57144,
+      "sha256": "36963119e381ce82d5b48017edcd3be882affe2971ac1e4874964bcfa296ee2e"
+    },
+    {
+      "path": "src/main/resources/assets/destiny2mod/native_skills/throwing_hammer_full/source_run1/model_buffer/80c38b86_payload.bin",
+      "bytes": 18018,
+      "sha256": "e3afeefd4dbdd5c1866ccab07374416cfe78976ca7985da67755c3a327d9f1be"
+    }
+  ],
+  "held_geometry": {
+    "path": "src/main/resources/assets/destiny2mod/skill_meshes/throwing_hammer_shared_default.json",
+    "bytes": 662387,
+    "sha256": "010b6bcceb753c6807d4978e075d5182f964d4fb0875b5ee35acc2ba82280e1b"
+  },
+  "indexed_vertices": 816,
+  "triangles": 1094,
+  "maximum_error_bedrock_pixels": 3.3317143088851253e-07,
+  "source_local_to_bedrock": "16 * (sourceY,sourceZ,-sourceX)",
+  "source_local_to_runtime_held_local_blocks": "(sourceY,-sourceZ,-sourceX) / NativeSkillMetric.SOURCE_UNITS_PER_BLOCK",
+  "source_local_to_held_local_rotation_rows": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      -1,
+      0,
+      0
+    ]
+  ],
+  "native_affine": "P * actualHeldMcLinear * R; translation=space.positionFromMc(actualMcTranslation+actualCameraOrigin); P(MCx,MCy,MCz)=(MCx,-MCz,MCy)",
+  "decompression_and_uv": "Source cb1 rows4..6 retained exactly; held capture only replaces rows0..3",
+  "base_materials": [
+    "80C34252",
+    "80C3424B",
+    "80C34254"
+  ],
+  "additional_material": "80C38BB9",
+  "actual_material_inputs": {
+    "80C3424B": [
+      "{\"extern\": 1, \"index\": 1, \"kind\": \"float\", \"name\": \"Frame\"}",
+      "{\"key\": \"25\", \"kind\": \"global_channel\"}",
+      "{\"key\": \"4474A41E\", \"kind\": \"object_channel\", \"name\": null}"
+    ],
+    "80C34252": [],
+    "80C34254": [
+      "{\"extern\": 1, \"index\": 1, \"kind\": \"float\", \"name\": \"Frame\"}",
+      "{\"key\": \"25\", \"kind\": \"global_channel\"}",
+      "{\"key\": \"4474A41E\", \"kind\": \"object_channel\", \"name\": null}"
+    ],
+    "80C38BB9": [
+      "{\"extern\": 44, \"index\": 1, \"kind\": \"float\", \"name\": null}",
+      "{\"key\": \"E729F6E8\", \"kind\": \"object_channel\", \"name\": null}"
+    ]
+  },
+  "held_selection": {
+    "policy": "MC_USER_REQUESTED_MATCH_NATIVE_THROWN_HAMMER_FIRE_STATE",
+    "source_work5": {
+      "sequence": "80C34281",
+      "work": 5,
+      "offset": 7848,
+      "strength": {
+        "profile": "latest",
+        "offset": 7928,
+        "bytecode": [
+          66,
+          0,
+          76,
+          0
+        ],
+        "normalized_bytecode": [
+          66,
+          0,
+          76,
+          0
+        ],
+        "constants": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "expression": {
+          "op": "constant",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 66,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 76,
+            "index": 0
+          }
+        ]
+      },
+      "fade_in_time_bits": "00000000",
+      "fade_out_time_bits": "00000000"
+    },
+    "native_cast_D91C60_has_Work5": false,
+    "extern44_index1": 1,
+    "channel4474A41E": {
+      "value": 0,
+      "policy": "MC_PRE_RELEASE_REST_AGE_NORMALIZED",
+      "native_producer_recovered": false
+    }
+  },
+  "preserved": [
+    "actual accepted hand/prop pose",
+    "current grip adapter",
+    "shared source metric",
+    "original actions and timing",
+    "all original buffers/materials/textures"
+  ],
+  "boundaries": [
+    "This adds the user-requested native model/material state to MC held presentation; it does not claim native held Work5 dispatch.",
+    "The original live 4474A41E producer remains unresolved; held pre-release zero is the existing explicit MC policy.",
+    "Same-frame actual first/third-person projection and depth are required; a cached wrist or fake prop is not admitted.",
+    "Geometry equality and shader closure do not establish visible success or user acceptance."
+  ]
+}

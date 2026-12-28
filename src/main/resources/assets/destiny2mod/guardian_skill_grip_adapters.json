@@ -1,0 +1,1251 @@
+{
+  "schema": 1,
+  "policy": "MC_actual_palm_center_v1",
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "source_registry": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\guardian_skill_meshes.json",
+    "bytes": 131194,
+    "sha256": "3c474f133ff257cdede3cd94d3d9db04eb272f9326b70be68eb7febd6314e776"
+  },
+  "source_sustained_registry": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\guardian_skill_mesh_adapters.json",
+    "bytes": 3650,
+    "sha256": "193f43e3a061afe30e1b1fc451a68e32e2e540180799258f715b13657ca5d45d"
+  },
+  "matrix_formula": "T(palmLowerFrame) * R(sourceSocket) * T(-meshToLocator(meshGripPoint)) * meshToLocator",
+  "previous_formula": "T(wristLowerFrame) * T(sourceSocketPosition) * R(sourceSocket) * meshToLocator",
+  "palm_formula": {
+    "tp_classic_or_armor_pixels": {
+      "right": [
+        -1,
+        9,
+        0
+      ],
+      "left": [
+        1,
+        9,
+        0
+      ]
+    },
+    "tp_slim_skin_pixels": {
+      "right": [
+        -0.5,
+        9,
+        0
+      ],
+      "left": [
+        0.5,
+        9,
+        0
+      ]
+    },
+    "fp_skin_elbow_frame": "[0, 1.25*lowerLength/16, 0] blocks; continuous forearm axis, independent of source wrist rotation",
+    "fp_armor_elbow_frame": "[0, 1.25*lowerLength/16, 0] blocks; centered continuous forearm, original source Hand-driven socket rotation retained"
+  },
+  "render_instruction": "TP: keep existing body/shoulder rotations and elbow bend at4px, but replace T(0,.75,0)+socket position by T(palm). FP: attach from elbow frame after upper segment rotation, before old T(0,lowerLength/16,0). Preserve source socket rotation and full original meshToLocator.",
+  "boundaries": [
+    "This corrects MC proportion/mesh origin, not native hand IK or live prop dispatch.",
+    "Disabled no-grip entries need per-mesh fitting; do not claim model root is a handle.",
+    "Independent FP camera parent belongs to a separate renderer adaptation and is not corrected by palm anchoring.",
+    "No source mesh vertex, original body clip, source socket curve or editable user BB was modified.",
+    "Run2 uses same-mesh geometric handle centers for Knife/BurningMaul/Twilight/Daybreak. Source original grip evidence/rotations remain unchanged; these points are explicit MC palm adaptations."
+  ],
+  "bindings": [
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_knife_trick_ab11",
+        "inventory_hash": 4016776972,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_knife_current.json",
+      "mesh_sha256": "30a2e24bfc9f490d99ff97de3239c831566d9cf74f154eb58580dc495c065629",
+      "body_sha256": "dd5c5d5f7c7a112bb599bf8ca67d42e8bd8f0cc62ba7bc2a8815dd1caeb9993e",
+      "socket_sha256": "702b8eb56a9fb4edd8900cb89b31ff7dd81353d63f40caf2ce143a65562c904a",
+      "mesh_grip_point_blocks": [
+        -0.0006564125,
+        -0.00789076741784811,
+        0.0034225025281199254
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.04005114403625144,
+        0.0033444177641653236,
+        -0.09162219639806482
+      ],
+      "native_grip_recovered": true,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "hunter_knife_current_MC_handle_evidence.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_141000bf_a8fe",
+        "inventory_hash": 2747500761,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.02320452407002449,
+        0.2420898973941803,
+        0.078856460750103
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/hammer_of_sol.json",
+      "mesh_sha256": "fff9613fea6988d285b5366c03e972d53b2340fd493d3324af98a4e7c72b9838",
+      "socket_sha256": "8c955faa3cf84cf2af84bc9cc3ce50ec89dd72369df6042f98a534a918ea269f",
+      "body_sha256": "cc3c4a2af2e108f0333b16b9d61f31e930656fa7e2ac77d08205e5845a465d37",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_16563126_a8f1",
+        "inventory_hash": 2747500761,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.02320452407002449,
+        0.2420898973941803,
+        0.078856460750103
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/hammer_of_sol.json",
+      "mesh_sha256": "fff9613fea6988d285b5366c03e972d53b2340fd493d3324af98a4e7c72b9838",
+      "socket_sha256": "87cfe5e9e347dd146914b267300761f82a1400a89338d5fef8998f3d8555f7f1",
+      "body_sha256": "ff3af1defcea5e75863eeff99a6225fb1a6933955488b6452808ab5008aa907c",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_408ae9ba_aad0",
+        "inventory_hash": 2722573682,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.04919717088341713,
+        -0.05042661353945732,
+        0.05784004181623459
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        2.6020852139652106e-18,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/spectral_blades.json",
+      "mesh_sha256": "208bb3d864166e9b3b3b8a0f53195d295fc16332c0f11c4201367cb12ad406ad",
+      "socket_sha256": "915805e40a45b4038039aee3cfc6c207efa18a13b83c42abd3950e46baf544c3",
+      "body_sha256": "28a8f82c8145f558df4f585dc926b41e7e52b2a2186b998d0220ce9907404a16",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_7d5f686f_aac4",
+        "inventory_hash": 2722573682,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.04919717088341713,
+        -0.05042661353945732,
+        0.05784004181623459
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        2.6020852139652106e-18,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/spectral_blades.json",
+      "mesh_sha256": "208bb3d864166e9b3b3b8a0f53195d295fc16332c0f11c4201367cb12ad406ad",
+      "socket_sha256": "a97cb35d797982192b7ec5814d28823f860532b808fe71d918d9ef43a3d01cd3",
+      "body_sha256": "0ed81df46ebab62d2fc20c1e847469794629ea0e785928359930a374b1b05f80",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_abc3e122_a922",
+        "inventory_hash": 3769507633,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/arc_staff.json",
+      "mesh_sha256": "e782ac36ba35ff5e244a66dcc98e65feebbe05f8d21502b3f8138be4e4b8a195",
+      "socket_sha256": "0b1f06c5598598b3202b466678c5cb6f5889111b91cab377b3210b2b1e00f0f8",
+      "body_sha256": "08d864b54adf0405a0e2b109897cfb17ff76be7db6034874b25fc90da1a0339c",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_c6a11d39_ab4c",
+        "inventory_hash": 3683904166,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/winter_wrath_staff.json",
+      "mesh_sha256": "3a19302b7e6fc9a6ba91a9ad8d51262fd7c60fb5213150487304979e92e9292f",
+      "socket_sha256": "c32d87f97a711e6c5c8555e9d27929fdcbcdf2f7d0bca3eb5ff0b700e1d0799c",
+      "body_sha256": "1252be9cb7728a7ac25a13825d7c0269af399666e01faa1f057dad07b1f4bf8d",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_c6f96bd7_a95c",
+        "inventory_hash": 3769507633,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/arc_staff.json",
+      "mesh_sha256": "e782ac36ba35ff5e244a66dcc98e65feebbe05f8d21502b3f8138be4e4b8a195",
+      "socket_sha256": "dd2e0b817732489ba9c37cf987984ad3a456f6f9d4d5892e0fbda0895afe60fd",
+      "body_sha256": "ba8c56f0821dcec1deac99ec0348e1e5c7ab31773670832fa83d59ae1458e666",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_f328ef74_ab4f",
+        "inventory_hash": 3683904166,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/winter_wrath_staff.json",
+      "mesh_sha256": "3a19302b7e6fc9a6ba91a9ad8d51262fd7c60fb5213150487304979e92e9292f",
+      "socket_sha256": "ea8fd563bce040a2fd5797833a5c6f253ff75dc3aa72d8cc817b326687756ae7",
+      "body_sha256": "996349133726377d2720308cceeb60407b3bd787e1277e75e4327c6e6725db59",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_silence_and_squall_ab62",
+        "inventory_hash": 2625980631,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919717460870743,
+        -0.06285717338323593,
+        -0.011109423823654652
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/squall_sickle.json",
+      "mesh_sha256": "89834ffb0047ead866809477888cc6e1c283cc4b67a728195bf3239ecadf44b4",
+      "socket_sha256": "82b5f5419dbe1840ff8c527693c39ff7be1b91fb1bdc42e1d3533f73f85958b4",
+      "body_sha256": "7dee4cac5fbcd929212aceec5739f0807f7dfe344ca2fd01aa387d37f4712ff1",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_silence_and_squall_ab62",
+        "inventory_hash": 2625980631,
+        "hand": "left"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919717460870743,
+        -0.06285717338323593,
+        -0.011109423823654652
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/silence_sickle.json",
+      "mesh_sha256": "ec506705e42c4ee99dfd0b1db94e820813489d1d9a137c908a0b1c810cb843d6",
+      "socket_sha256": "4f90149dd3e7e2dc9a7f051d6f74547368c1b9d09c48270c8afec410a49c6b59",
+      "body_sha256": "7dee4cac5fbcd929212aceec5739f0807f7dfe344ca2fd01aa387d37f4712ff1",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_weighted_knife_ab51",
+        "inventory_hash": 4016776975,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_knife_current.json",
+      "mesh_sha256": "30a2e24bfc9f490d99ff97de3239c831566d9cf74f154eb58580dc495c065629",
+      "body_sha256": "502ddc1621320e212f4711ca5173e6ac9a4d92c8c3abee745d4e3c93b04af2ab",
+      "socket_sha256": "d98f4cd7030d5f3e71748e4f4dd87731b23dbf04ab8f6ff877be8f3d672efb98",
+      "mesh_grip_point_blocks": [
+        -0.0006564125,
+        -0.00789076741784811,
+        0.0034225025281199254
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.04005114403625144,
+        0.0033444177641653236,
+        -0.09162219639806482
+      ],
+      "native_grip_recovered": true,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "hunter_knife_current_MC_handle_evidence.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5b6",
+        "inventory_hash": 4016776975,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_knife_current.json",
+      "mesh_sha256": "30a2e24bfc9f490d99ff97de3239c831566d9cf74f154eb58580dc495c065629",
+      "body_sha256": "02198d23825f20d78e1092dda350fe38f6a0b918488ae3461724274279a89463",
+      "socket_sha256": "405ca2cd11f11687b844be6d47874e32f5bc1d55bda895e473ceeedec661c981",
+      "mesh_grip_point_blocks": [
+        -0.0006564125,
+        -0.00789076741784811,
+        0.0034225025281199254
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.04005114403625144,
+        0.0033444177641653236,
+        -0.09162219639806482
+      ],
+      "native_grip_recovered": true,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "hunter_knife_current_MC_handle_evidence.json",
+      "in_game_verified": false,
+      "MC_FP_hand_bind_policy": "Continuous forearm display; logical MC_centered_4_4_2_v1 source rig retained; palm fixed on lower axis, source Hand retained for prop rotation",
+      "MC_FP_anatomical_bind_policy": "Source anatomical bind + chest-transported12px shoulders; originalHand worldR retained"
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5c3",
+        "inventory_hash": 4016776972,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_knife_current.json",
+      "mesh_sha256": "30a2e24bfc9f490d99ff97de3239c831566d9cf74f154eb58580dc495c065629",
+      "body_sha256": "a8a1b2b983a6bd93ba9cbf51d06d4aba81d590534869f6cd3a0772c99aaa1939",
+      "socket_sha256": "876e172c32e6c29c1c2345b75ff75d55a240e994f35056c0475d4707af783d65",
+      "mesh_grip_point_blocks": [
+        -0.0006564125,
+        -0.00789076741784811,
+        0.0034225025281199254
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.04005114403625144,
+        0.0033444177641653236,
+        -0.09162219639806482
+      ],
+      "native_grip_recovered": true,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "hunter_knife_current_MC_handle_evidence.json",
+      "in_game_verified": false,
+      "MC_FP_hand_bind_policy": "Continuous forearm display; logical MC_centered_4_4_2_v1 source rig retained; palm fixed on lower axis, source Hand retained for prop rotation",
+      "MC_FP_anatomical_bind_policy": "Source anatomical bind + chest-transported12px shoulders; originalHand worldR retained"
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_gathering_storm_abf2",
+        "inventory_hash": 3769507632,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/gathering_storm_staff_source.json",
+      "mesh_sha256": "5195bacf75dfbe6bf274a2fb6d777859c5f23b5a066b48fcce05136d586c65b6",
+      "socket_sha256": "9ede327b691424ab5861159355d36e7f6574b5ff009b73131bfc856b170d74d9",
+      "body_sha256": "5c67be8f6441dbdaafa8cdfc5d271b37b9b5dee6210eb66f3331f739c8539dd4",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_28bf8588_ad8f",
+        "inventory_hash": 375052471,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.05045153573155403,
+        -0.007890766486525536,
+        0.089433453977108
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "socket_sha256": "7c5058a6c0b70bef09516c3f840e369eeaeabf83d2682574785c2dddd887eacc",
+      "body_sha256": "32e17807148b0f2c95f24d18147c119be22755250ed56eab2c4a16e41cce30dd",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_2eb57963_ad96",
+        "inventory_hash": 375052471,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.05045153573155403,
+        -0.007890766486525536,
+        0.089433453977108
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "socket_sha256": "29ac4d94e624ac402131d6c3bf2607b44e7f88d45a174b70ee4105cc4b8b443f",
+      "body_sha256": "ce34ee5233f37d9540141aad94bf0b751c488bbc5e13f7fcf81dd0ad665f44b8",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_6c4227af_ad8e",
+        "inventory_hash": 375052471,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.05045153573155403,
+        -0.007890766486525536,
+        0.089433453977108
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "socket_sha256": "1513579eea7b8b7e3894e906abd6bb6a3b2a68557b01336b27e1722ddc6a59e4",
+      "body_sha256": "3ec101b7f98ee6fb1aca6b4fb5b403c63087c4e6a20263b65df7697a9292fb93",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_f0640b4c_ad86",
+        "inventory_hash": 375052471,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.05045153573155403,
+        -0.007890766486525536,
+        0.089433453977108
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "socket_sha256": "ae9a780594eafc83adaabcef80a87740b2bc6f583a2ffced59efd885d0f14b27",
+      "body_sha256": "f4a78aca9e6cf623893533877e4ff3c1864346bd072b9ae893f7492f697b6bf4",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_fd7703d6_ad89",
+        "inventory_hash": 375052471,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.05045153573155403,
+        -0.007890766486525536,
+        0.089433453977108
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        -6.938893903907228e-18,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "socket_sha256": "48aff718c0abcfb5cd1d875ac93a10ae395acf34afa91551acc378c303ab2d10",
+      "body_sha256": "ab8a0fe4c50dc12a4777446e813464626ebfd433e6aa995d123bc4cdf13c0391",
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_twilight_arsenal_ac96",
+        "inventory_hash": 4260353955,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/twilight_arsenal_native_axe.json",
+      "mesh_sha256": "a8f8838e659dff0e1eaa011bbe0a3e54886104181cd6a697fd7a31f653f4beed",
+      "body_sha256": "52e0ecead216afcecc16faa37bb5049e335ac7aeadf8134d2bd7a35f5c3cff6c",
+      "socket_sha256": "87a1804da17c48dbaf8ed874d5dbe1d9a21da42e41c95684373b39d01b12055a",
+      "mesh_grip_point_blocks": [
+        0.0,
+        -0.2975625991821289,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.03831734421350494,
+        0.006162665436625969,
+        -0.09845883616455303
+      ],
+      "native_grip_recovered": true,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "twilight_arsenal_native_axe_MC_handle_evidence.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_throwing_hammer_ab1d",
+        "inventory_hash": 852252789,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "MC_handle_center_from_same_skill_original_vertices_not_native_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.198802675,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.198802675,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/throwing_hammer_shared_default.json",
+      "mesh_sha256": "010b6bcceb753c6807d4978e075d5182f964d4fb0875b5ee35acc2ba82280e1b",
+      "socket_sha256": "cfc3b7d694d05bf6604869eb0161cf736351fc2151d7f52f26b52b18971efcea",
+      "body_sha256": "17fa88eb9cdc106b04c5433238912746afd32abfec0678c113741a7a111d3b92",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "explicit same-mesh geometric MC shaft midpoint adaptation",
+      "geometry_evidence": "throwing_hammer_same_mesh_shaft_evidence.json"
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5b3",
+        "inventory_hash": 852252789,
+        "hand": "right"
+      },
+      "sustained": false,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "MC_handle_center_from_same_skill_original_vertices_not_native_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.198802675,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.198802675,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/throwing_hammer_shared_default.json",
+      "mesh_sha256": "010b6bcceb753c6807d4978e075d5182f964d4fb0875b5ee35acc2ba82280e1b",
+      "socket_sha256": "b8ce0cd687e49f9758ee7db7da331352bdf4caf9dcb76011209408dc34f7ca81",
+      "body_sha256": "b9d318c548fa726f59b171ecf1de250232181b340a2644ff1215d7e683eff315",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "explicit same-mesh geometric MC shaft midpoint adaptation",
+      "geometry_evidence": "throwing_hammer_same_mesh_shaft_evidence.json",
+      "MC_FP_hand_bind_policy": "Continuous forearm display; logical MC_centered_4_4_2_v1 source rig retained; palm fixed on lower axis, source Hand retained for prop rotation",
+      "MC_FP_anatomical_bind_policy": "Source anatomical bind + chest-transported12px shoulders; originalHand worldR retained"
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_5953385a_a921",
+        "inventory_hash": 2274196886,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/daybreak_native_sword.json",
+      "mesh_sha256": "bba9bd9d992783d36439509328b0d9bc7b632e162ce90e0feeeb4d710943e20f",
+      "body_sha256": "c923ca43304ec928aad8d6d5d05bf8e175089b55a531c239eb21bfed13d8e60a",
+      "socket_sha256": "83d8a6f9601ea08de731d82812daedf29db87fab7d434f7aebda4452a1e049b3",
+      "mesh_grip_point_blocks": [
+        1.7284375000000893e-05,
+        -0.024548128125,
+        2.443749999999148e-06
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        1.7284375000000893e-05,
+        -0.024548128125,
+        2.443749999999148e-06
+      ],
+      "native_grip_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "daybreak_native_sword_MC_handle_evidence.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_714daf2f_a973",
+        "inventory_hash": 2274196886,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/daybreak_native_sword.json",
+      "mesh_sha256": "bba9bd9d992783d36439509328b0d9bc7b632e162ce90e0feeeb4d710943e20f",
+      "body_sha256": "225899b73db77e43c5706691368db54763c6a0fbe2ae67d65b53cc610cd19d90",
+      "socket_sha256": "df026969039f1bae5bc4b821fc7d22c30ad49ae9e878c780fd4f96254f50abac",
+      "mesh_grip_point_blocks": [
+        1.7284375000000893e-05,
+        -0.024548128125,
+        2.443749999999148e-06
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        1.7284375000000893e-05,
+        -0.024548128125,
+        2.443749999999148e-06
+      ],
+      "native_grip_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "grip_basis": "original_same_mesh_handle_geometry_MC_palm_adapter_not_native_grip",
+      "geometry_evidence": "daybreak_native_sword_MC_handle_evidence.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_snare_a80a",
+        "inventory_hash": 4016776974,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_selected_80c33f25.json",
+      "mesh_sha256": "c2b99c97c244a44905f8fb7d948859da65ef4529675be9d47b5a5d3184f29f5c",
+      "body_sha256": "2156a83c9e76f60593fd437764417e745f186d89a1db31b2f5c3b61e83fa6b9c",
+      "socket_sha256": "69d20c85641b90a5fac65bcd3dfa66a001c5bbc9d01dc1d3e398455f3d6b2aac",
+      "mesh_grip_point_blocks": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "native_grip_recovered": true,
+      "grip_basis": "EXACT_OWN_819D_NAMED_GRIP_INVERSE_TO_MC_PALM",
+      "source_grip": {
+        "resource": "destiny2mod:guardian_hunter_selected_grips.json",
+        "bytes": 15780,
+        "sha256": "ca55740493e433b0449b92b384d0c00bed6ef6c4bc590c6f5967fb0285cfc090"
+      },
+      "source_grip_item": 4016776974,
+      "runtime_length_contract": "Historical point_blocks stores source lengths; existing NativeSkillMetric conversion applies once. Actual MC palm is not scaled.",
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": false,
+      "original_source_model_bytes_unchanged": true
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5a3",
+        "inventory_hash": 4016776974,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_selected_80c33f25.json",
+      "mesh_sha256": "c2b99c97c244a44905f8fb7d948859da65ef4529675be9d47b5a5d3184f29f5c",
+      "body_sha256": "0d78063239cd925b11da0930be8f3ce69497d6df83db5da805dede42e50f844f",
+      "socket_sha256": "cbe4a3ecbfc2254de924592039e3bb111102f72eeda7404f629c0432f6440d32",
+      "mesh_grip_point_blocks": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "native_grip_recovered": true,
+      "grip_basis": "EXACT_OWN_819D_NAMED_GRIP_INVERSE_TO_MC_PALM",
+      "source_grip": {
+        "resource": "destiny2mod:guardian_hunter_selected_grips.json",
+        "bytes": 15780,
+        "sha256": "ca55740493e433b0449b92b384d0c00bed6ef6c4bc590c6f5967fb0285cfc090"
+      },
+      "source_grip_item": 4016776974,
+      "runtime_length_contract": "Historical point_blocks stores source lengths; existing NativeSkillMetric conversion applies once. Actual MC palm is not scaled.",
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": false,
+      "original_source_model_bytes_unchanged": true
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_snare_a80a",
+        "inventory_hash": 4016776973,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_selected_80c3e523.json",
+      "mesh_sha256": "67dbe8c1816c2f952002435adf68aed889fbb08de3f132d1b12ce960070181a6",
+      "body_sha256": "2156a83c9e76f60593fd437764417e745f186d89a1db31b2f5c3b61e83fa6b9c",
+      "socket_sha256": "69d20c85641b90a5fac65bcd3dfa66a001c5bbc9d01dc1d3e398455f3d6b2aac",
+      "mesh_grip_point_blocks": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "native_grip_recovered": true,
+      "grip_basis": "EXACT_OWN_819D_NAMED_GRIP_INVERSE_TO_MC_PALM",
+      "source_grip": {
+        "resource": "destiny2mod:guardian_hunter_selected_grips.json",
+        "bytes": 15780,
+        "sha256": "ca55740493e433b0449b92b384d0c00bed6ef6c4bc590c6f5967fb0285cfc090"
+      },
+      "source_grip_item": 4016776973,
+      "runtime_length_contract": "Historical point_blocks stores source lengths; existing NativeSkillMetric conversion applies once. Actual MC palm is not scaled.",
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": false,
+      "original_source_model_bytes_unchanged": true
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5a3",
+        "inventory_hash": 4016776973,
+        "hand": "right"
+      },
+      "target_policy": "MC_actual_palm_center_v1",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "native_grip_adaptation_verified": false,
+      "mesh": "destiny2mod:skill_meshes/hunter_selected_80c3e523.json",
+      "mesh_sha256": "67dbe8c1816c2f952002435adf68aed889fbb08de3f132d1b12ce960070181a6",
+      "body_sha256": "0d78063239cd925b11da0930be8f3ce69497d6df83db5da805dede42e50f844f",
+      "socket_sha256": "cbe4a3ecbfc2254de924592039e3bb111102f72eeda7404f629c0432f6440d32",
+      "mesh_grip_point_blocks": [
+        -6.3066316613458184e-09,
+        0.0,
+        0.10000000149011612
+      ],
+      "native_grip_recovered": true,
+      "grip_basis": "EXACT_OWN_819D_NAMED_GRIP_INVERSE_TO_MC_PALM",
+      "source_grip": {
+        "resource": "destiny2mod:guardian_hunter_selected_grips.json",
+        "bytes": 15780,
+        "sha256": "ca55740493e433b0449b92b384d0c00bed6ef6c4bc590c6f5967fb0285cfc090"
+      },
+      "source_grip_item": 4016776973,
+      "runtime_length_contract": "Historical point_blocks stores source lengths; existing NativeSkillMetric conversion applies once. Actual MC palm is not scaled.",
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": false,
+      "original_source_model_bytes_unchanged": true
+    }
+  ],
+  "excluded_bindings": [
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_3f66d6ad_a94f",
+        "inventory_hash": 4260353952,
+        "hand": "left"
+      },
+      "sustained": false,
+      "enabled": false,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "unresolved_source_root_is_not_confirmed_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/sentinel_shield.json",
+      "mesh_sha256": "c218104f79cadbaba5be343c75c67a35f24b2bba5b3aa179ef9f5d7ff049d9fc",
+      "socket_sha256": "11b2e497dd3239546280adb4714d9b6d00d89d17caf6b12b56ebb2ff096b4101",
+      "body_sha256": "11246717058ba1bf13527833bfd068308cb7c4becab1f00039f8008b34a410e8",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "unresolved_root_not_grip",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_e1e50806_a928",
+        "inventory_hash": 4260353952,
+        "hand": "left"
+      },
+      "sustained": false,
+      "enabled": false,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "unresolved_source_root_is_not_confirmed_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/sentinel_shield.json",
+      "mesh_sha256": "c218104f79cadbaba5be343c75c67a35f24b2bba5b3aa179ef9f5d7ff049d9fc",
+      "socket_sha256": "72c855ccc1d33fca3e66a5c48d84ae2295359ef66f01838312ea14847ce85e8c",
+      "body_sha256": "a7f8995786506fd0b03eb046169e6d9f92e63ffa19d1264782ee67366ef48a26",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "unresolved_root_not_grip",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_shield_throw_abca",
+        "inventory_hash": 4220332374,
+        "hand": "left"
+      },
+      "sustained": false,
+      "enabled": false,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "unresolved_source_root_is_not_confirmed_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/shield_throw_native_projectile.json",
+      "mesh_sha256": "2e860c1dfb7cd48c85889cdd9e0897f33c0270fdf71cfd5be83d97c8f9bd2710",
+      "socket_sha256": "5e2c4c29c422e947cacef5494977c5ebc05b02e9a0f961cb0ce0c39489c0313b",
+      "body_sha256": "fe4e3cb6e3dbcb226b5684e11762746b5d9b7e51bc3e73ce58bc927abfa59f96",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "unresolved_root_not_grip",
+      "geometry_evidence": null
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5b8",
+        "inventory_hash": 4220332374,
+        "hand": "left"
+      },
+      "sustained": false,
+      "enabled": false,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "unresolved_source_root_is_not_confirmed_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": "destiny2mod:skill_meshes/shield_throw_native_projectile.json",
+      "mesh_sha256": "2e860c1dfb7cd48c85889cdd9e0897f33c0270fdf71cfd5be83d97c8f9bd2710",
+      "socket_sha256": "90e9b6bcc941169b1fc3cb780817e34c07aac24017d2b15994db70a055a597f6",
+      "body_sha256": "b3766ef3fe71b24cfd99100c814bd962dd6ce9cea1185c36058bf62d7c76259c",
+      "native_grip_recovered": false,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "unresolved_root_not_grip",
+      "geometry_evidence": null
+    }
+  ],
+  "sustained_audit_only": [
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "sustained_arc_staff_rig_rest",
+        "inventory_hash": 3769507633,
+        "hand": "right"
+      },
+      "sustained": true,
+      "enabled": true,
+      "target_policy": "MC_actual_palm_center_v1",
+      "grip_basis": "native_original_grip",
+      "mesh_grip_basis": "runtime_parsed_mesh",
+      "mesh_grip_point_blocks": [
+        -0.04919718578457832,
+        -0.02699950709939003,
+        0.05784003064036369
+      ],
+      "mesh_grip_after_mesh_to_locator_blocks": [
+        0.0,
+        6.938893903907228e-18,
+        -3.469446951953614e-18
+      ],
+      "mesh": "destiny2mod:skill_meshes/arc_staff.json",
+      "mesh_sha256": "e782ac36ba35ff5e244a66dcc98e65feebbe05f8d21502b3f8138be4e4b8a195",
+      "socket_sha256": "b2f20c9b7f50f3566e2bbce16b5b9a679641b0744e53f1759011fec602ea363a",
+      "body_sha256": null,
+      "native_grip_recovered": true,
+      "native_grip_adaptation_verified": false,
+      "native_IK_recovered": false,
+      "native_visibility_recovered": false,
+      "original_socket_translation_consumed": false,
+      "socket_rotation_unchanged": true,
+      "original_mesh_matrix_unchanged": true,
+      "confidence": "original inverse-grip closure plus explicit MC palm proportion adaptation",
+      "geometry_evidence": null
+    }
+  ],
+  "revision": 2,
+  "geometric_handle_override_evidence": "geometric_handle_contact_run2.json"
+}

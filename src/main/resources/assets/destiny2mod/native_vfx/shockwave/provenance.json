@@ -1,0 +1,958 @@
+{
+  "node": 59,
+  "node_name": "shockwave",
+  "particle": "8152829E",
+  "material": "8152C841",
+  "program": "80BDE32B",
+  "program_sha256": "8f5f974db8177c903dc6753daf0a4f50783825a40c6c5c60ac59c472e8c44d6b",
+  "program_hex": "3e05030723220034000f2322003f05030443003f05030647003f05010043001a233f0503053e0503053e0503040c3f050202341c3e050202341d020d3f0500003e0103073f0103063e0202013f0204013e0203013f0205013e0204013f0100013e0205013f01010134013e01000723220034020f232200033f01020534033e01000723220034040f232200033f01020734053e010007232200370623033f010304340b3e010007232200370c23033f0103053e01000723220034110f23220035123e05020723220034140f2322003515034701220034173418122323220034190f232200351a033f0102063d3f0103073d3f050307",
+  "selected_curves": {
+    "distortion": {
+      "offset": 120,
+      "target": [
+        1,
+        2,
+        5
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 1
+          },
+          {
+            "kind": "swizzle",
+            "argument": 0,
+            "input": {
+              "kind": "saturate",
+              "input": {
+                "kind": "cubic",
+                "inputs": [
+                  {
+                    "kind": "swizzle",
+                    "argument": 0,
+                    "input": {
+                      "kind": "saturate",
+                      "input": {
+                        "kind": "read",
+                        "bank": 1,
+                        "register": 0,
+                        "field": 7
+                      }
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "index": 2
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "radius": {
+      "offset": 231,
+      "target": [
+        1,
+        2,
+        6
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "multiply",
+            "inputs": [
+              {
+                "kind": "lerp",
+                "argument": 18,
+                "input": {
+                  "kind": "swizzle",
+                  "argument": 0,
+                  "input": {
+                    "kind": "saturate",
+                    "input": {
+                      "kind": "cubic",
+                      "inputs": [
+                        {
+                          "kind": "swizzle",
+                          "argument": 0,
+                          "input": {
+                            "kind": "saturate",
+                            "input": {
+                              "kind": "read",
+                              "bank": 1,
+                              "register": 0,
+                              "field": 7
+                            }
+                          }
+                        },
+                        {
+                          "kind": "constant",
+                          "index": 17
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "lerp",
+                "argument": 21,
+                "input": {
+                  "kind": "swizzle",
+                  "argument": 0,
+                  "input": {
+                    "kind": "saturate",
+                    "input": {
+                      "kind": "cubic",
+                      "inputs": [
+                        {
+                          "kind": "swizzle",
+                          "argument": 0,
+                          "input": {
+                            "kind": "saturate",
+                            "input": {
+                              "kind": "read",
+                              "bank": 5,
+                              "register": 2,
+                              "field": 7
+                            }
+                          }
+                        },
+                        {
+                          "kind": "constant",
+                          "index": 20
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "lerp",
+            "argument": 26,
+            "input": {
+              "kind": "swizzle",
+              "argument": 0,
+              "input": {
+                "kind": "saturate",
+                "input": {
+                  "kind": "cubic",
+                  "inputs": [
+                    {
+                      "kind": "swizzle",
+                      "argument": 0,
+                      "input": {
+                        "kind": "saturate",
+                        "input": {
+                          "kind": "saturate",
+                          "input": {
+                            "kind": "mad",
+                            "inputs": [
+                              {
+                                "kind": "swizzle",
+                                "argument": 0,
+                                "input": {
+                                  "kind": "unresolved",
+                                  "opcode": 71,
+                                  "argument": 1
+                                }
+                              },
+                              {
+                                "kind": "constant",
+                                "index": 23
+                              },
+                              {
+                                "kind": "constant",
+                                "index": 24
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "constant",
+                      "index": 25
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "dissolve": {
+      "offset": 140,
+      "target": [
+        1,
+        2,
+        7
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 3
+          },
+          {
+            "kind": "swizzle",
+            "argument": 0,
+            "input": {
+              "kind": "saturate",
+              "input": {
+                "kind": "cubic",
+                "inputs": [
+                  {
+                    "kind": "swizzle",
+                    "argument": 0,
+                    "input": {
+                      "kind": "saturate",
+                      "input": {
+                        "kind": "read",
+                        "bank": 1,
+                        "register": 0,
+                        "field": 7
+                      }
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "index": 4
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "brightness": {
+      "offset": 157,
+      "target": [
+        1,
+        3,
+        4
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 5
+          },
+          {
+            "kind": "saturate",
+            "input": {
+              "kind": "spline",
+              "argument": 6,
+              "input": {
+                "kind": "swizzle",
+                "argument": 0,
+                "input": {
+                  "kind": "saturate",
+                  "input": {
+                    "kind": "read",
+                    "bank": 1,
+                    "register": 0,
+                    "field": 7
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "opacity": {
+      "offset": 174,
+      "target": [
+        1,
+        3,
+        5
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 11
+          },
+          {
+            "kind": "saturate",
+            "input": {
+              "kind": "spline",
+              "argument": 12,
+              "input": {
+                "kind": "swizzle",
+                "argument": 0,
+                "input": {
+                  "kind": "saturate",
+                  "input": {
+                    "kind": "read",
+                    "bank": 1,
+                    "register": 0,
+                    "field": 7
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "all_writes": [
+    {
+      "offset": 13,
+      "target": [
+        5,
+        3,
+        4
+      ],
+      "expression": {
+        "kind": "swizzle",
+        "argument": 0,
+        "input": {
+          "kind": "saturate",
+          "input": {
+            "kind": "cubic",
+            "inputs": [
+              {
+                "kind": "swizzle",
+                "argument": 0,
+                "input": {
+                  "kind": "saturate",
+                  "input": {
+                    "kind": "read",
+                    "bank": 5,
+                    "register": 3,
+                    "field": 7
+                  }
+                }
+              },
+              {
+                "kind": "constant",
+                "index": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "offset": 19,
+      "target": [
+        5,
+        3,
+        6
+      ],
+      "expression": {
+        "kind": "unresolved",
+        "opcode": 67,
+        "argument": 0
+      }
+    },
+    {
+      "offset": 25,
+      "target": [
+        5,
+        1,
+        0
+      ],
+      "expression": {
+        "kind": "unresolved",
+        "opcode": 71,
+        "argument": 0
+      }
+    },
+    {
+      "offset": 33,
+      "target": [
+        5,
+        3,
+        5
+      ],
+      "expression": {
+        "kind": "saturate",
+        "input": {
+          "kind": "fraction",
+          "input": {
+            "kind": "unresolved",
+            "opcode": 67,
+            "argument": 0
+          }
+        }
+      }
+    },
+    {
+      "offset": 46,
+      "target": [
+        5,
+        2,
+        2
+      ],
+      "expression": {
+        "kind": "merge13",
+        "inputs": [
+          {
+            "kind": "read",
+            "bank": 5,
+            "register": 3,
+            "field": 5
+          },
+          {
+            "kind": "read",
+            "bank": 5,
+            "register": 3,
+            "field": 4
+          }
+        ]
+      }
+    },
+    {
+      "offset": 60,
+      "target": [
+        5,
+        0,
+        0
+      ],
+      "expression": {
+        "kind": "merge22",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 28
+          },
+          {
+            "kind": "subtract",
+            "inputs": [
+              {
+                "kind": "read",
+                "bank": 5,
+                "register": 2,
+                "field": 2
+              },
+              {
+                "kind": "constant",
+                "index": 29
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "offset": 68,
+      "target": [
+        1,
+        3,
+        6
+      ],
+      "expression": {
+        "kind": "read",
+        "bank": 1,
+        "register": 3,
+        "field": 7
+      }
+    },
+    {
+      "offset": 76,
+      "target": [
+        2,
+        4,
+        1
+      ],
+      "expression": {
+        "kind": "read",
+        "bank": 2,
+        "register": 2,
+        "field": 1
+      }
+    },
+    {
+      "offset": 84,
+      "target": [
+        2,
+        5,
+        1
+      ],
+      "expression": {
+        "kind": "read",
+        "bank": 2,
+        "register": 3,
+        "field": 1
+      }
+    },
+    {
+      "offset": 92,
+      "target": [
+        1,
+        0,
+        1
+      ],
+      "expression": {
+        "kind": "read",
+        "bank": 2,
+        "register": 4,
+        "field": 1
+      }
+    },
+    {
+      "offset": 100,
+      "target": [
+        1,
+        1,
+        1
+      ],
+      "expression": {
+        "kind": "read",
+        "bank": 2,
+        "register": 5,
+        "field": 1
+      }
+    },
+    {
+      "offset": 120,
+      "target": [
+        1,
+        2,
+        5
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 1
+          },
+          {
+            "kind": "swizzle",
+            "argument": 0,
+            "input": {
+              "kind": "saturate",
+              "input": {
+                "kind": "cubic",
+                "inputs": [
+                  {
+                    "kind": "swizzle",
+                    "argument": 0,
+                    "input": {
+                      "kind": "saturate",
+                      "input": {
+                        "kind": "read",
+                        "bank": 1,
+                        "register": 0,
+                        "field": 7
+                      }
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "index": 2
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "offset": 140,
+      "target": [
+        1,
+        2,
+        7
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 3
+          },
+          {
+            "kind": "swizzle",
+            "argument": 0,
+            "input": {
+              "kind": "saturate",
+              "input": {
+                "kind": "cubic",
+                "inputs": [
+                  {
+                    "kind": "swizzle",
+                    "argument": 0,
+                    "input": {
+                      "kind": "saturate",
+                      "input": {
+                        "kind": "read",
+                        "bank": 1,
+                        "register": 0,
+                        "field": 7
+                      }
+                    }
+                  },
+                  {
+                    "kind": "constant",
+                    "index": 4
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "offset": 157,
+      "target": [
+        1,
+        3,
+        4
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 5
+          },
+          {
+            "kind": "saturate",
+            "input": {
+              "kind": "spline",
+              "argument": 6,
+              "input": {
+                "kind": "swizzle",
+                "argument": 0,
+                "input": {
+                  "kind": "saturate",
+                  "input": {
+                    "kind": "read",
+                    "bank": 1,
+                    "register": 0,
+                    "field": 7
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "offset": 174,
+      "target": [
+        1,
+        3,
+        5
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "constant",
+            "index": 11
+          },
+          {
+            "kind": "saturate",
+            "input": {
+              "kind": "spline",
+              "argument": 12,
+              "input": {
+                "kind": "swizzle",
+                "argument": 0,
+                "input": {
+                  "kind": "saturate",
+                  "input": {
+                    "kind": "read",
+                    "bank": 1,
+                    "register": 0,
+                    "field": 7
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "offset": 231,
+      "target": [
+        1,
+        2,
+        6
+      ],
+      "expression": {
+        "kind": "multiply",
+        "inputs": [
+          {
+            "kind": "multiply",
+            "inputs": [
+              {
+                "kind": "lerp",
+                "argument": 18,
+                "input": {
+                  "kind": "swizzle",
+                  "argument": 0,
+                  "input": {
+                    "kind": "saturate",
+                    "input": {
+                      "kind": "cubic",
+                      "inputs": [
+                        {
+                          "kind": "swizzle",
+                          "argument": 0,
+                          "input": {
+                            "kind": "saturate",
+                            "input": {
+                              "kind": "read",
+                              "bank": 1,
+                              "register": 0,
+                              "field": 7
+                            }
+                          }
+                        },
+                        {
+                          "kind": "constant",
+                          "index": 17
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "lerp",
+                "argument": 21,
+                "input": {
+                  "kind": "swizzle",
+                  "argument": 0,
+                  "input": {
+                    "kind": "saturate",
+                    "input": {
+                      "kind": "cubic",
+                      "inputs": [
+                        {
+                          "kind": "swizzle",
+                          "argument": 0,
+                          "input": {
+                            "kind": "saturate",
+                            "input": {
+                              "kind": "read",
+                              "bank": 5,
+                              "register": 2,
+                              "field": 7
+                            }
+                          }
+                        },
+                        {
+                          "kind": "constant",
+                          "index": 20
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "lerp",
+            "argument": 26,
+            "input": {
+              "kind": "swizzle",
+              "argument": 0,
+              "input": {
+                "kind": "saturate",
+                "input": {
+                  "kind": "cubic",
+                  "inputs": [
+                    {
+                      "kind": "swizzle",
+                      "argument": 0,
+                      "input": {
+                        "kind": "saturate",
+                        "input": {
+                          "kind": "saturate",
+                          "input": {
+                            "kind": "mad",
+                            "inputs": [
+                              {
+                                "kind": "swizzle",
+                                "argument": 0,
+                                "input": {
+                                  "kind": "unresolved",
+                                  "opcode": 71,
+                                  "argument": 1
+                                }
+                              },
+                              {
+                                "kind": "constant",
+                                "index": 23
+                              },
+                              {
+                                "kind": "constant",
+                                "index": 24
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "kind": "constant",
+                      "index": 25
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "offset": 236,
+      "target": [
+        1,
+        3,
+        7
+      ],
+      "expression": {
+        "kind": "unresolved",
+        "opcode": 61,
+        "offset": 235
+      }
+    },
+    {
+      "offset": 241,
+      "target": [
+        5,
+        3,
+        7
+      ],
+      "expression": {
+        "kind": "unresolved",
+        "opcode": 61,
+        "offset": 240
+      }
+    }
+  ],
+  "curves_glsl_sha256": "7ba7c49e13fdd885387eec9f2907f7b4097a509152a68ae4059966190aa875f8",
+  "shaders": [
+    {
+      "shader": "8152C86A",
+      "file": "vertex.vert",
+      "dxbc_sha256": "d7be98f99ff97cda6e51d7863c1bee842b98333e5c380b6a6ea71908955e9683",
+      "glsl_sha256": "307695f6172115af90bcd622833a53811ffde28e687f9efe91b4986777990a72",
+      "instructions": {
+        "mov": 16,
+        "itof": 1,
+        "add": 6,
+        "mad": 12,
+        "round_ne": 1,
+        "ftoi": 1,
+        "ishl": 1,
+        "iadd": 1,
+        "sincos": 1,
+        "mul": 8,
+        "dp3": 1,
+        "rsq": 1,
+        "sqrt": 1,
+        "min_sat": 1,
+        "lt": 3,
+        "movc": 2,
+        "or": 1,
+        "ret": 1
+      }
+    },
+    {
+      "shader": "8152C83F",
+      "file": "pixel.frag",
+      "dxbc_sha256": "411a62f86f95abf1e161341f22cea71f74e0d2306cb9dd062d36234dd39d945c",
+      "glsl_sha256": "d0db6359cfaa34d1e18d056c057fedd0fbef97f6ee90806a9fa62140bb8debae",
+      "instructions": {
+        "mad": 4,
+        "sample_indexable(texture2d)(float,float,float,float)": 2,
+        "log": 2,
+        "mul": 12,
+        "exp": 2,
+        "max": 3,
+        "add": 5,
+        "mul_sat": 1,
+        "div": 2,
+        "mov": 8,
+        "ftoi": 1,
+        "ld_indexable(texture2d)(float,float,float,float)": 1,
+        "add_sat": 1,
+        "ret": 1
+      }
+    }
+  ],
+  "textures": [
+    {
+      "tag": "80C704C6",
+      "dxgi": 80,
+      "sha256": "3230f4e7155aecfe231d9f565901cf75063abbf2ade4e4d73f8ddb39675d87e3"
+    },
+    {
+      "tag": "80C709EA",
+      "dxgi": 83,
+      "sha256": "411bac11981608a392bc180f2c385378c5855c675da346f064856592677cbcc9"
+    }
+  ],
+  "grenade_binding_verified": false,
+  "emitter_vm_complete": false,
+  "full_explosion": false,
+  "depth_adapter": {
+    "mode": "Minecraft copied depth or explicit empty-scene probe",
+    "copy": "same-format GPU texture copy, once per explosion render pass",
+    "coordinates": "D3D top-left integer pixel to GL bottom-left integer pixel",
+    "reconstruction": "inverse Minecraft projection, return inverse view-space depth",
+    "cb2_when_enabled": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "clip_w": "HostClip output W replaces identity intermediate W",
+    "original_fade_arithmetic_changed": false,
+    "minecraft_in_game_verified": false
+  },
+  "host_inputs": {
+    "lifetime_seconds": 0.215,
+    "lifetime_verified": false,
+    "normalized_age": "elapsed / host lifetime",
+    "external_radius": 0,
+    "external_scale": 0,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": 0,
+    "uv_transform": [
+      1.5,
+      1.5,
+      0,
+      0
+    ],
+    "uv_animation_verified": false,
+    "scene_depth": "Minecraft snapshot when available; far for offline probe",
+    "exposure": [
+      1,
+      1
+    ]
+  }
+}

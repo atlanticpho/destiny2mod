@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "work_count": 2,
+  "sound_event_prefix": "native_skills.arc.staff_fists.",
+  "output_channels": 1,
+  "sound_definitions": [
+    {
+      "sound": "80D4B33A",
+      "bank_version": 150,
+      "binding": {
+        "entry_event": "C5B25E2E",
+        "companion_event": null,
+        "bank": "80D4B339"
+      },
+      "nodes": {
+        "C5B25E2E": {
+          "id": "C5B25E2E",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "0D4EA3FB"
+          ]
+        },
+        "0D4EA3FB": {
+          "id": "0D4EA3FB",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "00B5C93E",
+          "action_properties": {
+            "58": 400.0
+          },
+          "fade_curve": 4
+        },
+        "00B5C93E": {
+          "id": "00B5C93E",
+          "kind": "CAkSound",
+          "parent": "0CC9A94A",
+          "properties": {
+            "6": 80.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "380391E5",
+          "silence": false
+        },
+        "0CC9A94A": {
+          "id": "0CC9A94A",
+          "kind": "CAkActorMixer",
+          "parent": "37E29EA3",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "00B5C93E"
+          ]
+        },
+        "37E29EA3": {
+          "id": "37E29EA3",
+          "kind": "CAkActorMixer",
+          "parent": "13880B71",
+          "properties": {
+            "0": -6.0,
+            "6": 79.0,
+            "57": -5.0,
+            "86": 2.833085843175877e-20
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "0CC9A94A"
+          ]
+        },
+        "13880B71": {
+          "id": "13880B71",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "57": -9.0,
+            "86": 3.250785084674135e-05
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 807200214,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 923983927,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 268715161,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 444666276,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 60.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "37E29EA3"
+          ]
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "380391E5",
+      "resource": "destiny2mod:sounds/native_skills/arc/staff_fists/380391e5.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\staff-fists-audio-export\\media\\raw\\80D61C9F.bin",
+        "bytes": 1657,
+        "sha256": "fe63b786d92995660888b8ea65353b51c0da5237e37bf9f6efb87c6463007577"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\additional-export-staged\\resources\\assets\\destiny2mod\\sounds\\native_skills\\arc\\staff_fists\\380391e5.ogg",
+        "bytes": 5880,
+        "sha256": "13e3eef27d6357b58797b0cc6f08c0b252243939adf9c6176efaaef73fd3c162"
+      },
+      "frames": 16640,
+      "channels": 1,
+      "sample_rate": 48000
+    }
+  ],
+  "original_parameter_defaults": {
+    "462B3CA3": {
+      "value": 0.0,
+      "builtin": 6,
+      "ramp": 0
+    }
+  },
+  "works": [
+    {
+      "inventory_hash": 3769507633,
+      "action_key": "ABC3E122",
+      "sequence": "80C3A39D",
+      "work": 3,
+      "offset": 22552,
+      "expected_sequence_sha256": "63b2d5c8b61973f72950e8f30fbf0226dbac497598cf3f05bc12ea80d09dee99",
+      "parent_group": 1,
+      "source_start_seconds": 0.0,
+      "bound_keys": [
+        "E729F6E8",
+        "405A8309",
+        "8B399753",
+        "5033FF29",
+        "8859AE9D",
+        "23022F41",
+        "5DFFDE8D"
+      ],
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\staff-fists-audio-export\\sequences\\raw\\80C3A39D.bin",
+        "bytes": 55160,
+        "sha256": "63b2d5c8b61973f72950e8f30fbf0226dbac497598cf3f05bc12ea80d09dee99"
+      },
+      "original112": "7614ef3d00000100000000000000000000000000000000000000000006000000ff0000000000000000000000000000000000000000000000010000000000000038000000000000000100000000000000ffffffff000000000000ca62071bfdf100000000000000000100000000000000",
+      "routes": [
+        {
+          "offset": 54288,
+          "kind": 0,
+          "socket_name": "811C9DC5",
+          "raw": "000101003f000000c59d1c81ff000000"
+        }
+      ],
+      "parameters": [
+        {
+          "offset": 22688,
+          "name": "E729F6E8",
+          "bound_input": 0,
+          "raw72": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e8f629e70000000001000000000000001000000000000000"
+        }
+      ],
+      "sound": "80D4B33A",
+      "hash64": "F1FD1B0762CA0000",
+      "entry_event": "C5B25E2E",
+      "companion_event": "811C9DC5"
+    },
+    {
+      "inventory_hash": 3769507633,
+      "action_key": "C6F96BD7",
+      "sequence": "80C3A3B9",
+      "work": 3,
+      "offset": 22552,
+      "expected_sequence_sha256": "5b2f795f7f2f186c93a77ba9b955bbefb9a897def5375f641122fdb2025a0d54",
+      "parent_group": 1,
+      "source_start_seconds": 0.0,
+      "bound_keys": [
+        "E729F6E8",
+        "405A8309",
+        "8B399753",
+        "5033FF29",
+        "8859AE9D",
+        "23022F41",
+        "5DFFDE8D"
+      ],
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\staff-fists-audio-export\\sequences\\raw\\80C3A3B9.bin",
+        "bytes": 55160,
+        "sha256": "5b2f795f7f2f186c93a77ba9b955bbefb9a897def5375f641122fdb2025a0d54"
+      },
+      "original112": "7614ef3d00000100000000000000000000000000000000000000000006000000ff0000000000000000000000000000000000000000000000010000000000000038000000000000000100000000000000ffffffff000000000000ca62071bfdf100000000000000000100000000000000",
+      "routes": [
+        {
+          "offset": 54288,
+          "kind": 0,
+          "socket_name": "811C9DC5",
+          "raw": "000101003f000000c59d1c81ff000000"
+        }
+      ],
+      "parameters": [
+        {
+          "offset": 22688,
+          "name": "E729F6E8",
+          "bound_input": 0,
+          "raw72": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e8f629e70000000001000000000000001000000000000000"
+        }
+      ],
+      "sound": "80D4B33A",
+      "hash64": "F1FD1B0762CA0000",
+      "entry_event": "C5B25E2E",
+      "companion_event": "811C9DC5"
+    }
+  ],
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "native_DSP_complete": false,
+  "host_policy": {
+    "runtime_admitted": true,
+    "source_resource_version": "245114",
+    "source_reader_version": "245048",
+    "source_ancestry": [
+      0,
+      1,
+      3
+    ],
+    "source_dynamic_gate": null,
+    "source_ancestry_delay_seconds": 0,
+    "source_variant_policy": "A39D/A3B9 exact112-byte Work3, routes, parameters and event are identical. A3B9 represents equivalent sound only; native variant chooser is not claimed.",
+    "paid_trigger": "Actual server Arc Staff super cost paid and action27 authority allocated; previews cannot publish.",
+    "MC_placement": "Actual MC owner position supplies source actor placement.",
+    "MC_builtin6": "Actual MC listener collision supplies original occlusion462B3CA3.",
+    "lifecycle": "Natural super END retains the emitted one-shot tail; STOP/world/owner retirement/reload closes it.",
+    "original_event_complete": false,
+    "native_DSP_complete": false,
+    "MC_run": false,
+    "audible_acceptance": false
+  },
+  "selected_event_layer": {
+    "source_event": "C5B25E2E",
+    "source_event_actions": [
+      "1DE17F85",
+      "233CBDCD",
+      "0D4EA3FB",
+      "0B04C790"
+    ],
+    "admitted_actions": [
+      "0D4EA3FB"
+    ],
+    "selected_ancestor_nodes": [
+      "00B5C93E",
+      "0CC9A94A",
+      "37E29EA3",
+      "13880B71"
+    ],
+    "selected_playback_voice_rtpc_keys": [
+      "462B3CA3"
+    ],
+    "omitted_actions": {
+      "1DE17F85": "Outside this unconditional layer: listener-perspective switch or unbound original game-state/voice inputs.",
+      "233CBDCD": "Outside this unconditional layer: listener-perspective switch or unbound original game-state/voice inputs.",
+      "0B04C790": "Outside this unconditional layer: listener-perspective switch or unbound original game-state/voice inputs."
+    },
+    "original_action_delay_ms": 400,
+    "original_action_fade_ms": 0,
+    "source_bound_key_omitted": "E729F6E8",
+    "omission_reason": "The complete selected audible leaf ancestry has no E729F6E8 voice consumer.",
+    "native_filter_DSP_and_buses_not_recreated": true,
+    "complete_original_event_restored": false,
+    "full_export": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\arc-charged-audio-20261029\\additional-export-staged\\resources\\assets\\destiny2mod\\native_skills\\arc\\staff_fists_audio.json",
+      "bytes": 94827,
+      "sha256": "bd338c82a4dadee5903d31a7c1a2c0a36ac766cb5fbd33c7dcebf557bd2467de"
+    }
+  }
+}

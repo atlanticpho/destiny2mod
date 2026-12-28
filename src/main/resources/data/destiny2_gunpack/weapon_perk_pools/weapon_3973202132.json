@@ -1,0 +1,478 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1863355414"
+  ],
+  "barrels": [
+    "destiny2mod:source_4090651448"
+  ],
+  "magazines": [
+    "destiny2mod:source_3142289711"
+  ],
+  "trait1": [
+    "destiny2mod:source_2921090754"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 3973202132,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_4090651448",
+    "magazine": "destiny2mod:source_3142289711"
+  },
+  "source_perks": [
+    {
+      "id": "source_1863355414",
+      "name": "吞噬者印记",
+      "description": "子弹会穿透目标并施加腐化。最后一击会留下残余。",
+      "inventory_hash": 1863355414,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [
+        {
+          "statTypeHash": 3871231066,
+          "value": -20,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/5b864666de73dc8127f10022c19a3295.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_4090651448",
+      "name": "螺旋膛线",
+      "description": "均衡型枪管。\n  •  略微提高射程和稳定性\n  •  略微提高操控速度",
+      "inventory_hash": 4090651448,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 1240592695,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/7730e1732ed7ef91afce50277639c493.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3142289711",
+      "name": "精确弹药",
+      "description": "射程提高。\n  •  增加射程",
+      "inventory_hash": 3142289711,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2921090754",
+      "name": "灵魂吞噬者",
+      "description": "吸收遗灵会强化吞噬者印记，并将装填部分弹匣。",
+      "inventory_hash": 2921090754,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/90b51d68f4605116e7c1a7d29e2d155b.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3917450714",
+      "name": "糙面握把",
+      "description": "高握把摩擦力。\n  •  大幅提高操控速度\n  •  略微降低稳定性",
+      "inventory_hash": 3917450714,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "grips",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": -5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/f1a31e1710aac5b4fb1715d174093199.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1863355414,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1498
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1863355414,
+          "name": "吞噬者印记",
+          "description": "子弹会穿透目标并施加腐化。最后一击会留下残余。",
+          "icon": "/common/destiny2_content/icons/5b864666de73dc8127f10022c19a3295.png",
+          "category": "intrinsics",
+          "stats": [
+            {
+              "statTypeHash": 3871231066,
+              "value": -20,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 4090651448,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 23
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 4090651448,
+          "name": "螺旋膛线",
+          "description": "均衡型枪管。\n  •  略微提高射程和稳定性\n  •  略微提高操控速度",
+          "icon": "/common/destiny2_content/icons/7730e1732ed7ef91afce50277639c493.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 1240592695,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 3142289711,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 210
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3142289711,
+          "name": "精确弹药",
+          "description": "射程提高。\n  •  增加射程",
+          "icon": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 2921090754,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1499
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2921090754,
+          "name": "灵魂吞噬者",
+          "description": "吸收遗灵会强化吞噬者印记，并将装填部分弹匣。",
+          "icon": "/common/destiny2_content/icons/90b51d68f4605116e7c1a7d29e2d155b.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2309094081,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1500
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3426600741,
+          "name": "忧愁愿望",
+          "description": "装备此武器皮肤以改变荆棘的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/0df4fe4be2cdca0e70b3599bfaafa15c.jpg",
+          "category": "v420_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3432171457,
+          "name": "异教徒长袍",
+          "description": "装备此武器皮肤以改变荆棘的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/b9d54d14ca51f5d218e2df939eb3523c.jpg",
+          "category": "v420_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1532753063,
+          "name": "为了吾王",
+          "description": "装备此武器皮肤以改变荆棘的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/da4fdf0587a284013a50c382b50f3b76.jpg",
+          "category": "v420_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3575125069,
+          "name": "本质论",
+          "description": "装备此武器皮肤以改变荆棘的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/84d9458f875078d142ff9ca45d3f6e80.jpg",
+          "category": "v420_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 514622187,
+      "initial": 3917450714,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 448
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3917450714,
+          "name": "糙面握把",
+          "description": "高握把摩擦力。\n  •  大幅提高操控速度\n  •  略微降低稳定性",
+          "icon": "/common/destiny2_content/icons/f1a31e1710aac5b4fb1715d174093199.png",
+          "category": "grips",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": -5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2302094943,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 3
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2302094943,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 38912240,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 3486002176,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 4091235251,
+          "name": "荆棘催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/c5efe44dfb505ff905c5cac4797c76fc.jpg",
+          "category": "v420.repackage.hand_cannon0.masterwork",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 15,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2714457168,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3917450714"
+  ],
+  "fixed_archetype": "destiny2mod:source_1863355414",
+  "fixed_traits": [
+    "destiny2mod:source_2921090754"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "image_sha256": "d7619b9c4a6b417e9338d4f65749aca30549af49c5eb16ac9e2bc559706a9580",
+  "reference_aspect": 1.7777777910232544,
+  "projection_consumer": "19446E0: +40 reference horizontal -> +D4 vertical -> +40 display horizontal; B29CD0 consumes it",
+  "aspect_policy": "MC viewport keeps reference vertical lens; original optional 726D40 display mode not reproduced",
+  "entry_policy": "MC screen ownership; no fabricated native transition curve or duration",
+  "model_fit_scope": "Preserves full-height ratio and camera angles. Initial shared actor/camera owner verified; MC limb proportions and root retarget remain explicit adaptations. Post-spawn layered motion is outside the initial-anchor proof.",
+  "sources": {
+    "view-provider-20261204-proof.json": "792b7a8e9afb80a30ae0100ba6df6c742652827dcb66e6db2b3b7eb9b5031e49",
+    "vendor-camera-lens-replay-20261209.json": "1ece3e984a8f4c321dab21af3670b5b40dbc4fc9683b514d0b4205b0a7e168dd",
+    "vendor-projection-consumer-20261209.json": "b1d246bc698abaf70d968f612fe4c32671b7ce29414726787dabcd464a355c6a",
+    "vendor-actor-anchor-20261210-proof.json": "8dbe0339dec2a2dcae182d030cca8298bc8f4f41cbf06e829dd65d94b20e2ef1"
+  },
+  "vendors": [
+    {
+      "id": "shaxx",
+      "sequence": "80BFF980",
+      "clip": "80BFD739",
+      "clip_sha256": "d5065fb5a27f611e905398a356a8199db72d0fc8743802091816943256d9db95",
+      "local_qts": [
+        0.04145988076925278,
+        -0.010300149209797382,
+        0.9697226285934448,
+        0.2404431402683258,
+        2.865260362625122,
+        -0.6701849699020386,
+        1.130619764328003,
+        1.0
+      ],
+      "reference_horizontal_radians": 0.9567412734031677,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD9A9",
+        "source_actor_row_offset": 8960,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.0050489988085136,
+        "vertical_origin_blocks": 0.0,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          0.0,
+          2.1171434
+        ],
+        "mc_height_bounds": [
+          0.0,
+          2.127832854504052
+        ],
+        "geometry_sha256": "52b98c28baef2f9abe26eaf898f3b857ebb3b7e2c86183c95f4baf294673940b",
+        "original_mesh_sha256": "a6ecf446ef64bb62c3e9e6e849aca88373bc857c15f858b9d7d175f5241e4d47",
+        "original_mesh_entity": "80C035FC",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "zavala",
+      "sequence": "80BFF983",
+      "clip": "80BFD72D",
+      "clip_sha256": "89d73cf9e112dede91bfc9b89ffaa51a031972e94b37b2dbd15b9cb58f6b2fef",
+      "local_qts": [
+        -0.04341306537389755,
+        0.011612365953624249,
+        0.9649299383163452,
+        0.25863203406333923,
+        2.350407600402832,
+        -0.5970182418823242,
+        1.4942305088043213,
+        1.0
+      ],
+      "reference_horizontal_radians": 0.9796434044837952,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD99E",
+        "source_actor_row_offset": 12608,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.0790506232872794,
+        "vertical_origin_blocks": 0.004947091021066491,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.00458467,
+          1.7863415
+        ],
+        "mc_height_bounds": [
+          0.0,
+          1.9325
+        ],
+        "geometry_sha256": "84094d57c27f35d30aa2a6ef3370390e0f15556b251c5b91cbd03355598d45bd",
+        "original_mesh_sha256": "f4b8e4ba492bf0b850bf6d78a311de3c1df96d74a6403c794f6dd770f6a01bef",
+        "original_mesh_entity": "80C035FA",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "banshee44",
+      "sequence": "80BFF9F7",
+      "clip": "80BFD7CC",
+      "clip_sha256": "98c7ee584cf62928f5b913bab510cc451708f3bda2c2c206ea82d70c1c8e85e8",
+      "local_qts": [
+        0.0347452312707901,
+        -0.0027619395405054092,
+        0.9962604641914368,
+        0.07905810326337814,
+        2.243398427963257,
+        0.2899166941642761,
+        1.206397294998169,
+        0.9999999403953552
+      ],
+      "reference_horizontal_radians": 0.9499545097351074,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD9A2",
+        "source_actor_row_offset": 14720,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.18468456443643,
+        "vertical_origin_blocks": 0.0025293470369590525,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.0021350384,
+          1.6550871
+        ],
+        "mc_height_bounds": [
+          0.0,
+          1.9632854872048133
+        ],
+        "geometry_sha256": "e8bc9feb00ad382fe87e222a5ae4c241f73dfb3666b4d7822ee5c2387510ab61",
+        "original_mesh_sha256": "b0697bd33bb97c4b9d9f28fe220f586603f33b92e530a2a967ed1778e600fc9c",
+        "original_mesh_entity": "80C03600",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "drifter",
+      "sequence": "80BFF965",
+      "clip": "80BFD6D4",
+      "clip_sha256": "51ff07ac24c251ca44a6bf6f5c1d6d60a790a55bb1a5653d734ef8a23b87f79c",
+      "local_qts": [
+        -0.003219722770154476,
+        0.0010528756538406014,
+        0.9503340125083923,
+        0.3112134337425232,
+        2.334725856781006,
+        -0.9316677451133728,
+        1.2835780382156372,
+        1.0000001192092896
+      ],
+      "reference_horizontal_radians": 0.9796434044837952,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD9A7",
+        "source_actor_row_offset": 16896,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.1722834666387811,
+        "vertical_origin_blocks": 0.00028256859009310244,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.00024104118,
+          1.6759747
+        ],
+        "mc_height_bounds": [
+          0.0,
+          1.9649999999049845
+        ],
+        "geometry_sha256": "458f1361d6839b20a81fca3d7fbbeca053fb001c095ff9016ade88c364f87edb",
+        "original_mesh_sha256": "aff4770b1d713c5555a0926a4e82d1d9c99f462314999f1bead7f13f1cf5eb2c",
+        "original_mesh_entity": "80C03641",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "saladin",
+      "sequence": "80BFF987",
+      "clip": "80BFD720",
+      "clip_sha256": "2f81014b6bc60ac155c3d229a1aab8cd147552e024de3eef24e96ed84ca1fed4",
+      "local_qts": [
+        0.02940458431839943,
+        -0.014908288605511189,
+        0.8916126489639282,
+        0.4515972435474396,
+        1.7537261247634888,
+        -1.4229471683502197,
+        1.2043251991271973,
+        1.0
+      ],
+      "reference_horizontal_radians": 0.9796434044837952,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD99F",
+        "source_actor_row_offset": 15824,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.1268228260009032,
+        "vertical_origin_blocks": 0.005166110805681561,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.00458467,
+          1.7337099
+        ],
+        "mc_height_bounds": [
+          0.0,
+          1.958749999789425
+        ],
+        "geometry_sha256": "045fdd058a06dab91204b059372f908ddf6ba94d6ed527aa7c141540b96d21e5",
+        "original_mesh_sha256": "49d76dbbbca14fbcda4605bb5d7dbf01eeda4579ea04d11fd565590daf786bfa",
+        "original_mesh_entity": "80BFD0E5",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "hawthorne",
+      "sequence": "80BFF9A2",
+      "clip": "80BFD6F8",
+      "clip_sha256": "ba069a994d094e4e7a0691ad9285c43aa55545a0b35fbe18dbad91d32758e183",
+      "local_qts": [
+        -0.0805850476026535,
+        -0.0008087372407317162,
+        0.9966999888420105,
+        -0.009720224887132645,
+        1.9849060773849487,
+        0.4735705852508545,
+        1.6814608573913574,
+        1.0
+      ],
+      "reference_horizontal_radians": 0.9796434044837952,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD9B1",
+        "source_actor_row_offset": 14032,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.0913097365368678,
+        "vertical_origin_blocks": 0.0011448294212431879,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.0010490417,
+          1.8445328
+        ],
+        "mc_height_bounds": [
+          0.0,
+          2.014101433422854
+        ],
+        "geometry_sha256": "708891367c97cb8f5e1c87bc5e23b299c2c3493e4d0f5c6f88522099b28b5499",
+        "original_mesh_sha256": "7819c5a01bc0ed20512418cdd73f75ae68e6f05734a66093b505c9fed6b6935a",
+        "original_mesh_entity": "80C03643",
+        "original_scene_placement_reconstructed": false
+      }
+    },
+    {
+      "id": "ikora",
+      "sequence": "80BFFA96",
+      "clip": "80BFD75B",
+      "clip_sha256": "b10779bab751f7c2f2a531cba823f819fdcb4b42b0b3f4d7e888eaff9479bf61",
+      "local_qts": [
+        -0.04051324725151062,
+        -0.011001919396221638,
+        0.9643073081970215,
+        -0.26143646240234375,
+        1.3317246437072754,
+        1.523327350616455,
+        1.4780802726745605,
+        1.0
+      ],
+      "reference_horizontal_radians": 1.1382675170898438,
+      "mc_adapter": {
+        "anchor": "entity_feet_and_render_yaw",
+        "source_initial_anchor": "camera and actor inherit the same sequence-owner QTS; actor+30/+38 overrides absent",
+        "source_actor_entity": "80BFD9A4",
+        "source_actor_row_offset": 15056,
+        "basis": "D2_X_forward_Y_left_Z_up_to_BB_minusZ_forward_minusX_left_Y_up",
+        "blocks_per_source_unit": 1.1409053685217028,
+        "vertical_origin_blocks": 0.0006146134801791472,
+        "scale_derivation": "uniform height fit between complete original mesh and rotated MC rest geometry; not limb retarget units",
+        "source_height_bounds": [
+          -0.0005387068,
+          1.7026043
+        ],
+        "mc_height_bounds": [
+          0.0,
+          1.9431249998183149
+        ],
+        "geometry_sha256": "4f38c4341030d928ab645e469a84f69dc183eb87c2e549abe2b8857cac4d2471",
+        "original_mesh_sha256": "9a7ca7d85eceb76f8bd89450dc70bd516e41848d2744269fe4b332645ac22031",
+        "original_mesh_entity": "80C032DE",
+        "original_scene_placement_reconstructed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "archetypes": [
+    "destiny2mod:source_647617635"
+  ],
+  "barrels": [
+    "destiny2mod:source_4090651448"
+  ],
+  "magazines": [
+    "destiny2mod:source_1561002382"
+  ],
+  "trait1": [
+    "destiny2mod:source_1561789734"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 347366834,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_4090651448",
+    "magazine": "destiny2mod:source_1561002382"
+  },
+  "source_perks": [
+    {
+      "id": "source_647617635",
+      "name": "终有一死",
+      "description": "击杀后填装会加入一些具有额外伤害的弹药。瞄准时启动雷达。",
+      "inventory_hash": 647617635,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/e52c148b184269c02a7c67cace4284ff.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_4090651448",
+      "name": "螺旋膛线",
+      "description": "均衡型枪管。\n  •  略微提高射程和稳定性\n  •  略微提高操控速度",
+      "inventory_hash": 4090651448,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 1240592695,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/7730e1732ed7ef91afce50277639c493.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1561002382",
+      "name": "大口径弹药",
+      "description": "发射子弹命中时的冲击力增大。\n  •  略微增加射程",
+      "inventory_hash": 1561002382,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/9d1c49edb2d2b24c74067742c09fd5a5.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1561789734",
+      "name": "萤火虫",
+      "description": "完成精准击杀可以提高填装速度并使目标爆炸，对附近的敌人造成烈日伤害。",
+      "inventory_hash": 1561789734,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/27f84cef4d4ab2aa73fa5692792831e2.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3326204863",
+      "name": "光面握把",
+      "description": "降低持有和瞄准难度。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+      "inventory_hash": 3326204863,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "grips",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/438cbb2a46dda1ec4412a77d01d8dcd2.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 647617635,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1430
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 647617635,
+          "name": "终有一死",
+          "description": "击杀后填装会加入一些具有额外伤害的弹药。瞄准时启动雷达。",
+          "icon": "/common/destiny2_content/icons/e52c148b184269c02a7c67cace4284ff.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 4090651448,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 23
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 4090651448,
+          "name": "螺旋膛线",
+          "description": "均衡型枪管。\n  •  略微提高射程和稳定性\n  •  略微提高操控速度",
+          "icon": "/common/destiny2_content/icons/7730e1732ed7ef91afce50277639c493.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 1240592695,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 1561002382,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 62
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1561002382,
+          "name": "大口径弹药",
+          "description": "发射子弹命中时的冲击力增大。\n  •  略微增加射程",
+          "icon": "/common/destiny2_content/icons/9d1c49edb2d2b24c74067742c09fd5a5.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 1561789734,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1431
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1561789734,
+          "name": "萤火虫",
+          "description": "完成精准击杀可以提高填装速度并使目标爆炸，对附近的敌人造成烈日伤害。",
+          "icon": "/common/destiny2_content/icons/27f84cef4d4ab2aa73fa5692792831e2.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 514622187,
+      "initial": 3326204863,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 310
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3326204863,
+          "name": "光面握把",
+          "description": "降低持有和瞄准难度。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+          "icon": "/common/destiny2_content/icons/438cbb2a46dda1ec4412a77d01d8dcd2.png",
+          "category": "grips",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 1161538881,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1161538881
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2243729317,
+          "name": "最后一手",
+          "description": "装备此武器皮肤以改变黑桃A的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/eb30037b87aad71e5fba88cc23538849.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1570516124,
+          "name": "致敬上校",
+          "description": "装备此武器皮肤以改变黑桃A的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/864c48db0b0eb634b3d3b55633480c73.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 651701175,
+          "name": "一叶障目",
+          "description": "装备此武器皮肤以改变黑桃A的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/a1290cfc6b5067fd13a5ea5b67fa0e50.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2598666301,
+          "name": "最后一搏",
+          "description": "装备此武器皮肤以改变黑桃A的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/4cc0ca60518a60b01513202b34ff6b8c.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3893996145,
+          "name": "先锋胆识",
+          "description": "装备此武器皮肤以改变黑桃A的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/02a3faddffdd23e40420fa867bda87ca.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2134412545,
+          "name": "第五十三",
+          "description": "装备此武器皮肤以改变黑桃A的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/11b1e5e3e358deb1c5d153a96efc9dff.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 620653272,
+          "name": "起手王牌",
+          "description": "装备此武器皮肤以改变黑桃A的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/49a880c8de34089e56ee04972fd68db2.jpg",
+          "category": "v400_repackage_hand_cannon0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2302094943,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 3
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2302094943,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 38912240,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 1543457446,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3708505013,
+          "name": "黑桃A催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/8e54c8921ee2947dc378088725197f22.jpg",
+          "category": "v400.repackage.hand_cannon0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3326204863"
+  ],
+  "fixed_archetype": "destiny2mod:source_647617635",
+  "fixed_traits": [
+    "destiny2mod:source_1561789734"
+  ]
+}

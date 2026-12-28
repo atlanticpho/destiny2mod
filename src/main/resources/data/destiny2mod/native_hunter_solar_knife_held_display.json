@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "policy": "MC_HELD_DISPLAY_WITH_SOURCE_SELECTED_DEFAULT_HELD_ACTORS",
+  "native_held_factory_recovered": false,
+  "native_held_material_selection_recovered": false,
+  "source_actions_changed": false,
+  "supported_inventory_hashes": [
+    4016776975,
+    4016776972,
+    4016776974,
+    4016776973
+  ],
+  "models": {
+    "4016776975": "80C33F25",
+    "4016776972": "80C3DCEE",
+    "4016776974": "80C33BD4",
+    "4016776973": "80C33BD4"
+  },
+  "retained_attachment": "Accepted FP/TP actions/clocks/U and actual same-frame MC palm capture. For Light/Proximity, cancel only the old bound model inverse then apply actual held C37833 grip inverse once. Weighted/Trick remain unchanged.",
+  "source_to_held_local_rows": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      -1,
+      0,
+      0
+    ]
+  ],
+  "source_to_held_local_scale": "1 / NativeSkillMetric.SOURCE_UNITS_PER_BLOCK",
+  "basis_source": {
+    "path": "art/abilities/d2_skills_245048_20261010/remaining_actions_mesh_20261012/mesh/converted_run1/hunter_knife_current_source.json",
+    "sha256": "9637c55eb28e0a6c9036b918e952578395f73b4aa7e9ea31341c64bb05c541ff",
+    "field": "position_basis_after_runtime_Y_reflection"
+  },
+  "weighted_additional_material": "80C37818",
+  "weighted_strength": "Original selected C3DCE4 Work5/C3781D constant1, evaluated by the existing strict source reader. Applying it while held is an MC display choice.",
+  "trick_materials": [
+    "80C3DCE6",
+    "80C3DCE8"
+  ],
+  "trick_local_channel": {
+    "key": "5572C77E",
+    "policy": "MC_HELD_ACTION_SECONDS_DRIVE_ORIGINAL_WORK2_EXPRESSION",
+    "sequence": "80C3DCFD",
+    "work": 2,
+    "time": "Actual held sourceTime ticks / MC 20Hz, normalized by the original equal duration range. This does not start the native flight Work2 or claim an original held producer."
+  },
+  "named_input_policies": {
+    "D3583E54": "Reuse this model's individually documented MC_NO_RESPONSE_RETAIN_RESOURCE_TEMPLATE_POLICY; it is not proof of a native live initial state.",
+    "FCE565B9": "MC_HELD_NO_RELEASED_PROJECTILE_AND_NO_CONTACT_RECIPIENTS, explicit 0; not a claim about original target flags.",
+    "global25": "Existing common MC frame provider; no new original meaning."
+  },
+  "unimplemented_inventory_hashes": [],
+  "boundaries": [
+    "The old CEAD23/CEAD22 held prop remains the admitted attachment frame, not the material source for this display.",
+    "Projectile source geometry, original material programs/textures, source decompression and UV rows are reused without recoloring or texture synthesis.",
+    "Only the actual accepted, unreleased cast may submit; STOP, release, death and a new frame discard the captured display.",
+    "Compilation and draw submissions are development diagnostics, not visual acceptance.",
+    "Lightweight/Proximity now have separate selected-item default FP bindings and their accepted A80A TP source curves. Native held factory/locator selection, other source weapon-rig variants and native live view dispatch remain open.",
+    "Light/Proximity basic held actor/model/material now follow the actual typed request/live getters/Guardian pose consumer. Original C34923 FP held attachment remains unknown; MC palm host is explicit. No stage7 exists forC33BD4 and no projectile fire pass is borrowed."
+  ],
+  "held_view_part_selection": {
+    "policy": "MC_HELD_FP_TP_REUSE_SELECTED_WORLD_LOD0_STAGE0_AND_STAGE7",
+    "selected_lod": "GripStock0",
+    "selected_stages": [
+      0,
+      7
+    ],
+    "first_person_gun_part_visibility_reader_applied": false,
+    "original_part_flags_mutated": false,
+    "source_model_parts": {
+      "80C33F25": [
+        {
+          "mesh": 0,
+          "part": 1,
+          "stage": 0,
+          "material": "80C33F24",
+          "flags": 16389,
+          "index_offset": 0,
+          "index_count": 5886
+        }
+      ],
+      "80C3DCEE": [
+        {
+          "mesh": 0,
+          "part": 0,
+          "stage": 0,
+          "material": "80C33F24",
+          "flags": 16389,
+          "index_offset": 0,
+          "index_count": 5886
+        },
+        {
+          "mesh": 0,
+          "part": 4,
+          "stage": 7,
+          "material": "80C3DCE6",
+          "flags": 16400,
+          "index_offset": 5886,
+          "index_count": 468
+        },
+        {
+          "mesh": 0,
+          "part": 6,
+          "stage": 7,
+          "material": "80C3DCE8",
+          "flags": 16400,
+          "index_offset": 6354,
+          "index_count": 777
+        }
+      ],
+      "80C3E523": [
+        {
+          "mesh": 0,
+          "part": 1,
+          "stage": 0,
+          "material": "80C33F24",
+          "flags": 16389,
+          "index_offset": 0,
+          "index_count": 5886
+        }
+      ],
+      "80C33BD4": [
+        {
+          "mesh": 0,
+          "part": 0,
+          "stage": 0,
+          "material": "80C33BD1",
+          "flags": 16389,
+          "index_offset": 0,
+          "index_count": 1394,
+          "primitive_type": 5
+        }
+      ]
+    },
+    "boundary": "This explicit MC held display reuses the skill world projectile LOD0 main-view surface passes in both views. No original held factory or first-person part selector has been established for these projectile models.",
+    "withdrawn_application": "The earlier heldSource application of NativePartVisibility local-first-person-gun bit0 filtering was invalid here: it admitted C3DCEE opaque 0x4005 but suppressed both own flame stage7 parts 0x4010. Actual held-run1 frames1349..1356 captured this cast and submitted opaque1 only. Original source flags are retained; ordinary gun visibility consumers are unchanged."
+  },
+  "new_default_bindings": {
+    "contract": "destiny2mod:guardian_hunter_default_fp_bindings.json",
+    "sha256": "1b847da803c3fa3bf36585d7d0aac1b283551c9e289b5e5fa01d88e01533cd26",
+    "FP": "A561CF51 actual separate FP selector row34 -> A8A5A3, original existing bytes retained.",
+    "TP": "A561CF51 actual body selector row88 -> A8A80A, accepted bytes unchanged.",
+    "slot": "Exact own819D named grip inverse to actual MC palm; native held factory/FP locator selection remains unknown."
+  },
+  "named_source_grips": {
+    "contract": {
+      "resource": "destiny2mod:guardian_hunter_selected_grips.json",
+      "bytes": 15780,
+      "sha256": "ca55740493e433b0449b92b384d0c00bed6ef6c4bc590c6f5967fb0285cfc090"
+    },
+    "inventory_hashes": [
+      4016776974,
+      4016776973
+    ],
+    "source_grip_recovered": true,
+    "native_held_factory_recovered": false,
+    "native_FP_locator_selection_recovered": false,
+    "applied_by": "NativeSkillMeshAssets actual mesh_to_locator inverse; NativeSkillGripAdapters actual MC palm; NativeHunterSolarKnifeHeldSource retains the captured final affine without another grip transform"
+  },
+  "selected_basic_held_actor_factory": {
+    "items": [
+      4016776974,
+      4016776973
+    ],
+    "actor": "80C37834",
+    "model": "80C33BD4",
+    "material": "80C33BD1",
+    "selected_stages": [
+      0
+    ],
+    "native_basic_held_actor_factory_recovered": true,
+    "native_held_material_selection_recovered": true,
+    "native_FP_locator_selection_recovered": false,
+    "parameter": "hunter_default_held_factory",
+    "MC_host": "Accepted same-frame MC palm/action is retained; captured old inverse is cancelled before ownC37833 inverse. Guardian hierarchy23 is not renamed C34923 FP locator.",
+    "source_catalog": {
+      "resource": "destiny2mod:native_skills/hunter_default_held_factory/source_run3/catalog.json",
+      "bytes": 70286,
+      "sha256": "f216303c56d3edcd62897baac2bd70bee6b3827700164560b73cd4a5e862d5c6"
+    }
+  },
+  "retired_light_additional_material": {
+    "material": "80C37818",
+    "own_source_sequence": "80C33F49",
+    "policy": "MC_HELD_DISPLAY_REUSE_OWN_WORK5_WITHOUT_STARTING_FLIGHT_G2",
+    "flight_19_predicate_unchanged": true,
+    "current_held_selected": false
+  },
+  "retired_proximity_additional_material": {
+    "material": "80C3722D",
+    "own_source_sequence": "80C3E532",
+    "work": 4,
+    "override": "80C37232",
+    "strength": "Original Work5 constant1, evaluated from existing strict parameter; applying while held is an MC display choice.",
+    "E729F6E8": "Actual MC viewer/owner relation bridge, same consumer as current own flight surface.",
+    "current_held_selected": false
+  },
+  "global_recovery_flags_scope": "All-four-items intersection; Weighted/Trick remain MC projectile-display choices. See selected_basic_held_actor_factory for the two source-selected held actors."
+}

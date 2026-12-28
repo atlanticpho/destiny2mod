@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "policy": "MC_skill_shield_forearm_mount_v1",
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "source_registry": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\guardian_skill_meshes.json",
+    "bytes": 131194,
+    "sha256": "3c474f133ff257cdede3cd94d3d9db04eb272f9326b70be68eb7febd6314e776"
+  },
+  "transform_formula": "T([actualArmOuterX + clearance - minSupportX, forearmCenterY,0]) R(ownDiskFrameToForearm) T(-ownDiskCenter)",
+  "render_instruction": "TP retain body+ModelPart shoulder+existing4px rigid elbow hinge; then apply this matrix directly without12px wrist or native socket. FP retain neutral cameraParent+native shoulder+upper+elbow; apply from elbow before wrist. Own original mesh vertices/materials are untouched. Existing cast/release/visibility identity still owns lifetime.",
+  "skin_profiles": {
+    "tp_classic_outerX_blocks": 0.1875,
+    "tp_slim_outerX_blocks": 0.125,
+    "fp_classic_outerX_blocks": 0.125,
+    "fp_slim_outerX_blocks": 0.09375,
+    "armor_outerX_blocks": "max originalX among actualArt left_arm/lower vertices (Y-only scaling does not changeX)"
+  },
+  "bindings": [
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_3f66d6ad_a94f",
+        "inventory_hash": 4260353952,
+        "hand": "left"
+      },
+      "target_policy": "MC_skill_shield_forearm_mount_v1",
+      "mesh": "destiny2mod:skill_meshes/sentinel_shield.json",
+      "mesh_sha256": "c218104f79cadbaba5be343c75c67a35f24b2bba5b3aa179ef9f5d7ff049d9fc",
+      "body_sha256": "11246717058ba1bf13527833bfd068308cb7c4becab1f00039f8008b34a410e8",
+      "socket_sha256": "11b2e497dd3239546280adb4714d9b6d00d89d17caf6b12b56ebb2ff096b4101",
+      "source_mesh_frame": "runtime_parsed_mesh",
+      "disk_center_blocks": [
+        3.0687500000015078e-06,
+        -0.002087565624999982,
+        -0.007597331250000002
+      ],
+      "mesh_to_forearm_rotation_xyzw": [
+        -0.0,
+        -0.7071067811865475,
+        -0.0,
+        0.7071067811865475
+      ],
+      "min_support_x_blocks": -0.050380325000000004,
+      "clearance_blocks": 0.015625,
+      "target_outward_axis_forearm": [
+        1,
+        0,
+        0
+      ],
+      "target_left_arm_outer_X": "actual lower left arm skin/armor maxX",
+      "target_center_Y": {
+        "tp_pixels": 6,
+        "fp_skin_lower_length_fraction": 0.375,
+        "fp_armor_lower_length_fraction": 0.25
+      },
+      "target_frame": {
+        "tp": "ModelPart shoulder frame after existing4px rigid elbow bend; centerY uses shoulder coordinates",
+        "fp": "IndependentFP elbow frame after upperLength translation and elbow quaternion, before old wrist translation"
+      },
+      "native_mount_verified": false,
+      "consumes_source_socket_transform": false,
+      "parameter_origin": "MC_adapter",
+      "original_socket_translation_consumed": false,
+      "original_socket_rotation_consumed": false,
+      "original_mesh_vertices_modified": false,
+      "original_mesh_to_locator_identity_verified": true,
+      "uses_physical_grip": false,
+      "native_grip_recovered": false,
+      "native_shield_mount_recovered": false,
+      "native_prop_dispatch_recovered": false,
+      "MC_assignment": "Original same-skill disk surface mounted outside the posed left forearm, own disk normal→outward+X. This is explicitMC forearm display; not recovered native forearm, floating shield, hand grip or live original dispatch.",
+      "geometry_evidence": "shield_disk_geometry.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_priority_action_e1e50806_a928",
+        "inventory_hash": 4260353952,
+        "hand": "left"
+      },
+      "target_policy": "MC_skill_shield_forearm_mount_v1",
+      "mesh": "destiny2mod:skill_meshes/sentinel_shield.json",
+      "mesh_sha256": "c218104f79cadbaba5be343c75c67a35f24b2bba5b3aa179ef9f5d7ff049d9fc",
+      "body_sha256": "a7f8995786506fd0b03eb046169e6d9f92e63ffa19d1264782ee67366ef48a26",
+      "socket_sha256": "72c855ccc1d33fca3e66a5c48d84ae2295359ef66f01838312ea14847ce85e8c",
+      "source_mesh_frame": "runtime_parsed_mesh",
+      "disk_center_blocks": [
+        3.0687500000015078e-06,
+        -0.002087565624999982,
+        -0.007597331250000002
+      ],
+      "mesh_to_forearm_rotation_xyzw": [
+        -0.0,
+        -0.7071067811865475,
+        -0.0,
+        0.7071067811865475
+      ],
+      "min_support_x_blocks": -0.050380325000000004,
+      "clearance_blocks": 0.015625,
+      "target_outward_axis_forearm": [
+        1,
+        0,
+        0
+      ],
+      "target_left_arm_outer_X": "actual lower left arm skin/armor maxX",
+      "target_center_Y": {
+        "tp_pixels": 6,
+        "fp_skin_lower_length_fraction": 0.375,
+        "fp_armor_lower_length_fraction": 0.25
+      },
+      "target_frame": {
+        "tp": "ModelPart shoulder frame after existing4px rigid elbow bend; centerY uses shoulder coordinates",
+        "fp": "IndependentFP elbow frame after upperLength translation and elbow quaternion, before old wrist translation"
+      },
+      "native_mount_verified": false,
+      "consumes_source_socket_transform": false,
+      "parameter_origin": "MC_adapter",
+      "original_socket_translation_consumed": false,
+      "original_socket_rotation_consumed": false,
+      "original_mesh_vertices_modified": false,
+      "original_mesh_to_locator_identity_verified": true,
+      "uses_physical_grip": false,
+      "native_grip_recovered": false,
+      "native_shield_mount_recovered": false,
+      "native_prop_dispatch_recovered": false,
+      "MC_assignment": "Original same-skill disk surface mounted outside the posed left forearm, own disk normal→outward+X. This is explicitMC forearm display; not recovered native forearm, floating shield, hand grip or live original dispatch.",
+      "geometry_evidence": "shield_disk_geometry.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "tp",
+        "body_clip": "native_245048_shield_throw_abca",
+        "inventory_hash": 4220332374,
+        "hand": "left"
+      },
+      "target_policy": "MC_skill_shield_forearm_mount_v1",
+      "mesh": "destiny2mod:skill_meshes/shield_throw_native_projectile.json",
+      "mesh_sha256": "2e860c1dfb7cd48c85889cdd9e0897f33c0270fdf71cfd5be83d97c8f9bd2710",
+      "body_sha256": "fe4e3cb6e3dbcb226b5684e11762746b5d9b7e51bc3e73ce58bc927abfa59f96",
+      "socket_sha256": "5e2c4c29c422e947cacef5494977c5ebc05b02e9a0f961cb0ce0c39489c0313b",
+      "source_mesh_frame": "runtime_parsed_mesh",
+      "disk_center_blocks": [
+        0.0,
+        -0.045673075,
+        0.0
+      ],
+      "mesh_to_forearm_rotation_xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "min_support_x_blocks": -0.0461387125,
+      "clearance_blocks": 0.015625,
+      "target_outward_axis_forearm": [
+        1,
+        0,
+        0
+      ],
+      "target_left_arm_outer_X": "actual lower left arm skin/armor maxX",
+      "target_center_Y": {
+        "tp_pixels": 6,
+        "fp_skin_lower_length_fraction": 0.375,
+        "fp_armor_lower_length_fraction": 0.25
+      },
+      "target_frame": {
+        "tp": "ModelPart shoulder frame after existing4px rigid elbow bend; centerY uses shoulder coordinates",
+        "fp": "IndependentFP elbow frame after upperLength translation and elbow quaternion, before old wrist translation"
+      },
+      "native_mount_verified": false,
+      "consumes_source_socket_transform": false,
+      "parameter_origin": "MC_adapter",
+      "original_socket_translation_consumed": false,
+      "original_socket_rotation_consumed": false,
+      "original_mesh_vertices_modified": false,
+      "original_mesh_to_locator_identity_verified": true,
+      "uses_physical_grip": false,
+      "native_grip_recovered": false,
+      "native_shield_mount_recovered": false,
+      "native_prop_dispatch_recovered": false,
+      "MC_assignment": "Original same-skill disk surface mounted outside the posed left forearm, own disk normal→outward+X. This is explicitMC forearm display; not recovered native forearm, floating shield, hand grip or live original dispatch.",
+      "geometry_evidence": "shield_disk_geometry.json",
+      "in_game_verified": false
+    },
+    {
+      "key": {
+        "view": "fp",
+        "body_clip": "fp/native_245048_fp_80a8a5b8",
+        "inventory_hash": 4220332374,
+        "hand": "left"
+      },
+      "target_policy": "MC_skill_shield_forearm_mount_v1",
+      "mesh": "destiny2mod:skill_meshes/shield_throw_native_projectile.json",
+      "mesh_sha256": "2e860c1dfb7cd48c85889cdd9e0897f33c0270fdf71cfd5be83d97c8f9bd2710",
+      "body_sha256": "4e197178f6314392b5acc35d2c195a96e349e209589278c9f89b32f576232453",
+      "socket_sha256": "842dacd37c266e3e9cfa4742bb3c3ac69a7112b7dc2633366591610945e72608",
+      "source_mesh_frame": "runtime_parsed_mesh",
+      "disk_center_blocks": [
+        0.0,
+        -0.045673075,
+        0.0
+      ],
+      "mesh_to_forearm_rotation_xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "min_support_x_blocks": -0.0461387125,
+      "clearance_blocks": 0.015625,
+      "target_outward_axis_forearm": [
+        1,
+        0,
+        0
+      ],
+      "target_left_arm_outer_X": "actual lower left arm skin/armor maxX",
+      "target_center_Y": {
+        "tp_pixels": 6,
+        "fp_skin_lower_length_fraction": 0.375,
+        "fp_armor_lower_length_fraction": 0.25
+      },
+      "target_frame": {
+        "tp": "ModelPart shoulder frame after existing4px rigid elbow bend; centerY uses shoulder coordinates",
+        "fp": "IndependentFP elbow frame after upperLength translation and elbow quaternion, before old wrist translation"
+      },
+      "native_mount_verified": false,
+      "consumes_source_socket_transform": false,
+      "parameter_origin": "MC_adapter",
+      "original_socket_translation_consumed": false,
+      "original_socket_rotation_consumed": false,
+      "original_mesh_vertices_modified": false,
+      "original_mesh_to_locator_identity_verified": true,
+      "uses_physical_grip": false,
+      "native_grip_recovered": false,
+      "native_shield_mount_recovered": false,
+      "native_prop_dispatch_recovered": false,
+      "MC_assignment": "Original same-skill disk surface mounted outside the posed left forearm, own disk normal→outward+X. This is explicitMC forearm display; not recovered native forearm, floating shield, hand grip or live original dispatch.",
+      "geometry_evidence": "shield_disk_geometry.json",
+      "in_game_verified": false,
+      "MC_FP_hand_bind_policy": "MC_centered_4_4_2_v1; articulated palm after source wrist",
+      "MC_FP_anatomical_bind_policy": "Source anatomical bind + chest-transported12px shoulders; originalHand worldR retained"
+    }
+  ],
+  "boundaries": [
+    "MC forearm display policy, not original game restoration.",
+    "No physical grip or inferred original floating/forearm relation.",
+    "Native socket rotation is retained in source evidence but deliberately not consumed because it has no confirmed root relation to these own disk meshes.",
+    "No damage/energy/phase schedule change.",
+    "Transparent/native material omissions inherited from original mesh conversion."
+  ]
+}

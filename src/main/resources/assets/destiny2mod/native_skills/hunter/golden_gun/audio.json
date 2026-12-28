@@ -1,0 +1,4851 @@
+{
+  "schema": 1,
+  "work_count": 3,
+  "inventory_hashes": [
+    375052468,
+    375052469
+  ],
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "sound_event_prefix": "hunter.golden_gun.",
+  "output_channels": 2,
+  "sound_definitions": [
+    {
+      "role": "activation",
+      "sound": "80D4B2D1",
+      "bank_version": 150,
+      "binding": {
+        "entry_event": "32305ABD",
+        "companion_event": null,
+        "bank": "80D4B2D0",
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "nodes": {
+        "32305ABD": {
+          "id": "32305ABD",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "2CAA9D96",
+            "05B74B5E",
+            "034C126A",
+            "0979C07A"
+          ]
+        },
+        "2CAA9D96": {
+          "id": "2CAA9D96",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2AD95A07",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "2AD95A07": {
+          "id": "2AD95A07",
+          "kind": "CAkSwitchCntr",
+          "parent": "34AB9310",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "3A781701"
+            ],
+            "8D366FCB": []
+          }
+        },
+        "3A781701": {
+          "id": "3A781701",
+          "kind": "CAkSound",
+          "parent": "2AD95A07",
+          "properties": {
+            "6": 100.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D5E0D16",
+          "silence": true
+        },
+        "34AB9310": {
+          "id": "34AB9310",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "2AD95A07",
+            "2E8E1D65"
+          ]
+        },
+        "2E8E1D65": {
+          "id": "2E8E1D65",
+          "kind": "CAkSwitchCntr",
+          "parent": "34AB9310",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "04CFEB9C"
+            ],
+            "8D366FCB": []
+          }
+        },
+        "04CFEB9C": {
+          "id": "04CFEB9C",
+          "kind": "CAkSound",
+          "parent": "2E8E1D65",
+          "properties": {
+            "6": 100.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18D8D9F1",
+          "silence": true
+        },
+        "05B74B5E": {
+          "id": "05B74B5E",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2E8E1D65",
+          "action_properties": {
+            "58": 500.0
+          },
+          "fade_curve": 4
+        },
+        "034C126A": {
+          "id": "034C126A",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "29B086D9",
+          "action_properties": {
+            "58": 700.0
+          },
+          "fade_curve": 4
+        },
+        "29B086D9": {
+          "id": "29B086D9",
+          "kind": "CAkSound",
+          "parent": "0CC9A94A",
+          "properties": {
+            "6": 80.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3C60C0DE",
+          "silence": false
+        },
+        "0CC9A94A": {
+          "id": "0CC9A94A",
+          "kind": "CAkActorMixer",
+          "parent": "37E29EA3",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "29B086D9"
+          ]
+        },
+        "37E29EA3": {
+          "id": "37E29EA3",
+          "kind": "CAkActorMixer",
+          "parent": "13880B71",
+          "properties": {
+            "0": -6.0,
+            "6": 79.0,
+            "57": -5.0,
+            "86": 2.833085843175877e-20
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "0CC9A94A"
+          ]
+        },
+        "13880B71": {
+          "id": "13880B71",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "57": -9.0,
+            "86": 3.250785084674135e-05
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 807200214,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 923983927,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 268715161,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 444666276,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 60.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "37E29EA3"
+          ]
+        },
+        "0979C07A": {
+          "id": "0979C07A",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "3773DE74",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "3773DE74": {
+          "id": "3773DE74",
+          "kind": "CAkSwitchCntr",
+          "parent": "183FF3E7",
+          "properties": {
+            "0": -1.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "06E36E29",
+          "default": "648999F4",
+          "switches": {
+            "2CA33BDB": [
+              "0C110071",
+              "35242B81"
+            ],
+            "5EC025C8": [
+              "0C110071",
+              "35242B81"
+            ],
+            "F502DD07": [
+              "0C110071",
+              "35242B81"
+            ],
+            "39774EE1": [
+              "380426B5"
+            ],
+            "648999F4": [
+              "0C110071",
+              "35242B81"
+            ],
+            "79CBDED5": [
+              "0C110071",
+              "35242B81"
+            ],
+            "71AEC1DC": [
+              "0C110071",
+              "35242B81"
+            ]
+          }
+        },
+        "0C110071": {
+          "id": "0C110071",
+          "kind": "CAkRanSeqCntr",
+          "parent": "3773DE74",
+          "properties": {
+            "34": 0.5
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "0CC728D3",
+              "weight": 50000
+            },
+            {
+              "node": "10173C33",
+              "weight": 50000
+            },
+            {
+              "node": "06BD3B01",
+              "weight": 50000
+            }
+          ]
+        },
+        "0CC728D3": {
+          "id": "0CC728D3",
+          "kind": "CAkSound",
+          "parent": "0C110071",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "38652FB2",
+          "silence": false
+        },
+        "10173C33": {
+          "id": "10173C33",
+          "kind": "CAkSound",
+          "parent": "0C110071",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D0A6E0B",
+          "silence": false
+        },
+        "06BD3B01": {
+          "id": "06BD3B01",
+          "kind": "CAkSound",
+          "parent": "0C110071",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3847AC77",
+          "silence": false
+        },
+        "35242B81": {
+          "id": "35242B81",
+          "kind": "CAkRanSeqCntr",
+          "parent": "3773DE74",
+          "properties": {
+            "0": 1.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "22573909",
+              "weight": 50000
+            },
+            {
+              "node": "23B266BB",
+              "weight": 50000
+            },
+            {
+              "node": "36A4CA6B",
+              "weight": 50000
+            }
+          ]
+        },
+        "22573909": {
+          "id": "22573909",
+          "kind": "CAkSound",
+          "parent": "35242B81",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18A61B50",
+          "silence": false
+        },
+        "23B266BB": {
+          "id": "23B266BB",
+          "kind": "CAkSound",
+          "parent": "35242B81",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B5F211E",
+          "silence": false
+        },
+        "36A4CA6B": {
+          "id": "36A4CA6B",
+          "kind": "CAkSound",
+          "parent": "35242B81",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B69047F",
+          "silence": false
+        },
+        "380426B5": {
+          "id": "380426B5",
+          "kind": "CAkSwitchCntr",
+          "parent": "3773DE74",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "3B534C29",
+              "17C1CA63"
+            ],
+            "8D366FCB": [
+              "1F2F738F",
+              "15EDAD77",
+              "1D665C5A",
+              "1375A6A7",
+              "3ED98A12"
+            ]
+          }
+        },
+        "3B534C29": {
+          "id": "3B534C29",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "34": 0.5
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "35BC99A3",
+              "weight": 50000
+            },
+            {
+              "node": "2098E015",
+              "weight": 50000
+            },
+            {
+              "node": "2D465D78",
+              "weight": 50000
+            }
+          ]
+        },
+        "35BC99A3": {
+          "id": "35BC99A3",
+          "kind": "CAkSound",
+          "parent": "3B534C29",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "38652FB2",
+          "silence": false
+        },
+        "2098E015": {
+          "id": "2098E015",
+          "kind": "CAkSound",
+          "parent": "3B534C29",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D0A6E0B",
+          "silence": false
+        },
+        "2D465D78": {
+          "id": "2D465D78",
+          "kind": "CAkSound",
+          "parent": "3B534C29",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3847AC77",
+          "silence": false
+        },
+        "17C1CA63": {
+          "id": "17C1CA63",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "0": 1.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "2966866B",
+              "weight": 50000
+            },
+            {
+              "node": "3837DB8F",
+              "weight": 50000
+            },
+            {
+              "node": "22C69271",
+              "weight": 50000
+            }
+          ]
+        },
+        "2966866B": {
+          "id": "2966866B",
+          "kind": "CAkSound",
+          "parent": "17C1CA63",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18A61B50",
+          "silence": false
+        },
+        "3837DB8F": {
+          "id": "3837DB8F",
+          "kind": "CAkSound",
+          "parent": "17C1CA63",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B5F211E",
+          "silence": false
+        },
+        "22C69271": {
+          "id": "22C69271",
+          "kind": "CAkSound",
+          "parent": "17C1CA63",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B69047F",
+          "silence": false
+        },
+        "1F2F738F": {
+          "id": "1F2F738F",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "0": 3.0,
+            "86": 155535133.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 106967277,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 1,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "3B616A68",
+              "weight": 50000
+            },
+            {
+              "node": "277B88D4",
+              "weight": 50000
+            },
+            {
+              "node": "3502D406",
+              "weight": 50000
+            },
+            {
+              "node": "14E7AFAF",
+              "weight": 50000
+            }
+          ]
+        },
+        "3B616A68": {
+          "id": "3B616A68",
+          "kind": "CAkSound",
+          "parent": "1F2F738F",
+          "properties": {
+            "0": -1.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "32D8C4D6",
+          "silence": false
+        },
+        "277B88D4": {
+          "id": "277B88D4",
+          "kind": "CAkSound",
+          "parent": "1F2F738F",
+          "properties": {
+            "0": 1.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D0B2E2C",
+          "silence": false
+        },
+        "3502D406": {
+          "id": "3502D406",
+          "kind": "CAkSound",
+          "parent": "1F2F738F",
+          "properties": {
+            "0": -3.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1117EFDF",
+          "silence": false
+        },
+        "14E7AFAF": {
+          "id": "14E7AFAF",
+          "kind": "CAkSound",
+          "parent": "1F2F738F",
+          "properties": {
+            "0": -2.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18230CBF",
+          "silence": false
+        },
+        "15EDAD77": {
+          "id": "15EDAD77",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "0": 1.0,
+            "86": 187440523.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 1023213843,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 100.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 160260683,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "3FC8A43C",
+              "weight": 50000
+            },
+            {
+              "node": "1390D6D6",
+              "weight": 50000
+            },
+            {
+              "node": "1DEC80DB",
+              "weight": 50000
+            }
+          ]
+        },
+        "3FC8A43C": {
+          "id": "3FC8A43C",
+          "kind": "CAkSound",
+          "parent": "15EDAD77",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3F06D614",
+          "silence": false
+        },
+        "1390D6D6": {
+          "id": "1390D6D6",
+          "kind": "CAkSound",
+          "parent": "15EDAD77",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "25ED0F27",
+          "silence": false
+        },
+        "1DEC80DB": {
+          "id": "1DEC80DB",
+          "kind": "CAkSound",
+          "parent": "15EDAD77",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3A86E8BF",
+          "silence": false
+        },
+        "1D665C5A": {
+          "id": "1D665C5A",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "34": 0.5
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 791568414,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "3C003EC3",
+              "weight": 50000
+            },
+            {
+              "node": "00FBB600",
+              "weight": 50000
+            },
+            {
+              "node": "36EC31FE",
+              "weight": 50000
+            }
+          ]
+        },
+        "3C003EC3": {
+          "id": "3C003EC3",
+          "kind": "CAkSound",
+          "parent": "1D665C5A",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "38652FB2",
+          "silence": false
+        },
+        "00FBB600": {
+          "id": "00FBB600",
+          "kind": "CAkSound",
+          "parent": "1D665C5A",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D0A6E0B",
+          "silence": false
+        },
+        "36EC31FE": {
+          "id": "36EC31FE",
+          "kind": "CAkSound",
+          "parent": "1D665C5A",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3847AC77",
+          "silence": false
+        },
+        "1375A6A7": {
+          "id": "1375A6A7",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "0": 1.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 578291845,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "2647C011",
+              "weight": 50000
+            },
+            {
+              "node": "167D2EFC",
+              "weight": 50000
+            },
+            {
+              "node": "14586A7C",
+              "weight": 50000
+            }
+          ]
+        },
+        "2647C011": {
+          "id": "2647C011",
+          "kind": "CAkSound",
+          "parent": "1375A6A7",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18A61B50",
+          "silence": false
+        },
+        "167D2EFC": {
+          "id": "167D2EFC",
+          "kind": "CAkSound",
+          "parent": "1375A6A7",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B5F211E",
+          "silence": false
+        },
+        "14586A7C": {
+          "id": "14586A7C",
+          "kind": "CAkSound",
+          "parent": "1375A6A7",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1B69047F",
+          "silence": false
+        },
+        "3ED98A12": {
+          "id": "3ED98A12",
+          "kind": "CAkRanSeqCntr",
+          "parent": "380426B5",
+          "properties": {
+            "34": 0.5,
+            "86": 187440523.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 835397403,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 100.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 917071147,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "19353D71",
+              "weight": 50000
+            },
+            {
+              "node": "187E0FD7",
+              "weight": 50000
+            },
+            {
+              "node": "0C97D96D",
+              "weight": 50000
+            }
+          ]
+        },
+        "19353D71": {
+          "id": "19353D71",
+          "kind": "CAkSound",
+          "parent": "3ED98A12",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "09D425F6",
+          "silence": false
+        },
+        "187E0FD7": {
+          "id": "187E0FD7",
+          "kind": "CAkSound",
+          "parent": "3ED98A12",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3C2960C9",
+          "silence": false
+        },
+        "0C97D96D": {
+          "id": "0C97D96D",
+          "kind": "CAkSound",
+          "parent": "3ED98A12",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3805B90A",
+          "silence": false
+        },
+        "183FF3E7": {
+          "id": "183FF3E7",
+          "kind": "CAkActorMixer",
+          "parent": "04F45C7B",
+          "properties": {
+            "0": 6.0,
+            "6": 95.0,
+            "12": -9.0,
+            "86": 1.4594541666770183e-13
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 141711716,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 627322964,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 587510720,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 47187170,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 786561467,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.2920542061328888,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 727046391,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 123738077,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": 0.0,
+                  "interpolation": 6
+                },
+                {
+                  "x": 100.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 598353688,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                },
+                {
+                  "x": 200.0,
+                  "y": -0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 8,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 595481384,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": -1.0,
+                  "interpolation": 2
+                },
+                {
+                  "x": 100.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "3773DE74"
+          ]
+        },
+        "04F45C7B": {
+          "id": "04F45C7B",
+          "kind": "CAkActorMixer",
+          "parent": "15798C39",
+          "properties": {},
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "002A90B7",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 597260398,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "F32F7A94",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 64221235,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "183FF3E7"
+          ]
+        },
+        "15798C39": {
+          "id": "15798C39",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "0": -15.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 0.017568623647093773
+          },
+          "voice_curves": [],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 167364767,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "0DAF5669",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1036773925,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1033228430,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "04F45C7B"
+          ]
+        }
+      }
+    },
+    {
+      "role": "released_hold_and_exit",
+      "sound": "80D4B2D4",
+      "bank_version": 150,
+      "binding": {
+        "entry_event": "4BC75DD6",
+        "companion_event": "654CA9D6",
+        "bank": "80D4B2D3",
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "nodes": {
+        "4BC75DD6": {
+          "id": "4BC75DD6",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "03642243",
+            "14899151"
+          ]
+        },
+        "03642243": {
+          "id": "03642243",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "21267D58",
+          "action_properties": {
+            "58": 530.0
+          },
+          "fade_curve": 4
+        },
+        "21267D58": {
+          "id": "21267D58",
+          "kind": "CAkLayerCntr",
+          "parent": "1C877F39",
+          "properties": {
+            "0": -19.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "5033FF29",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 595194382,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 7
+                },
+                {
+                  "x": 0.30000001192092896,
+                  "y": -0.4988127648830414,
+                  "interpolation": 1
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.4988127648830414,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "5033FF29",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1018790728,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.7488113641738892,
+                  "interpolation": 7
+                },
+                {
+                  "x": 0.30000001192092896,
+                  "y": 0.0,
+                  "interpolation": 1
+                },
+                {
+                  "x": 1.0,
+                  "y": -0.2920542061328888,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "5033FF29",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 33324000,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 4800.0,
+                  "interpolation": 1
+                },
+                {
+                  "x": 0.20000000298023224,
+                  "y": 600.0,
+                  "interpolation": 7
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "children": [
+            "071E1375",
+            "29016103"
+          ]
+        },
+        "071E1375": {
+          "id": "071E1375",
+          "kind": "CAkRanSeqCntr",
+          "parent": "21267D58",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 1,
+          "random_mode": 0,
+          "continuous": true,
+          "loops": 0,
+          "avoid": 1,
+          "transition_mode": 4,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "3B9B5C79",
+              "weight": 50000
+            },
+            {
+              "node": "3889C2E6",
+              "weight": 50000
+            }
+          ]
+        },
+        "3B9B5C79": {
+          "id": "3B9B5C79",
+          "kind": "CAkSound",
+          "parent": "071E1375",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "033B1A0A",
+          "silence": false
+        },
+        "3889C2E6": {
+          "id": "3889C2E6",
+          "kind": "CAkRanSeqCntr",
+          "parent": "071E1375",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": true,
+          "loops": 0,
+          "avoid": 1,
+          "transition_mode": 4,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "10B35DBB",
+              "weight": 50000
+            },
+            {
+              "node": "3E3A22DE",
+              "weight": 50000
+            },
+            {
+              "node": "11001DD1",
+              "weight": 50000
+            },
+            {
+              "node": "295E3ED6",
+              "weight": 50000
+            },
+            {
+              "node": "305C7F8F",
+              "weight": 50000
+            }
+          ]
+        },
+        "10B35DBB": {
+          "id": "10B35DBB",
+          "kind": "CAkSound",
+          "parent": "3889C2E6",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "08BC9686",
+          "silence": false
+        },
+        "3E3A22DE": {
+          "id": "3E3A22DE",
+          "kind": "CAkSound",
+          "parent": "3889C2E6",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "053ADEAB",
+          "silence": false
+        },
+        "11001DD1": {
+          "id": "11001DD1",
+          "kind": "CAkSound",
+          "parent": "3889C2E6",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "06132420",
+          "silence": false
+        },
+        "295E3ED6": {
+          "id": "295E3ED6",
+          "kind": "CAkSound",
+          "parent": "3889C2E6",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "02AF50C9",
+          "silence": false
+        },
+        "305C7F8F": {
+          "id": "305C7F8F",
+          "kind": "CAkSound",
+          "parent": "3889C2E6",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "00B602F1",
+          "silence": false
+        },
+        "29016103": {
+          "id": "29016103",
+          "kind": "CAkRanSeqCntr",
+          "parent": "21267D58",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": true,
+          "loops": 0,
+          "avoid": 1,
+          "transition_mode": 4,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "1F257D1A",
+              "weight": 50000
+            },
+            {
+              "node": "33734C48",
+              "weight": 50000
+            },
+            {
+              "node": "225A9A0C",
+              "weight": 50000
+            },
+            {
+              "node": "163976E1",
+              "weight": 50000
+            },
+            {
+              "node": "27378D71",
+              "weight": 50000
+            }
+          ]
+        },
+        "1F257D1A": {
+          "id": "1F257D1A",
+          "kind": "CAkSound",
+          "parent": "29016103",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "10667D62",
+          "silence": false
+        },
+        "33734C48": {
+          "id": "33734C48",
+          "kind": "CAkSound",
+          "parent": "29016103",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "2E407B50",
+          "silence": false
+        },
+        "225A9A0C": {
+          "id": "225A9A0C",
+          "kind": "CAkSound",
+          "parent": "29016103",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1C7B970C",
+          "silence": false
+        },
+        "163976E1": {
+          "id": "163976E1",
+          "kind": "CAkSound",
+          "parent": "29016103",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "35D3D125",
+          "silence": false
+        },
+        "27378D71": {
+          "id": "27378D71",
+          "kind": "CAkSound",
+          "parent": "29016103",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "2B45A1EA",
+          "silence": false
+        },
+        "1C877F39": {
+          "id": "1C877F39",
+          "kind": "CAkActorMixer",
+          "parent": "04F45C7B",
+          "properties": {
+            "6": 0.0,
+            "12": -9.0,
+            "36": 66.0,
+            "57": -19.0,
+            "86": 19565240.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 588669013,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -0.8741074800491333,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 292617747,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.8741074800491333,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 343703235,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 843886725,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 6,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 843661397,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 80.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 70.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 164342712,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "0839296B",
+            "21267D58"
+          ]
+        },
+        "0839296B": {
+          "id": "0839296B",
+          "kind": "CAkRanSeqCntr",
+          "parent": "1C877F39",
+          "properties": {
+            "0": -5.0,
+            "1": 2020.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -19.0,
+            "86": 2.3849194718605357e-23
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 643818186,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 492278357,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -0.9999999403953552,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": true,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "10CD798B",
+              "weight": 50000
+            },
+            {
+              "node": "10C87998",
+              "weight": 50000
+            }
+          ]
+        },
+        "10CD798B": {
+          "id": "10CD798B",
+          "kind": "CAkSound",
+          "parent": "0839296B",
+          "properties": {
+            "0": 1.0,
+            "85": 0.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "25DF2262",
+          "silence": false
+        },
+        "10C87998": {
+          "id": "10C87998",
+          "kind": "CAkSound",
+          "parent": "0839296B",
+          "properties": {
+            "0": -6.0,
+            "1": -530.0,
+            "6": 70.0,
+            "12": -9.0,
+            "85": 0.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1E65CFAA",
+          "silence": false
+        },
+        "04F45C7B": {
+          "id": "04F45C7B",
+          "kind": "CAkActorMixer",
+          "parent": "15798C39",
+          "properties": {},
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "002A90B7",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 597260398,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "F32F7A94",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 64221235,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "1C877F39",
+            "232A07D4"
+          ]
+        },
+        "232A07D4": {
+          "id": "232A07D4",
+          "kind": "CAkActorMixer",
+          "parent": "04F45C7B",
+          "properties": {
+            "6": 80.0,
+            "12": -6.0,
+            "42": 1.0,
+            "86": 187440523.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 143648302,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.6018928289413452,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 765689003,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 916253649,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -200.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 456712809,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1012075968,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 3,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 824632479,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -25.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 29916434,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": 0.0,
+                  "interpolation": 6
+                },
+                {
+                  "x": 100.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 146623863,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 8,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 526506633,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": -1.0,
+                  "interpolation": 2
+                },
+                {
+                  "x": 100.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1045484590,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 9
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 3,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1049100849,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -25.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1028424948,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 933530187,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                },
+                {
+                  "x": 200.0,
+                  "y": -0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "1838AA43"
+          ]
+        },
+        "1838AA43": {
+          "id": "1838AA43",
+          "kind": "CAkActorMixer",
+          "parent": "232A07D4",
+          "properties": {
+            "0": -3.0,
+            "42": 1.0,
+            "86": 0.005287035834044218
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 556200774,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "children": [
+            "02581D32"
+          ]
+        },
+        "02581D32": {
+          "id": "02581D32",
+          "kind": "CAkRanSeqCntr",
+          "parent": "1838AA43",
+          "properties": {
+            "0": 3.0,
+            "1": 610.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "1E0C0106",
+              "weight": 50000
+            },
+            {
+              "node": "1F971993",
+              "weight": 50000
+            },
+            {
+              "node": "1594F501",
+              "weight": 50000
+            }
+          ]
+        },
+        "1E0C0106": {
+          "id": "1E0C0106",
+          "kind": "CAkSound",
+          "parent": "02581D32",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "060A0133",
+          "silence": false
+        },
+        "1F971993": {
+          "id": "1F971993",
+          "kind": "CAkSound",
+          "parent": "02581D32",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "0C09BFEE",
+          "silence": false
+        },
+        "1594F501": {
+          "id": "1594F501",
+          "kind": "CAkSound",
+          "parent": "02581D32",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "19C3D151",
+          "silence": false
+        },
+        "15798C39": {
+          "id": "15798C39",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "0": -15.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 0.017568623647093773
+          },
+          "voice_curves": [],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 167364767,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "0DAF5669",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1036773925,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1033228430,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "04F45C7B"
+          ]
+        },
+        "14899151": {
+          "id": "14899151",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "0839296B",
+          "action_properties": {
+            "58": 500.0,
+            "59": 1000.0
+          },
+          "fade_curve": 4
+        },
+        "654CA9D6": {
+          "id": "654CA9D6",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "3B483A48",
+            "23DF47DB",
+            "044E1D0F"
+          ]
+        },
+        "3B483A48": {
+          "id": "3B483A48",
+          "kind": "CAkActionStop",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "21267D58",
+          "action_properties": {
+            "59": 100.0
+          },
+          "fade_curve": 6
+        },
+        "23DF47DB": {
+          "id": "23DF47DB",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "02581D32",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "044E1D0F": {
+          "id": "044E1D0F",
+          "kind": "CAkActionStop",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "0839296B",
+          "action_properties": {
+            "59": 100.0
+          },
+          "fade_curve": 4
+        }
+      }
+    },
+    {
+      "role": "actual_shot",
+      "sound": "80A6121A",
+      "bank_version": 150,
+      "binding": {
+        "entry_event": "0CAD96E8",
+        "companion_event": null,
+        "bank": "80A61219",
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "nodes": {
+        "0CAD96E8": {
+          "id": "0CAD96E8",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "2D48BE33",
+            "3AFB4004",
+            "0D2ADA5E"
+          ]
+        },
+        "2D48BE33": {
+          "id": "2D48BE33",
+          "kind": "CAkActionStop",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "1043BEB7",
+          "action_properties": {
+            "59": 200.0
+          },
+          "fade_curve": 4
+        },
+        "1043BEB7": {
+          "id": "1043BEB7",
+          "kind": "CAkSwitchCntr",
+          "parent": "3DAE03F8",
+          "properties": {
+            "0": 8.0,
+            "1": 130.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "09A8DF5D"
+            ],
+            "8D366FCB": [
+              "2983E7B8"
+            ]
+          }
+        },
+        "09A8DF5D": {
+          "id": "09A8DF5D",
+          "kind": "CAkRanSeqCntr",
+          "parent": "1043BEB7",
+          "properties": {
+            "6": 95.0,
+            "12": -6.0,
+            "36": 100.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "022E7CAA",
+              "weight": 50000
+            },
+            {
+              "node": "1FB71061",
+              "weight": 50000
+            },
+            {
+              "node": "305439C0",
+              "weight": 50000
+            }
+          ]
+        },
+        "022E7CAA": {
+          "id": "022E7CAA",
+          "kind": "CAkSound",
+          "parent": "09A8DF5D",
+          "properties": {
+            "0": -3.0999999046325684,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "374F58AC",
+          "silence": false
+        },
+        "1FB71061": {
+          "id": "1FB71061",
+          "kind": "CAkSound",
+          "parent": "09A8DF5D",
+          "properties": {
+            "0": -3.0999999046325684,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "26DB618B",
+          "silence": false
+        },
+        "305439C0": {
+          "id": "305439C0",
+          "kind": "CAkSound",
+          "parent": "09A8DF5D",
+          "properties": {
+            "0": -3.0999999046325684,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "10651A65",
+          "silence": false
+        },
+        "2983E7B8": {
+          "id": "2983E7B8",
+          "kind": "CAkLayerCntr",
+          "parent": "1043BEB7",
+          "properties": {
+            "6": 70.0,
+            "12": -6.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "1F4C20F2",
+            "2A7C5198"
+          ]
+        },
+        "1F4C20F2": {
+          "id": "1F4C20F2",
+          "kind": "CAkRanSeqCntr",
+          "parent": "2983E7B8",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "1C5551DE",
+              "weight": 50000
+            },
+            {
+              "node": "0F62BF03",
+              "weight": 50000
+            },
+            {
+              "node": "13ED518D",
+              "weight": 50000
+            }
+          ]
+        },
+        "1C5551DE": {
+          "id": "1C5551DE",
+          "kind": "CAkSound",
+          "parent": "1F4C20F2",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1C1D8ECB",
+          "silence": false
+        },
+        "0F62BF03": {
+          "id": "0F62BF03",
+          "kind": "CAkSound",
+          "parent": "1F4C20F2",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "04E3D299",
+          "silence": false
+        },
+        "13ED518D": {
+          "id": "13ED518D",
+          "kind": "CAkSound",
+          "parent": "1F4C20F2",
+          "properties": {
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "0D4C40D7",
+          "silence": false
+        },
+        "2A7C5198": {
+          "id": "2A7C5198",
+          "kind": "CAkRanSeqCntr",
+          "parent": "2983E7B8",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0,
+          "choices": [
+            {
+              "node": "29584620",
+              "weight": 50000
+            },
+            {
+              "node": "296B1701",
+              "weight": 50000
+            },
+            {
+              "node": "0754FC04",
+              "weight": 50000
+            }
+          ]
+        },
+        "29584620": {
+          "id": "29584620",
+          "kind": "CAkSound",
+          "parent": "2A7C5198",
+          "properties": {
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "374F58AC",
+          "silence": false
+        },
+        "296B1701": {
+          "id": "296B1701",
+          "kind": "CAkSound",
+          "parent": "2A7C5198",
+          "properties": {
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "26DB618B",
+          "silence": false
+        },
+        "0754FC04": {
+          "id": "0754FC04",
+          "kind": "CAkSound",
+          "parent": "2A7C5198",
+          "properties": {
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "10651A65",
+          "silence": false
+        },
+        "3DAE03F8": {
+          "id": "3DAE03F8",
+          "kind": "CAkActorMixer",
+          "parent": "232A07D4",
+          "properties": {
+            "0": 1.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 252405563.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "1043BEB7"
+          ]
+        },
+        "232A07D4": {
+          "id": "232A07D4",
+          "kind": "CAkActorMixer",
+          "parent": "04F45C7B",
+          "properties": {
+            "6": 80.0,
+            "12": -6.0,
+            "42": 1.0,
+            "86": 187440523.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 143648302,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.6018928289413452,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 765689003,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 916253649,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -200.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 456712809,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1012075968,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 3,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 824632479,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -25.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 29916434,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": 0.0,
+                  "interpolation": 6
+                },
+                {
+                  "x": 100.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 146623863,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 8,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 526506633,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": -1.0,
+                  "interpolation": 2
+                },
+                {
+                  "x": 100.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1045484590,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 9
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 3,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1049100849,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -25.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1028424948,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 933530187,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                },
+                {
+                  "x": 200.0,
+                  "y": -0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "3DAE03F8"
+          ]
+        },
+        "04F45C7B": {
+          "id": "04F45C7B",
+          "kind": "CAkActorMixer",
+          "parent": "15798C39",
+          "properties": {},
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "002A90B7",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 597260398,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "F32F7A94",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 64221235,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "232A07D4"
+          ]
+        },
+        "15798C39": {
+          "id": "15798C39",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "0": -15.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 0.017568623647093773
+          },
+          "voice_curves": [],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 167364767,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "0DAF5669",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1036773925,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1033228430,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "04F45C7B"
+          ]
+        },
+        "3AFB4004": {
+          "id": "3AFB4004",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "1043BEB7",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "0D2ADA5E": {
+          "id": "0D2ADA5E",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "100D7A7D",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "100D7A7D": {
+          "id": "100D7A7D",
+          "kind": "CAkSound",
+          "parent": "2007FB0D",
+          "properties": {
+            "0": -15.0,
+            "6": 80.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 451874084,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 0.8999199867248535,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "media": "171447D4",
+          "silence": false
+        },
+        "2007FB0D": {
+          "id": "2007FB0D",
+          "kind": "CAkActorMixer",
+          "parent": "37E29EA3",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "100D7A7D"
+          ]
+        },
+        "37E29EA3": {
+          "id": "37E29EA3",
+          "kind": "CAkActorMixer",
+          "parent": "13880B71",
+          "properties": {
+            "0": -6.0,
+            "6": 79.0,
+            "57": -5.0,
+            "86": 2.833085843175877e-20
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "2007FB0D"
+          ]
+        },
+        "13880B71": {
+          "id": "13880B71",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "57": -9.0,
+            "86": 3.250785084674135e-05
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 807200214,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 923983927,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 268715161,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 444666276,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 60.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "37E29EA3"
+          ]
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "00B602F1",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/00b602f1.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D665EA.bin",
+        "bytes": 89775,
+        "sha256": "8e328b68cef05b92bf63dbaec083f216c7daf8d0016c651980f5b9c62bf95873"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\00b602f1.ogg",
+        "bytes": 154330,
+        "sha256": "a534617cf67c945c875c322a2460d3871821bb7bee3e1987105b9b26902af094"
+      },
+      "frames": 479813,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D665EA.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 479813 (0:09.996 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 479813 samples (0:09.996 seconds)\n"
+    },
+    {
+      "id": "02AF50C9",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/02af50c9.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D665EB.bin",
+        "bytes": 72158,
+        "sha256": "68f6d2e884b24805d778e65b397c89cb192dc2d40426226295b1664b54eaa77b"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\02af50c9.ogg",
+        "bytes": 125235,
+        "sha256": "41eb1255de652ede3bbccd4bab3baa3b2ca3f66e2daf1c2332a6328853288783"
+      },
+      "frames": 385605,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D665EB.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 385605 (0:08.033 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 385605 samples (0:08.033 seconds)\n"
+    },
+    {
+      "id": "033B1A0A",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/033b1a0a.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D63FE0.bin",
+        "bytes": 117430,
+        "sha256": "b6af551c6a396d409e25f9194e9d55be5197dc9caa7dc6e68dff4b2c34c699f7"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\033b1a0a.ogg",
+        "bytes": 196940,
+        "sha256": "0f654bc63d0bf457f0fe9995bfa6a8b3656d4906caf49c934c1daec8db690b59"
+      },
+      "frames": 645444,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D63FE0.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 645444 (0:13.447 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 69 kbps\nplay duration: 645444 samples (0:13.447 seconds)\n"
+    },
+    {
+      "id": "04E3D299",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/04e3d299.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A2C.bin",
+        "bytes": 21860,
+        "sha256": "8f2d9232dccccf818e3faddf814b273140355480e9a4639a0e0f3b084cee9b50"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\04e3d299.ogg",
+        "bytes": 40583,
+        "sha256": "803bbd024f145d30ccf43237559747f83019c3e5610dc8263320da5554d187a9"
+      },
+      "frames": 128000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A2C.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 128000 (0:02.667 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 64 kbps\nplay duration: 128000 samples (0:02.667 seconds)\n"
+    },
+    {
+      "id": "053ADEAB",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/053adeab.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D665EC.bin",
+        "bytes": 82080,
+        "sha256": "e229b80d5ebfc6cb3a128c05d08bf03b3ece71d1e8b31ea0ce021340b7b6568c"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\053adeab.ogg",
+        "bytes": 140514,
+        "sha256": "ad14aed23f8a98f4d2b73f61c3f8e0e5acffe82cfee92a1e81d919f786bedffc"
+      },
+      "frames": 442949,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D665EC.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 442949 (0:09.228 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 442949 samples (0:09.228 seconds)\n"
+    },
+    {
+      "id": "060A0133",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/060a0133.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D66667.bin",
+        "bytes": 21927,
+        "sha256": "8c49226375505c5ef95ec228614f2d8c2434e0c655c020f78e6f39ed21233367"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\060a0133.ogg",
+        "bytes": 38312,
+        "sha256": "5324c3c4462ef763d00752c639a45527a119ecf49049a04895a486c2ce691aa9"
+      },
+      "frames": 139129,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66667.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 139129 (0:02.899 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 59 kbps\nplay duration: 139129 samples (0:02.899 seconds)\n"
+    },
+    {
+      "id": "06132420",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/06132420.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D665ED.bin",
+        "bytes": 23625,
+        "sha256": "51167dca55fa95af6c873a5f7616c6b409177a32934f74a89ff93c6a59e39602"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\06132420.ogg",
+        "bytes": 42055,
+        "sha256": "056bb6aa9b106c444f45d4540b848e279a8a55680af4e9edbb1917a6915d66c0"
+      },
+      "frames": 119365,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D665ED.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 119365 (0:02.487 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 74 kbps\nplay duration: 119365 samples (0:02.487 seconds)\n"
+    },
+    {
+      "id": "08BC9686",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/08bc9686.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D665EE.bin",
+        "bytes": 53996,
+        "sha256": "02cff2e1dc924520471bf29180fda97e140f0b005f06d97412f58472821192d7"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\08bc9686.ogg",
+        "bytes": 92704,
+        "sha256": "18b0603b9f0c1a5799071ea9c4ffdffc11e2be1a05ce19234dc4ddce15410973"
+      },
+      "frames": 283205,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D665EE.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 283205 (0:05.900 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 72 kbps\nplay duration: 283205 samples (0:05.900 seconds)\n"
+    },
+    {
+      "id": "09D425F6",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/09d425f6.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EDE.bin",
+        "bytes": 27226,
+        "sha256": "4a8f7f692f4db846c7fc274396480ea04f53f87a56138ae9acef160e84da06ac"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\09d425f6.ogg",
+        "bytes": 57109,
+        "sha256": "72e0c729db1fcc69af6b4b1b44a788955d6a000e710aaaa8c509fc5b789e0419"
+      },
+      "frames": 174080,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EDE.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 174080 (0:03.627 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 59 kbps\nplay duration: 174080 samples (0:03.627 seconds)\n"
+    },
+    {
+      "id": "0C09BFEE",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/0c09bfee.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D66668.bin",
+        "bytes": 18503,
+        "sha256": "3b952579e4fcd73bae9f13c2229abedee838329f45d19c57863c25f3e2223aab"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\0c09bfee.ogg",
+        "bytes": 32826,
+        "sha256": "b1e7a6417dd228661746c3a5908d007b428705fc4689a9b6dde9f86b32189bae"
+      },
+      "frames": 111554,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66668.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 111554 (0:02.324 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 62 kbps\nplay duration: 111554 samples (0:02.324 seconds)\n"
+    },
+    {
+      "id": "0D4C40D7",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/0d4c40d7.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A2D.bin",
+        "bytes": 21112,
+        "sha256": "9e03f77b9fc2af3995ecd1ac0b355a29fe483c49743862e52019aeffa6c960e7"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\0d4c40d7.ogg",
+        "bytes": 40284,
+        "sha256": "e4dbb1928623ca91fb0c78028687378dea7df9b568f39fb6da96b0049d914b6f"
+      },
+      "frames": 126400,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A2D.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 126400 (0:02.633 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 126400 samples (0:02.633 seconds)\n"
+    },
+    {
+      "id": "10651A65",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/10651a65.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A2E.bin",
+        "bytes": 29132,
+        "sha256": "67a0ba209b6a386b3023df32a7084df24ff2411fad8226eab9208cd3179d4720"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\10651a65.ogg",
+        "bytes": 56085,
+        "sha256": "a6089fa2e795b9d4e981a7959ced7ed21793164912cf1847cb8240bffb53ea63"
+      },
+      "frames": 174432,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A2E.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 174432 (0:03.634 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 174432 samples (0:03.634 seconds)\n"
+    },
+    {
+      "id": "10667D62",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/10667d62.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D6666C.bin",
+        "bytes": 46815,
+        "sha256": "5a821d6a64118837b3e80c76532cdf708ea10e4649e52a1f7489d687f6d31aa6"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\10667d62.ogg",
+        "bytes": 74275,
+        "sha256": "50cbe7922f6f99cebb0cd04c524d5e9f80cd4c2a69751b6131ef7e3e32a64277"
+      },
+      "frames": 301808,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D6666C.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 301808 (0:06.288 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 58 kbps\nplay duration: 301808 samples (0:06.288 seconds)\n"
+    },
+    {
+      "id": "1117EFDF",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1117efdf.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EDF.bin",
+        "bytes": 40229,
+        "sha256": "03096d156e5f6f191f70168bf8bd504362cbf2851bc3449b39fdd52f21d4dc83"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1117efdf.ogg",
+        "bytes": 73089,
+        "sha256": "a80ce0db156cb4c96ec978e4e8e151a8f939a48a743a2131b13402f6517b3253"
+      },
+      "frames": 243443,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EDF.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 243443 (0:05.072 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 62 kbps\nplay duration: 243443 samples (0:05.072 seconds)\n"
+    },
+    {
+      "id": "171447D4",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/171447d4.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D69FAE.bin",
+        "bytes": 1840,
+        "sha256": "aef10319d2d6d4be0d8684ae85d0e2e2ef6cb158165d4edfda0c0f21c50789c7"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\171447d4.ogg",
+        "bytes": 5898,
+        "sha256": "560973b6067265972d933ed76c40d8a9fa1da27fcbeac3e891421fab206d0e6b"
+      },
+      "frames": 16784,
+      "channels": 1,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D69FAE.wem\nsample rate: 48000 Hz\nchannels: 1\nchannel mask: 0x8 / LFE\nstream total samples: 16784 (0:00.350 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 39 kbps\nplay duration: 16784 samples (0:00.350 seconds)\n"
+    },
+    {
+      "id": "18230CBF",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/18230cbf.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE0.bin",
+        "bytes": 43143,
+        "sha256": "9cd0d0af1fc8bd8fee31aa0004300189e873c1da0e30599955f168f45eda2b2f"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\18230cbf.ogg",
+        "bytes": 80489,
+        "sha256": "8c312046f3a88c54a6e7b1b93cdddd87e5b8c24659801bd7830d32b81ee22909"
+      },
+      "frames": 249850,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE0.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 249850 (0:05.205 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 65 kbps\nplay duration: 249850 samples (0:05.205 seconds)\n"
+    },
+    {
+      "id": "18A61B50",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/18a61b50.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE1.bin",
+        "bytes": 12445,
+        "sha256": "ac0c2008a2e1ac11baec7653aabb532d10a2d1c2f508cc169375ba87f4b40db6"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\18a61b50.ogg",
+        "bytes": 24605,
+        "sha256": "9390fe4f71166417f91ecb661999b3e836b4fcfa4b0b9f1851312d7a92fe2a88"
+      },
+      "frames": 65024,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE1.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 65024 (0:01.355 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 72 kbps\nplay duration: 65024 samples (0:01.355 seconds)\n"
+    },
+    {
+      "id": "19C3D151",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/19c3d151.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D66669.bin",
+        "bytes": 28064,
+        "sha256": "374f24221b2873e3749bfda686ac9a32ad4e31caf198d5c9d12ea4b12a50a34d"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\19c3d151.ogg",
+        "bytes": 44961,
+        "sha256": "ca9cc56a5c10c7c184247993acfbef7acaedb25750f70d3f044e67ff9a15966c"
+      },
+      "frames": 151372,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66669.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 151372 (0:03.154 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 151372 samples (0:03.154 seconds)\n"
+    },
+    {
+      "id": "1B5F211E",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1b5f211e.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE2.bin",
+        "bytes": 12690,
+        "sha256": "caab334178e4160409525ab09f576726b2b1ef43ef306f5301994ee1cec1a0e1"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1b5f211e.ogg",
+        "bytes": 22810,
+        "sha256": "9048c25557712586bcaf0b2b33b025d9f8ac519ab46b4f3daf902a73b0c4fcf3"
+      },
+      "frames": 63232,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE2.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 63232 (0:01.317 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 75 kbps\nplay duration: 63232 samples (0:01.317 seconds)\n"
+    },
+    {
+      "id": "1B69047F",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1b69047f.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE3.bin",
+        "bytes": 11437,
+        "sha256": "5f5efa2afc5fe2c178d4e883610305eb460886659c568cb99f47911279c91c6b"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1b69047f.ogg",
+        "bytes": 22289,
+        "sha256": "b37c050116777e4b306a4b8720c053afd12e1f883fbeeac8061f1bff70db0b39"
+      },
+      "frames": 60672,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE3.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 60672 (0:01.264 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 60672 samples (0:01.264 seconds)\n"
+    },
+    {
+      "id": "1C1D8ECB",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1c1d8ecb.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A2F.bin",
+        "bytes": 20445,
+        "sha256": "7453f96f52f572f93ceee3b23a2b7444c70ce2cfb221ee28188f34a001152de5"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1c1d8ecb.ogg",
+        "bytes": 40943,
+        "sha256": "da0938836b554191663f2093fec749092e5ce72cd15c3aebba1d44c00a0e3e5d"
+      },
+      "frames": 126400,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A2F.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 126400 (0:02.633 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 61 kbps\nplay duration: 126400 samples (0:02.633 seconds)\n"
+    },
+    {
+      "id": "1C7B970C",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1c7b970c.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D6666D.bin",
+        "bytes": 49116,
+        "sha256": "a3be6e4e025fd61faf9a10d3e2ce9d3dc1bae81e6596a249afe2fdc99145aba5"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1c7b970c.ogg",
+        "bytes": 79682,
+        "sha256": "354e9a5cd30538d168240ffe2607d3b017d3624f3d643b082e8049e8f591ebb0"
+      },
+      "frames": 326384,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D6666D.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 326384 (0:06.800 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 56 kbps\nplay duration: 326384 samples (0:06.800 seconds)\n"
+    },
+    {
+      "id": "1D0A6E0B",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1d0a6e0b.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE4.bin",
+        "bytes": 31057,
+        "sha256": "53494650b6387655fbb114521d637a498bb870c5bd21e8443256a23c9a891f8a"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1d0a6e0b.ogg",
+        "bytes": 61497,
+        "sha256": "a8b5b045d8faf98ff0f47b7787680d5b3f194e91a8fff71abfb30e67404b1780"
+      },
+      "frames": 188290,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE4.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 188290 (0:03.923 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 62 kbps\nplay duration: 188290 samples (0:03.923 seconds)\n"
+    },
+    {
+      "id": "1D0B2E2C",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1d0b2e2c.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE5.bin",
+        "bytes": 41510,
+        "sha256": "e2f98945ae386536ea383bed409b7bdcc8851de56a659da3d250794b0e308055"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1d0b2e2c.ogg",
+        "bytes": 73165,
+        "sha256": "7a0a9a0c47195eb8f0ae97ffc6e13fb61c6a1037f7a6c99b33df71b995265896"
+      },
+      "frames": 243443,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE5.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 243443 (0:05.072 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 64 kbps\nplay duration: 243443 samples (0:05.072 seconds)\n"
+    },
+    {
+      "id": "1E65CFAA",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/1e65cfaa.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D67D26.bin",
+        "bytes": 43922,
+        "sha256": "d9dbc93672e60cd362461980bf2442d3908aab5f1fcb1d4b40ff122c7daea5ab"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\1e65cfaa.ogg",
+        "bytes": 69435,
+        "sha256": "047bc14a352193ca40194edc0d6448dbbbf6d612de5c8354014bea60e150c0d2"
+      },
+      "frames": 159797,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D67D26.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 159797 (0:03.329 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 104 kbps\nplay duration: 159797 samples (0:03.329 seconds)\n"
+    },
+    {
+      "id": "25DF2262",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/25df2262.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D67D27.bin",
+        "bytes": 72052,
+        "sha256": "c54fc5e8d5b1adcff9e4c34371c1fe879e97a07668a918280db28e9538d052e7"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\25df2262.ogg",
+        "bytes": 129004,
+        "sha256": "64881e893d585b0c4d1f22530ce61cf07de6ff882dda3a142ceaa37ccc6f6114"
+      },
+      "frames": 363200,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D67D27.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 363200 (0:07.567 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 75 kbps\nplay duration: 363200 samples (0:07.567 seconds)\n"
+    },
+    {
+      "id": "25ED0F27",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/25ed0f27.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE6.bin",
+        "bytes": 12574,
+        "sha256": "83c853b8bf5eb73487ad43691217526fe0bee4ee0311b2f8ff1d4c599c2a35c8"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\25ed0f27.ogg",
+        "bytes": 22791,
+        "sha256": "988dce4309c71f57d28a4a68b242e87472366687921a2cff02f45e6001924f15"
+      },
+      "frames": 63488,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE6.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 63488 (0:01.323 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 74 kbps\nplay duration: 63488 samples (0:01.323 seconds)\n"
+    },
+    {
+      "id": "26DB618B",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/26db618b.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A30.bin",
+        "bytes": 35147,
+        "sha256": "f90f863ff8a89799ce9d1136232ea2c17c4c8a581dd60b9c546cc157512a0ce2"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\26db618b.ogg",
+        "bytes": 64400,
+        "sha256": "d8a307489faebca7afcb534666d1d7a6d525f5dc365bb0f5af1465b65f71f5fe"
+      },
+      "frames": 204290,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A30.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 204290 (0:04.256 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 65 kbps\nplay duration: 204290 samples (0:04.256 seconds)\n"
+    },
+    {
+      "id": "2B45A1EA",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/2b45a1ea.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D6666E.bin",
+        "bytes": 42926,
+        "sha256": "0373477c2b3077d912bdc98298d59309231b88d0aee293a2fbe5f89ae95a767f"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\2b45a1ea.ogg",
+        "bytes": 70703,
+        "sha256": "1b11e68244bc20bb05e772d438d1a30648da629a8b23c069596070c5b014953b"
+      },
+      "frames": 289520,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D6666E.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 289520 (0:06.032 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 56 kbps\nplay duration: 289520 samples (0:06.032 seconds)\n"
+    },
+    {
+      "id": "2E407B50",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/2e407b50.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D6666F.bin",
+        "bytes": 47034,
+        "sha256": "8dabe5d561fdcd747ff8cb39f2ed0bc8b48687e3f5e71de8738db843618a6b17"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\2e407b50.ogg",
+        "bytes": 75016,
+        "sha256": "4aa813fe5b2e15886a36e385ddbf7bc824cf957ca581a98882c9ffe66ec3b36b"
+      },
+      "frames": 303856,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D6666F.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 303856 (0:06.330 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 58 kbps\nplay duration: 303856 samples (0:06.330 seconds)\n"
+    },
+    {
+      "id": "32D8C4D6",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/32d8c4d6.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE7.bin",
+        "bytes": 38157,
+        "sha256": "f562d1cf29f1a9dea05a4a53575c6112364549d242f2938e2a445bb2398e2ef2"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\32d8c4d6.ogg",
+        "bytes": 72286,
+        "sha256": "09dbca65dba5813f48834a17036f2b60e3ce6f758421ef1a9438fbb3ee8c2eef"
+      },
+      "frames": 238639,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE7.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 238639 (0:04.972 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 60 kbps\nplay duration: 238639 samples (0:04.972 seconds)\n"
+    },
+    {
+      "id": "35D3D125",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/35d3d125.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D66670.bin",
+        "bytes": 50994,
+        "sha256": "b64447bb933f2c5d7ed9673917604d7b42d214cf50fb080a75a7373c39e0f0b0"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\35d3d125.ogg",
+        "bytes": 83702,
+        "sha256": "a749a567f89ba23c4361457ead211fe82ffb0f875c44eaf129d3ffe15e562e01"
+      },
+      "frames": 346864,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66670.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 346864 (0:07.226 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 55 kbps\nplay duration: 346864 samples (0:07.226 seconds)\n"
+    },
+    {
+      "id": "374F58AC",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/374f58ac.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80D66A31.bin",
+        "bytes": 30192,
+        "sha256": "5156875bcebd08b376d933b994bd571e0ae3b9ce644c0b4ab3a5c18cad90afbd"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\374f58ac.ogg",
+        "bytes": 56486,
+        "sha256": "4eeedcd32827b874159f8f16750e6c33c96b5fbf1716cba51def88611f306b54"
+      },
+      "frames": 184000,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D66A31.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 184000 (0:03.833 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 62 kbps\nplay duration: 184000 samples (0:03.833 seconds)\n"
+    },
+    {
+      "id": "3805B90A",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3805b90a.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE8.bin",
+        "bytes": 29304,
+        "sha256": "67fa240a127db81745bb1851515b1b16873eddc950b4b060bccee11fd860c7e3"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3805b90a.ogg",
+        "bytes": 60316,
+        "sha256": "f45c4a0dd528d371e4d68142941bc6275033d1fe095dbb865e2b1848353cb698"
+      },
+      "frames": 184320,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE8.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 184320 (0:03.840 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 60 kbps\nplay duration: 184320 samples (0:03.840 seconds)\n"
+    },
+    {
+      "id": "3847AC77",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3847ac77.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EE9.bin",
+        "bytes": 29300,
+        "sha256": "fd86b4cdaca8c50d669a09675adf65aac65856e9e7a0916d9de2d42840ab2663"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3847ac77.ogg",
+        "bytes": 59880,
+        "sha256": "ab0c048c156dd82e01c73b54152a24d2dcb404191644f6d89e5c3815833a01f5"
+      },
+      "frames": 183490,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EE9.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 183490 (0:03.823 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 60 kbps\nplay duration: 183490 samples (0:03.823 seconds)\n"
+    },
+    {
+      "id": "38652FB2",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/38652fb2.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EEA.bin",
+        "bytes": 27369,
+        "sha256": "9c2224fa703485267f7508fd2ecaefe64af5813bf0786d82944b4fadf1637d51"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\38652fb2.ogg",
+        "bytes": 57315,
+        "sha256": "422f42b5c7b57a0c08e52b269b4afa9a1b8491e723c7fc6d6c467c86ad7000ab"
+      },
+      "frames": 173890,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EEA.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 173890 (0:03.623 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 59 kbps\nplay duration: 173890 samples (0:03.623 seconds)\n"
+    },
+    {
+      "id": "3A86E8BF",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3a86e8bf.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EEB.bin",
+        "bytes": 11343,
+        "sha256": "aec578837045d49d4b9b36ba5dbdf100152b23306c480878d43c93ba75298b1c"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3a86e8bf.ogg",
+        "bytes": 22469,
+        "sha256": "18e7a9ee49fcf35e6ea871f060459f37a67955828904d48fd9b4aa9d1097d9b0"
+      },
+      "frames": 61440,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EEB.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 61440 (0:01.280 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 69 kbps\nplay duration: 61440 samples (0:01.280 seconds)\n"
+    },
+    {
+      "id": "3C2960C9",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3c2960c9.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EEC.bin",
+        "bytes": 30546,
+        "sha256": "5bbccff6be20b7d71f14221ca9c6ae7b79e12100f45bd2b34a2e2318b0f5be3c"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3c2960c9.ogg",
+        "bytes": 62058,
+        "sha256": "d3b5497a1bd79d79734a11c69508107e5b0f917a6402407422b920d4326c2852"
+      },
+      "frames": 188416,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EEC.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 188416 (0:03.925 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 61 kbps\nplay duration: 188416 samples (0:03.925 seconds)\n"
+    },
+    {
+      "id": "3C60C0DE",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3c60c0de.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D635A7.bin",
+        "bytes": 2342,
+        "sha256": "1d85fc070f4bcf515a0e1c5f326b67e014c2dcf5852a6ff03ee6b208a6375aef"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3c60c0de.ogg",
+        "bytes": 6820,
+        "sha256": "80fdf3a599cd6cd09ee0a207dc11a66a5dbce1c5776a74130aa8173b1788b3db"
+      },
+      "frames": 24320,
+      "channels": 1,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D635A7.wem\nsample rate: 48000 Hz\nchannels: 1\nchannel mask: 0x8 / LFE\nstream total samples: 24320 (0:00.507 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 34 kbps\nplay duration: 24320 samples (0:00.507 seconds)\n"
+    },
+    {
+      "id": "3F06D614",
+      "resource": "destiny2mod:sounds/hunter/golden_gun/3f06d614.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D64EED.bin",
+        "bytes": 12308,
+        "sha256": "620201885166f7be07a678f0a564008b8ad94239f0b8f0fffcb724fd28d8f07c"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\golden_gun\\3f06d614.ogg",
+        "bytes": 24484,
+        "sha256": "9116f04279ec0eaa6b5506419e3d8c5a18adf3a118c85aa74ec35bdbe59efd8e"
+      },
+      "frames": 65536,
+      "channels": 2,
+      "sample_rate": 48000,
+      "channel_policy": "Source mono/stereo retained; vgmstream layout-aware max2 output for any multichannel source; mono duplicated in MC stereo queue",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\decoded\\80D64EED.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 65536 (0:01.365 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 70 kbps\nplay duration: 65536 samples (0:01.365 seconds)\n"
+    }
+  ],
+  "original_parameter_defaults": {
+    "002A90B7": {
+      "value": 0.0,
+      "builtin": 0,
+      "ramp": 0,
+      "source_offset": 11592,
+      "live_writer_recovered": false
+    },
+    "39FD3B24": {
+      "value": 1.0,
+      "builtin": 0,
+      "ramp": 0,
+      "source_offset": 15057,
+      "live_writer_recovered": false
+    },
+    "462B3CA3": {
+      "value": 0.0,
+      "builtin": 6,
+      "ramp": 0,
+      "source_offset": 15729,
+      "live_writer_recovered": false
+    },
+    "5033FF29": {
+      "value": 1.0,
+      "builtin": 0,
+      "ramp": 0,
+      "source_offset": 16401,
+      "live_writer_recovered": false
+    },
+    "E729F6E8": {
+      "value": 1.0,
+      "builtin": 0,
+      "ramp": 0,
+      "source_offset": 26418,
+      "live_writer_recovered": false
+    }
+  },
+  "current_init_bank": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-init-245114\\raw\\80A605C4.bin",
+    "bytes": 116973,
+    "sha256": "4d64e360bde6d677bbb7ab9402467fde5b0ab9624019721d03c64114937388c8"
+  },
+  "original_default_parser_evidence": {
+    "path": "E:\\destiny2mod-workspace\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\native_vfx_port_20261012\\solar_grenade_full_source_closure_run1\\audio_shared_closure_run1\\source\\original_RTPC_defaults.json",
+    "bytes": 1505918,
+    "sha256": "4c02554e6d879ce803416a452eddbca7109ff3474f9537b5fa93b21a4101b57f"
+  },
+  "sources": [
+    {
+      "role": "activation",
+      "sound": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\raw\\80D4B2D1.bin",
+        "bytes": 148,
+        "sha256": "65a6722a9a36298c898ae73e78b3d20a07662096ba6f43a53fdf233af5993475"
+      },
+      "bank": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D4B2D0.bin",
+        "bytes": 6783,
+        "sha256": "1ebfa7e135bc0e00a7954d20d5b15dcdb87d1f474ee31e3896bc89505de34e78"
+      },
+      "XML": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\activatebank.xml",
+        "bytes": 424347,
+        "sha256": "3829fa4c7fca0ba8fca89ea9dc71424a5e63f8c5be045ea701382fcdc1097bb8"
+      }
+    },
+    {
+      "role": "released_hold_and_exit",
+      "sound": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-source-245114\\raw\\80D4B2D4.bin",
+        "bytes": 144,
+        "sha256": "4fa29b9d9e5c3862ae9794528b8c105dd38ac261fb591d87665d80ead73575e3"
+      },
+      "bank": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80D4B2D3.bin",
+        "bytes": 5012,
+        "sha256": "fe45c05dda415aaa8eb3b2050b6b1cbbc96067cf990964c578ba8c7c9e1cdbce"
+      },
+      "XML": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\holdbank.xml",
+        "bytes": 283417,
+        "sha256": "2fcfa9b4c484ab47ce2e682d76c97ac962baff039bd82767f954754d857134a9"
+      }
+    },
+    {
+      "role": "actual_shot",
+      "sound": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-bank-245114\\raw\\80A6121A.bin",
+        "bytes": 108,
+        "sha256": "19cec9ca820328dd9a254008af7f0bf018081873388421db6d9eee6d540193d4"
+      },
+      "bank": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\raw\\80A61219.bin",
+        "bytes": 4748,
+        "sha256": "74b79b40ac7429449689a529185ea67f8b873952e8a8683c26759acf54ec36be"
+      },
+      "XML": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\golden-audio-fire-245114\\firebank.xml",
+        "bytes": 250648,
+        "sha256": "f2c84c01005f884a3e4af679e2a8395bd2d5cabb4dd07e1a63cb5c780ad390ce"
+      }
+    }
+  ],
+  "policy": "OWN_GOLDEN_SOURCE_AUDIO_ON_ACCEPTED_CAST_ACTUAL_SHOT_AND_ROAMING_END",
+  "native_full_sequence_dispatch_verified": false,
+  "native_DSP_complete": false,
+  "host_policy": {
+    "activation": "Accepted shared Golden cast action144 owns source activation event once",
+    "released_hold": "Actual paid roaming state of the same parent cast starts its own controlled sound event once",
+    "actual_shot": "Accepted real Golden shot187 owns source fire event; held actor source route80C362ED/80C45538 only",
+    "exit": "Actual roaming state retirement submits the same controlled sound source companion event; no dry-fire bank is substituted"
+  },
+  "boundaries": [
+    "Original source bank actions, delays, playlist and perspective branches are consumed. MC owns event admission and entity placement.",
+    "5033FF29 Work46 binding reads source graph input3, whose live writer is not recovered. MC intentionally retains its verified current init-bank default1; no source gameplay meaning is assigned.",
+    "Source buses/filter/DSP and native branch activation remain open. Mono LFE duplication and host falloff are explicit MC output adapters.",
+    "Both Golden items share configured wrapper and held actor. This is not separate native variant selection proof."
+  ]
+}

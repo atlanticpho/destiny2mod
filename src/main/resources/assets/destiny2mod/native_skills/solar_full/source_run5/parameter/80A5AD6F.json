@@ -1,0 +1,678 @@
+{
+  "source": {
+    "path": "E:\\A2\\solar_grenade_recursive_dependencies_20261013_run1\\raw\\80A5AD6F.bin",
+    "bytes": 416,
+    "sha256": "fd56286b5f6525ee8f58fd86e768408ca57d6a7a7238371f01c094ec892f8d83"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 56,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "values": [
+        74,
+        77,
+        0,
+        42,
+        41,
+        0,
+        66,
+        0,
+        15,
+        42,
+        41,
+        0,
+        74,
+        77,
+        1,
+        42,
+        41,
+        0,
+        66,
+        1,
+        15,
+        42,
+        41,
+        0,
+        67,
+        2,
+        12,
+        66,
+        4,
+        92,
+        65,
+        68,
+        40,
+        175,
+        41,
+        0,
+        66,
+        5,
+        3,
+        42,
+        42,
+        41,
+        0,
+        66,
+        6,
+        15,
+        42,
+        41,
+        0,
+        3,
+        13,
+        66,
+        7,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "4a",
+        "4d",
+        "00",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "00",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "4a",
+        "4d",
+        "01",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "01",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "43",
+        "02",
+        "0c",
+        "42",
+        "04",
+        "5c",
+        "41",
+        "44",
+        "28",
+        "af",
+        "29",
+        "00",
+        "42",
+        "05",
+        "03",
+        "2a",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "06",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "03",
+        "0d",
+        "42",
+        "07",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 8,
+      "offsets": [
+        240,
+        256,
+        272,
+        288,
+        304,
+        320,
+        336,
+        352
+      ],
+      "values": [
+        [
+          -0.5151510238647461,
+          2.0303030014038086,
+          -2.515151023864746,
+          1.0
+        ],
+        [
+          1.204545021057129,
+          -3.409090995788574,
+          3.204545021057129,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "f0e003bf7cf001403cf820c00000803f",
+        "882e9a3f8c2e5ac044174d4000000000",
+        "0000003f000000000000000000000000",
+        "0000803f000000000000000000000000",
+        "0000003f000000000000000000000000",
+        "00000040000000000000000000000000",
+        "0000003f0000003f0000000000000000",
+        "0000803f000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 1,
+      "offsets": [
+        400
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "merge",
+              "count": 2,
+              "args": [
+                {
+                  "op": "merge",
+                  "count": 1,
+                  "args": [
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "cubic",
+                          "args": [
+                            {
+                              "op": "swizzle",
+                              "components": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "arg": {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "input",
+                                  "kind": "float",
+                                  "extern": 77,
+                                  "name": null,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            {
+                              "op": "constant",
+                              "value": [
+                                -0.5151510238647461,
+                                2.0303030014038086,
+                                -2.515151023864746,
+                                1.0
+                              ]
+                            }
+                          ],
+                          "native_handler": "524EBE",
+                          "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                        }
+                      }
+                    },
+                    {
+                      "op": "lerp",
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            0.5,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "arg": {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "cubic",
+                              "args": [
+                                {
+                                  "op": "swizzle",
+                                  "components": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "arg": {
+                                    "op": "saturate",
+                                    "arg": {
+                                      "op": "input",
+                                      "kind": "float",
+                                      "extern": 77,
+                                      "name": null,
+                                      "index": 1
+                                    }
+                                  }
+                                },
+                                {
+                                  "op": "constant",
+                                  "value": [
+                                    1.204545021057129,
+                                    -3.409090995788574,
+                                    3.204545021057129,
+                                    0.0
+                                  ]
+                                }
+                              ],
+                              "native_handler": "524EBE",
+                              "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.5,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "cubic",
+                          "args": [
+                            {
+                              "op": "swizzle",
+                              "components": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "arg": {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "saturate",
+                                  "arg": {
+                                    "op": "multiply",
+                                    "args": [
+                                      {
+                                        "op": "swizzle",
+                                        "components": [
+                                          0,
+                                          0,
+                                          0,
+                                          0
+                                        ],
+                                        "arg": {
+                                          "op": "input",
+                                          "kind": "object_channel",
+                                          "key": "414428AF",
+                                          "name": null
+                                        }
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": [
+                                          2.0,
+                                          0.0,
+                                          0.0,
+                                          0.0
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "op": "constant",
+                              "value": [
+                                0.5,
+                                0.5,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          ],
+                          "native_handler": "524EBE",
+                          "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 77,
+        "name": null,
+        "index": 0
+      },
+      {
+        "kind": "float",
+        "extern": 77,
+        "name": null,
+        "index": 1
+      },
+      {
+        "kind": "object_channel",
+        "key": "414428AF",
+        "name": null
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 74
+      },
+      {
+        "offset": 3,
+        "opcode": 42
+      },
+      {
+        "offset": 4,
+        "opcode": 41
+      },
+      {
+        "offset": 6,
+        "opcode": 66
+      },
+      {
+        "offset": 8,
+        "opcode": 15
+      },
+      {
+        "offset": 9,
+        "opcode": 42
+      },
+      {
+        "offset": 10,
+        "opcode": 41
+      },
+      {
+        "offset": 12,
+        "opcode": 74
+      },
+      {
+        "offset": 15,
+        "opcode": 42
+      },
+      {
+        "offset": 16,
+        "opcode": 41
+      },
+      {
+        "offset": 18,
+        "opcode": 66
+      },
+      {
+        "offset": 20,
+        "opcode": 15
+      },
+      {
+        "offset": 21,
+        "opcode": 42
+      },
+      {
+        "offset": 22,
+        "opcode": 41
+      },
+      {
+        "offset": 24,
+        "opcode": 67
+      },
+      {
+        "offset": 26,
+        "opcode": 12
+      },
+      {
+        "offset": 27,
+        "opcode": 66
+      },
+      {
+        "offset": 29,
+        "opcode": 92
+      },
+      {
+        "offset": 34,
+        "opcode": 41
+      },
+      {
+        "offset": 36,
+        "opcode": 66
+      },
+      {
+        "offset": 38,
+        "opcode": 3
+      },
+      {
+        "offset": 39,
+        "opcode": 42
+      },
+      {
+        "offset": 40,
+        "opcode": 42
+      },
+      {
+        "offset": 41,
+        "opcode": 41
+      },
+      {
+        "offset": 43,
+        "opcode": 66
+      },
+      {
+        "offset": 45,
+        "opcode": 15
+      },
+      {
+        "offset": 46,
+        "opcode": 42
+      },
+      {
+        "offset": 47,
+        "opcode": 41
+      },
+      {
+        "offset": 49,
+        "opcode": 3
+      },
+      {
+        "offset": 50,
+        "opcode": 13
+      },
+      {
+        "offset": 51,
+        "opcode": 66
+      },
+      {
+        "offset": 53,
+        "opcode": 14
+      },
+      {
+        "offset": 54,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "a95cd56f1082125ac5115f5948b0e4b7209b897819bb73d101588feecef7014d",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false
+}

@@ -1,0 +1,139 @@
+{
+  "item": 852252789,
+  "source_image": {
+    "path": "build\\divinity-world-cage-20261008\\current-native-review\\current-metadata-stage2-image.bin",
+    "sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031"
+  },
+  "previous_catalog_sha256": "8c30387c14c2565f6f73d6e8e93e5453fb05e56b14a3ca3bb61117ae60a72114",
+  "source_particle": {
+    "sequence": "80C34299",
+    "work": 4,
+    "particle": "80C34297",
+    "CPU": "80C34245",
+    "CPU_source": {
+      "path": "E:\\A2\\throwing_hammer_source_20261017_run1\\child_inputs\\raw\\80C34245.bin",
+      "bytes": 1044,
+      "sha256": "52ca84348a5b0b5f30e2d3fa5ec5b6ecef29367c30e38bcd04aa220d3adf7ff7"
+    },
+    "actual_category": 21,
+    "material": "80C34295"
+  },
+  "native_instructions": [
+    {
+      "rva": "7BD891",
+      "raw": "418d5115",
+      "instruction": "lea edx, [r9 + 0x15]"
+    },
+    {
+      "rva": "7BD895",
+      "raw": "e8869b1b00",
+      "instruction": "call 0x140977420"
+    },
+    {
+      "rva": "7BD8BA",
+      "raw": "418d5015",
+      "instruction": "lea edx, [r8 + 0x15]"
+    },
+    {
+      "rva": "7BD8BE",
+      "raw": "e85d9b1b00",
+      "instruction": "call 0x140977420"
+    },
+    {
+      "rva": "7BD801",
+      "raw": "44386109",
+      "instruction": "cmp byte ptr [rcx + 9], r12b"
+    },
+    {
+      "rva": "7BD86F",
+      "raw": "0f1198c0000000",
+      "instruction": "movups xmmword ptr [rax + 0xc0], xmm3"
+    },
+    {
+      "rva": "7BD6C9",
+      "raw": "4533c9",
+      "instruction": "xor r9d, r9d"
+    },
+    {
+      "rva": "7BD6D2",
+      "raw": "e8c9000000",
+      "instruction": "call 0x1407bd7a0"
+    },
+    {
+      "rva": "7BB3AF",
+      "raw": "41b101",
+      "instruction": "mov r9b, 1"
+    },
+    {
+      "rva": "7BB3BB",
+      "raw": "e8e0230000",
+      "instruction": "call 0x1407bd7a0"
+    },
+    {
+      "rva": "7BDDC8",
+      "raw": "89b03c470000",
+      "instruction": "mov dword ptr [rax + 0x473c], esi"
+    }
+  ],
+  "native_spans": [
+    {
+      "begin": "7BD7A0",
+      "end": "7BD92B",
+      "raw": "48895c241048896c241856574154415641574883ec40488b194c8bfa488bf9ba60010000488bcb450fb6f1498bf0e86da4d6ff4533e441b960010000488bd04489642420488bcb458d442426e89fa1d6ff488b4f28488be80f57db0f57c00f57d244386109740ff30f105910f30f104114f30f1051180f14d84180fe01754df30f100dc1ea9c01b9030000000f14d10f16da0f1198c0000000e842430100b90a000000488bd8e8354301000fb70b0fb700660f6ed10f5bd2660f6ec00f5bc0f30f5ed00f1195d0000000eb0a0f16da0f1198c00000004533c944896424304c896424284533c0498bcfc7442420ff7fff07418d5115e8869b1b004885f674544533c044896424304c8964242841b101488bcec7442420ff7fff07418d5015e85d9b1b00488b1f488d4c2470ba01000000e8ab855b00488b5424704885d27414488bcbe8b9f2d6ff84c0740848838b0847000002488b1f4533c0488bcb418d5026e87b71d6ffba60010000488bcb488b5c2478488bac24800000004883c440415f415e415c5f5ee9656bd6ff"
+    },
+    {
+      "begin": "7BB3AF",
+      "end": "7BB3C0",
+      "raw": "41b1014c8bc5488bd6488bcfe8e0230000"
+    },
+    {
+      "begin": "7BD6BF",
+      "end": "7BD6D7",
+      "raw": "e8bc0600004c8b4424704533c9498bd6488bcee8c9000000"
+    }
+  ],
+  "source_post_scope": {
+    "allocator": "7BD7BF..7BD7EC scope38 size160",
+    "writer": "7BD7F1..7BD832;7BD86C..86F",
+    "vec12": "xyz=ctx28+10/+14/+18 if ctx28+9 true, else zero;w=1 only selected r9b==1",
+    "HDR_caller": "7BB3AF..3BB passes1 after post7BB540/7BB8C0/7BDB10",
+    "non_HDR_caller": "7BD6BF calls7BDD80,7BD6C9 xor r9d,7BD6D2 calls7BD7A0",
+    "pixel_consumer": "C34295 PS material TFX extern38 vec12 ->cb0[0]; ifw<=0 then polynomial branch is skipped; XYZ are not read on that branch",
+    "blend": "source material raw00820086 selects blend6:ONE plus SRC_ALPHA*destination; source PS alpha=1-coverage",
+    "raster": "source material raw00820086 selects raster2",
+    "depth": "inherited; actual native4738 default is unknown.7BD7A0 does not publish a newRT/DSV or4738/473C; preceding7BDD80 resets473C to0"
+  },
+  "MC_post_policy": {
+    "scope": "This source-selected particle only. Category remains21, never remapped7.",
+    "target": "current MC postprocessed scene before present",
+    "depth": "explicit MC post framebuffer without world DSV; native depth index not claimed",
+    "selected_branch": "non-HDR-post, actual r9flag0 bridge",
+    "extern38_vec12": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vec12_zero_reason": "source nonHDR flag makesW0, PS skips original polynomial entirely; XYZ are dead on this branch. Not a substitute for an unknown producer.",
+    "frame": "existing MC exposure/emissive gain actual frame inputs",
+    "geometry": "unchanged originalCPU/quadrecords, source view and originalVertex11.43005 projection"
+  },
+  "contact_receiver_boundary": {
+    "sequence": "80C3429C",
+    "work": 0,
+    "source": {
+      "path": "E:\\A2\\throwing_hammer_source_20261017_run1\\inputs\\raw\\80C3429C.bin",
+      "bytes": 7080,
+      "sha256": "8e6d88f48fce81de980ed67796618d3fa69646865c14ebc7c9ff2abf95faba92"
+    },
+    "kind": 40,
+    "schema": "80808375",
+    "offset": 3436,
+    "raw52": "c59d1c8100000000000000000000000000000000000000000000000028000000d447e2a5000000000000000000000000243f8080",
+    "status": "native receiver unresolved; MC supplies no interface and fabricates no new VFX",
+    "work1": "Work29 sphere radius6; both recipient feedback payloads are3F32, not3F34 damage-component payloads. No second MC direct-health event is invented."
+  },
+  "visual_payload_changed": false,
+  "source_only": true,
+  "visual_acceptance_passed": false
+}

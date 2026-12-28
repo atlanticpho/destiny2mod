@@ -1,0 +1,710 @@
+{
+  "schema": 1,
+  "actor": "80C304B0",
+  "held_actor": "80C2E045",
+  "category": "64A7DE8C",
+  "source_clip": "80A8A724",
+  "clip": "hunter_golden/native_245114_iron_sight_80a8a724",
+  "reference": "hunter_golden/native_245114_iron_sight_80a8a724_reference",
+  "sha256": "39c178e936f1d226ff551ee356d52effe8b1756531a3cf4287256456cebc97a4",
+  "reference_sha256": "89d939181b2770dca58766b0e2409b81b8b176cbe114c48cc637d4174cc015d3",
+  "end_ticks": 3.3333333333333335,
+  "weight_parameter": "1:15",
+  "clock": {
+    "mode": 2,
+    "speed": -3.4028234663852886e+38,
+    "parameter": "1:19",
+    "instance_flags_raw": [
+      0,
+      0
+    ],
+    "clock_executable": true,
+    "abi_mapping": "latest speed+48, parameter+54, mode+60; zero flags only",
+    "native_function": "0104C9D0"
+  },
+  "source_routes": [
+    "super_layered/solar_375052468_row_36",
+    "super_layered/solar_375052468_row_37",
+    "super_layered/solar_375052468_row_372",
+    "super_layered/solar_375052468_row_39",
+    "super_layered/solar_375052468_row_393",
+    "super_layered/solar_375052468_row_41",
+    "super_layered/solar_375052468_row_43",
+    "super_layered/solar_375052468_row_480",
+    "super_layered/solar_375052468_row_64",
+    "super_layered/solar_375052468_row_65",
+    "super_layered/solar_375052468_row_67",
+    "super_layered/solar_375052468_row_69",
+    "super_layered/solar_375052468_row_71",
+    "super_layered/solar_375052468_row_850",
+    "super_layered/solar_375052468_row_86",
+    "super_layered/solar_375052469_row_36",
+    "super_layered/solar_375052469_row_37",
+    "super_layered/solar_375052469_row_372",
+    "super_layered/solar_375052469_row_39",
+    "super_layered/solar_375052469_row_393",
+    "super_layered/solar_375052469_row_41",
+    "super_layered/solar_375052469_row_43",
+    "super_layered/solar_375052469_row_480",
+    "super_layered/solar_375052469_row_64",
+    "super_layered/solar_375052469_row_65",
+    "super_layered/solar_375052469_row_67",
+    "super_layered/solar_375052469_row_69",
+    "super_layered/solar_375052469_row_71",
+    "super_layered/solar_375052469_row_850",
+    "super_layered/solar_375052469_row_86"
+  ],
+  "parameter_program": {
+    "parameters": {
+      "1:14": {
+        "key": "1:14",
+        "namespace": 1,
+        "index": 14,
+        "offset": 416,
+        "hash": "452F3989",
+        "kind": 23,
+        "value_type_raw": 1,
+        "dependencies": [
+          "1:215"
+        ],
+        "runtime_binding_available": false,
+        "payload_offset": 7864,
+        "payload_schema": "80802814",
+        "auxiliary_velocity_index": null,
+        "interpolation": {
+          "offset": 8248,
+          "schema": "808095B5",
+          "mode": 6,
+          "execution_recovered": true,
+          "bytes_hex": "060000000000000000000000000000000000000000000000cdcc4c3e400ed43d",
+          "compatibility_backend": "SK2999 599020; latest base extension removed",
+          "latest_executable_parity_verified": false,
+          "algorithm": "exponential_half_life",
+          "response_coefficients": [
+            0.20000000298023224
+          ],
+          "half_lives": [
+            0.10354280471801758
+          ],
+          "cached_coefficient_relation_verified": true,
+          "status": "interpolation_decoded",
+          "auxiliary_velocity_index": null
+        },
+        "status": "expression",
+        "bytecode": "4a00295542004201152a2a290046022a29004c00",
+        "constants": [
+          [
+            -0.3184710144996643,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            23.563636779785156,
+            -1247.452880859375,
+            -0.3472220003604889,
+            -0.3472220003604889
+          ],
+          [
+            -1.963636040687561,
+            529.4661865234375,
+            0.3125,
+            0.7291659712791443
+          ],
+          [
+            0.0,
+            -62.09212875366211,
+            -0.08333300054073334,
+            -0.4999989867210388
+          ],
+          [
+            0.0,
+            2.2194008827209473,
+            1.006943941116333,
+            1.111111044883728
+          ],
+          [
+            900.1303100585938,
+            -35.186500549316406,
+            0.0,
+            0.0
+          ],
+          [
+            -2336.50146484375,
+            103.096435546875,
+            0.0,
+            0.0
+          ],
+          [
+            2010.1519775390625,
+            -100.63339233398438,
+            0.0,
+            0.0
+          ],
+          [
+            -572.62744140625,
+            32.723445892333984,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.08333300054073334,
+            0.20000000298023224,
+            0.5
+          ],
+          [
+            0.800000011920929,
+            0.9300000071525574,
+            1.0,
+            1.0
+          ]
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "args": [
+            {
+              "op": "saturate",
+              "args": [
+                {
+                  "op": "spline8_const",
+                  "constants": [
+                    [
+                      23.563636779785156,
+                      -1247.452880859375,
+                      -0.3472220003604889,
+                      -0.3472220003604889
+                    ],
+                    [
+                      -1.963636040687561,
+                      529.4661865234375,
+                      0.3125,
+                      0.7291659712791443
+                    ],
+                    [
+                      0.0,
+                      -62.09212875366211,
+                      -0.08333300054073334,
+                      -0.4999989867210388
+                    ],
+                    [
+                      0.0,
+                      2.2194008827209473,
+                      1.006943941116333,
+                      1.111111044883728
+                    ],
+                    [
+                      900.1303100585938,
+                      -35.186500549316406,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      -2336.50146484375,
+                      103.096435546875,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      2010.1519775390625,
+                      -100.63339233398438,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      -572.62744140625,
+                      32.723445892333984,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.08333300054073334,
+                      0.20000000298023224,
+                      0.5
+                    ],
+                    [
+                      0.800000011920929,
+                      0.9300000071525574,
+                      1.0,
+                      1.0
+                    ]
+                  ],
+                  "args": [
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "args": [
+                        {
+                          "op": "saturate",
+                          "args": [
+                            {
+                              "op": "saturate",
+                              "args": [
+                                {
+                                  "op": "multiply_add",
+                                  "args": [
+                                    {
+                                      "op": "swizzle",
+                                      "components": [
+                                        1,
+                                        1,
+                                        1,
+                                        1
+                                      ],
+                                      "args": [
+                                        {
+                                          "op": "input",
+                                          "hash": "1:215"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "op": "constant",
+                                      "value": [
+                                        -0.3184710144996643,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    },
+                                    {
+                                      "op": "constant",
+                                      "value": [
+                                        0.5,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 74,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 41,
+            "index": 85
+          },
+          {
+            "offset": 4,
+            "opcode": 66,
+            "index": 0
+          },
+          {
+            "offset": 6,
+            "opcode": 66,
+            "index": 1
+          },
+          {
+            "offset": 8,
+            "opcode": 21
+          },
+          {
+            "offset": 9,
+            "opcode": 42
+          },
+          {
+            "offset": 10,
+            "opcode": 42
+          },
+          {
+            "offset": 11,
+            "opcode": 41,
+            "index": 0
+          },
+          {
+            "offset": 13,
+            "opcode": 70,
+            "index": 2
+          },
+          {
+            "offset": 15,
+            "opcode": 42
+          },
+          {
+            "offset": 16,
+            "opcode": 41,
+            "index": 0
+          },
+          {
+            "offset": 18,
+            "opcode": 76,
+            "index": 0
+          }
+        ],
+        "expression_status": "decoded"
+      },
+      "1:15": {
+        "key": "1:15",
+        "namespace": 1,
+        "index": 15,
+        "offset": 440,
+        "hash": "98A19274",
+        "kind": 23,
+        "value_type_raw": 1,
+        "dependencies": [
+          "1:18",
+          "1:14"
+        ],
+        "runtime_binding_available": false,
+        "payload_offset": 8288,
+        "payload_schema": "80802814",
+        "auxiliary_velocity_index": null,
+        "status": "expression",
+        "bytecode": "4a004a01034c00",
+        "constants": [],
+        "expression": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "input",
+              "hash": "1:18"
+            },
+            {
+              "op": "input",
+              "hash": "1:14"
+            }
+          ]
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 74,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 74,
+            "index": 1
+          },
+          {
+            "offset": 4,
+            "opcode": 3
+          },
+          {
+            "offset": 5,
+            "opcode": 76,
+            "index": 0
+          }
+        ],
+        "expression_status": "decoded"
+      },
+      "1:17": {
+        "key": "1:17",
+        "namespace": 1,
+        "index": 17,
+        "offset": 488,
+        "hash": "43A361CE",
+        "kind": 21,
+        "value_type_raw": 1,
+        "dependencies": [],
+        "runtime_binding_available": false,
+        "payload_offset": 8692,
+        "payload_schema": "80802816",
+        "status": "property_input",
+        "property_index": 2,
+        "property_hash": "43A361CE"
+      },
+      "1:18": {
+        "key": "1:18",
+        "namespace": 1,
+        "index": 18,
+        "offset": 512,
+        "hash": "683CB8E1",
+        "kind": 23,
+        "value_type_raw": 2,
+        "dependencies": [
+          "1:19"
+        ],
+        "runtime_binding_available": false,
+        "payload_offset": 8704,
+        "payload_schema": "80802814",
+        "auxiliary_velocity_index": null,
+        "interpolation": {
+          "offset": 8984,
+          "schema": "808095B5",
+          "mode": 6,
+          "execution_recovered": true,
+          "bytes_hex": "060000000000000000000000000000000000000000000000cdcc4c3e400ed43d",
+          "compatibility_backend": "SK2999 599020; latest base extension removed",
+          "latest_executable_parity_verified": false,
+          "algorithm": "exponential_half_life",
+          "response_coefficients": [
+            0.20000000298023224
+          ],
+          "half_lives": [
+            0.10354280471801758
+          ],
+          "cached_coefficient_relation_verified": true,
+          "status": "interpolation_decoded",
+          "auxiliary_velocity_index": null
+        },
+        "status": "expression",
+        "bytecode": "4a0029002a290045002a29004c00",
+        "constants": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            1.0,
+            1.0
+          ]
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "args": [
+            {
+              "op": "saturate",
+              "args": [
+                {
+                  "op": "spline4_const",
+                  "constants": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      100.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    [
+                      0.0,
+                      0.009999999776482582,
+                      1.0,
+                      1.0
+                    ]
+                  ],
+                  "args": [
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "args": [
+                        {
+                          "op": "saturate",
+                          "args": [
+                            {
+                              "op": "swizzle",
+                              "components": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "args": [
+                                {
+                                  "op": "input",
+                                  "hash": "1:19"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 74,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 41,
+            "index": 0
+          },
+          {
+            "offset": 4,
+            "opcode": 42
+          },
+          {
+            "offset": 5,
+            "opcode": 41,
+            "index": 0
+          },
+          {
+            "offset": 7,
+            "opcode": 69,
+            "index": 0
+          },
+          {
+            "offset": 9,
+            "opcode": 42
+          },
+          {
+            "offset": 10,
+            "opcode": 41,
+            "index": 0
+          },
+          {
+            "offset": 12,
+            "opcode": 76,
+            "index": 0
+          }
+        ],
+        "expression_status": "decoded"
+      },
+      "1:19": {
+        "key": "1:19",
+        "namespace": 1,
+        "index": 19,
+        "offset": 536,
+        "hash": "213D3FE6",
+        "kind": 23,
+        "value_type_raw": 1,
+        "dependencies": [
+          "1:17"
+        ],
+        "runtime_binding_available": false,
+        "payload_offset": 9024,
+        "payload_schema": "80802814",
+        "auxiliary_velocity_index": null,
+        "interpolation": {
+          "offset": 9176,
+          "schema": "808095B5",
+          "mode": 6,
+          "execution_recovered": true,
+          "bytes_hex": "060000000000000000000000000000000000000000000000cdcc4c3e400ed43d",
+          "compatibility_backend": "SK2999 599020; latest base extension removed",
+          "latest_executable_parity_verified": false,
+          "algorithm": "exponential_half_life",
+          "response_coefficients": [
+            0.20000000298023224
+          ],
+          "half_lives": [
+            0.10354280471801758
+          ],
+          "cached_coefficient_relation_verified": true,
+          "status": "interpolation_decoded",
+          "auxiliary_velocity_index": null
+        },
+        "status": "expression",
+        "bytecode": "4a004c00",
+        "constants": [],
+        "expression": {
+          "op": "input",
+          "hash": "1:17"
+        },
+        "instructions": [
+          {
+            "offset": 0,
+            "opcode": 74,
+            "index": 0
+          },
+          {
+            "offset": 2,
+            "opcode": 76,
+            "index": 0
+          }
+        ],
+        "expression_status": "decoded"
+      },
+      "1:215": {
+        "key": "1:215",
+        "namespace": 1,
+        "index": 215,
+        "offset": 5240,
+        "hash": "707852A7",
+        "kind": 10,
+        "value_type_raw": 3,
+        "dependencies": [],
+        "runtime_binding_available": false,
+        "status": "engine_input",
+        "engine_kind_raw": 10
+      }
+    }
+  },
+  "mc_input_adapter": "own Golden local or server-synchronized ADS; body-relative view yaw/pitch in source radians",
+  "mc_output_adapter": "completed original ADS deltas over current locomotion/action; existing two-segment palm fit",
+  "native_actor_input_producer_recovered": false,
+  "client_tested": false
+}

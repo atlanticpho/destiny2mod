@@ -1,0 +1,2841 @@
+{
+  "schema": 1,
+  "inventory": 119041299,
+  "parameter": "arc_fists_model_linked_visual_graphs",
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "graphs": [
+    {
+      "component": "80C3D89B",
+      "sha256": "57c3c833150ab34af27512d736e0a777e514c9eecf2aabe138c231f64faf4538",
+      "channels": {
+        "1161C1AC": {
+          "index": 0,
+          "offset": 3472,
+          "hash": "1161C1AC",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff000000000000010000000000000058090000000000000000000000000000fffe010000000000",
+          "dependency_mask_words": [
+            65
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 1,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 7100,
+              "namespace": "811C9DC5",
+              "hash": "1161C1AC",
+              "channel_index": 0,
+              "target_hash": "1161C1AC"
+            }
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1920
+        },
+        "E729F6E8": {
+          "index": 1,
+          "offset": 3584,
+          "hash": "E729F6E8",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff000000000000010000000000000008090000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            2
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1936
+        },
+        "72CF17DA": {
+          "index": 2,
+          "offset": 3696,
+          "hash": "72CF17DA",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff0000000000000100000000000000b8080000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            12
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1952
+        },
+        "00CB6A0B": {
+          "index": 3,
+          "offset": 3808,
+          "hash": "00CB6A0B",
+          "name": null,
+          "inputs": [
+            "72CF17DA"
+          ],
+          "bytecode": "4a0029004200032a2a290045012a29004c00",
+          "constants": [
+            [
+              0.5,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              -2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5,
+              1.0,
+              1.0
+            ]
+          ],
+          "descriptor_hex": "0100000000000000010000000000000001000000000000003009000000000000ffff000000000000000000000000000000000000000000002809000000000000fffe000000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 0,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 7088,
+              "namespace": "811C9DC5",
+              "hash": "00CB6A0B",
+              "channel_index": 3,
+              "target_hash": "00CB6A0B"
+            }
+          },
+          "interpolation": {
+            "offset": 6248,
+            "schema": "808095B4",
+            "mode": 7,
+            "state_index": -1,
+            "initial": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rise": 0.8999999761581421,
+            "fall": 0.15000000596046448,
+            "spec": {
+              "mode": 7,
+              "bytes_hex": "0700000000000000000000000000000000000000000000006666663f9a99193e0d67243c5c94113e",
+              "compatibility_backend": "SK2999 599020; latest base extension removed",
+              "latest_executable_parity_verified": false,
+              "algorithm": "exponential_half_life",
+              "response_coefficients": [
+                0.8999999761581421,
+                0.15000000596046448
+              ],
+              "half_lives": [
+                0.010034334845840931,
+                0.14216750860214233
+              ],
+              "cached_coefficient_relation_verified": true,
+              "object_state_index": -1,
+              "original_descriptor_hex": "07000000ffffffff000000000000000000000000000000006666663f9a99193e0d67243c5c94113e"
+            },
+            "source_words": [
+              "00000007",
+              "FFFFFFFF",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "3F666666",
+              "3E19999A",
+              "3C24670D",
+              "3E11945C"
+            ]
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "spline4",
+                "constants": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    2.0,
+                    -2.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    2.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "arg": {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "arg": {
+                              "op": "input",
+                              "kind": "object_channel",
+                              "key": "72CF17DA"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.5,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1968
+        },
+        "5C6FEDF6": {
+          "index": 4,
+          "offset": 3920,
+          "hash": "5C6FEDF6",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "000000000000000000000000000000000000000000000000000000000000000007000000000000000100000000000000f8080000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            2064
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1984
+        },
+        "D74BFD10": {
+          "index": 5,
+          "offset": 4032,
+          "hash": "D74BFD10",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000d000000000000000100000000000000a8080000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            96
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2000
+        },
+        "C1723B76": {
+          "index": 6,
+          "offset": 4144,
+          "hash": "C1723B76",
+          "name": null,
+          "inputs": [
+            "1161C1AC",
+            "D74BFD10"
+          ],
+          "bytecode": "4a004a01084c00",
+          "constants": [],
+          "descriptor_hex": "0200000000000000010000000000000002000000000000009008000000000000ffff000000000000000000000000000000000000000000000000000000000000fffe020000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 2,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 7112,
+              "namespace": "811C9DC5",
+              "hash": "C1723B76",
+              "channel_index": 6,
+              "target_hash": "C1723B76"
+            }
+          },
+          "status": "unsupported",
+          "reason": "Unsupported object opcode 0x8",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2016
+        },
+        "F2A626DD": {
+          "index": 7,
+          "offset": 4256,
+          "hash": "F2A626DD",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000e00000000000000010000000000000028080000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            4224
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2032
+        },
+        "B3D19BED": {
+          "index": 8,
+          "offset": 4368,
+          "hash": "B3D19BED",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000b000000000000000100000000000000d8070000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            256
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2048
+        },
+        "06210847": {
+          "index": 9,
+          "offset": 4480,
+          "hash": "06210847",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000088070000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            512
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2064
+        },
+        "3C90754D": {
+          "index": 10,
+          "offset": 4592,
+          "hash": "3C90754D",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000500000000000000010000000000000038070000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            1024
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2080
+        },
+        "CD6FA091": {
+          "index": 11,
+          "offset": 4704,
+          "hash": "CD6FA091",
+          "name": null,
+          "inputs": [
+            "5C6FEDF6"
+          ],
+          "bytecode": "4a004c00",
+          "constants": [],
+          "descriptor_hex": "0100000000000000010000000000000001000000000000002007000000000000ffff000000000000000000000000000000000000000000001807000000000000fffe040000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 4,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 7136,
+              "namespace": "811C9DC5",
+              "hash": "CD6FA091",
+              "channel_index": 11,
+              "target_hash": "CD6FA091"
+            }
+          },
+          "interpolation": {
+            "offset": 6616,
+            "schema": "808095B4",
+            "mode": 7,
+            "state_index": -1,
+            "initial": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rise": 1.0,
+            "fall": 0.20000000298023224,
+            "spec": {
+              "mode": 7,
+              "bytes_hex": "0700000000000000000000000000000000000000000000000000803fcdcc4c3e00000000400ed43d",
+              "compatibility_backend": "SK2999 599020; latest base extension removed",
+              "latest_executable_parity_verified": false,
+              "algorithm": "exponential_half_life",
+              "response_coefficients": [
+                1.0,
+                0.20000000298023224
+              ],
+              "half_lives": [
+                0.0,
+                0.10354280471801758
+              ],
+              "cached_coefficient_relation_verified": true,
+              "object_state_index": -1,
+              "original_descriptor_hex": "07000000ffffffff000000000000000000000000000000000000803fcdcc4c3e00000000400ed43d"
+            },
+            "source_words": [
+              "00000007",
+              "FFFFFFFF",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "3F800000",
+              "3E4CCCCD",
+              "00000000",
+              "3DD40E40"
+            ]
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "input",
+            "kind": "object_channel",
+            "key": "5C6FEDF6"
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2096
+        },
+        "C74A4432": {
+          "index": 12,
+          "offset": 4816,
+          "hash": "C74A4432",
+          "name": null,
+          "inputs": [
+            "F2A626DD"
+          ],
+          "bytecode": "4a004c00",
+          "constants": [],
+          "descriptor_hex": "0100000000000000010000000000000001000000000000002007000000000000ffff000000000000000000000000000000000000000000001807000000000000fffe030000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 3,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 7124,
+              "namespace": "811C9DC5",
+              "hash": "C74A4432",
+              "channel_index": 12,
+              "target_hash": "C74A4432"
+            }
+          },
+          "interpolation": {
+            "offset": 6728,
+            "schema": "808095B4",
+            "mode": 7,
+            "state_index": -1,
+            "initial": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rise": 0.8999999761581421,
+            "fall": 0.15000000596046448,
+            "spec": {
+              "mode": 7,
+              "bytes_hex": "0700000000000000000000000000000000000000000000006666663f9a99193e0d67243c5c94113e",
+              "compatibility_backend": "SK2999 599020; latest base extension removed",
+              "latest_executable_parity_verified": false,
+              "algorithm": "exponential_half_life",
+              "response_coefficients": [
+                0.8999999761581421,
+                0.15000000596046448
+              ],
+              "half_lives": [
+                0.010034334845840931,
+                0.14216750860214233
+              ],
+              "cached_coefficient_relation_verified": true,
+              "object_state_index": -1,
+              "original_descriptor_hex": "07000000ffffffff000000000000000000000000000000006666663f9a99193e0d67243c5c94113e"
+            },
+            "source_words": [
+              "00000007",
+              "FFFFFFFF",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "3F666666",
+              "3E19999A",
+              "3C24670D",
+              "3E11945C"
+            ]
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "input",
+            "kind": "object_channel",
+            "key": "F2A626DD"
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2112
+        },
+        "A4FD57A7": {
+          "index": 13,
+          "offset": 4928,
+          "hash": "A4FD57A7",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000a000000000000000100000000000000e8060000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            8192
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2128
+        },
+        "3BBA9E35": {
+          "index": 14,
+          "offset": 5040,
+          "hash": "3BBA9E35",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000400000000000000010000000000000098060000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            16384
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2144
+        },
+        "3ABD6D5A": {
+          "index": 15,
+          "offset": 5152,
+          "hash": "3ABD6D5A",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000300000000000000010000000000000048060000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            32768
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2160
+        },
+        "6A1BA590": {
+          "index": 16,
+          "offset": 5264,
+          "hash": "6A1BA590",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "000000000000000000000000000000000000000000000000000000000000000008000000000000000100000000000000f8050000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            65536
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2176
+        },
+        "27682C62": {
+          "index": 17,
+          "offset": 5376,
+          "hash": "27682C62",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "000000000000000000000000000000000000000000000000000000000000000002000000000000000100000000000000a8050000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            131072
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2192
+        },
+        "08B0D8EB": {
+          "index": 18,
+          "offset": 5488,
+          "hash": "08B0D8EB",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000100000000000000010000000000000058050000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            262144
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2208
+        },
+        "C49F5B23": {
+          "index": 19,
+          "offset": 5600,
+          "hash": "C49F5B23",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000c00000000000000010000000000000008050000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            524288
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2224
+        },
+        "405A8309": {
+          "index": 20,
+          "offset": 5712,
+          "hash": "405A8309",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "000000000000000000000000000000000000000000000000000000000000000006000000000000000100000000000000b8040000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            1048576
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2240
+        },
+        "6A68789F": {
+          "index": 21,
+          "offset": 5824,
+          "hash": "6A68789F",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000900000000000000010000000000000068040000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            2097152
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2256
+        }
+      },
+      "namespace_tables": {
+        "local": [
+          {
+            "offset": 7088,
+            "namespace": "811C9DC5",
+            "hash": "00CB6A0B",
+            "channel_index": 3,
+            "target_hash": "00CB6A0B"
+          },
+          {
+            "offset": 7100,
+            "namespace": "811C9DC5",
+            "hash": "1161C1AC",
+            "channel_index": 0,
+            "target_hash": "1161C1AC"
+          },
+          {
+            "offset": 7112,
+            "namespace": "811C9DC5",
+            "hash": "C1723B76",
+            "channel_index": 6,
+            "target_hash": "C1723B76"
+          },
+          {
+            "offset": 7124,
+            "namespace": "811C9DC5",
+            "hash": "C74A4432",
+            "channel_index": 12,
+            "target_hash": "C74A4432"
+          },
+          {
+            "offset": 7136,
+            "namespace": "811C9DC5",
+            "hash": "CD6FA091",
+            "channel_index": 11,
+            "target_hash": "CD6FA091"
+          }
+        ],
+        "parent": [
+          {
+            "offset": 7168,
+            "namespace": "811C9DC5",
+            "hash": "06210847",
+            "channel_index": 9,
+            "target_hash": "06210847"
+          },
+          {
+            "offset": 7180,
+            "namespace": "811C9DC5",
+            "hash": "08B0D8EB",
+            "channel_index": 18,
+            "target_hash": "08B0D8EB"
+          },
+          {
+            "offset": 7192,
+            "namespace": "811C9DC5",
+            "hash": "27682C62",
+            "channel_index": 17,
+            "target_hash": "27682C62"
+          },
+          {
+            "offset": 7204,
+            "namespace": "811C9DC5",
+            "hash": "3ABD6D5A",
+            "channel_index": 15,
+            "target_hash": "3ABD6D5A"
+          },
+          {
+            "offset": 7216,
+            "namespace": "811C9DC5",
+            "hash": "3BBA9E35",
+            "channel_index": 14,
+            "target_hash": "3BBA9E35"
+          },
+          {
+            "offset": 7228,
+            "namespace": "811C9DC5",
+            "hash": "3C90754D",
+            "channel_index": 10,
+            "target_hash": "3C90754D"
+          },
+          {
+            "offset": 7240,
+            "namespace": "811C9DC5",
+            "hash": "405A8309",
+            "channel_index": 20,
+            "target_hash": "405A8309"
+          },
+          {
+            "offset": 7252,
+            "namespace": "811C9DC5",
+            "hash": "5C6FEDF6",
+            "channel_index": 4,
+            "target_hash": "5C6FEDF6"
+          },
+          {
+            "offset": 7264,
+            "namespace": "811C9DC5",
+            "hash": "6A1BA590",
+            "channel_index": 16,
+            "target_hash": "6A1BA590"
+          },
+          {
+            "offset": 7276,
+            "namespace": "811C9DC5",
+            "hash": "6A68789F",
+            "channel_index": 21,
+            "target_hash": "6A68789F"
+          },
+          {
+            "offset": 7288,
+            "namespace": "811C9DC5",
+            "hash": "A4FD57A7",
+            "channel_index": 13,
+            "target_hash": "A4FD57A7"
+          },
+          {
+            "offset": 7300,
+            "namespace": "811C9DC5",
+            "hash": "B3D19BED",
+            "channel_index": 8,
+            "target_hash": "B3D19BED"
+          },
+          {
+            "offset": 7312,
+            "namespace": "811C9DC5",
+            "hash": "C49F5B23",
+            "channel_index": 19,
+            "target_hash": "C49F5B23"
+          },
+          {
+            "offset": 7324,
+            "namespace": "811C9DC5",
+            "hash": "D74BFD10",
+            "channel_index": 5,
+            "target_hash": "D74BFD10"
+          },
+          {
+            "offset": 7336,
+            "namespace": "811C9DC5",
+            "hash": "F2A626DD",
+            "channel_index": 7,
+            "target_hash": "F2A626DD"
+          }
+        ],
+        "external": [
+          {
+            "offset": 7376,
+            "namespace": "811C9DC5",
+            "hash": "1161C1AC",
+            "channel_index": 0,
+            "target_hash": "1161C1AC"
+          },
+          {
+            "offset": 7388,
+            "namespace": "811C9DC5",
+            "hash": "72CF17DA",
+            "channel_index": 2,
+            "target_hash": "72CF17DA"
+          },
+          {
+            "offset": 7400,
+            "namespace": "811C9DC5",
+            "hash": "E729F6E8",
+            "channel_index": 1,
+            "target_hash": "E729F6E8"
+          }
+        ]
+      },
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D89B.bin",
+        "sha256": "57c3c833150ab34af27512d736e0a777e514c9eecf2aabe138c231f64faf4538",
+        "bytes": 7456
+      },
+      "definition_schema": "80809597",
+      "runtime_schema": "808095B1",
+      "runtime_offset": 1376,
+      "definition_offset": 2872,
+      "default_parent_import_range": {
+        "first": 0,
+        "last": 14,
+        "namespace": "811C9DC5",
+        "inclusive": true,
+        "source_offset": 3280,
+        "source_raw4": "00000e00"
+      }
+    },
+    {
+      "component": "80C3D8B0",
+      "sha256": "63cf624720b73270239df86b5276d0ec87788e089439a88ec7c0364a8a893a87",
+      "channels": {
+        "1161C1AC": {
+          "index": 0,
+          "offset": 3104,
+          "hash": "1161C1AC",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff000000000000010000000000000038030000000000000000000000000000fffe000000000000",
+          "dependency_mask_words": [
+            1
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 0,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4656,
+              "namespace": "811C9DC5",
+              "hash": "1161C1AC",
+              "channel_index": 0,
+              "target_hash": "1161C1AC"
+            }
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1920
+        },
+        "5033FF29": {
+          "index": 1,
+          "offset": 3216,
+          "hash": "5033FF29",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff0000000000000100000000000000e8020000000000000000000000000000fffe020000000000",
+          "dependency_mask_words": [
+            2
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 2,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4680,
+              "namespace": "811C9DC5",
+              "hash": "5033FF29",
+              "channel_index": 1,
+              "target_hash": "5033FF29"
+            }
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1936
+        },
+        "A5EE7DB9": {
+          "index": 2,
+          "offset": 3328,
+          "hash": "A5EE7DB9",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "0000000000000000000000000000000000000000000000000000000000000000ffff000000000000010000000000000098020000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            180
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1952
+        },
+        "F022C7A7": {
+          "index": 3,
+          "offset": 3440,
+          "hash": "F022C7A7",
+          "name": null,
+          "inputs": [],
+          "bytecode": "42004c00",
+          "constants": [
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          "descriptor_hex": "0000000000000000010000000000000000000000000000000000000000000000ffff010000000000000000000000000000000000000000000000000000000000fffe050000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 5,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4716,
+              "namespace": "811C9DC5",
+              "hash": "F022C7A7",
+              "channel_index": 3,
+              "target_hash": "F022C7A7"
+            }
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "constant",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1968
+        },
+        "CD59DC04": {
+          "index": 4,
+          "offset": 3552,
+          "hash": "CD59DC04",
+          "name": null,
+          "inputs": [
+            "A5EE7DB9"
+          ],
+          "bytecode": "4a0029002a290042000f2a29004c00",
+          "constants": [
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "descriptor_hex": "010000000000000001000000000000000100000000000000a002000000000000ffff000000000000000000000000000000000000000000009802000000000000fffe040000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 4,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4704,
+              "namespace": "811C9DC5",
+              "hash": "CD59DC04",
+              "channel_index": 4,
+              "target_hash": "CD59DC04"
+            }
+          },
+          "interpolation": {
+            "offset": 4312,
+            "schema": "808095B7",
+            "mode": 4,
+            "state_index": 0,
+            "initial": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rise": 0.0,
+            "fall": 1.0,
+            "spec": {
+              "mode": 4,
+              "bytes_hex": "040000000000000000000000000000000000000000000000000000000000803f00008041",
+              "compatibility_backend": "SK2999 599020; latest base extension removed",
+              "latest_executable_parity_verified": false,
+              "reset_opposing_velocity": false,
+              "algorithm": "bounded_acceleration",
+              "accelerations": [
+                1.0,
+                16.0
+              ],
+              "object_state_index": 0,
+              "original_descriptor_hex": "040000000000000000000000000000000000000000000000000000000000803f00008041"
+            },
+            "source_words": [
+              "00000004",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "3F800000",
+              "41800000"
+            ]
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "input",
+                          "kind": "object_channel",
+                          "key": "A5EE7DB9"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1984
+        },
+        "2183313D": {
+          "index": 5,
+          "offset": 3664,
+          "hash": "2183313D",
+          "name": null,
+          "inputs": [
+            "CD59DC04"
+          ],
+          "bytecode": "4a004c00",
+          "constants": [],
+          "descriptor_hex": "010000000000000001000000000000000100000000000000a002000000000000ffff000000000000000000000000000000000000000000000000000000000000fffe010000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 1,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4668,
+              "namespace": "811C9DC5",
+              "hash": "2183313D",
+              "channel_index": 5,
+              "target_hash": "2183313D"
+            }
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "input",
+            "kind": "object_channel",
+            "key": "CD59DC04"
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2000
+        },
+        "3ABD6D5A": {
+          "index": 6,
+          "offset": 3776,
+          "hash": "3ABD6D5A",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000038020000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            64
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2016
+        },
+        "5E48E410": {
+          "index": 7,
+          "offset": 3888,
+          "hash": "5E48E410",
+          "name": null,
+          "inputs": [
+            "A5EE7DB9"
+          ],
+          "bytecode": "4a0029002a290042000f2a29004c00",
+          "constants": [
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "descriptor_hex": "0100000000000000010000000000000001000000000000006002000000000000ffff000000000000000000000000000000000000000000005802000000000000fffe030000000000",
+          "dependency_mask_words": [],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 3,
+            "source_abi": "SK2999 005814B0; latest table structure verified",
+            "entry": {
+              "offset": 4692,
+              "namespace": "811C9DC5",
+              "hash": "5E48E410",
+              "channel_index": 7,
+              "target_hash": "5E48E410"
+            }
+          },
+          "interpolation": {
+            "offset": 4584,
+            "schema": "808095B7",
+            "mode": 4,
+            "state_index": 1,
+            "initial": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rise": 0.0,
+            "fall": 0.4444444477558136,
+            "spec": {
+              "mode": 4,
+              "bytes_hex": "04000000000000000000000000000000000000000000000000000000398ee33e00008041",
+              "compatibility_backend": "SK2999 599020; latest base extension removed",
+              "latest_executable_parity_verified": false,
+              "reset_opposing_velocity": false,
+              "algorithm": "bounded_acceleration",
+              "accelerations": [
+                0.4444444477558136,
+                16.0
+              ],
+              "object_state_index": 1,
+              "original_descriptor_hex": "04000000010000000000000000000000000000000000000000000000398ee33e00008041"
+            },
+            "source_words": [
+              "00000004",
+              "00000001",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "00000000",
+              "3EE38E39",
+              "41800000"
+            ]
+          },
+          "status": "decoded",
+          "expression": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "input",
+                          "kind": "object_channel",
+                          "key": "A5EE7DB9"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 2032
+        }
+      },
+      "namespace_tables": {
+        "local": [
+          {
+            "offset": 4656,
+            "namespace": "811C9DC5",
+            "hash": "1161C1AC",
+            "channel_index": 0,
+            "target_hash": "1161C1AC"
+          },
+          {
+            "offset": 4668,
+            "namespace": "811C9DC5",
+            "hash": "2183313D",
+            "channel_index": 5,
+            "target_hash": "2183313D"
+          },
+          {
+            "offset": 4680,
+            "namespace": "811C9DC5",
+            "hash": "5033FF29",
+            "channel_index": 1,
+            "target_hash": "5033FF29"
+          },
+          {
+            "offset": 4692,
+            "namespace": "811C9DC5",
+            "hash": "5E48E410",
+            "channel_index": 7,
+            "target_hash": "5E48E410"
+          },
+          {
+            "offset": 4704,
+            "namespace": "811C9DC5",
+            "hash": "CD59DC04",
+            "channel_index": 4,
+            "target_hash": "CD59DC04"
+          },
+          {
+            "offset": 4716,
+            "namespace": "811C9DC5",
+            "hash": "F022C7A7",
+            "channel_index": 3,
+            "target_hash": "F022C7A7"
+          }
+        ],
+        "parent": [
+          {
+            "offset": 4752,
+            "namespace": "811C9DC5",
+            "hash": "3ABD6D5A",
+            "channel_index": 6,
+            "target_hash": "3ABD6D5A"
+          }
+        ],
+        "external": [
+          {
+            "offset": 4784,
+            "namespace": "811C9DC5",
+            "hash": "1161C1AC",
+            "channel_index": 0,
+            "target_hash": "1161C1AC"
+          },
+          {
+            "offset": 4796,
+            "namespace": "811C9DC5",
+            "hash": "5033FF29",
+            "channel_index": 1,
+            "target_hash": "5033FF29"
+          },
+          {
+            "offset": 4808,
+            "namespace": "811C9DC5",
+            "hash": "A5EE7DB9",
+            "channel_index": 2,
+            "target_hash": "A5EE7DB9"
+          }
+        ]
+      },
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8B0.bin",
+        "sha256": "63cf624720b73270239df86b5276d0ec87788e089439a88ec7c0364a8a893a87",
+        "bytes": 4864
+      },
+      "definition_schema": "80809597",
+      "runtime_schema": "808095B1",
+      "runtime_offset": 1376,
+      "definition_offset": 2504,
+      "default_parent_import_range": {
+        "first": 0,
+        "last": 0,
+        "namespace": "811C9DC5",
+        "inclusive": true,
+        "source_offset": 2912,
+        "source_raw4": "00000000"
+      }
+    },
+    {
+      "component": "80C3D8A3",
+      "sha256": "8601b47ce1f8dd0b72d1dd923bed25047bb9a815d918ea1e7b633e7c28037046",
+      "channels": {
+        "6A68789F": {
+          "index": 0,
+          "offset": 2480,
+          "hash": "6A68789F",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000098000000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            1
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1648
+        },
+        "D16E1FA3": {
+          "index": 1,
+          "offset": 2592,
+          "hash": "D16E1FA3",
+          "name": null,
+          "inputs": [],
+          "bytecode": "",
+          "constants": [],
+          "descriptor_hex": "00000000000000000000000000000000000000000000000000000000000000000100000000000000010000000000000048000000000000000000000000000000fffeffff00000000",
+          "dependency_mask_words": [
+            2
+          ],
+          "forwarding": {
+            "property_first": 255,
+            "property_last": 254,
+            "property_range_empty": true,
+            "namespace_entry": 65535,
+            "source_abi": "SK2999 005814B0; latest table structure verified"
+          },
+          "status": "engine_leaf",
+          "runtime_initial_bits": [
+            "00000000",
+            "00000000",
+            "00000000",
+            "00000000"
+          ],
+          "runtime_initial_offset": 1664
+        }
+      },
+      "namespace_tables": {
+        "local": [],
+        "parent": [
+          {
+            "offset": 2800,
+            "namespace": "811C9DC5",
+            "hash": "6A68789F",
+            "channel_index": 0,
+            "target_hash": "6A68789F"
+          },
+          {
+            "offset": 2812,
+            "namespace": "811C9DC5",
+            "hash": "D16E1FA3",
+            "channel_index": 1,
+            "target_hash": "D16E1FA3"
+          }
+        ],
+        "external": []
+      },
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-components\\raw\\80C3D8A3.bin",
+        "sha256": "8601b47ce1f8dd0b72d1dd923bed25047bb9a815d918ea1e7b633e7c28037046",
+        "bytes": 2864
+      },
+      "definition_schema": "80809597",
+      "runtime_schema": "808095B1",
+      "runtime_offset": 1376,
+      "definition_offset": 2008,
+      "default_parent_import_range": {
+        "first": 0,
+        "last": 1,
+        "namespace": "811C9DC5",
+        "inclusive": true,
+        "source_offset": 2416,
+        "source_raw4": "00000100"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "wrapper": "80C333EB",
+      "graph": "80C3D89B",
+      "key": "1161C1AC",
+      "channel": 0,
+      "source_binding_offset": 2424,
+      "source_binding_raw56": "9bd8c380b0958080100d000000000000c59d1c810c0000006bd8c380d2988080b019000000000000c59d1c81000000000000000000000000",
+      "component": "80C3D86B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86B.bin",
+        "sha256": "88f5d4844f35bbf7449eb70292a0a33171c921521b2fd3783c864b328f0ec6da",
+        "bytes": 9496
+      },
+      "source_runtime_schema": "80803507",
+      "source_definition_schema": "80803609",
+      "runtime_row": 192,
+      "definition_row": 5160,
+      "accessor": "80C3A59E",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\getter-accessors\\raw\\80C3A59E.bin",
+        "sha256": "6cfef2a6b4d5162c4250c65cc513ce09691344b3d6229cc3c162af2cf75f2e4d",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "80802E05",
+            "selector": 11
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 6576,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 0,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    },
+    {
+      "wrapper": "80C333EB",
+      "graph": "80C3D89B",
+      "key": "E729F6E8",
+      "channel": 1,
+      "source_binding_offset": 2480,
+      "source_binding_raw56": "9bd8c380b0958080300d000000000000c59d1c810c000000c9a8c380d29880809801000000000000c59d1c810a0000000000000000000000",
+      "component": "80C3A8C9",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\default-player-typed-components-current\\raw\\80C3A8C9.bin",
+        "sha256": "42e6ee90663d6c306a07eaca71d695db3cf8552283f924c5bcfb2fe1ca74e05f",
+        "bytes": 640
+      },
+      "source_runtime_schema": "808032A9",
+      "source_definition_schema": "808032AA",
+      "runtime_row": 192,
+      "definition_row": 296,
+      "accessor": "80C3A8C5",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\visual-additional-accessors-current\\raw\\80C3A8C5.bin",
+        "sha256": "63e8b61ac78d9a76a2ee920104c957e756fc7be0e70e926d9641af5c5212328f",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "808032A9",
+            "selector": 5
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 408,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 10,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    },
+    {
+      "wrapper": "80C333EB",
+      "graph": "80C3D89B",
+      "key": "72CF17DA",
+      "channel": 2,
+      "source_binding_offset": 2536,
+      "source_binding_raw56": "9bd8c380b0958080500d000000000000c59d1c810c0000006bd8c380d2988080c018000000000000c59d1c81000000000000000000000000",
+      "component": "80C3D86B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86B.bin",
+        "sha256": "88f5d4844f35bbf7449eb70292a0a33171c921521b2fd3783c864b328f0ec6da",
+        "bytes": 9496
+      },
+      "source_runtime_schema": "80803507",
+      "source_definition_schema": "80803609",
+      "runtime_row": 192,
+      "definition_row": 5160,
+      "accessor": "80C3A598",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\getter-accessors\\raw\\80C3A598.bin",
+        "sha256": "141c1af7ca71844e1d8b57f2c4ebb82aba795f1e35a41ea38251940ba805682c",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "80802E05",
+            "selector": 5
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 6336,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 0,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    },
+    {
+      "wrapper": "80C333F1",
+      "graph": "80C3D8B0",
+      "key": "1161C1AC",
+      "channel": 0,
+      "source_binding_offset": 736,
+      "source_binding_raw56": "b0d8c380b0958080a00b000000000000c59d1c8106000000add8c380d29880808016000000000000c59d1c81000000000000000000000000",
+      "component": "80C3D8AD",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AD.bin",
+        "sha256": "08a484ddccaad09129e3e3fd4a8a5ae059d43309861f28427dbe074af96fd1fa",
+        "bytes": 8520
+      },
+      "source_runtime_schema": "80803696",
+      "source_definition_schema": "8080381E",
+      "runtime_row": 192,
+      "definition_row": 4344,
+      "accessor": "80C3A59E",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\getter-accessors\\raw\\80C3A59E.bin",
+        "sha256": "6cfef2a6b4d5162c4250c65cc513ce09691344b3d6229cc3c162af2cf75f2e4d",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "80802E05",
+            "selector": 11
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 5760,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 0,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    },
+    {
+      "wrapper": "80C333F1",
+      "graph": "80C3D8B0",
+      "key": "5033FF29",
+      "channel": 1,
+      "source_binding_offset": 792,
+      "source_binding_raw56": "b0d8c380b0958080c00b000000000000c59d1c8106000000add8c380d29880800816000000000000c59d1c81000000000000000000000000",
+      "component": "80C3D8AD",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AD.bin",
+        "sha256": "08a484ddccaad09129e3e3fd4a8a5ae059d43309861f28427dbe074af96fd1fa",
+        "bytes": 8520
+      },
+      "source_runtime_schema": "80803696",
+      "source_definition_schema": "8080381E",
+      "runtime_row": 192,
+      "definition_row": 4344,
+      "accessor": "80C3A59B",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\getter-accessors\\raw\\80C3A59B.bin",
+        "sha256": "8e8eb1ac9cb752392627da28bf7aab489de6f1adc2bdf1a3e5fd1d3f39d66fdf",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "80802E05",
+            "selector": 8
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 5640,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 0,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    },
+    {
+      "wrapper": "80C333F1",
+      "graph": "80C3D8B0",
+      "key": "A5EE7DB9",
+      "channel": 2,
+      "source_binding_offset": 848,
+      "source_binding_raw56": "b0d8c380b0958080e00b000000000000c59d1c8106000000add8c380d29880809015000000000000c59d1c81000000000000000000000000",
+      "component": "80C3D8AD",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AD.bin",
+        "sha256": "08a484ddccaad09129e3e3fd4a8a5ae059d43309861f28427dbe074af96fd1fa",
+        "bytes": 8520
+      },
+      "source_runtime_schema": "80803696",
+      "source_definition_schema": "8080381E",
+      "runtime_row": 192,
+      "definition_row": 4344,
+      "accessor": "80C3A598",
+      "accessor_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\getter-accessors\\raw\\80C3A598.bin",
+        "sha256": "141c1af7ca71844e1d8b57f2c4ebb82aba795f1e35a41ea38251940ba805682c",
+        "bytes": 88
+      },
+      "accessor_declaration": {
+        "definition_interface": "808098D2",
+        "instance_interface": "808098D3",
+        "entries": [
+          {
+            "offset": 64,
+            "owner_schema": "80802E05",
+            "selector": 5
+          }
+        ],
+        "selector_semantics_verified": false
+      },
+      "provider_interface": 5520,
+      "source_provider_namespace": "811C9DC5",
+      "source_provider_slot": 0,
+      "requires_actual_component_instance": true,
+      "value_semantics_inferred_from_hash": false
+    }
+  ],
+  "structural_wrapper_contexts": [
+    {
+      "wrapper": "80C333EB",
+      "wrapper_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\wrappers\\raw\\80C333EB.bin",
+        "sha256": "1fdd2fa437cf41c08125a83ed863239449f845c7b7d50249fadad6c915bb2469",
+        "bytes": 12244
+      },
+      "graphs": [
+        "80C3D89B"
+      ]
+    },
+    {
+      "wrapper": "80C333C6",
+      "wrapper_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\wrappers\\raw\\80C333C6.bin",
+        "sha256": "63c4d04159243831ea60f81ff18d2fe0a9d9bcff654c3f96d25c9cee581b58b6",
+        "bytes": 3300
+      },
+      "graphs": []
+    },
+    {
+      "wrapper": "80C333F1",
+      "wrapper_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\wrappers\\raw\\80C333F1.bin",
+        "sha256": "079731c3c49b3c39c343f420867906edc74ae3b725b7894b559cf3da5667f116",
+        "bytes": 5636
+      },
+      "graphs": [
+        "80C3D8B0"
+      ]
+    },
+    {
+      "wrapper": "80C34559",
+      "wrapper_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-wrapper\\raw\\80C34559.bin",
+        "sha256": "634aef12c31c37f6abc80ea7cbc0d172b9b0209ab9d5519730862d96a663a315",
+        "bytes": 4804
+      },
+      "graphs": [
+        "80C3D8A3"
+      ]
+    }
+  ],
+  "original_graph_binding_ports": [
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 912,
+      "source_binding_raw56": "6cd8c38091958080001b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000900000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 6912,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "06210847",
+      "source_interface_raw40": "6cd8c38090958080e0060000000000000000000000000000ce958080000000004708210600000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 968,
+      "source_binding_raw56": "6cd8c38091958080281b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000a00000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 6952,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "3C90754D",
+      "source_interface_raw40": "6cd8c3809095808010070000000000000000000000000000ce958080000000004d75903c00000000",
+      "original_bound_index": 1
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1024,
+      "source_binding_raw56": "6cd8c38091958080501b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000001100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 6992,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "27682C62",
+      "source_interface_raw40": "6cd8c3809095808040070000000000000000000000000000ce95808000000000622c682700000000",
+      "original_bound_index": 2
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1080,
+      "source_binding_raw56": "6cd8c38091958080781b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000800000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 7032,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "B3D19BED",
+      "source_interface_raw40": "6cd8c3809095808070070000000000000000000000000000ce95808000000000ed9bd1b300000000",
+      "original_bound_index": 3
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1136,
+      "source_binding_raw56": "6cd8c38091958080a01b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000d00000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 7072,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "A4FD57A7",
+      "source_interface_raw40": "6cd8c38090958080a0070000000000000000000000000000ce95808000000000a757fda400000000",
+      "original_bound_index": 4
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1192,
+      "source_binding_raw56": "6cd8c38091958080c81b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000600000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 7112,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "C1723B76",
+      "source_interface_raw40": "6cd8c38090958080d0070000000000000000000000000000ce95808000000000763b72c100000000",
+      "original_bound_index": 5
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1248,
+      "source_binding_raw56": "6cd8c38091958080f01b000000000000c59d1c81010000009bd8c380cf958080a00b000000000000c59d1c810c0000000e00000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 7152,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12,
+      "key": "3BBA9E35",
+      "source_interface_raw40": "6cd8c3809095808000080000000000000000000000000000ce95808000000000359eba3b00000000",
+      "original_bound_index": 6
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D86C",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D86C.bin",
+        "sha256": "aebe9e739304064b97460e13bb80101defbd3b7ff061f10af435f9f925829f23",
+        "bytes": 7424
+      },
+      "source_binding_offset": 1304,
+      "source_binding_raw56": "6cd8c3809f9a8080700c000000000000c59d1c81010000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 3184,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D875",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D875.bin",
+        "sha256": "a6e48dfb76bfdd111bad08d89cce0b2301dba396f0a30ba156159883c52051ef",
+        "bytes": 2448
+      },
+      "source_binding_offset": 1360,
+      "source_binding_raw56": "75d8c3809f9a80807808000000000000c59d1c81020000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 2168,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 2,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D876",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D876.bin",
+        "sha256": "6b41a6030a176bd5f5c0f520e7eba78f40ca1f4aecfb7afdb974b66ba3e7e726",
+        "bytes": 19000
+      },
+      "source_binding_offset": 1416,
+      "source_binding_raw56": "76d8c380919580802048000000000000c59d1c81030000009bd8c380cf958080a00b000000000000c59d1c810c0000000f00000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 18464,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 3,
+      "source_graph_slot": 12,
+      "key": "3ABD6D5A",
+      "source_interface_raw40": "76d8c38090958080100c0000000000000000000000000000ce958080000000005a6dbd3a00000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D876",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D876.bin",
+        "sha256": "6b41a6030a176bd5f5c0f520e7eba78f40ca1f4aecfb7afdb974b66ba3e7e726",
+        "bytes": 19000
+      },
+      "source_binding_offset": 1472,
+      "source_binding_raw56": "76d8c380919580804848000000000000c59d1c81030000009bd8c380cf958080a00b000000000000c59d1c810c0000000400000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 18504,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 3,
+      "source_graph_slot": 12,
+      "key": "5C6FEDF6",
+      "source_interface_raw40": "76d8c38090958080400c0000000000000000000000000000ce95808000000000f6ed6f5c00000000",
+      "original_bound_index": 1
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D876",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D876.bin",
+        "sha256": "6b41a6030a176bd5f5c0f520e7eba78f40ca1f4aecfb7afdb974b66ba3e7e726",
+        "bytes": 19000
+      },
+      "source_binding_offset": 1528,
+      "source_binding_raw56": "76d8c380919580807048000000000000c59d1c81030000009bd8c380cf958080a00b000000000000c59d1c810c0000001000000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 18544,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 3,
+      "source_graph_slot": 12,
+      "key": "6A1BA590",
+      "source_interface_raw40": "76d8c38090958080700c0000000000000000000000000000ce9580800000000090a51b6a00000000",
+      "original_bound_index": 2
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D876",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D876.bin",
+        "sha256": "6b41a6030a176bd5f5c0f520e7eba78f40ca1f4aecfb7afdb974b66ba3e7e726",
+        "bytes": 19000
+      },
+      "source_binding_offset": 1584,
+      "source_binding_raw56": "76d8c380919580809848000000000000c59d1c81030000009bd8c380cf958080a00b000000000000c59d1c810c0000000100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 18584,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 3,
+      "source_graph_slot": 12,
+      "key": "E729F6E8",
+      "source_interface_raw40": "76d8c38090958080a00c0000000000000000000000000000ce95808000000000e8f629e700000000",
+      "original_bound_index": 3
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D876",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D876.bin",
+        "sha256": "6b41a6030a176bd5f5c0f520e7eba78f40ca1f4aecfb7afdb974b66ba3e7e726",
+        "bytes": 19000
+      },
+      "source_binding_offset": 1640,
+      "source_binding_raw56": "76d8c3809f9a80807812000000000000c59d1c81030000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 4728,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 3,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D885",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D885.bin",
+        "sha256": "fe3f9e6abe80f7ed42267b8d2dcc4598c430a3c7398e76cccbd323d650bb2f16",
+        "bytes": 15096
+      },
+      "source_binding_offset": 1696,
+      "source_binding_raw56": "85d8c38091958080e038000000000000c59d1c81040000009bd8c380cf958080a00b000000000000c59d1c810c0000001200000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 14560,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 4,
+      "source_graph_slot": 12,
+      "key": "08B0D8EB",
+      "source_interface_raw40": "85d8c38090958080c00d0000000000000000000000000000ce95808000000000ebd8b00800000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D885",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D885.bin",
+        "sha256": "fe3f9e6abe80f7ed42267b8d2dcc4598c430a3c7398e76cccbd323d650bb2f16",
+        "bytes": 15096
+      },
+      "source_binding_offset": 1752,
+      "source_binding_raw56": "85d8c380919580800839000000000000c59d1c81040000009bd8c380cf958080a00b000000000000c59d1c810c0000001300000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 14600,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 4,
+      "source_graph_slot": 12,
+      "key": "C49F5B23",
+      "source_interface_raw40": "85d8c38090958080f00d0000000000000000000000000000ce95808000000000235b9fc400000000",
+      "original_bound_index": 1
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D885",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D885.bin",
+        "sha256": "fe3f9e6abe80f7ed42267b8d2dcc4598c430a3c7398e76cccbd323d650bb2f16",
+        "bytes": 15096
+      },
+      "source_binding_offset": 1808,
+      "source_binding_raw56": "85d8c380919580803039000000000000c59d1c81040000009bd8c380cf958080a00b000000000000c59d1c810c0000000b00000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 14640,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 4,
+      "source_graph_slot": 12,
+      "key": "CD6FA091",
+      "source_interface_raw40": "85d8c38090958080200e0000000000000000000000000000ce9580800000000091a06fcd00000000",
+      "original_bound_index": 2
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D885",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D885.bin",
+        "sha256": "fe3f9e6abe80f7ed42267b8d2dcc4598c430a3c7398e76cccbd323d650bb2f16",
+        "bytes": 15096
+      },
+      "source_binding_offset": 1864,
+      "source_binding_raw56": "85d8c380919580805839000000000000c59d1c81040000009bd8c380cf958080a00b000000000000c59d1c810c0000000100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 14680,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 4,
+      "source_graph_slot": 12,
+      "key": "E729F6E8",
+      "source_interface_raw40": "85d8c38090958080500e0000000000000000000000000000ce95808000000000e8f629e700000000",
+      "original_bound_index": 3
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D885",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D885.bin",
+        "sha256": "fe3f9e6abe80f7ed42267b8d2dcc4598c430a3c7398e76cccbd323d650bb2f16",
+        "bytes": 15096
+      },
+      "source_binding_offset": 1920,
+      "source_binding_raw56": "85d8c3809f9a80803814000000000000c59d1c81040000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 5176,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 4,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D889",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D889.bin",
+        "sha256": "3b47b99b353ee1cf3be4ab8c4a3eee77bfffeb76a4b59fd1a4d7ebd5fe2ab98e",
+        "bytes": 15640
+      },
+      "source_binding_offset": 1976,
+      "source_binding_raw56": "89d8c38091958080403b000000000000c59d1c81050000009bd8c380cf958080a00b000000000000c59d1c810c0000001400000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 15168,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 5,
+      "source_graph_slot": 12,
+      "key": "405A8309",
+      "source_interface_raw40": "89d8c38090958080f00d0000000000000000000000000000ce9580800000000009835a4000000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D889",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D889.bin",
+        "sha256": "3b47b99b353ee1cf3be4ab8c4a3eee77bfffeb76a4b59fd1a4d7ebd5fe2ab98e",
+        "bytes": 15640
+      },
+      "source_binding_offset": 2032,
+      "source_binding_raw56": "89d8c38091958080683b000000000000c59d1c81050000009bd8c380cf958080a00b000000000000c59d1c810c0000001500000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 15208,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 5,
+      "source_graph_slot": 12,
+      "key": "6A68789F",
+      "source_interface_raw40": "89d8c38090958080200e0000000000000000000000000000ce958080000000009f78686a00000000",
+      "original_bound_index": 1
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D889",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D889.bin",
+        "sha256": "3b47b99b353ee1cf3be4ab8c4a3eee77bfffeb76a4b59fd1a4d7ebd5fe2ab98e",
+        "bytes": 15640
+      },
+      "source_binding_offset": 2088,
+      "source_binding_raw56": "89d8c38091958080903b000000000000c59d1c81050000009bd8c380cf958080a00b000000000000c59d1c810c0000000100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 15248,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 5,
+      "source_graph_slot": 12,
+      "key": "E729F6E8",
+      "source_interface_raw40": "89d8c38090958080500e0000000000000000000000000000ce95808000000000e8f629e700000000",
+      "original_bound_index": 2
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D889",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D889.bin",
+        "sha256": "3b47b99b353ee1cf3be4ab8c4a3eee77bfffeb76a4b59fd1a4d7ebd5fe2ab98e",
+        "bytes": 15640
+      },
+      "source_binding_offset": 2144,
+      "source_binding_raw56": "89d8c3809f9a80800014000000000000c59d1c81050000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 5120,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 5,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D899",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D899.bin",
+        "sha256": "26381ab039d7ea6dbc6b551ca242021ffc2b232d5fb7ba6228a9b08b263d7b3e",
+        "bytes": 24992
+      },
+      "source_binding_offset": 2200,
+      "source_binding_raw56": "99d8c38091958080605f000000000000c59d1c81060000009bd8c380cf958080a00b000000000000c59d1c810c0000000100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 24416,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 6,
+      "source_graph_slot": 12,
+      "key": "E729F6E8",
+      "source_interface_raw40": "99d8c38090958080e0110000000000000000000000000000ce95808000000000e8f629e700000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D899",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D899.bin",
+        "sha256": "26381ab039d7ea6dbc6b551ca242021ffc2b232d5fb7ba6228a9b08b263d7b3e",
+        "bytes": 24992
+      },
+      "source_binding_offset": 2256,
+      "source_binding_raw56": "99d8c3809f9a80806819000000000000c59d1c81060000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 6504,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 6,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D899",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D899.bin",
+        "sha256": "26381ab039d7ea6dbc6b551ca242021ffc2b232d5fb7ba6228a9b08b263d7b3e",
+        "bytes": 24992
+      },
+      "source_binding_offset": 2312,
+      "source_binding_raw56": "99d8c38091958080f060000000000000c59d1c81060000009bd8c380cf958080a00b000000000000c59d1c810c0000000400000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 24816,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2976,
+      "namespace": "811C9DC5",
+      "source_component_slot": 6,
+      "source_graph_slot": 12,
+      "key": "5C6FEDF6",
+      "source_interface_raw40": "99d8c38090958080b0120000000000000000000000000000ce95808000000000f6ed6f5c00000000",
+      "outside_timeline_bound_array": true
+    },
+    {
+      "wrapper": "80C333EB",
+      "component": "80C3D89A",
+      "graph": "80C3D89B",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D89A.bin",
+        "sha256": "35762339a8a0f1d265bfebbfc0fbe5a28c2d45f8a024c43a0fb2d9e926230567",
+        "bytes": 7216
+      },
+      "source_binding_offset": 2368,
+      "source_binding_raw56": "9ad8c3809f9a8080300b000000000000c59d1c81070000009bd8c380b3958080800b000000000000c59d1c810c0000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 2864,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2944,
+      "namespace": "811C9DC5",
+      "source_component_slot": 7,
+      "source_graph_slot": 12
+    },
+    {
+      "wrapper": "80C333F1",
+      "component": "80C3D8AD",
+      "graph": "80C3D8B0",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AD.bin",
+        "sha256": "08a484ddccaad09129e3e3fd4a8a5ae059d43309861f28427dbe074af96fd1fa",
+        "bytes": 8520
+      },
+      "source_binding_offset": 512,
+      "source_binding_raw56": "add8c38091958080f01f000000000000c59d1c8100000000b0d8c380cf958080300a000000000000c59d1c81060000000600000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 8176,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2608,
+      "namespace": "811C9DC5",
+      "source_component_slot": 0,
+      "source_graph_slot": 6,
+      "key": "3ABD6D5A",
+      "source_interface_raw40": "add8c3809095808090100000000000000000000000000000ce958080000000005a6dbd3a00000000"
+    },
+    {
+      "wrapper": "80C333F1",
+      "component": "80C3D8AD",
+      "graph": "80C3D8B0",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AD.bin",
+        "sha256": "08a484ddccaad09129e3e3fd4a8a5ae059d43309861f28427dbe074af96fd1fa",
+        "bytes": 8520
+      },
+      "source_binding_offset": 568,
+      "source_binding_raw56": "add8c380919580801820000000000000c59d1c8100000000b0d8c380cf958080300a000000000000c59d1c81060000000000000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 8216,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2608,
+      "namespace": "811C9DC5",
+      "source_component_slot": 0,
+      "source_graph_slot": 6,
+      "key": "1161C1AC",
+      "source_interface_raw40": "add8c38090958080c0100000000000000000000000000000ce95808000000000acc1611100000000"
+    },
+    {
+      "wrapper": "80C333F1",
+      "component": "80C3D8AF",
+      "graph": "80C3D8B0",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AF.bin",
+        "sha256": "4c9fc4af918b5d4a38dc082d3dd09fb70162b47059e77e8315b89bd606a62037",
+        "bytes": 3600
+      },
+      "source_binding_offset": 624,
+      "source_binding_raw56": "afd8c3809f9a8080f009000000000000c59d1c8101000000b0d8c380b3958080100a000000000000c59d1c81060000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 2544,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2576,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 6
+    },
+    {
+      "wrapper": "80C333F1",
+      "component": "80C3D8AF",
+      "graph": "80C3D8B0",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\components\\raw\\80C3D8AF.bin",
+        "sha256": "4c9fc4af918b5d4a38dc082d3dd09fb70162b47059e77e8315b89bd606a62037",
+        "bytes": 3600
+      },
+      "source_binding_offset": 680,
+      "source_binding_raw56": "afd8c38091958080a00d000000000000c59d1c8101000000b0d8c380cf958080300a000000000000c59d1c81060000000500000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 3488,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2608,
+      "namespace": "811C9DC5",
+      "source_component_slot": 1,
+      "source_graph_slot": 6,
+      "key": "2183313D",
+      "source_interface_raw40": "afd8c38090958080c0050000000000000000000000000000ce958080000000003d31832100000000",
+      "outside_timeline_bound_array": true
+    },
+    {
+      "wrapper": "80C34559",
+      "component": "80C3D8A2",
+      "graph": "80C3D8A3",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-components\\raw\\80C3D8A2.bin",
+        "sha256": "3a8895206478f5a856c46db2667fcc19001abc3298b4e757300998142a7e93f9",
+        "bytes": 3600
+      },
+      "source_binding_offset": 368,
+      "source_binding_raw56": "a2d8c38091958080700d000000000000c59d1c8102000000a3d8c380cf9580804008000000000000c59d1c81030000000100000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 3440,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2112,
+      "namespace": "811C9DC5",
+      "source_component_slot": 2,
+      "source_graph_slot": 3,
+      "key": "D16E1FA3",
+      "source_interface_raw40": "a2d8c3809095808090060000000000000000000000000000ce95808000000000a31f6ed100000000",
+      "original_bound_index": 0
+    },
+    {
+      "wrapper": "80C34559",
+      "component": "80C3D8A2",
+      "graph": "80C3D8A3",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-components\\raw\\80C3D8A2.bin",
+        "sha256": "3a8895206478f5a856c46db2667fcc19001abc3298b4e757300998142a7e93f9",
+        "bytes": 3600
+      },
+      "source_binding_offset": 424,
+      "source_binding_raw56": "a2d8c38091958080980d000000000000c59d1c8102000000a3d8c380cf9580804008000000000000c59d1c81030000000000000000000000",
+      "source_consumer_schema": "80809591",
+      "source_consumer_interface": 3480,
+      "source_provider_schema": "808095CF",
+      "source_provider_interface": 2112,
+      "namespace": "811C9DC5",
+      "source_component_slot": 2,
+      "source_graph_slot": 3,
+      "key": "6A68789F",
+      "source_interface_raw40": "a2d8c38090958080c0060000000000000000000000000000ce958080000000009f78686a00000000",
+      "original_bound_index": 1
+    },
+    {
+      "wrapper": "80C34559",
+      "component": "80C3D8A2",
+      "graph": "80C3D8A3",
+      "component_source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-components\\raw\\80C3D8A2.bin",
+        "sha256": "3a8895206478f5a856c46db2667fcc19001abc3298b4e757300998142a7e93f9",
+        "bytes": 3600
+      },
+      "source_binding_offset": 480,
+      "source_binding_raw56": "a2d8c3809f9a8080980a000000000000c59d1c8102000000a3d8c380b39580802008000000000000c59d1c81030000000000000000000000",
+      "source_consumer_schema": "80809A9F",
+      "source_consumer_interface": 2712,
+      "source_provider_schema": "808095B3",
+      "source_provider_interface": 2080,
+      "namespace": "811C9DC5",
+      "source_component_slot": 2,
+      "source_graph_slot": 3
+    }
+  ],
+  "source_only": true,
+  "native_business_values_defaulted": false,
+  "static_expression_decode_gaps": [
+    {
+      "graph": "80C3D89B",
+      "channel": "C1723B76",
+      "bytecode": "4a004a01084c00",
+      "reason": "Unsupported object opcode 0x8"
+    }
+  ],
+  "actual_creation_and_namespace_admission": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\model-linked-creation-and-811-admission-proof.json",
+    "sha256": "c9f689f6afa633a86934d041608a33c0dbc5c5be9391b5e6b502acfc432bf695",
+    "bytes": 35876
+  },
+  "actual_provider_relation": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\actual-model-related-95CE-providers.json",
+    "sha256": "d3706b0084a838174aab2dc41e97f465ac02873a1d08fd78287879b2d214f42c",
+    "bytes": 5492
+  },
+  "recursive_wrapper": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\model-linked-native-sources-20261101\\recursive-wrapper-current.json",
+    "sha256": "0e7fec657c5b8f9e38363d2a99300a6708a3252029a6b3020021ee8c7a3e6194",
+    "bytes": 4751
+  }
+}

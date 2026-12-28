@@ -1,0 +1,350 @@
+{
+  "source": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\actions\\recursive-complete\\auxiliary-closure\\dependencies\\raw\\80A5B509.bin",
+    "bytes": 384,
+    "sha256": "ef6d1a184f5194c4d07d8dcae2f91a20a64a47348d18ab66759babbcab4b4a64"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 21,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "values": [
+        66,
+        0,
+        74,
+        1,
+        0,
+        66,
+        1,
+        3,
+        47,
+        42,
+        67,
+        2,
+        40,
+        3,
+        41,
+        26,
+        66,
+        4,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "42",
+        "00",
+        "4a",
+        "01",
+        "00",
+        "42",
+        "01",
+        "03",
+        "2f",
+        "2a",
+        "43",
+        "02",
+        "28",
+        "03",
+        "29",
+        "1a",
+        "42",
+        "04",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 5,
+      "offsets": [
+        208,
+        224,
+        240,
+        256,
+        272
+      ],
+      "values": [
+        [
+          0.4612675905227661,
+          0.7154580950737,
+          1.0,
+          0.6705005168914795
+        ],
+        [
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          20.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          25.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "442bec3e4328373f0000803feca52b3f",
+        "00004040000000000000000000000000",
+        "0000a041000000000000000000000000",
+        "0000c841000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 4,
+      "offsets": [
+        320,
+        336,
+        352,
+        368
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "arg": {
+                "op": "multiply",
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.4612675905227661,
+                      0.7154580950737,
+                      1.0,
+                      0.6705005168914795
+                    ]
+                  },
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "lerp",
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": [
+                            25.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            20.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "jitter",
+                            "arg": {
+                              "op": "multiply",
+                              "args": [
+                                {
+                                  "op": "input",
+                                  "kind": "float",
+                                  "extern": 1,
+                                  "name": "Frame",
+                                  "index": 0
+                                },
+                                {
+                                  "op": "constant",
+                                  "value": [
+                                    3.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 1,
+        "name": "Frame",
+        "index": 0
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66
+      },
+      {
+        "offset": 2,
+        "opcode": 74
+      },
+      {
+        "offset": 5,
+        "opcode": 66
+      },
+      {
+        "offset": 7,
+        "opcode": 3
+      },
+      {
+        "offset": 8,
+        "opcode": 47
+      },
+      {
+        "offset": 9,
+        "opcode": 42
+      },
+      {
+        "offset": 10,
+        "opcode": 67
+      },
+      {
+        "offset": 12,
+        "opcode": 40
+      },
+      {
+        "offset": 13,
+        "opcode": 3
+      },
+      {
+        "offset": 14,
+        "opcode": 41
+      },
+      {
+        "offset": 16,
+        "opcode": 66
+      },
+      {
+        "offset": 18,
+        "opcode": 14
+      },
+      {
+        "offset": 19,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "b3404cd54765ddf2efdbac67cff7f963564f3e60c1e44878f26bf9dace02d588",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80A5B509"
+}

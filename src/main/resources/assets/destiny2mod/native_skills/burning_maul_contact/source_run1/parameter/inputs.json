@@ -1,0 +1,4893 @@
+{
+  "cpu": [
+    {
+      "particle": "80D918A7",
+      "CPU": "80D918A5",
+      "source": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\direct_inputs\\raw\\80D918A5.bin",
+        "bytes": 1792,
+        "sha256": "80d5e1bbd92f2e69399a18760439c69023fc40d5135b56579fa3f4ba409e4d32"
+      },
+      "category": 7,
+      "geometry_mode": 0,
+      "source_tail_seconds": 1.5499999523162842,
+      "named_channels": [],
+      "actual_reads": [
+        [
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          1,
+          6,
+          4
+        ],
+        [
+          1,
+          6,
+          5
+        ],
+        [
+          1,
+          6,
+          6
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          5,
+          0,
+          4
+        ],
+        [
+          5,
+          1,
+          5
+        ]
+      ],
+      "opcodes": [
+        "constant",
+        "cubic",
+        "gradient4",
+        "lerp_const",
+        "multiply",
+        "random",
+        "read",
+        "saturate",
+        "spline4",
+        "swizzle"
+      ],
+      "all_original_constants_and_AST_retained": true
+    },
+    {
+      "particle": "80D918A4",
+      "CPU": "80D918A2",
+      "source": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\dynamic_inputs\\raw\\80D918A2.bin",
+        "bytes": 1664,
+        "sha256": "6a69b9141d17562661c2014e48a503c5b0a37ac2d3e2a19c9f14873aab7bb5d4"
+      },
+      "category": 7,
+      "geometry_mode": 0,
+      "source_tail_seconds": 1.1999999284744263,
+      "named_channels": [],
+      "actual_reads": [
+        [
+          1,
+          0,
+          7
+        ],
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          4,
+          7
+        ],
+        [
+          1,
+          5,
+          4
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          5,
+          6
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          1,
+          6,
+          4
+        ],
+        [
+          1,
+          6,
+          5
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          2,
+          7,
+          1
+        ],
+        [
+          5,
+          0,
+          4
+        ],
+        [
+          5,
+          1,
+          5
+        ]
+      ],
+      "opcodes": [
+        "add",
+        "constant",
+        "cubic",
+        "lerp_const",
+        "multiply",
+        "random",
+        "read",
+        "saturate",
+        "spline4",
+        "swizzle"
+      ],
+      "all_original_constants_and_AST_retained": true
+    }
+  ],
+  "materials": [
+    {
+      "material": "80D918A6",
+      "stage": "Vertex",
+      "inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 0
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 77
+        }
+      ],
+      "source_DXBC": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\raster_material\\materials\\80D918A6_Vertex.bin",
+        "bytes": 3116,
+        "sha256": "006cd8868cfd7bb7e021ab71ac429bba0fb8660c8f5a1a1b3b66418c9ce470cd"
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy w",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "TEXCOORD5",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "x",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "TEXCOORD6",
+            "mask": "xyzw",
+            "register": "6",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v7",
+            "semantic": "SV_VERTEXID0",
+            "mask": "x",
+            "register": "7",
+            "system_value": "VERTID",
+            "scalar_kind": "uint",
+            "used_mask": "x",
+            "output": false
+          },
+          {
+            "name": "v8",
+            "semantic": "SV_InstanceID0",
+            "mask": "x",
+            "register": "8",
+            "system_value": "INSTID",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD5",
+            "mask": "w",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourceVertex",
+        "cbuffers": {
+          "C_cb0": 125,
+          "C_cb12": 8,
+          "C_cb1": 4
+        },
+        "resources": {},
+        "resource_dimensions": {},
+        "texture_sampler_pairs": {},
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "w",
+            "declaration": "dcl_input v0.w"
+          },
+          "v1": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v1.xyzw"
+          },
+          "v2": {
+            "mask": "xyw",
+            "declaration": "dcl_input v2.xyw"
+          },
+          "v3": {
+            "mask": "xyz",
+            "declaration": "dcl_input v3.xyz"
+          },
+          "v4": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v4.xyzw"
+          },
+          "v5": {
+            "mask": "x",
+            "declaration": "dcl_input v5.x"
+          },
+          "v7": {
+            "mask": "x",
+            "declaration": "dcl_input_sgv v7.x, vertex_id"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "w",
+            "declaration": "dcl_output o1.w"
+          },
+          "o2": {
+            "mask": "xyz",
+            "declaration": "dcl_output o2.xyz"
+          },
+          "o3": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o3.xyzw"
+          },
+          "o4": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o4.xyzw"
+          },
+          "o5": {
+            "mask": "xyzw",
+            "declaration": "dcl_output_siv o5.xyzw, position"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[0].xy",
+              "l(0xbf800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[0].xy, l(0xbf800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[1].xy",
+              "l(0xbf800000,0xbf800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[1].xy, l(0xbf800000,0xbf800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[2].xy",
+              "l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[2].xy, l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[3].xy",
+              "l(0x3f800000,0xbf800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[3].xy, l(0x3f800000,0xbf800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[0].xy",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[0].xy, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[1].xy",
+              "l(0x00000000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[1].xy, l(0x00000000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[2].xy",
+              "l(0x3f800000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[2].xy, l(0x3f800000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[3].xy",
+              "l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[3].xy, l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "itof",
+            "operands": [
+              "r0.x",
+              "v7.x"
+            ],
+            "source": "itof r0.x, v7.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3f000000)"
+            ],
+            "source": "add r0.x, r0.x, l(0x3f000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3e800000)",
+              "l(0xbf000000)"
+            ],
+            "source": "mad r0.x, r0.x, l(0x3e800000), l(0xbf000000)"
+          },
+          {
+            "opcode": "round_ne",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "round_ne r0.x, r0.x"
+          },
+          {
+            "opcode": "ftoi",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "ftoi r0.x, r0.x"
+          },
+          {
+            "opcode": "ishl",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x00000002)"
+            ],
+            "source": "ishl r0.x, r0.x, l(0x00000002)"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.x",
+              "-r0.x",
+              "v7.x"
+            ],
+            "source": "iadd r0.x, -r0.x, v7.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.xy",
+              "x1[r0.x + 0].xyxx"
+            ],
+            "source": "mov o0.xy, x1[r0.x + 0].xyxx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.xy",
+              "x0[r0.x + 0].xyxx"
+            ],
+            "source": "mov r0.xy, x0[r0.x + 0].xyxx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xy",
+              "r0.yxyy",
+              "l(0x00000000, 0x3f000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "add r0.xy, r0.yxyy, l(0x00000000, 0x3f000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xy",
+              "r0.xyxx",
+              "v2.yxyy"
+            ],
+            "source": "mul r0.xy, r0.xyxx, v2.yxyy"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "v5.x",
+              "l(0x40c90625)",
+              "v2.w"
+            ],
+            "source": "mad r0.z, v5.x, l(0x40c90625), v2.w"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r1.x",
+              "r2.x",
+              "r0.z"
+            ],
+            "source": "sincos r1.x, r2.x, r0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.zw",
+              "r0.xxxy",
+              "r1.xxxx"
+            ],
+            "source": "mul r0.zw, r0.xxxy, r1.xxxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r2.x",
+              "r0.w"
+            ],
+            "source": "mad r0.x, r0.x, r2.x, r0.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.y",
+              "r0.y",
+              "r2.x",
+              "-r0.z"
+            ],
+            "source": "mad r0.y, r0.y, r2.x, -r0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "v4.zzzz",
+              "cb12[4].xyzx"
+            ],
+            "source": "mul r1.xyz, v4.zzzz, cb12[4].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyz",
+              "v1.yyyy",
+              "cb1[1].xyzx"
+            ],
+            "source": "mul r2.xyz, v1.yyyy, cb1[1].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "cb1[0].xyzx",
+              "v1.xxxx",
+              "r2.xyzx"
+            ],
+            "source": "mad r2.xyz, cb1[0].xyzx, v1.xxxx, r2.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "cb1[2].xyzx",
+              "v1.zzzz",
+              "r2.xyzx"
+            ],
+            "source": "mad r2.xyz, cb1[2].xyzx, v1.zzzz, r2.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb1[3].xyzx"
+            ],
+            "source": "add r2.xyz, r2.xyzx, cb1[3].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.yzw",
+              "r1.xxyz",
+              "r0.yyyy",
+              "r2.xxyz"
+            ],
+            "source": "mad r0.yzw, r1.xxyz, r0.yyyy, r2.xxyz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xyz",
+              "-r2.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add r1.xyz, -r2.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r1.zxyz",
+              "cb12[4].yzxy"
+            ],
+            "source": "mul r3.xyz, r1.zxyz, cb12[4].yzxy"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xyz",
+              "r1.yzxy",
+              "cb12[4].zxyz",
+              "-r3.xyzx"
+            ],
+            "source": "mad r3.xyz, r1.yzxy, cb12[4].zxyz, -r3.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.w",
+              "r3.xyzx",
+              "r3.xyzx"
+            ],
+            "source": "dp3 r1.w, r3.xyzx, r3.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "rsq r1.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r1.wwww",
+              "r3.xyzx"
+            ],
+            "source": "mul r3.xyz, r1.wwww, r3.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "v4.zzzz"
+            ],
+            "source": "mul r3.xyz, r3.xyzx, v4.zzzz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r3.xyzx",
+              "r0.xxxx",
+              "r0.yzwy"
+            ],
+            "source": "mad r0.xyz, r3.xyzx, r0.xxxx, r0.yzwy"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "r1.xyzx",
+              "r1.xyzx"
+            ],
+            "source": "dp3 r0.w, r1.xyzx, r1.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r1.w",
+              "r0.w"
+            ],
+            "source": "rsq r1.w, r0.w"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "sqrt r0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.wwww",
+              "r1.xyzx"
+            ],
+            "source": "mul r1.xyz, r1.wwww, r1.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xyz",
+              "r1.xyzx",
+              "l(0x3fc00000, 0x3fc00000, 0x3fc00000, 0x00000000)",
+              "r0.xyzx"
+            ],
+            "source": "mad r3.xyz, r1.xyzx, l(0x3fc00000, 0x3fc00000, 0x3fc00000, 0x00000000), r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xyzw",
+              "r3.yyyy",
+              "cb12[1].xyzw"
+            ],
+            "source": "mul r4.xyzw, r3.yyyy, cb12[1].xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyzw",
+              "cb12[0].xyzw",
+              "r3.xxxx",
+              "r4.xyzw"
+            ],
+            "source": "mad r4.xyzw, cb12[0].xyzw, r3.xxxx, r4.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyzw",
+              "cb12[2].xyzw",
+              "r3.zzzz",
+              "r4.xyzw"
+            ],
+            "source": "mad r4.xyzw, cb12[2].xyzw, r3.zzzz, r4.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "o2.xyz",
+              "-r3.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add o2.xyz, -r3.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.xyzw",
+              "r4.xyzw",
+              "cb12[3].xyzw"
+            ],
+            "source": "add r3.xyzw, r4.xyzw, cb12[3].xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "r3.w"
+            ],
+            "source": "mov o0.w, r3.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.w",
+              "r0.w",
+              "l(0xbf800000)"
+            ],
+            "source": "add r1.w, r0.w, l(0xbf800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.w",
+              "-r0.w",
+              "l(0x461c4000)"
+            ],
+            "source": "add r0.w, -r0.w, l(0x461c4000)"
+          },
+          {
+            "opcode": "min_sat",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r1.w"
+            ],
+            "source": "min_sat r0.w, r0.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb0[9].y"
+            ],
+            "source": "mul r0.w, r0.w, cb0[9].y"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb0[124].x"
+            ],
+            "source": "mul r0.w, r0.w, cb0[124].x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.w",
+              "l(0x3f7fbe77)",
+              "v1.w"
+            ],
+            "source": "lt r1.w, l(0x3f7fbe77), v1.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r0.w",
+              "r1.w",
+              "l(0x00000000)",
+              "r0.w"
+            ],
+            "source": "movc r0.w, r1.w, l(0x00000000), r0.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.z",
+              "r0.w"
+            ],
+            "source": "mov o0.z, r0.w"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r0.w, r0.w, l(0x358637bd)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "v2.x",
+              "v4.z"
+            ],
+            "source": "mul r1.w, v2.x, v4.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "l(0x3f000000)"
+            ],
+            "source": "mul r1.w, r1.w, l(0x3f000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "-cb12[4].xyzx",
+              "r1.wwww",
+              "r0.xyzx"
+            ],
+            "source": "mad r0.xyz, -cb12[4].xyzx, r1.wwww, r0.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyz",
+              "-r2.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "add r0.xyz, -r2.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.w",
+              "r0.xyzx",
+              "r0.xyzx"
+            ],
+            "source": "dp3 r1.w, r0.xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "rsq r1.w, r1.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "r1.wwww",
+              "-r1.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.xyzx, r1.wwww, -r1.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "o1.xyz",
+              "r0.xyzx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)",
+              "r1.xyzx"
+            ],
+            "source": "mad o1.xyz, r0.xyzx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000), r1.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.w",
+              "v4.w"
+            ],
+            "source": "mov o1.w, v4.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.xyz",
+              "v3.xyzx"
+            ],
+            "source": "mov o3.xyz, v3.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.w",
+              "v0.w"
+            ],
+            "source": "mov o3.w, v0.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.xzw",
+              "v4.xxyz"
+            ],
+            "source": "mov o4.xzw, v4.xxyz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.y",
+              "l(0x00000000)"
+            ],
+            "source": "mov o4.y, l(0x00000000)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r0.x",
+              "v4.w",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r0.x, v4.w, l(0x358637bd)"
+          },
+          {
+            "opcode": "or",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r0.w"
+            ],
+            "source": "or r0.x, r0.x, r0.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "o5.xyzw",
+              "r0.xxxx",
+              "l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000)",
+              "r3.xyzw"
+            ],
+            "source": "movc o5.xyzw, r0.xxxx, l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000), r3.xyzw"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      }
+    },
+    {
+      "material": "80D918A6",
+      "stage": "Pixel",
+      "inputs": [
+        {
+          "kind": "global_channel",
+          "key": "98"
+        },
+        {
+          "kind": "global_channel",
+          "key": "83"
+        },
+        {
+          "kind": "global_channel",
+          "key": "41"
+        },
+        {
+          "kind": "global_channel",
+          "key": "9"
+        },
+        {
+          "kind": "global_channel",
+          "key": "8"
+        },
+        {
+          "kind": "global_channel",
+          "key": "145"
+        },
+        {
+          "kind": "global_channel",
+          "key": "37"
+        }
+      ],
+      "source_DXBC": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\raster_material\\materials\\80D918A6_Pixel.bin",
+        "bytes": 5216,
+        "sha256": "38433d54bac0ae0f2c285b5000e3fa0a89926f0d2e168ac4d2e4fce90babb5db"
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD5",
+            "mask": "w",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "x z",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "SV_isFrontFace0",
+            "mask": "x",
+            "register": "6",
+            "system_value": "FFACE",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_TARGET0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "SV_TARGET1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "SV_TARGET2",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o3",
+            "semantic": "SV_TARGET3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourcePixel",
+        "cbuffers": {
+          "C_cb0": 124,
+          "C_cb13": 2,
+          "C_cb12": 15,
+          "C_cb2": 6,
+          "C_cb3": 16,
+          "C_cb8": 8
+        },
+        "resources": {
+          "t0": "float",
+          "t1": "float",
+          "t2": "float",
+          "t10": "float",
+          "t11": "float",
+          "t13": "float",
+          "t16": "float",
+          "t17": "float",
+          "t18": "float",
+          "t19": "float",
+          "t20": "float",
+          "t21": "float"
+        },
+        "resource_dimensions": {
+          "t0": "2D",
+          "t1": "2D",
+          "t2": "2D",
+          "t10": "2D",
+          "t11": "2D",
+          "t13": "2D",
+          "t16": "3D",
+          "t17": "3D",
+          "t18": "3D",
+          "t19": "3D",
+          "t20": "2D",
+          "t21": "3D"
+        },
+        "texture_sampler_pairs": {
+          "C_t2_s6": {
+            "texture": "t2",
+            "sampler": "s6",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t0_s6": {
+            "texture": "t0",
+            "sampler": "s6",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t1_s6": {
+            "texture": "t1",
+            "sampler": "s6",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t10_s1": {
+            "texture": "t10",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t16_s3": {
+            "texture": "t16",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t17_s3": {
+            "texture": "t17",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t18_s3": {
+            "texture": "t18",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t19_s2": {
+            "texture": "t19",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t21_s5": {
+            "texture": "t21",
+            "sampler": "s5",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t20_s5": {
+            "texture": "t20",
+            "sampler": "s5",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t11_s4": {
+            "texture": "t11",
+            "sampler": "s4",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t13_s4": {
+            "texture": "t13",
+            "sampler": "s4",
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v0.xyzw"
+          },
+          "v1": {
+            "mask": "w",
+            "declaration": "dcl_input_ps linear v1.w"
+          },
+          "v2": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v2.xyz"
+          },
+          "v3": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v3.xyz"
+          },
+          "v4": {
+            "mask": "xz",
+            "declaration": "dcl_input_ps linear v4.xz"
+          },
+          "v5": {
+            "mask": "xy",
+            "declaration": "dcl_input_ps_siv linear noperspective v5.xy, position"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o1.xyzw"
+          },
+          "o2": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o2.xyzw"
+          },
+          "o3": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o3.xyzw"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xy",
+              "v5.xyxx",
+              "cb12[12].zwzz"
+            ],
+            "source": "mul r0.xy, v5.xyxx, cb12[12].zwzz"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "v1.xyzx",
+              "v1.xyzx"
+            ],
+            "source": "dp3 r0.w, v1.xyzx, v1.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "rsq r0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r0.wwww",
+              "v1.xyzx"
+            ],
+            "source": "mul r1.xyz, r0.wwww, v1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyz",
+              "-v2.xyzx",
+              "cb12[14].xyzx"
+            ],
+            "source": "add r2.xyz, -v2.xyzx, cb12[14].xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "-cb12[6].xyzx",
+              "-v2.xyzx"
+            ],
+            "source": "dp3 r0.w, -cb12[6].xyzx, -v2.xyzx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r3.xy",
+              "v0.xyxx",
+              "t2.xyzw",
+              "s6"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r3.xy, v0.xyxx, t2.xyzw, s6"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xy",
+              "r3.xyxx",
+              "v4.xxxx",
+              "v0.xyxx"
+            ],
+            "source": "mad r3.xy, r3.xyxx, v4.xxxx, v0.xyxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xy",
+              "v4.xxxx",
+              "l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000)",
+              "r3.xyxx"
+            ],
+            "source": "mad r3.xy, v4.xxxx, l(0xbf000000, 0xbf000000, 0x00000000, 0x00000000), r3.xyxx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r3.xyz",
+              "r3.xyxx",
+              "t0.xyzw",
+              "s6"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r3.xyz, r3.xyxx, t0.xyzw, s6"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.w",
+              "v4.z",
+              "cb0[123].x"
+            ],
+            "source": "mul r2.w, v4.z, cb0[123].x"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "round_ni r2.w, r2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xy",
+              "r2.wwww",
+              "cb0[120].xyxx"
+            ],
+            "source": "mul r4.xy, r2.wwww, cb0[120].xyxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xy",
+              "v0.xyxx",
+              "cb0[119].xyxx",
+              "r4.xyxx"
+            ],
+            "source": "mad r4.xy, v0.xyxx, cb0[119].xyxx, r4.xyxx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r2.w",
+              "r4.xyxx",
+              "t1.yzwx",
+              "s6"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r2.w, r4.xyxx, t1.yzwx, s6"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "log r2.w, r2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.w",
+              "r2.w",
+              "l(0x400ccccd)"
+            ],
+            "source": "mul r2.w, r2.w, l(0x400ccccd)"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "exp r2.w, r2.w"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r2.w",
+              "r2.w",
+              "v1.w"
+            ],
+            "source": "mul_sat r2.w, r2.w, v1.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.w",
+              "r2.w",
+              "l(0xb58637bd)"
+            ],
+            "source": "add r3.w, r2.w, l(0xb58637bd)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "l(0x00000000)"
+            ],
+            "source": "lt r3.w, r3.w, l(0x00000000)"
+          },
+          {
+            "opcode": "discard_nz",
+            "operands": [
+              "r3.w"
+            ],
+            "source": "discard_nz r3.w"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r4.xyz",
+              "r0.xyxx",
+              "t10.xywz",
+              "s1"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r4.xyz, r0.xyxx, t10.xywz, s1"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.xy",
+              "r4.xyxx",
+              "-v0.wwww"
+            ],
+            "source": "add r4.xy, r4.xyxx, -v0.wwww"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r4.xy",
+              "r4.xyxx",
+              "l(0x41200000, 0x41200000, 0x00000000, 0x00000000)"
+            ],
+            "source": "mul_sat r4.xy, r4.xyxx, l(0x41200000, 0x41200000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.xy",
+              "-r4.xyxx",
+              "l(0x3f800000, 0x3f800000, 0x00000000, 0x00000000)"
+            ],
+            "source": "add r4.xy, -r4.xyxx, l(0x3f800000, 0x3f800000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.w",
+              "r4.z",
+              "l(0xbf800000)"
+            ],
+            "source": "add r3.w, r4.z, l(0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.w",
+              "cb2[5].x",
+              "r3.w",
+              "l(0x3f800000)"
+            ],
+            "source": "mad r3.w, cb2[5].x, r3.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.x",
+              "-r4.y",
+              "r4.x"
+            ],
+            "source": "add r4.x, -r4.y, r4.x"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "r4.x",
+              "r4.y"
+            ],
+            "source": "mad r3.w, r3.w, r4.x, r4.y"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0xb486db1b, 0xb486db1b, 0xb486db1b, 0x00000000)"
+            ],
+            "source": "add r3.xyz, r3.xyzx, l(0xb486db1b, 0xb486db1b, 0xb486db1b, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0x3f800002, 0x3f800002, 0x3f800002, 0x00000000)"
+            ],
+            "source": "mul r3.xyz, r3.xyzx, l(0x3f800002, 0x3f800002, 0x3f800002, 0x00000000)"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "max r3.xyz, r3.xyzx, l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "v3.xyzx"
+            ],
+            "source": "mul r3.xyz, r3.xyzx, v3.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.xzw",
+              "r2.xxyz",
+              "-cb3[0].xxyz"
+            ],
+            "source": "add r4.xzw, r2.xxyz, -cb3[0].xxyz"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.xzw",
+              "|r4.xxzw|",
+              "cb3[6].xxyz"
+            ],
+            "source": "div r4.xzw, |r4.xxzw|, cb3[6].xxyz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.xyz",
+              "l(0xc0000000, 0xc0000000, 0xc0000000, 0x00000000)",
+              "cb3[3].xyzx"
+            ],
+            "source": "add r5.xyz, l(0xc0000000, 0xc0000000, 0xc0000000, 0x00000000), cb3[3].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.xzw",
+              "r4.xxzw",
+              "r5.xxyz"
+            ],
+            "source": "div r4.xzw, r4.xxzw, r5.xxyz"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.z",
+              "r4.x"
+            ],
+            "source": "max r4.x, r4.z, r4.x"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.w",
+              "r4.x"
+            ],
+            "source": "max r4.x, r4.w, r4.x"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.x",
+              "l(0x3f028f5c)"
+            ],
+            "source": "max r4.x, r4.x, l(0x3f028f5c)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "log r4.x, r4.x"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "round_ni r4.x, r4.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.z",
+              "r4.x",
+              "l(0x3f800000)"
+            ],
+            "source": "add r5.z, r4.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r4.x",
+              "r5.z",
+              "cb3[8].x"
+            ],
+            "source": "lt r4.x, r5.z, cb3[8].x"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r4.z",
+              "r5.z"
+            ],
+            "source": "exp r4.z, r5.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r6.xyz",
+              "r4.zzzz",
+              "cb3[6].xyzx"
+            ],
+            "source": "mul r6.xyz, r4.zzzz, cb3[6].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r7.xyz",
+              "cb3[0].xyzx",
+              "r6.xyzx"
+            ],
+            "source": "div r7.xyz, cb3[0].xyzx, r6.xyzx"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r7.xyz",
+              "r7.xyzx"
+            ],
+            "source": "round_ni r7.xyz, r7.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "-r7.xyzx",
+              "r6.xyzx",
+              "r2.xyzx"
+            ],
+            "source": "mad r2.xyz, -r7.xyzx, r6.xyzx, r2.xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[6].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[6].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[3].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[3].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "r4.zzzz"
+            ],
+            "source": "div r2.xyz, r2.xyzx, r4.zzzz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.xy",
+              "l(0x3f000000,0x3f000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r5.xy, l(0x3f000000,0x3f000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)",
+              "r5.xyzx"
+            ],
+            "source": "mad r2.xyz, r2.xyzx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000), r5.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.z",
+              "r2.z",
+              "l(0x3f000000)"
+            ],
+            "source": "add r2.z, r2.z, l(0x3f000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xy",
+              "r2.xyxx",
+              "cb3[2].xyxx"
+            ],
+            "source": "mul r5.xy, r2.xyxx, cb3[2].xyxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.w",
+              "r2.z",
+              "cb3[2].z",
+              "cb3[9].x"
+            ],
+            "source": "mad r5.w, r2.z, cb3[2].z, cb3[9].x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyz",
+              "r5.xywx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+            ],
+            "source": "add r2.xyz, r5.xywx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[4].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[4].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.xy",
+              "cb8[4].zwzz"
+            ],
+            "source": "mov r5.xy, cb8[4].zwzz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r5.z",
+              "l(0x00000000)"
+            ],
+            "source": "mov r5.z, l(0x00000000)"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r2.xyz",
+              "r4.xxxx",
+              "r2.xyzx",
+              "r5.xyzx"
+            ],
+            "source": "movc r2.xyz, r4.xxxx, r2.xyzx, r5.xyzx"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r6.xyzw",
+              "r2.xyzx",
+              "t16.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r6.xyzw, r2.xyzx, t16.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r7.xyzw",
+              "r2.xyzx",
+              "t17.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r7.xyzw, r2.xyzx, t17.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r8.xyzw",
+              "r2.xyzx",
+              "t18.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r8.xyzw, r2.xyzx, t18.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb3[15].x"
+            ],
+            "source": "mul r0.w, r0.w, cb3[15].x"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x3fc00000)",
+              "cb3[15].y"
+            ],
+            "source": "mad_sat r0.w, r0.w, l(0x3fc00000), cb3[15].y"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r4.x",
+              "r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "lt r4.x, r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r4.x"
+            ],
+            "source": "if_nz r4.x"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r9.xyzw",
+              "r5.xyzx",
+              "t16.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r9.xyzw, r5.xyzx, t16.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r10.xyzw",
+              "r5.xyzx",
+              "t17.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r10.xyzw, r5.xyzx, t17.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r5.xyzw",
+              "r5.xyzx",
+              "t18.xyzw",
+              "s3",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r5.xyzw, r5.xyzx, t18.xyzw, s3, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r11.xyzw",
+              "r6.xyzw",
+              "-r9.xyzw"
+            ],
+            "source": "add r11.xyzw, r6.xyzw, -r9.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r6.xyzw",
+              "r0.wwww",
+              "r11.xyzw",
+              "r9.xyzw"
+            ],
+            "source": "mad r6.xyzw, r0.wwww, r11.xyzw, r9.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r9.xyzw",
+              "r7.xyzw",
+              "-r10.xyzw"
+            ],
+            "source": "add r9.xyzw, r7.xyzw, -r10.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r7.xyzw",
+              "r0.wwww",
+              "r9.xyzw",
+              "r10.xyzw"
+            ],
+            "source": "mad r7.xyzw, r0.wwww, r9.xyzw, r10.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r9.xyzw",
+              "-r5.xyzw",
+              "r8.xyzw"
+            ],
+            "source": "add r9.xyzw, -r5.xyzw, r8.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r8.xyzw",
+              "r0.wwww",
+              "r9.xyzw",
+              "r5.xyzw"
+            ],
+            "source": "mad r8.xyzw, r0.wwww, r9.xyzw, r5.xyzw"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.w",
+              "l(0x3f800000)"
+            ],
+            "source": "mov r1.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r5.x",
+              "r6.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r5.x, r6.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r5.y",
+              "r7.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r5.y, r7.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r5.z",
+              "r8.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r5.z, r8.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.xzw",
+              "r5.xxyz",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "max r4.xzw, r5.xxyz, l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "cb8[6].w",
+              "cb8[6].w"
+            ],
+            "source": "mul r1.w, cb8[6].w, cb8[6].w"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "l(0x38d1b717)"
+            ],
+            "source": "max r1.w, r1.w, l(0x38d1b717)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "log r1.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "cb0[114].x"
+            ],
+            "source": "mul r1.w, r1.w, cb0[114].x"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "exp r1.w, r1.w"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r2.x",
+              "r2.xyzx",
+              "t19.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r2.x, r2.xyzx, t19.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.x",
+              "r2.x",
+              "l(0xbf800000)"
+            ],
+            "source": "add r2.x, r2.x, l(0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r2.x",
+              "l(0x3f800000)"
+            ],
+            "source": "mad r0.w, r0.w, r2.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "dp3_sat",
+            "operands": [
+              "r1.x",
+              "cb0[112].xyzx",
+              "r1.xyzx"
+            ],
+            "source": "dp3_sat r1.x, cb0[112].xyzx, r1.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r1.wwww",
+              "cb0[111].xxyz"
+            ],
+            "source": "mul r1.yzw, r1.wwww, cb0[111].xxyz"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r0.wwww",
+              "r1.yyzw"
+            ],
+            "source": "mul r1.yzw, r0.wwww, r1.yyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.yzwy",
+              "r1.xxxx"
+            ],
+            "source": "mul r1.xyz, r1.yzwy, r1.xxxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "l(0x3ea2f983, 0x3ea2f983, 0x3ea2f983, 0x00000000)",
+              "r4.xzwx"
+            ],
+            "source": "mad r1.xyz, r1.xyzx, l(0x3ea2f983, 0x3ea2f983, 0x3ea2f983, 0x00000000), r4.xzwx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "r3.xyzx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, r3.xyzx"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r0.w",
+              "r2.w",
+              "v0.z"
+            ],
+            "source": "mul_sat r0.w, r2.w, v0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "cb13[1].xxxx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, cb13[1].xxxx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.w",
+              "-v2.xyzx",
+              "-v2.xyzx"
+            ],
+            "source": "dp3 r1.w, -v2.xyzx, -v2.xyzx"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "sqrt r1.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.x",
+              "r1.w",
+              "l(0x3c800000)"
+            ],
+            "source": "mul r2.x, r1.w, l(0x3c800000)"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r2.x",
+              "r2.x",
+              "l(0x3f800000)"
+            ],
+            "source": "min r2.x, r2.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.z",
+              "r2.x"
+            ],
+            "source": "sqrt r0.z, r2.x"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r0.z",
+              "r0.xyzx",
+              "t21.yzxw",
+              "s5",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r0.z, r0.xyzx, t21.yzxw, s5, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r2.xyzw",
+              "r0.xyxx",
+              "t20.xyzw",
+              "s5",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture2d)(float,float,float,float) r2.xyzw, r0.xyxx, t20.xyzw, s5, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyzw",
+              "r2.xyzw",
+              "l(0x80000000, 0x80000000, 0x80000000, 0xbf800000)"
+            ],
+            "source": "add r2.xyzw, r2.xyzw, l(0x80000000, 0x80000000, 0x80000000, 0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyzw",
+              "r0.zzzz",
+              "r2.xyzw",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x3f800000)"
+            ],
+            "source": "mad r2.xyzw, r0.zzzz, r2.xyzw, l(0x00000000, 0x00000000, 0x00000000, 0x3f800000)"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.z",
+              "r1.w",
+              "cb0[118].x",
+              "cb0[118].y"
+            ],
+            "source": "mad_sat r0.z, r1.w, cb0[118].x, cb0[118].y"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r5.xyzw",
+              "r0.xyxx",
+              "t11.xyzw",
+              "s4"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r5.xyzw, r0.xyxx, t11.xyzw, s4"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r6.xyzw",
+              "r0.xyxx",
+              "t13.xyzw",
+              "s4"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r6.xyzw, r0.xyxx, t13.xyzw, s4"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.xyzw",
+              "r5.xyzw",
+              "-r6.xyzw"
+            ],
+            "source": "add r5.xyzw, r5.xyzw, -r6.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyzw",
+              "r0.zzzz",
+              "r5.xyzw",
+              "r6.xyzw"
+            ],
+            "source": "mad r5.xyzw, r0.zzzz, r5.xyzw, r6.xyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r5.xyzx",
+              "cb8[5].xyzx"
+            ],
+            "source": "mul r0.xyz, r5.xyzx, cb8[5].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r5.wwww",
+              "cb8[6].xyzx",
+              "r0.xyzx"
+            ],
+            "source": "mad r0.xyz, r5.wwww, cb8[6].xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "cb8[7].xyzx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, cb8[7].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "r2.wwww",
+              "r2.xyzx"
+            ],
+            "source": "mad r1.xyz, r1.xyzx, r2.wwww, r2.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "cb13[1].xxxx",
+              "r1.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.xyzx, cb13[1].xxxx, r1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.x",
+              "-r3.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r1.x, -r3.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyzw",
+              "r0.wwww",
+              "r1.xxxx"
+            ],
+            "source": "mul r1.xyzw, r0.wwww, r1.xxxx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.x",
+              "-r4.y",
+              "l(0x3f800000)"
+            ],
+            "source": "add r2.x, -r4.y, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyzw",
+              "r0.wwww",
+              "r2.xxxx"
+            ],
+            "source": "mul r2.xyzw, r0.wwww, r2.xxxx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o0.xyz",
+              "r0.xyzx",
+              "r1.wwww"
+            ],
+            "source": "mul o0.xyz, r0.xyzx, r1.wwww"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o1.xyz",
+              "r0.xyzx",
+              "r2.xyzx"
+            ],
+            "source": "mul o1.xyz, r0.xyzx, r2.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "r1.w"
+            ],
+            "source": "mov o0.w, r1.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.w",
+              "r2.w"
+            ],
+            "source": "mov o1.w, r2.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o2.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "mov o2.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.xyzw",
+              "r2.xyzw"
+            ],
+            "source": "mov o3.xyzw, r2.xyzw"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      }
+    },
+    {
+      "material": "80D918A3",
+      "stage": "Vertex",
+      "inputs": [
+        {
+          "kind": "vec4",
+          "extern": 26,
+          "name": null,
+          "index": 0
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 77
+        },
+        {
+          "kind": "float",
+          "extern": 27,
+          "name": null,
+          "index": 71
+        }
+      ],
+      "source_DXBC": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\dynamic_material\\materials\\80D918A3_Vertex.bin",
+        "bytes": 2736,
+        "sha256": "9c0252cd5cf7a6cb59778d1867a30efb357f39df06163f3203875b77aae15d2d"
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "w",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyzw",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyzw",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xy w",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyzw",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "TEXCOORD5",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "TEXCOORD6",
+            "mask": "xyzw",
+            "register": "6",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "v7",
+            "semantic": "SV_VERTEXID0",
+            "mask": "x",
+            "register": "7",
+            "system_value": "VERTID",
+            "scalar_kind": "uint",
+            "used_mask": "x",
+            "output": false
+          },
+          {
+            "name": "v8",
+            "semantic": "SV_InstanceID0",
+            "mask": "x",
+            "register": "8",
+            "system_value": "INSTID",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          },
+          {
+            "name": "o4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyz",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": true
+          },
+          {
+            "name": "o5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourceVertex",
+        "cbuffers": {
+          "C_cb0": 134,
+          "C_cb12": 8,
+          "C_cb1": 4
+        },
+        "resources": {},
+        "resource_dimensions": {},
+        "texture_sampler_pairs": {},
+        "loads": {},
+        "inputs": {
+          "v0": {
+            "mask": "w",
+            "declaration": "dcl_input v0.w"
+          },
+          "v1": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v1.xyzw"
+          },
+          "v2": {
+            "mask": "xyw",
+            "declaration": "dcl_input v2.xyw"
+          },
+          "v3": {
+            "mask": "xyzw",
+            "declaration": "dcl_input v3.xyzw"
+          },
+          "v4": {
+            "mask": "xyz",
+            "declaration": "dcl_input v4.xyz"
+          },
+          "v7": {
+            "mask": "x",
+            "declaration": "dcl_input_sgv v7.x, vertex_id"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          },
+          "o1": {
+            "mask": "xyz",
+            "declaration": "dcl_output o1.xyz"
+          },
+          "o2": {
+            "mask": "xyz",
+            "declaration": "dcl_output o2.xyz"
+          },
+          "o3": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o3.xyzw"
+          },
+          "o4": {
+            "mask": "xyz",
+            "declaration": "dcl_output o4.xyz"
+          },
+          "o5": {
+            "mask": "xyzw",
+            "declaration": "dcl_output_siv o5.xyzw, position"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[0].xy",
+              "l(0xbf800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[0].xy, l(0xbf800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[1].xy",
+              "l(0xbf800000,0xbf800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[1].xy, l(0xbf800000,0xbf800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[2].xy",
+              "l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[2].xy, l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x0[3].xy",
+              "l(0x3f800000,0xbf800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x0[3].xy, l(0x3f800000,0xbf800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[0].xy",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[0].xy, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[1].xy",
+              "l(0x00000000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[1].xy, l(0x00000000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[2].xy",
+              "l(0x3f800000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[2].xy, l(0x3f800000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "x1[3].xy",
+              "l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+            ],
+            "source": "mov x1[3].xy, l(0x3f800000,0x3f800000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "itof",
+            "operands": [
+              "r0.x",
+              "v7.x"
+            ],
+            "source": "itof r0.x, v7.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3f000000)"
+            ],
+            "source": "add r0.x, r0.x, l(0x3f000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x3e800000)",
+              "l(0xbf000000)"
+            ],
+            "source": "mad r0.x, r0.x, l(0x3e800000), l(0xbf000000)"
+          },
+          {
+            "opcode": "round_ne",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "round_ne r0.x, r0.x"
+          },
+          {
+            "opcode": "ftoi",
+            "operands": [
+              "r0.x",
+              "r0.x"
+            ],
+            "source": "ftoi r0.x, r0.x"
+          },
+          {
+            "opcode": "ishl",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "l(0x00000002)"
+            ],
+            "source": "ishl r0.x, r0.x, l(0x00000002)"
+          },
+          {
+            "opcode": "iadd",
+            "operands": [
+              "r0.x",
+              "-r0.x",
+              "v7.x"
+            ],
+            "source": "iadd r0.x, -r0.x, v7.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.xy",
+              "x1[r0.x + 0].xyxx"
+            ],
+            "source": "mov o0.xy, x1[r0.x + 0].xyxx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r0.xy",
+              "x0[r0.x + 0].xyxx"
+            ],
+            "source": "mov r0.xy, x0[r0.x + 0].xyxx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xy",
+              "r0.yxyy",
+              "v2.yxyy"
+            ],
+            "source": "mul r0.xy, r0.yxyy, v2.yxyy"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.z",
+              "v4.z",
+              "l(0x40c90625)",
+              "v2.w"
+            ],
+            "source": "mad r0.z, v4.z, l(0x40c90625), v2.w"
+          },
+          {
+            "opcode": "sincos",
+            "operands": [
+              "r1.x",
+              "r2.x",
+              "r0.z"
+            ],
+            "source": "sincos r1.x, r2.x, r0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.zw",
+              "r0.xxxy",
+              "r1.xxxx"
+            ],
+            "source": "mul r0.zw, r0.xxxy, r1.xxxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.x",
+              "r0.x",
+              "r2.x",
+              "r0.w"
+            ],
+            "source": "mad r0.x, r0.x, r2.x, r0.w"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.y",
+              "r0.y",
+              "r2.x",
+              "-r0.z"
+            ],
+            "source": "mad r0.y, r0.y, r2.x, -r0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "v1.yyyy",
+              "cb1[1].xyzx"
+            ],
+            "source": "mul r1.xyz, v1.yyyy, cb1[1].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "cb1[0].xyzx",
+              "v1.xxxx",
+              "r1.xyzx"
+            ],
+            "source": "mad r1.xyz, cb1[0].xyzx, v1.xxxx, r1.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "cb1[2].xyzx",
+              "v1.zzzz",
+              "r1.xyzx"
+            ],
+            "source": "mad r1.xyz, cb1[2].xyzx, v1.zzzz, r1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "cb1[3].xyzx"
+            ],
+            "source": "add r1.xyz, r1.xyzx, cb1[3].xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyz",
+              "v4.yyyy",
+              "cb12[4].xyzx"
+            ],
+            "source": "mul r2.xyz, v4.yyyy, cb12[4].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.yzw",
+              "r2.xxyz",
+              "r0.yyyy",
+              "r1.xxyz"
+            ],
+            "source": "mad r0.yzw, r2.xxyz, r0.yyyy, r1.xxyz"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.xyz",
+              "-r1.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add r1.xyz, -r1.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.x",
+              "r1.xyzx",
+              "r1.xyzx"
+            ],
+            "source": "dp3 r1.x, r1.xyzx, r1.xyzx"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r1.x",
+              "r1.x"
+            ],
+            "source": "sqrt r1.x, r1.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "v4.yyyy",
+              "cb12[5].xxyz"
+            ],
+            "source": "mul r1.yzw, v4.yyyy, cb12[5].xxyz"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r1.yzwy",
+              "r0.xxxx",
+              "r0.yzwy"
+            ],
+            "source": "mad r0.xyz, r1.yzwy, r0.xxxx, r0.yzwy"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.xyzw",
+              "r0.yyyy",
+              "cb12[1].xyzw"
+            ],
+            "source": "mul r2.xyzw, r0.yyyy, cb12[1].xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyzw",
+              "cb12[0].xyzw",
+              "r0.xxxx",
+              "r2.xyzw"
+            ],
+            "source": "mad r2.xyzw, cb12[0].xyzw, r0.xxxx, r2.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyzw",
+              "cb12[2].xyzw",
+              "r0.zzzz",
+              "r2.xyzw"
+            ],
+            "source": "mad r2.xyzw, cb12[2].xyzw, r0.zzzz, r2.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "o2.xyz",
+              "-r0.xyzx",
+              "cb12[7].xyzx"
+            ],
+            "source": "add o2.xyz, -r0.xyzx, cb12[7].xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r0.xyzw",
+              "r2.xyzw",
+              "cb12[3].xyzw"
+            ],
+            "source": "add r0.xyzw, r2.xyzw, cb12[3].xyzw"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "r0.w"
+            ],
+            "source": "mov o0.w, r0.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.y",
+              "-r1.x",
+              "l(0x461c4000)"
+            ],
+            "source": "add r1.y, -r1.x, l(0x461c4000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.z",
+              "v3.w",
+              "l(0x3e8f5c29)"
+            ],
+            "source": "mul r1.z, v3.w, l(0x3e8f5c29)"
+          },
+          {
+            "opcode": "frc",
+            "operands": [
+              "r1.z",
+              "r1.z"
+            ],
+            "source": "frc r1.z, r1.z"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.x",
+              "-r1.z",
+              "cb0[98].x",
+              "r1.x"
+            ],
+            "source": "mad r1.x, -r1.z, cb0[98].x, r1.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.z",
+              "-r1.z",
+              "cb0[104].x"
+            ],
+            "source": "add r1.z, -r1.z, cb0[104].x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.z",
+              "r1.z",
+              "l(0x3f800000)"
+            ],
+            "source": "add r1.z, r1.z, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r1.z",
+              "r1.z",
+              "l(0x40555554)"
+            ],
+            "source": "mul_sat r1.z, r1.z, l(0x40555554)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.x",
+              "r1.x",
+              "l(0xbf800000)"
+            ],
+            "source": "add r1.x, r1.x, l(0xbf800000)"
+          },
+          {
+            "opcode": "min_sat",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "r1.x"
+            ],
+            "source": "min_sat r1.x, r1.y, r1.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.x",
+              "r1.z",
+              "r1.x"
+            ],
+            "source": "mul r1.x, r1.z, r1.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.x",
+              "r1.x",
+              "cb0[9].y"
+            ],
+            "source": "mul r1.x, r1.x, cb0[9].y"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.x",
+              "r1.x",
+              "cb0[130].x"
+            ],
+            "source": "mul r1.x, r1.x, cb0[130].x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.y",
+              "l(0x3f7fbe77)",
+              "v1.w"
+            ],
+            "source": "lt r1.y, l(0x3f7fbe77), v1.w"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "l(0x00000000)",
+              "r1.x"
+            ],
+            "source": "movc r1.x, r1.y, l(0x00000000), r1.x"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.z",
+              "r1.x"
+            ],
+            "source": "mov o0.z, r1.x"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.x",
+              "r1.x",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r1.x, r1.x, l(0x358637bd)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o1.xyz",
+              "cb12[6].xyzx"
+            ],
+            "source": "mov o1.xyz, cb12[6].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.xyz",
+              "v3.xyzx"
+            ],
+            "source": "mov o3.xyz, v3.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o3.w",
+              "v0.w"
+            ],
+            "source": "mov o3.w, v0.w"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.x",
+              "l(0x00000000)"
+            ],
+            "source": "mov o4.x, l(0x00000000)"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o4.yz",
+              "v4.xxyx"
+            ],
+            "source": "mov o4.yz, v4.xxyx"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r1.y",
+              "cb0[133].x",
+              "l(0x358637bd)"
+            ],
+            "source": "lt r1.y, cb0[133].x, l(0x358637bd)"
+          },
+          {
+            "opcode": "or",
+            "operands": [
+              "r1.x",
+              "r1.y",
+              "r1.x"
+            ],
+            "source": "or r1.x, r1.y, r1.x"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "o5.xyzw",
+              "r1.xxxx",
+              "l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000)",
+              "r0.xyzw"
+            ],
+            "source": "movc o5.xyzw, r1.xxxx, l(0x461c4000,0x461c4000,0xc61c4000,0x3f800000), r0.xyzw"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      }
+    },
+    {
+      "material": "80D918A3",
+      "stage": "Pixel",
+      "inputs": [
+        {
+          "kind": "global_channel",
+          "key": "98"
+        },
+        {
+          "kind": "global_channel",
+          "key": "83"
+        },
+        {
+          "kind": "global_channel",
+          "key": "41"
+        },
+        {
+          "kind": "global_channel",
+          "key": "9"
+        },
+        {
+          "kind": "global_channel",
+          "key": "8"
+        },
+        {
+          "kind": "global_channel",
+          "key": "145"
+        },
+        {
+          "kind": "global_channel",
+          "key": "37"
+        }
+      ],
+      "source_DXBC": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\heavy_contact_particle_candidate\\dynamic_material\\materials\\80D918A3_Pixel.bin",
+        "bytes": 4644,
+        "sha256": "984baa01dab67144ca2a3dc113a96b461ac62cb7c4526887a591743ab5cb25bf"
+      },
+      "ABI": {
+        "signature": [
+          {
+            "name": "v0",
+            "semantic": "TEXCOORD0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": false
+          },
+          {
+            "name": "v1",
+            "semantic": "TEXCOORD1",
+            "mask": "xyz",
+            "register": "1",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v2",
+            "semantic": "TEXCOORD2",
+            "mask": "xyz",
+            "register": "2",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v3",
+            "semantic": "TEXCOORD3",
+            "mask": "xyzw",
+            "register": "3",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "xyz",
+            "output": false
+          },
+          {
+            "name": "v4",
+            "semantic": "TEXCOORD4",
+            "mask": "xyz",
+            "register": "4",
+            "system_value": "NONE",
+            "scalar_kind": "float",
+            "used_mask": "y",
+            "output": false
+          },
+          {
+            "name": "v5",
+            "semantic": "SV_POSITION0",
+            "mask": "xyzw",
+            "register": "5",
+            "system_value": "POS",
+            "scalar_kind": "float",
+            "used_mask": "xy",
+            "output": false
+          },
+          {
+            "name": "v6",
+            "semantic": "SV_isFrontFace0",
+            "mask": "x",
+            "register": "6",
+            "system_value": "FFACE",
+            "scalar_kind": "uint",
+            "used_mask": "",
+            "output": false
+          },
+          {
+            "name": "o0",
+            "semantic": "SV_TARGET0",
+            "mask": "xyzw",
+            "register": "0",
+            "system_value": "TARGET",
+            "scalar_kind": "float",
+            "used_mask": "xyzw",
+            "output": true
+          }
+        ],
+        "function": "d2SourcePixel",
+        "cbuffers": {
+          "C_cb0": 134,
+          "C_cb13": 2,
+          "C_cb12": 15,
+          "C_cb2": 1,
+          "C_cb3": 16,
+          "C_cb8": 8
+        },
+        "resources": {
+          "t0": "float",
+          "t10": "float",
+          "t11": "float",
+          "t13": "float",
+          "t16": "float",
+          "t17": "float",
+          "t18": "float",
+          "t19": "float",
+          "t20": "float",
+          "t21": "float"
+        },
+        "resource_dimensions": {
+          "t0": "2D",
+          "t10": "2D",
+          "t11": "2D",
+          "t13": "2D",
+          "t16": "3D",
+          "t17": "3D",
+          "t18": "3D",
+          "t19": "3D",
+          "t20": "2D",
+          "t21": "3D"
+        },
+        "texture_sampler_pairs": {
+          "C_t0_s5": {
+            "texture": "t0",
+            "sampler": "s5",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t16_s2": {
+            "texture": "t16",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t17_s2": {
+            "texture": "t17",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t18_s2": {
+            "texture": "t18",
+            "sampler": "s2",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t19_s1": {
+            "texture": "t19",
+            "sampler": "s1",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t21_s4": {
+            "texture": "t21",
+            "sampler": "s4",
+            "type": "float",
+            "dimension": "3D"
+          },
+          "C_t20_s4": {
+            "texture": "t20",
+            "sampler": "s4",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t11_s3": {
+            "texture": "t11",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "2D"
+          },
+          "C_t13_s3": {
+            "texture": "t13",
+            "sampler": "s3",
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "loads": {
+          "t10": {
+            "type": "float",
+            "dimension": "2D"
+          }
+        },
+        "inputs": {
+          "v0": {
+            "mask": "xyzw",
+            "declaration": "dcl_input_ps linear v0.xyzw"
+          },
+          "v1": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v1.xyz"
+          },
+          "v2": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v2.xyz"
+          },
+          "v3": {
+            "mask": "xyz",
+            "declaration": "dcl_input_ps linear v3.xyz"
+          },
+          "v4": {
+            "mask": "y",
+            "declaration": "dcl_input_ps linear v4.y"
+          },
+          "v5": {
+            "mask": "xy",
+            "declaration": "dcl_input_ps_siv linear noperspective v5.xy, position"
+          }
+        },
+        "outputs": {
+          "o0": {
+            "mask": "xyzw",
+            "declaration": "dcl_output o0.xyzw"
+          }
+        },
+        "original_typed_UAVs": {},
+        "original_typed_UAV_loads": {},
+        "original_thread_group": null,
+        "original_immediate_constant_bits": [],
+        "original_UAV_out_of_range_store_discarded": true,
+        "original_instructions": [
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xy",
+              "v5.xyxx",
+              "cb12[12].zwzz"
+            ],
+            "source": "mul r0.xy, v5.xyxx, cb12[12].zwzz"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "v1.xyzx",
+              "v1.xyzx"
+            ],
+            "source": "dp3 r0.w, v1.xyzx, v1.xyzx"
+          },
+          {
+            "opcode": "rsq",
+            "operands": [
+              "r0.w",
+              "r0.w"
+            ],
+            "source": "rsq r0.w, r0.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r0.wwww",
+              "v1.xyzx"
+            ],
+            "source": "mul r1.xyz, r0.wwww, v1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyz",
+              "-v2.xyzx",
+              "cb12[14].xyzx"
+            ],
+            "source": "add r2.xyz, -v2.xyzx, cb12[14].xyzx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r0.w",
+              "-cb12[6].xyzx",
+              "-v2.xyzx"
+            ],
+            "source": "dp3 r0.w, -cb12[6].xyzx, -v2.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.w",
+              "v4.y",
+              "cb0[129].x"
+            ],
+            "source": "mul r2.w, v4.y, cb0[129].x"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r2.w",
+              "r2.w"
+            ],
+            "source": "round_ni r2.w, r2.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xy",
+              "r2.wwww",
+              "cb0[126].xyxx"
+            ],
+            "source": "mul r3.xy, r2.wwww, cb0[126].xyxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.xy",
+              "v0.xyxx",
+              "cb0[125].xyxx",
+              "r3.xyxx"
+            ],
+            "source": "mad r3.xy, v0.xyxx, cb0[125].xyxx, r3.xyxx"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r3.xyzw",
+              "r3.xyxx",
+              "t0.xyzw",
+              "s5"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r3.xyzw, r3.xyxx, t0.xyzw, s5"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r2.w",
+              "r3.w",
+              "cb0[133].x"
+            ],
+            "source": "mul_sat r2.w, r3.w, cb0[133].x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.w",
+              "r2.w",
+              "l(0xb58637bd)"
+            ],
+            "source": "add r3.w, r2.w, l(0xb58637bd)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "l(0x00000000)"
+            ],
+            "source": "lt r3.w, r3.w, l(0x00000000)"
+          },
+          {
+            "opcode": "discard_nz",
+            "operands": [
+              "r3.w"
+            ],
+            "source": "discard_nz r3.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r4.xy",
+              "r0.xyxx",
+              "cb12[12].xyxx"
+            ],
+            "source": "mul r4.xy, r0.xyxx, cb12[12].xyxx"
+          },
+          {
+            "opcode": "ftoi",
+            "operands": [
+              "r4.xy",
+              "r4.xyxx"
+            ],
+            "source": "ftoi r4.xy, r4.xyxx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.zw",
+              "l(0x00000000,0x00000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r4.zw, l(0x00000000,0x00000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "ld_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r3.w",
+              "r4.xyzw",
+              "t10.yzwx"
+            ],
+            "source": "ld_indexable(texture2d)(float,float,float,float) r3.w, r4.xyzw, t10.yzwx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "cb2[0].y",
+              "cb2[0].x"
+            ],
+            "source": "mad r3.w, r3.w, cb2[0].y, cb2[0].x"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r3.w",
+              "l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000)",
+              "r3.w"
+            ],
+            "source": "div r3.w, l(0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000), r3.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "-v0.w"
+            ],
+            "source": "add r3.w, r3.w, -v0.w"
+          },
+          {
+            "opcode": "add_sat",
+            "operands": [
+              "r3.w",
+              "r3.w",
+              "r3.w"
+            ],
+            "source": "add_sat r3.w, r3.w, r3.w"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.w",
+              "-r3.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r3.w, -r3.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0xb486db1b, 0xb486db1b, 0xb486db1b, 0x00000000)"
+            ],
+            "source": "add r3.xyz, r3.xyzx, l(0xb486db1b, 0xb486db1b, 0xb486db1b, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0x3f800002, 0x3f800002, 0x3f800002, 0x00000000)"
+            ],
+            "source": "mul r3.xyz, r3.xyzx, l(0x3f800002, 0x3f800002, 0x3f800002, 0x00000000)"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "max r3.xyz, r3.xyzx, l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r3.xyz",
+              "r3.xyzx",
+              "v3.xyzx"
+            ],
+            "source": "mul r3.xyz, r3.xyzx, v3.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.xyz",
+              "r2.xyzx",
+              "-cb3[0].xyzx"
+            ],
+            "source": "add r4.xyz, r2.xyzx, -cb3[0].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.xyz",
+              "|r4.xyzx|",
+              "cb3[6].xyzx"
+            ],
+            "source": "div r4.xyz, |r4.xyzx|, cb3[6].xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r5.xyz",
+              "l(0xc0000000, 0xc0000000, 0xc0000000, 0x00000000)",
+              "cb3[3].xyzx"
+            ],
+            "source": "add r5.xyz, l(0xc0000000, 0xc0000000, 0xc0000000, 0x00000000), cb3[3].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r4.xyz",
+              "r4.xyzx",
+              "r5.xyzx"
+            ],
+            "source": "div r4.xyz, r4.xyzx, r5.xyzx"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.y",
+              "r4.x"
+            ],
+            "source": "max r4.x, r4.y, r4.x"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.z",
+              "r4.x"
+            ],
+            "source": "max r4.x, r4.z, r4.x"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.x",
+              "r4.x",
+              "l(0x3f028f5c)"
+            ],
+            "source": "max r4.x, r4.x, l(0x3f028f5c)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "log r4.x, r4.x"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r4.x",
+              "r4.x"
+            ],
+            "source": "round_ni r4.x, r4.x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.z",
+              "r4.x",
+              "l(0x3f800000)"
+            ],
+            "source": "add r4.z, r4.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r4.w",
+              "r4.z",
+              "cb3[8].x"
+            ],
+            "source": "lt r4.w, r4.z, cb3[8].x"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r5.x",
+              "r4.z"
+            ],
+            "source": "exp r5.x, r4.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.yzw",
+              "r5.xxxx",
+              "cb3[6].xxyz"
+            ],
+            "source": "mul r5.yzw, r5.xxxx, cb3[6].xxyz"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r6.xyz",
+              "cb3[0].xyzx",
+              "r5.yzwy"
+            ],
+            "source": "div r6.xyz, cb3[0].xyzx, r5.yzwy"
+          },
+          {
+            "opcode": "round_ni",
+            "operands": [
+              "r6.xyz",
+              "r6.xyzx"
+            ],
+            "source": "round_ni r6.xyz, r6.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "-r6.xyzx",
+              "r5.yzwy",
+              "r2.xyzx"
+            ],
+            "source": "mad r2.xyz, -r6.xyzx, r5.yzwy, r2.xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[6].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[6].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[3].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[3].xyzx"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "r5.xxxx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, r5.xxxx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.xy",
+              "l(0x3f000000,0x3f000000,0x00000000,0x00000000)"
+            ],
+            "source": "mov r4.xy, l(0x3f000000,0x3f000000,0x00000000,0x00000000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)",
+              "r4.xyzx"
+            ],
+            "source": "mad r2.xyz, r2.xyzx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000), r4.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.z",
+              "r2.z",
+              "l(0x3f000000)"
+            ],
+            "source": "add r2.z, r2.z, l(0x3f000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r5.xy",
+              "r2.xyxx",
+              "cb3[2].xyxx"
+            ],
+            "source": "mul r5.xy, r2.xyxx, cb3[2].xyxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.w",
+              "r2.z",
+              "cb3[2].z",
+              "cb3[9].x"
+            ],
+            "source": "mad r5.w, r2.z, cb3[2].z, cb3[9].x"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyz",
+              "r5.xywx",
+              "l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+            ],
+            "source": "add r2.xyz, r5.xywx, l(0x3f000000, 0x3f000000, 0x3f000000, 0x00000000)"
+          },
+          {
+            "opcode": "div",
+            "operands": [
+              "r2.xyz",
+              "r2.xyzx",
+              "cb3[4].xyzx"
+            ],
+            "source": "div r2.xyz, r2.xyzx, cb3[4].xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.xy",
+              "cb8[4].zwzz"
+            ],
+            "source": "mov r4.xy, cb8[4].zwzz"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r4.z",
+              "l(0x00000000)"
+            ],
+            "source": "mov r4.z, l(0x00000000)"
+          },
+          {
+            "opcode": "movc",
+            "operands": [
+              "r2.xyz",
+              "r4.wwww",
+              "r2.xyzx",
+              "r4.xyzx"
+            ],
+            "source": "movc r2.xyz, r4.wwww, r2.xyzx, r4.xyzx"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r5.xyzw",
+              "r2.xyzx",
+              "t16.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r5.xyzw, r2.xyzx, t16.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r6.xyzw",
+              "r2.xyzx",
+              "t17.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r6.xyzw, r2.xyzx, t17.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r7.xyzw",
+              "r2.xyzx",
+              "t18.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r7.xyzw, r2.xyzx, t18.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "cb3[15].x"
+            ],
+            "source": "mul r0.w, r0.w, cb3[15].x"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "l(0x3fc00000)",
+              "cb3[15].y"
+            ],
+            "source": "mad_sat r0.w, r0.w, l(0x3fc00000), cb3[15].y"
+          },
+          {
+            "opcode": "lt",
+            "operands": [
+              "r4.w",
+              "r0.w",
+              "l(0x3f800000)"
+            ],
+            "source": "lt r4.w, r0.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "if_nz",
+            "operands": [
+              "r4.w"
+            ],
+            "source": "if_nz r4.w"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r8.xyzw",
+              "r4.xyzx",
+              "t16.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r8.xyzw, r4.xyzx, t16.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r9.xyzw",
+              "r4.xyzx",
+              "t17.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r9.xyzw, r4.xyzx, t17.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r4.xyzw",
+              "r4.xyzx",
+              "t18.xyzw",
+              "s2",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r4.xyzw, r4.xyzx, t18.xyzw, s2, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r10.xyzw",
+              "r5.xyzw",
+              "-r8.xyzw"
+            ],
+            "source": "add r10.xyzw, r5.xyzw, -r8.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r5.xyzw",
+              "r0.wwww",
+              "r10.xyzw",
+              "r8.xyzw"
+            ],
+            "source": "mad r5.xyzw, r0.wwww, r10.xyzw, r8.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r8.xyzw",
+              "r6.xyzw",
+              "-r9.xyzw"
+            ],
+            "source": "add r8.xyzw, r6.xyzw, -r9.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r6.xyzw",
+              "r0.wwww",
+              "r8.xyzw",
+              "r9.xyzw"
+            ],
+            "source": "mad r6.xyzw, r0.wwww, r8.xyzw, r9.xyzw"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r8.xyzw",
+              "-r4.xyzw",
+              "r7.xyzw"
+            ],
+            "source": "add r8.xyzw, -r4.xyzw, r7.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r7.xyzw",
+              "r0.wwww",
+              "r8.xyzw",
+              "r4.xyzw"
+            ],
+            "source": "mad r7.xyzw, r0.wwww, r8.xyzw, r4.xyzw"
+          },
+          {
+            "opcode": "endif",
+            "operands": [],
+            "source": "endif"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "r1.w",
+              "l(0x3f800000)"
+            ],
+            "source": "mov r1.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r4.x",
+              "r5.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r4.x, r5.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r4.y",
+              "r6.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r4.y, r6.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "dp4",
+            "operands": [
+              "r4.z",
+              "r7.xyzw",
+              "r1.xyzw"
+            ],
+            "source": "dp4 r4.z, r7.xyzw, r1.xyzw"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r4.xyz",
+              "r4.xyzx",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+            ],
+            "source": "max r4.xyz, r4.xyzx, l(0x00000000, 0x00000000, 0x00000000, 0x00000000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "cb8[6].w",
+              "cb8[6].w"
+            ],
+            "source": "mul r1.w, cb8[6].w, cb8[6].w"
+          },
+          {
+            "opcode": "max",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "l(0x38d1b717)"
+            ],
+            "source": "max r1.w, r1.w, l(0x38d1b717)"
+          },
+          {
+            "opcode": "log",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "log r1.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.w",
+              "r1.w",
+              "cb0[120].x"
+            ],
+            "source": "mul r1.w, r1.w, cb0[120].x"
+          },
+          {
+            "opcode": "exp",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "exp r1.w, r1.w"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r2.x",
+              "r2.xyzx",
+              "t19.xyzw",
+              "s1",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r2.x, r2.xyzx, t19.xyzw, s1, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.x",
+              "r2.x",
+              "l(0xbf800000)"
+            ],
+            "source": "add r2.x, r2.x, l(0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r2.x",
+              "l(0x3f800000)"
+            ],
+            "source": "mad r0.w, r0.w, r2.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "dp3_sat",
+            "operands": [
+              "r1.x",
+              "cb0[118].xyzx",
+              "r1.xyzx"
+            ],
+            "source": "dp3_sat r1.x, cb0[118].xyzx, r1.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r1.wwww",
+              "cb0[117].xxyz"
+            ],
+            "source": "mul r1.yzw, r1.wwww, cb0[117].xxyz"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.yzw",
+              "r0.wwww",
+              "r1.yyzw"
+            ],
+            "source": "mul r1.yzw, r0.wwww, r1.yyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.yzwy",
+              "r1.xxxx"
+            ],
+            "source": "mul r1.xyz, r1.yzwy, r1.xxxx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "l(0x3ea2f983, 0x3ea2f983, 0x3ea2f983, 0x00000000)",
+              "r4.xyzx"
+            ],
+            "source": "mad r1.xyz, r1.xyzx, l(0x3ea2f983, 0x3ea2f983, 0x3ea2f983, 0x00000000), r4.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "r3.xyzx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, r3.xyzx"
+          },
+          {
+            "opcode": "mul_sat",
+            "operands": [
+              "r0.w",
+              "r2.w",
+              "v0.z"
+            ],
+            "source": "mul_sat r0.w, r2.w, v0.z"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "cb13[1].xxxx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, cb13[1].xxxx"
+          },
+          {
+            "opcode": "dp3",
+            "operands": [
+              "r1.w",
+              "-v2.xyzx",
+              "-v2.xyzx"
+            ],
+            "source": "dp3 r1.w, -v2.xyzx, -v2.xyzx"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r1.w",
+              "r1.w"
+            ],
+            "source": "sqrt r1.w, r1.w"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r2.x",
+              "r1.w",
+              "l(0x3c800000)"
+            ],
+            "source": "mul r2.x, r1.w, l(0x3c800000)"
+          },
+          {
+            "opcode": "min",
+            "operands": [
+              "r2.x",
+              "r2.x",
+              "l(0x3f800000)"
+            ],
+            "source": "min r2.x, r2.x, l(0x3f800000)"
+          },
+          {
+            "opcode": "sqrt",
+            "operands": [
+              "r0.z",
+              "r2.x"
+            ],
+            "source": "sqrt r0.z, r2.x"
+          },
+          {
+            "opcode": "sample_l_indexable(texture3d)(float,float,float,float)",
+            "operands": [
+              "r0.z",
+              "r0.xyzx",
+              "t21.yzxw",
+              "s4",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture3d)(float,float,float,float) r0.z, r0.xyzx, t21.yzxw, s4, l(0x00000000)"
+          },
+          {
+            "opcode": "sample_l_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r2.xyzw",
+              "r0.xyxx",
+              "t20.xyzw",
+              "s4",
+              "l(0x00000000)"
+            ],
+            "source": "sample_l_indexable(texture2d)(float,float,float,float) r2.xyzw, r0.xyxx, t20.xyzw, s4, l(0x00000000)"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r2.xyzw",
+              "r2.xyzw",
+              "l(0x80000000, 0x80000000, 0x80000000, 0xbf800000)"
+            ],
+            "source": "add r2.xyzw, r2.xyzw, l(0x80000000, 0x80000000, 0x80000000, 0xbf800000)"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r2.xyzw",
+              "r0.zzzz",
+              "r2.xyzw",
+              "l(0x00000000, 0x00000000, 0x00000000, 0x3f800000)"
+            ],
+            "source": "mad r2.xyzw, r0.zzzz, r2.xyzw, l(0x00000000, 0x00000000, 0x00000000, 0x3f800000)"
+          },
+          {
+            "opcode": "mad_sat",
+            "operands": [
+              "r0.z",
+              "r1.w",
+              "cb0[124].x",
+              "cb0[124].y"
+            ],
+            "source": "mad_sat r0.z, r1.w, cb0[124].x, cb0[124].y"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r4.xyzw",
+              "r0.xyxx",
+              "t11.xyzw",
+              "s3"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r4.xyzw, r0.xyxx, t11.xyzw, s3"
+          },
+          {
+            "opcode": "sample_indexable(texture2d)(float,float,float,float)",
+            "operands": [
+              "r5.xyzw",
+              "r0.xyxx",
+              "t13.xyzw",
+              "s3"
+            ],
+            "source": "sample_indexable(texture2d)(float,float,float,float) r5.xyzw, r0.xyxx, t13.xyzw, s3"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r4.xyzw",
+              "r4.xyzw",
+              "-r5.xyzw"
+            ],
+            "source": "add r4.xyzw, r4.xyzw, -r5.xyzw"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r4.xyzw",
+              "r0.zzzz",
+              "r4.xyzw",
+              "r5.xyzw"
+            ],
+            "source": "mad r4.xyzw, r0.zzzz, r4.xyzw, r5.xyzw"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.xyz",
+              "r4.xyzx",
+              "cb8[5].xyzx"
+            ],
+            "source": "mul r0.xyz, r4.xyzx, cb8[5].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r4.wwww",
+              "cb8[6].xyzx",
+              "r0.xyzx"
+            ],
+            "source": "mad r0.xyz, r4.wwww, cb8[6].xyzx, r0.xyzx"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "cb8[7].xyzx"
+            ],
+            "source": "mul r1.xyz, r1.xyzx, cb8[7].xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r1.xyz",
+              "r1.xyzx",
+              "r2.wwww",
+              "r2.xyzx"
+            ],
+            "source": "mad r1.xyz, r1.xyzx, r2.wwww, r2.xyzx"
+          },
+          {
+            "opcode": "mad",
+            "operands": [
+              "r0.xyz",
+              "r0.xyzx",
+              "cb13[1].xxxx",
+              "r1.xyzx"
+            ],
+            "source": "mad r0.xyz, r0.xyzx, cb13[1].xxxx, r1.xyzx"
+          },
+          {
+            "opcode": "add",
+            "operands": [
+              "r1.x",
+              "-r3.w",
+              "l(0x3f800000)"
+            ],
+            "source": "add r1.x, -r3.w, l(0x3f800000)"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "r0.w",
+              "r0.w",
+              "r1.x"
+            ],
+            "source": "mul r0.w, r0.w, r1.x"
+          },
+          {
+            "opcode": "mul",
+            "operands": [
+              "o0.xyz",
+              "r0.wwww",
+              "r0.xyzx"
+            ],
+            "source": "mul o0.xyz, r0.wwww, r0.xyzx"
+          },
+          {
+            "opcode": "mov",
+            "operands": [
+              "o0.w",
+              "r0.w"
+            ],
+            "source": "mov o0.w, r0.w"
+          },
+          {
+            "opcode": "ret",
+            "operands": [],
+            "source": "ret"
+          }
+        ],
+        "original_register_bits_retained": true,
+        "original_ushort_stencil_view_swizzle_requires_binding": true,
+        "original_mip_counts_and_missing_format_components_require_binding": true,
+        "coarse_derivatives_require_ARB_derivative_control": false,
+        "HLSL_arithmetic_used": false,
+        "compiled": false,
+        "executed": false
+      }
+    }
+  ],
+  "texture_providers": {
+    "80D8A475": {
+      "provider": "NativeSolarSourceAssetPins",
+      "catalog": "destiny2mod:native_skills/solar_full/source_run12/catalog.json",
+      "native_sha256": "fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7",
+      "resource": "destiny2mod:native_skills/solar_full/source_run12/texture/80d8a475.bin",
+      "bytes": 174776,
+      "sha256": "fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7"
+    },
+    "80D8A3E4": {
+      "provider": "NativeHealingSourceAssetPins",
+      "catalog": "destiny2mod:native_skills/healing_full/source_run4/catalog.json",
+      "native_sha256": "6b33300b81b5dd22f15ca38295836d4ee00ba99ea0e6c1e68ece411d57112c86",
+      "resource": "destiny2mod:native_skills/healing_full/source_run4/texture/80d8a3e4.bin",
+      "bytes": 699064,
+      "sha256": "6b33300b81b5dd22f15ca38295836d4ee00ba99ea0e6c1e68ece411d57112c86"
+    },
+    "80D8A452": {
+      "provider": "NativeSolarSourceAssetPins",
+      "catalog": "destiny2mod:native_skills/solar_full/source_run12/catalog.json",
+      "native_sha256": "0b1a108feb78337f5dc74f761295e1b9be5624b2fcef62a5cb59b70c7c129a4f",
+      "resource": "destiny2mod:native_skills/solar_full/source_run12/texture/80d8a452.bin",
+      "bytes": 43704,
+      "sha256": "0b1a108feb78337f5dc74f761295e1b9be5624b2fcef62a5cb59b70c7c129a4f"
+    },
+    "80D8A2FF": {
+      "provider": "own original full native mips",
+      "native_sha256": "bcd20abe1e58e46f91776fd38b4c8417485f1226786dee7cf9827b36569989b4",
+      "resource": "destiny2mod:native_skills/burning_maul_contact/source_run1/texture/80d8a2ff.bin",
+      "bytes": 87408,
+      "sha256": "bcd20abe1e58e46f91776fd38b4c8417485f1226786dee7cf9827b36569989b4"
+    }
+  },
+  "named_channel_6ED9E9EF": {
+    "actual_state_provider": "80D8A174",
+    "native_live_value_unknown": true,
+    "consumed_by_admitted_CPU_or_TFX": false,
+    "value_not_synthesized": true
+  },
+  "MC_bridge": {
+    "frame": "Existing source frame lighting/depth/view/atmosphere and source scene inputs; no new native global recovery claim",
+    "unknown_named_input_fallback": false
+  },
+  "source_pixels_not_runtime_validation": true
+}

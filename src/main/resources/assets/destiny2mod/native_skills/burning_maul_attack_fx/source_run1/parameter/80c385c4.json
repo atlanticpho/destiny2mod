@@ -1,0 +1,272 @@
+{
+  "source": {
+    "path": "E:\\A2\\solar_burning_maul_20261018_run1\\melee_damage_followup\\wave_aux_inputs\\raw\\80C385C4.bin",
+    "bytes": 384,
+    "sha256": "bda38a7d898c7ec98aa58e7ea7b7f3d3050d7bb8e9b90d5ba7e8b2973e8d1c3f"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 14,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173
+      ],
+      "values": [
+        74,
+        1,
+        0,
+        47,
+        42,
+        41,
+        0,
+        67,
+        0,
+        66,
+        2,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "4a",
+        "01",
+        "00",
+        "2f",
+        "2a",
+        "29",
+        "00",
+        "43",
+        "00",
+        "42",
+        "02",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 3,
+      "offsets": [
+        208,
+        224,
+        240
+      ],
+      "values": [
+        [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "cdcc4c3fcdcc4c3fcdcc4c3f00000000",
+        "0000803f0000803f0000803f00000000",
+        "0000803f000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 6,
+      "offsets": [
+        288,
+        304,
+        320,
+        336,
+        352,
+        368
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          30.0,
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          100000.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          2.0,
+          4.0,
+          10.0,
+          20.0
+        ],
+        [
+          0.5,
+          40.0,
+          60.0,
+          1.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "0000c0410000f0410000000000002041",
+        "000000000050c3470000000000000000",
+        "000000000000803f000000000000003f",
+        "0000004000008040000020410000a041",
+        "0000003f00002042000070420000803f"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "lerp",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.800000011920929,
+                    0.800000011920929,
+                    0.800000011920929,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "jitter",
+                      "arg": {
+                        "op": "input",
+                        "kind": "float",
+                        "extern": 1,
+                        "name": "Frame",
+                        "index": 0
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 1,
+        "name": "Frame",
+        "index": 0
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 74
+      },
+      {
+        "offset": 3,
+        "opcode": 47
+      },
+      {
+        "offset": 4,
+        "opcode": 42
+      },
+      {
+        "offset": 5,
+        "opcode": 41
+      },
+      {
+        "offset": 7,
+        "opcode": 67
+      },
+      {
+        "offset": 9,
+        "opcode": 66
+      },
+      {
+        "offset": 11,
+        "opcode": 14
+      },
+      {
+        "offset": 12,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "259443ab56733d9f709b77c924d4784dbb31443c7c400d37b569c33d81268b20",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80C385C4"
+}

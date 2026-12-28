@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "policy": "original_component_MC_world_transport",
+  "bindings": [
+    {
+      "inventory_hash": 375052471,
+      "provenance": "original_component_MC_transport_not_native_projectile",
+      "source_version": "245048.26.10.05.2202.v500_live.main",
+      "source_fan_mesh": "destiny2mod:skill_meshes/blade_barrage_native_knife_fan.json",
+      "mesh": "destiny2mod:skill_meshes/blade_barrage_single_knife_component.json",
+      "mesh_sha256": "fa14fa2599288e0f12c3d37713a97cbb2dfdae20d89a762049416a8d5ad28ac6",
+      "texture": "destiny2mod:textures/skill_meshes/blade_barrage_native_knife_fan.png",
+      "texture_sha256": "25ce24256e99d00fc6c6251dd0c7e451a972ccaba3bb929a82381a798985e587",
+      "model_origin_space": "MC_parser_blocks",
+      "model_orientation_status": "MC_geometric_tip_axis_reviewed; native_flight_frame_and_game_unverified",
+      "source_component": 0,
+      "source_material": "80CEAD22",
+      "source_evidence": {
+        "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\blade_barrage_single_knife_stage_run1\\single_knife_provenance.json",
+        "bytes": 101141,
+        "sha256": "b06b252df91053d58afb8931412b8b209bdb89e3c0f8c00e90d74613195cb86d"
+      },
+      "native_projectile_dispatch_verified": false,
+      "native_material_complete": false,
+      "game_verified": false,
+      "limits": [
+        "Derivative is one of three congruent knives already present in the same Blade Barrage held fan; this is MC per-projectile geometry reuse, not a newly bound native independent projectile asset.",
+        "Only original GenerateGbuffer part0 is selected. Source transparent part8/material80CEEFD3 is still omitted, as in the parent conversion; no replacement glow is fabricated.",
+        "Original base-color output texture is unchanged. Native normals/material GBuffer and dynamic/translucent programs remain unported.",
+        "Native fan has three components. MC gameplay currently schedules two fans of six projectiles; this geometry result does not validate that MC count as the original count.",
+        "MC tip direction is reviewed against source-X negative blade tip with source-to-MC [y,-z,-x]. Roll remains an MC adaptation; game and native flight frame are unverified."
+      ],
+      "source_fan_sha256": "be473bf048945e1219e27d893ebabb09a735068784a52e49f3afeee3becb1fe6",
+      "MC_model_forward": [
+        0.11570993299553058,
+        0.16874005399423492,
+        0.9788452408752839
+      ],
+      "MC_model_origin_blocks": [
+        -0.019462767947677963,
+        0.04625287223728812,
+        0.07800398252284318
+      ],
+      "derivation_receipt": "destiny2mod:skill_mesh_provenance/blade_barrage_single_knife_component.json",
+      "derivation_sha256": "2b2cf0eb6126bbfc1d961464dea1deb0b9573c77ddf6e8b7d4ac1f9e77a523f5",
+      "native_projectile_binding_confirmed": false
+    }
+  ]
+}

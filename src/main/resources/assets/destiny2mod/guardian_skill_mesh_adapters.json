@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "policy": "MC_super_lifetime_static_source_rig_socket",
+  "bindings": [
+    {
+      "mesh": "destiny2mod:skill_meshes/arc_staff.json",
+      "mesh_sha256": "e782ac36ba35ff5e244a66dcc98e65feebbe05f8d21502b3f8138be4e4b8a195",
+      "texture": "destiny2mod:textures/skill_meshes/arc_staff.png",
+      "texture_sha256": "161eab7d0a35d5c8bdcd43f886e5d9f8c4022dc321da544d1c9280fbb5d82cbc",
+      "mesh_to_locator": [
+        0.9951931631176538,
+        -0.09624361028648479,
+        0.018103468256168258,
+        0.0,
+        0.062092179401132895,
+        0.7630660760494246,
+        0.6433309605791961,
+        0.0,
+        -0.0757306367403337,
+        -0.6391144897915843,
+        0.7653741174075239,
+        0.0,
+        0.055017423525474014,
+        0.05283389483400303,
+        -0.026009003873633165,
+        1.0
+      ],
+      "source_binding_confirmed": true,
+      "source_frame_kind": "original_grip",
+      "source_mesh_grip_present": true,
+      "native_base_color_complete": true,
+      "native_material_complete": false,
+      "view": "tp",
+      "hand": "right",
+      "locator": "primary_weapon",
+      "super_selection": 2,
+      "MC_actions": [
+        0,
+        28,
+        29,
+        30,
+        44,
+        45,
+        46
+      ],
+      "hide_held": true,
+      "static_socket": "destiny2mod:guardian_skill_sockets/arc_staff_rig_rest_adapter.json",
+      "socket_sha256": "b2f20c9b7f50f3566e2bbce16b5b9a679641b0744e53f1759011fec602ea363a",
+      "attachment_policy": "MC_super_lifetime_using_source_rig_rest_and_original_mesh_grip",
+      "native_locator_selection_verified": false,
+      "native_sustained_phase_verified": false,
+      "source_animation_sampled": false,
+      "mesh_endpoints": [
+        [
+          8.29449661079249e-07,
+          -1.2474201999999999,
+          -0.004582181744735303
+        ],
+        [
+          8.291582696478858e-07,
+          1.2474206999999997,
+          -0.004582181743117368
+        ]
+      ],
+      "MC_assignment": "Render the original Arc Staff geometry and inverse grip at the articulated MC right wrist. The fixed offset/orientation is derived from source rig object bind and primary_weapon marker, independently of cast curves and current MOD hold posture. Existing server-confirmed MC Arc Staff super state owns visibility across accepted legacy continuous phases and phase gaps; native body phases, wrist IK, guard spin and native live visibility remain unresolved.",
+      "source_evidence": {
+        "item_prop": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\publication_run2\\3769507633_80C2EAD8_binding_source.json",
+          "bytes": 4366,
+          "sha256": "5661c72d2cbb4912acce18a72147566254f1577ce638cd1ca1f68df02a3910e7"
+        },
+        "mesh": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\converted_run1\\arc_staff_source.json",
+          "bytes": 22326,
+          "sha256": "93417ddf148745422c9406386c79771d2748a362228e3a1eafc20689168c80ca"
+        },
+        "rest_socket": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\render\\arc_staff_rest_run1\\arc_staff_rig_rest_adapter.json",
+          "bytes": 1994,
+          "sha256": "b2f20c9b7f50f3566e2bbce16b5b9a679641b0744e53f1759011fec602ea363a"
+        },
+        "source_version": "245048.26.10.05.2202.v500_live.main"
+      }
+    }
+  ]
+}

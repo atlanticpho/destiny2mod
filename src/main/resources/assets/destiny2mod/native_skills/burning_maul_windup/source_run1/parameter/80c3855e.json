@@ -1,0 +1,322 @@
+{
+  "source": {
+    "path": "E:\\A2\\solar_burning_maul_20261018_run1\\melee_damage_followup\\windup_aux_inputs\\raw\\80C3855E.bin",
+    "bytes": 384,
+    "sha256": "471a2fa83e11da4c2929bf7b1c19242599271880c6ccb8315e463825ce8ce813"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 20,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "values": [
+        66,
+        0,
+        74,
+        69,
+        21,
+        42,
+        41,
+        0,
+        66,
+        1,
+        15,
+        42,
+        41,
+        0,
+        3,
+        66,
+        2,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "42",
+        "00",
+        "4a",
+        "45",
+        "15",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "01",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "03",
+        "42",
+        "02",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 3,
+      "offsets": [
+        208,
+        224,
+        240
+      ],
+      "values": [
+        [
+          0.75,
+          0.75,
+          0.75,
+          0.0
+        ],
+        [
+          -0.27272701263427734,
+          1.545454978942871,
+          -2.2727270126342773,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "0000403f0000403f0000403f00000000",
+        "e0a28bbe78d1c53f5c7411c00000803f",
+        "0000803f000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 6,
+      "offsets": [
+        288,
+        304,
+        320,
+        336,
+        352,
+        368
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          30.0,
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          100000.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          1.0,
+          2.0,
+          8.0,
+          15.0
+        ],
+        [
+          0.5,
+          90.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "0000c0410000f0410000000000002041",
+        "000000000050c3470000000000000000",
+        "000000000000803f000000000000003f",
+        "0000803f000000400000004100007041",
+        "0000003f0000b442000000000000803f"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    0.75,
+                    0.75,
+                    0.75,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "cubic",
+                      "args": [
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "arg": {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "input",
+                              "kind": "float",
+                              "extern": 69,
+                              "name": null,
+                              "index": 21
+                            }
+                          }
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            -0.27272701263427734,
+                            1.545454978942871,
+                            -2.2727270126342773,
+                            1.0
+                          ]
+                        }
+                      ],
+                      "native_handler": "524EBE",
+                      "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 69,
+        "name": null,
+        "index": 21
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66
+      },
+      {
+        "offset": 2,
+        "opcode": 74
+      },
+      {
+        "offset": 5,
+        "opcode": 42
+      },
+      {
+        "offset": 6,
+        "opcode": 41
+      },
+      {
+        "offset": 8,
+        "opcode": 66
+      },
+      {
+        "offset": 10,
+        "opcode": 15
+      },
+      {
+        "offset": 11,
+        "opcode": 42
+      },
+      {
+        "offset": 12,
+        "opcode": 41
+      },
+      {
+        "offset": 14,
+        "opcode": 3
+      },
+      {
+        "offset": 15,
+        "opcode": 66
+      },
+      {
+        "offset": 17,
+        "opcode": 14
+      },
+      {
+        "offset": 18,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "0d07823b1396d22abf190f69e417d48e65df9a7481827a7d5e04ae99ba132742",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80C3855E"
+}

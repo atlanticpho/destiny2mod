@@ -1,0 +1,826 @@
+{
+  "build": "86657.20.08.23.1800.d2_rc",
+  "nodes": [
+    {
+      "node": 61,
+      "particle": "80FC672B",
+      "stages": [
+        {
+          "stage": "birth",
+          "material": "80FA395F",
+          "material_sha256": "70996c790fd00cef3737e0efde3b415070d132fa6b412c98b09b6e22b73f3c7d",
+          "shader": "80FA395E",
+          "code_hex": "414f054aa03d190243033d190343043c1a4f430d3c1a51430e3c1a5243103c1a5343113d4f06434d3d4f0422aa434f",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "vec4",
+                "extern": 25,
+                "index": 2
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 3
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "vec4",
+                "extern": 25,
+                "index": 3
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 4
+              }
+            },
+            {
+              "offset": 18,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 79
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 13
+              }
+            },
+            {
+              "offset": 23,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 81
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 14
+              }
+            },
+            {
+              "offset": 28,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 82
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 16
+              }
+            },
+            {
+              "offset": 33,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 83
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 17
+              }
+            },
+            {
+              "offset": 38,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 45,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 79
+              }
+            }
+          ],
+          "constant_vectors": 80,
+          "nonzero_defaults": []
+        },
+        {
+          "stage": "update",
+          "material": "80FEA90A",
+          "material_sha256": "982bb0e6376a7bb36100bdf7c11669ab5cff8350eea2c055fc6732b115869262",
+          "shader": "80FEA909",
+          "code_hex": "3f030a47a03f030747a13f4f0048a2414f054aa03d030043003d190243033c1a4e430f3d4f06434d3d4f042200434e3d4f0422aa434f3c1a4e43853c1a4e43953d1a0f43963c1a4e4397",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 3,
+                "index": 10
+              },
+              "destination": {
+                "kind": "resource_47",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 3,
+                "index": 7
+              },
+              "destination": {
+                "kind": "resource_47",
+                "slot": 1,
+                "encoded": 161
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 79,
+                "index": 0
+              },
+              "destination": {
+                "kind": "resource_48",
+                "slot": 2,
+                "encoded": 162
+              }
+            },
+            {
+              "offset": 18,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 23,
+              "source": {
+                "kind": "vec4",
+                "extern": 3,
+                "index": 0
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 0
+              }
+            },
+            {
+              "offset": 28,
+              "source": {
+                "kind": "vec4",
+                "extern": 25,
+                "index": 2
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 3
+              }
+            },
+            {
+              "offset": 33,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 15
+              }
+            },
+            {
+              "offset": 38,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 45,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "xxxx"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 78
+              }
+            },
+            {
+              "offset": 52,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 79
+              }
+            },
+            {
+              "offset": 57,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 133
+              }
+            },
+            {
+              "offset": 62,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 149
+              }
+            },
+            {
+              "offset": 67,
+              "source": {
+                "kind": "vec4",
+                "extern": 26,
+                "index": 15
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 150
+              }
+            },
+            {
+              "offset": 72,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 151
+              }
+            }
+          ],
+          "constant_vectors": 152,
+          "nonzero_defaults": []
+        },
+        {
+          "stage": "prepare",
+          "material": "80FEA904",
+          "material_sha256": "fbf3d82ee9db0d70001a318584681ba179a3567d3c8127a02a64ecec731fb845",
+          "shader": "80FEA903",
+          "code_hex": "3f4f0048a0414f054aa03d190143013d4f06434c3d4f042200434d3d4f0422aa434e",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 79,
+                "index": 0
+              },
+              "destination": {
+                "kind": "resource_48",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "vec4",
+                "extern": 25,
+                "index": 1
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 1
+              }
+            },
+            {
+              "offset": 18,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 76
+              }
+            },
+            {
+              "offset": 25,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "xxxx"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 32,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 78
+              }
+            }
+          ],
+          "constant_vectors": 79,
+          "nonzero_defaults": []
+        }
+      ],
+      "update_material": "80FEA90A",
+      "update_sha256": "982bb0e6376a7bb36100bdf7c11669ab5cff8350eea2c055fc6732b115869262",
+      "step_registers": [
+        15,
+        133,
+        149,
+        151
+      ]
+    },
+    {
+      "node": 62,
+      "particle": "815282A5",
+      "stages": [
+        {
+          "stage": "birth",
+          "material": "815795E4",
+          "material_sha256": "dad340e5e5841022fde79dc171f0707c2d0e3c320c38ff1494379f9184c446a4",
+          "shader": "815795E3",
+          "code_hex": "414f054aa03d190343043c1a4f430d3c1a51430e3c1a5243103c1a5343113d4f06434d3d4f0422aa434f",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "vec4",
+                "extern": 25,
+                "index": 3
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 4
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 79
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 13
+              }
+            },
+            {
+              "offset": 18,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 81
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 14
+              }
+            },
+            {
+              "offset": 23,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 82
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 16
+              }
+            },
+            {
+              "offset": 28,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 83
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 17
+              }
+            },
+            {
+              "offset": 33,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 40,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 79
+              }
+            }
+          ],
+          "constant_vectors": 80,
+          "nonzero_defaults": []
+        },
+        {
+          "stage": "update",
+          "material": "80FEA378",
+          "material_sha256": "143f98b5a494ca28fe8e00f4d76d3fb9d8a51306ae4d1b63412f691ebac6df93",
+          "shader": "80FEA377",
+          "code_hex": "3f030a47a03f030747a13f4f0048a2414f054aa03d030043003c1a4e430f3d4f06434d3d4f042200434e3d4f0422aa434f3c1a4e43773c1a4e43843d1a0f43853c1a4e4386",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 3,
+                "index": 10
+              },
+              "destination": {
+                "kind": "resource_47",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 3,
+                "index": 7
+              },
+              "destination": {
+                "kind": "resource_47",
+                "slot": 1,
+                "encoded": 161
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 79,
+                "index": 0
+              },
+              "destination": {
+                "kind": "resource_48",
+                "slot": 2,
+                "encoded": 162
+              }
+            },
+            {
+              "offset": 18,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 23,
+              "source": {
+                "kind": "vec4",
+                "extern": 3,
+                "index": 0
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 0
+              }
+            },
+            {
+              "offset": 28,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 15
+              }
+            },
+            {
+              "offset": 33,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 40,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "xxxx"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 78
+              }
+            },
+            {
+              "offset": 47,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 79
+              }
+            },
+            {
+              "offset": 52,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 119
+              }
+            },
+            {
+              "offset": 57,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 132
+              }
+            },
+            {
+              "offset": 62,
+              "source": {
+                "kind": "vec4",
+                "extern": 26,
+                "index": 15
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 133
+              }
+            },
+            {
+              "offset": 67,
+              "source": {
+                "kind": "float",
+                "extern": 26,
+                "index": 78
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 134
+              }
+            }
+          ],
+          "constant_vectors": 135,
+          "nonzero_defaults": []
+        },
+        {
+          "stage": "prepare",
+          "material": "815282A1",
+          "material_sha256": "d3871256ad80030f6cbf35d630a52500e3f7be6c6b7b45b90f209eaa00499701",
+          "shader": "815282A0",
+          "code_hex": "3f4f0048a0414f054aa03d4f06434c3d4f042200434d3d4f0422aa434e",
+          "assignments": [
+            {
+              "offset": 3,
+              "source": {
+                "kind": "opaque_3f",
+                "extern": 79,
+                "index": 0
+              },
+              "destination": {
+                "kind": "resource_48",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 8,
+              "source": {
+                "kind": "opaque_41",
+                "extern": 79,
+                "index": 5
+              },
+              "destination": {
+                "kind": "resource_4a",
+                "slot": 0,
+                "encoded": 160
+              }
+            },
+            {
+              "offset": 13,
+              "source": {
+                "kind": "vec4",
+                "extern": 79,
+                "index": 6
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 76
+              }
+            },
+            {
+              "offset": 20,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "xxxx"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 77
+              }
+            },
+            {
+              "offset": 27,
+              "source": {
+                "kind": "swizzle",
+                "source": {
+                  "kind": "vec4",
+                  "extern": 79,
+                  "index": 4
+                },
+                "lanes": "zzzz"
+              },
+              "destination": {
+                "kind": "constant",
+                "register": 78
+              }
+            }
+          ],
+          "constant_vectors": 79,
+          "nonzero_defaults": []
+        }
+      ],
+      "update_material": "80FEA378",
+      "update_sha256": "143f98b5a494ca28fe8e00f4d76d3fb9d8a51306ae4d1b63412f691ebac6df93",
+      "step_registers": [
+        15,
+        119,
+        132,
+        134
+      ]
+    }
+  ],
+  "step_source": {
+    "extern": 26,
+    "index": 78
+  },
+  "force_source": {
+    "extern": 26,
+    "index": 15
+  },
+  "generated_java_sha256": "0bd41fd1fd0a02259457c31a8fc46168b2b90580295153449183628ff02d8d42",
+  "host_step_seconds": 0.016666666666666666,
+  "force_value_verified": false,
+  "emitter_vm_complete": false,
+  "note": "One host step is broadcast to all original bindings sharing the age-step extern; force remains explicitly zero."
+}

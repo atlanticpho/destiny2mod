@@ -1,0 +1,790 @@
+{
+  "item": 2946990961,
+  "sources": {
+    "80C38F6B": {
+      "path": "E:\\A2\\solar_seven_grenade_components_20261013_run1\\raw\\80C38F6B.bin",
+      "bytes": 1960,
+      "sha256": "85bb8d36257081e59b83ff3d723c8278477b2a8f126fb4596444046b482768eb"
+    },
+    "80C2E130": {
+      "path": "E:\\A2\\solar_seven_grenade_components_20261013_run1\\raw\\80C2E130.bin",
+      "bytes": 23536,
+      "sha256": "141146a14d56c87f831abca53748d54213978e1892479286fea2a425c733d70f"
+    },
+    "80C38F6D": {
+      "path": "E:\\A2\\solar_seven_grenade_components_20261013_run1\\raw\\80C38F6D.bin",
+      "bytes": 6880,
+      "sha256": "593269b1cfebc707e05bd7f8fe84d749184baf044bfe4a9b0da57e7a9d2fce7b"
+    },
+    "80C44B8C": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\attached_child_components\\raw\\80C44B8C.bin",
+      "bytes": 3248,
+      "sha256": "3f90a092731a4a38878526cbf2e81ee69dcdd1e7ce75d83d12286f861a4f8730"
+    },
+    "80C2E131": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\native_policy_run1\\raw\\80C2E131.bin",
+      "bytes": 1040,
+      "sha256": "33fe84d70348195db2a6bd0791025c835a1113f532ebca941541a920ba528a36"
+    }
+  },
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "readers": [
+    {
+      "rva": "00BF0721",
+      "instruction": "call 0x141812e80",
+      "bytes": "e85a27c200"
+    },
+    {
+      "rva": "00BF0712",
+      "instruction": "test dword ptr [rcx], 0x204",
+      "bytes": "f70104020000"
+    },
+    {
+      "rva": "00BF0B02",
+      "instruction": "call 0x140bde040",
+      "bytes": "e839d5feff"
+    },
+    {
+      "rva": "00BDE0F7",
+      "instruction": "mov r9d, dword ptr [r14 + 0x1b8]",
+      "bytes": "458b8eb8010000"
+    },
+    {
+      "rva": "00BDE1EC",
+      "instruction": "or dword ptr [rbp], 8",
+      "bytes": "834d0008"
+    },
+    {
+      "rva": "00BE0E85",
+      "instruction": "movss xmm0, dword ptr [r15 + 0x64]",
+      "bytes": "f3410f104764"
+    },
+    {
+      "rva": "00BE0E8B",
+      "instruction": "movss xmm7, dword ptr [r15 + 0x68]",
+      "bytes": "f3410f107f68"
+    },
+    {
+      "rva": "00BE1035",
+      "instruction": "movss dword ptr [rdx + 0x104], xmm3",
+      "bytes": "f30f119a04010000"
+    },
+    {
+      "rva": "00BE11DA",
+      "instruction": "comiss xmm0, dword ptr [rsi + 0x108]",
+      "bytes": "0f2f8608010000"
+    },
+    {
+      "rva": "017D4B22",
+      "instruction": "call 0x141650210",
+      "bytes": "e8e9b6e7ff"
+    },
+    {
+      "rva": "00BDE2A4",
+      "instruction": "movss xmm1, dword ptr [r8]",
+      "bytes": "f3410f1008"
+    },
+    {
+      "rva": "00BDE2A9",
+      "instruction": "divss xmm1, xmm2",
+      "bytes": "f30f5eca"
+    },
+    {
+      "rva": "00BD277E",
+      "instruction": "movss xmm1, dword ptr [r8]",
+      "bytes": "f3410f1008"
+    },
+    {
+      "rva": "00BD278A",
+      "instruction": "comiss xmm1, xmm0",
+      "bytes": "0f2fc8"
+    },
+    {
+      "rva": "00BD3571",
+      "instruction": "call 0x141814c70",
+      "bytes": "e8fa16c400"
+    },
+    {
+      "rva": "00BD350B",
+      "instruction": "test byte ptr [rax + 0x40], 1",
+      "bytes": "f6404001"
+    },
+    {
+      "rva": "00BD35CD",
+      "instruction": "mov eax, dword ptr [rip + 0x1c17c61]",
+      "bytes": "8b05617cc101"
+    },
+    {
+      "rva": "00BD3600",
+      "instruction": "movss dword ptr [rbp + 0x94], xmm7",
+      "bytes": "f30f11bd94000000"
+    }
+  ],
+  "query": {
+    "schema": "80802A1B",
+    "shape": "80809132 type4",
+    "physical_resource": "80C2E131",
+    "curve": {
+      "profile": "latest",
+      "offset": 664,
+      "bytecode": [
+        66,
+        0,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        66,
+        0,
+        76,
+        0
+      ],
+      "constants": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "expression": {
+        "op": "constant",
+        "value": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 66,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    },
+    "predicate_tree": {
+      "op": "and",
+      "children": [
+        {
+          "op": "or",
+          "children": [
+            {
+              "op": "and",
+              "children": [
+                {
+                  "op": "kind_mask",
+                  "mask": 536870911,
+                  "reader": "C52530 actor+8",
+                  "schema": "808042C9",
+                  "source_offset": 1748
+                },
+                {
+                  "op": "not",
+                  "child": {
+                    "op": "has_field3c",
+                    "reader": "C524E0 actor+3C != -1",
+                    "schema": "808042D8",
+                    "source_offset": 1756
+                  }
+                }
+              ],
+              "schema": "808091B1",
+              "source_offset": 1656
+            },
+            {
+              "op": "and",
+              "children": [
+                {
+                  "op": "kind_mask",
+                  "mask": 102400,
+                  "reader": "C52530 actor+8",
+                  "schema": "808042C9",
+                  "source_offset": 1860
+                },
+                {
+                  "op": "has_field3c",
+                  "reader": "C524E0 actor+3C != -1",
+                  "schema": "808042D8",
+                  "source_offset": 1868
+                }
+              ],
+              "schema": "808091B1",
+              "source_offset": 1768
+            }
+          ],
+          "schema": "808091B1",
+          "source_offset": 1560
+        },
+        {
+          "op": "relation_mask",
+          "mask": 1,
+          "reader": "C50DF0 ->17D4AF0 ->17D4460 ->1650210",
+          "schema": "808042CE",
+          "source_offset": 1876
+        }
+      ]
+    },
+    "vertices": [
+      [
+        8.817481994628906,
+        1.4736384153366089,
+        -1.4736384153366089
+      ],
+      [
+        8.817481994628906,
+        1.4736384153366089,
+        1.4736384153366089
+      ],
+      [
+        8.817481994628906,
+        2.0839383602142334,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        -0.7280505895614624
+      ],
+      [
+        -1.0,
+        0.0,
+        0.7280505895614624
+      ],
+      [
+        -1.0,
+        0.5145959854125977,
+        -0.5145959854125977
+      ],
+      [
+        -1.0,
+        0.5145959854125977,
+        0.5145959854125977
+      ],
+      [
+        -1.0,
+        0.7280505895614624,
+        0.0
+      ],
+      [
+        9.0,
+        0.0,
+        0.0
+      ],
+      [
+        8.27603530883789,
+        -2.9021809101104736,
+        -2.9021809101104736
+      ],
+      [
+        8.27603530883789,
+        -2.9021809101104736,
+        2.9021809101104736
+      ],
+      [
+        8.27603530883789,
+        0.0,
+        -4.104240894317627
+      ],
+      [
+        8.27603530883789,
+        0.0,
+        4.104240894317627
+      ],
+      [
+        8.27603530883789,
+        2.9021809101104736,
+        -2.9021809101104736
+      ],
+      [
+        8.27603530883789,
+        2.9021809101104736,
+        2.9021809101104736
+      ],
+      [
+        8.27603530883789,
+        4.104240894317627,
+        0.0
+      ],
+      [
+        8.817481994628906,
+        -2.0839383602142334,
+        0.0
+      ],
+      [
+        8.817481994628906,
+        -1.4736384153366089,
+        -1.4736384153366089
+      ],
+      [
+        8.817481994628906,
+        -1.4736384153366089,
+        1.4736384153366089
+      ],
+      [
+        8.817481994628906,
+        0.0,
+        -2.0839383602142334
+      ],
+      [
+        8.817481994628906,
+        0.0,
+        2.0839383602142334
+      ],
+      [
+        8.27603530883789,
+        -4.104240894317627,
+        0.0
+      ],
+      [
+        -1.0,
+        -0.5145959854125977,
+        0.5145959854125977
+      ],
+      [
+        -1.0,
+        -0.5145959854125977,
+        -0.5145959854125977
+      ],
+      [
+        -1.0,
+        -0.7280505895614624,
+        0.0
+      ]
+    ],
+    "planes": [
+      [
+        -0.31872859597206116,
+        0.36270877718925476,
+        0.8757023215293884,
+        -0.9562840461730957
+      ],
+      [
+        -0.31872859597206116,
+        -0.36270877718925476,
+        -0.8757023215293884,
+        -0.9562840461730957
+      ],
+      [
+        -0.31872859597206116,
+        0.36270877718925476,
+        -0.8757023215293884,
+        -0.9562840461730957
+      ],
+      [
+        -0.31872859597206116,
+        -0.8757023215293884,
+        0.36270883679389954,
+        -0.9562839269638062
+      ],
+      [
+        -0.31872859597206116,
+        -0.8757023215293884,
+        -0.36270883679389954,
+        -0.9562839269638062
+      ],
+      [
+        -0.31872859597206116,
+        -0.36270877718925476,
+        0.8757023215293884,
+        -0.9562840461730957
+      ],
+      [
+        -0.31872859597206116,
+        0.8757023215293884,
+        -0.36270877718925476,
+        -0.9562840461730957
+      ],
+      [
+        -0.31872859597206116,
+        0.8757023215293884,
+        0.36270877718925476,
+        -0.9562840461730957
+      ],
+      [
+        0.9604055881500244,
+        -0.25740018486976624,
+        -0.10661308467388153,
+        -9.005048751831055
+      ],
+      [
+        0.9604055881500244,
+        -0.25740018486976624,
+        0.10661308467388153,
+        -9.005048751831055
+      ],
+      [
+        0.9604055881500244,
+        -0.10661308467388153,
+        0.25740018486976624,
+        -9.005048751831055
+      ],
+      [
+        0.9604055881500244,
+        -0.10661308467388153,
+        -0.25740018486976624,
+        -9.005048751831055
+      ],
+      [
+        0.9604055285453796,
+        0.10661308467388153,
+        -0.25740018486976624,
+        -9.005047798156738
+      ],
+      [
+        0.9604055285453796,
+        0.25740018486976624,
+        -0.10661308467388153,
+        -9.005047798156738
+      ],
+      [
+        0.9604055285453796,
+        0.10661308467388153,
+        0.25740018486976624,
+        -9.005047798156738
+      ],
+      [
+        0.9604055285453796,
+        0.25740018486976624,
+        0.10661308467388153,
+        -9.005047798156738
+      ],
+      [
+        0.995536744594574,
+        -0.03611025586724281,
+        -0.08719229698181152,
+        -8.960026741027832
+      ],
+      [
+        0.995536744594574,
+        -0.03611025586724281,
+        0.08719229698181152,
+        -8.960026741027832
+      ],
+      [
+        0.995536744594574,
+        -0.08719229698181152,
+        0.03611025586724281,
+        -8.960026741027832
+      ],
+      [
+        0.995536744594574,
+        -0.08719229698181152,
+        -0.03611025586724281,
+        -8.960026741027832
+      ],
+      [
+        0.9955366849899292,
+        0.08719229698181152,
+        -0.036110252141952515,
+        -8.960025787353516
+      ],
+      [
+        0.9955366849899292,
+        0.08719229698181152,
+        0.036110252141952515,
+        -8.960025787353516
+      ],
+      [
+        0.9955366849899292,
+        0.036110252141952515,
+        0.08719229698181152,
+        -8.960025787353516
+      ],
+      [
+        0.9955366849899292,
+        0.036110252141952515,
+        -0.08719229698181152,
+        -8.960025787353516
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        -0.9999998807907104
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        19
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        23
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        22
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        8,
+        19
+      ],
+      [
+        8,
+        20
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        9,
+        21
+      ],
+      [
+        9,
+        23
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        10,
+        21
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        11,
+        19
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        16,
+        21
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        18,
+        20
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        22,
+        24
+      ],
+      [
+        23,
+        24
+      ]
+    ],
+    "vertex_SOA_offset": 176,
+    "plane_offset": 512,
+    "bounds_min": [
+      -1.0,
+      -4.104240894317627,
+      -4.104240894317627
+    ],
+    "bounds_max": [
+      9.0,
+      4.104240894317627,
+      4.104240894317627
+    ],
+    "max_plane_support_gap": 0.00026582854881951334,
+    "caller": "BF0630 ->CB040 ->AF48B0 ->28B310@28B6C4 ->28B860",
+    "final_visibility": "BF09CE/BF0A1D mask10000080"
+  },
+  "warning": {
+    "caller": "BF0630@BF0712 settled snapshot mask204 ->BF0721 ->1812E80 ->635870",
+    "wrapper": "C38F6B+148/+150 ->C3C429/C44B8B",
+    "external_projectile_variant": "BF1510 ->952380 bit24C.1 ->1812E80; not treated as proof of the selected2DCC getter semantics",
+    "relation": "1814C70 ->1650210; 0hostile/1ally/2unknown; BD3120 publishesE729F6E8; C44B8C imports parentE729F6E8",
+    "own_viewer_branch": "C44B8B groups4/8 selectE729 in[-.0001,.1001); do not force0 for own casts"
+  },
+  "DC44E70B": {
+    "writer": "BD3120@BD350B actor+40 bit0 ->sil ->float0/1; BD35CD loadskey27EB234;BD3600 writes scalar row;BD3610/BD3624 publishes;851A80 also publishes actor+40bit0",
+    "reader": "C44B8C imports parent; C44B6E selected CPU colour lerp; matching materialTFX scalar",
+    "business_meaning": "unknown",
+    "MC_input": "Explicit contact-feature bridge off: MC-only actors/surfaces do not expose the native actor flag; this is not a restored native classification"
+  },
+  "clock": {
+    "seconds": 0.699999988079071,
+    "key_ratio": "C4173DA8",
+    "key_positive": "31786B3A",
+    "getter": "2DCC13 BDE240 snapshot104/108;2DCC14 BD2740 snapshot104>0",
+    "writer": "BDFF90 def64/68 ->snapshot108;BDE040 bit160.3;BE0F80 increments104 byactualdt;104>=108 retires",
+    "starts": "same actual query trigger that createsC3C3FA/C44B68, not arming countdown"
+  },
+  "MC_inputs": {
+    "source_units_per_block": 2,
+    "query_frame": "+X outward from actual physical contact; source geometry stays unmodified",
+    "colliders": "MC AABB versus source convex via complete separating axes",
+    "relation": "actual owner/team hostility",
+    "target_sample": "actual body centre; MC block/barricade visibility",
+    "field_lifetime_ticks": 400,
+    "damage_radius_blocks": 4,
+    "damage": 12,
+    "scorch": 40
+  },
+  "unknown": [
+    "host4 original texture-clock producer; existing C44B7B-only live MC clock retained",
+    "DC44E70B actor+40bit0 business meaning and a faithful native classification for MC-only actors/surfaces; explicit MC contact-feature bridge remains off",
+    "native actor+3C business category; MC actors explicitly lack that component",
+    "source world-pose provider cannot supply an original pose for MC-only contact surfaces"
+  ],
+  "supersedes": "source_run4 arming12/remaining12 ratio; caller andE729 producer unknown; sphere+angle trigger approximation",
+  "visual_acceptance_passed": false,
+  "packaged_sources": {
+    "80C38F6B": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run7/policy/80c38f6b.bin",
+      "bytes": 1960,
+      "sha256": "85bb8d36257081e59b83ff3d723c8278477b2a8f126fb4596444046b482768eb"
+    },
+    "80C2E130": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run7/policy/80c2e130.bin",
+      "bytes": 23536,
+      "sha256": "141146a14d56c87f831abca53748d54213978e1892479286fea2a425c733d70f"
+    },
+    "80C38F6D": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run7/policy/80c38f6d.bin",
+      "bytes": 6880,
+      "sha256": "593269b1cfebc707e05bd7f8fe84d749184baf044bfe4a9b0da57e7a9d2fce7b"
+    },
+    "80C44B8C": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run7/policy/80c44b8c.bin",
+      "bytes": 3248,
+      "sha256": "3f90a092731a4a38878526cbf2e81ee69dcdd1e7ce75d83d12286f861a4f8730"
+    },
+    "80C2E131": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run7/policy/80c2e131.bin",
+      "bytes": 1040,
+      "sha256": "33fe84d70348195db2a6bd0791025c835a1113f532ebca941541a920ba528a36"
+    }
+  }
+}

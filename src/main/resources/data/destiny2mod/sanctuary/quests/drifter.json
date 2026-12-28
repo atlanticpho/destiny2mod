@@ -1,0 +1,243 @@
+{
+  "quests": [
+    {
+      "id": "drifter_swamp",
+      "vendor": "drifter",
+      "kind": "daily",
+      "title": "沼泽货物",
+      "description": "回收怪物材料，可使用库存或农场产物，提交时扣除。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "deliver",
+          "text": "交付黏液球",
+          "target": 8,
+          "any_of": [
+            "minecraft:slime_ball"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "交付腐肉",
+          "target": 16,
+          "any_of": [
+            "minecraft:rotten_flesh"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:coal",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "drifter_mixed",
+      "vendor": "drifter",
+      "kind": "daily",
+      "title": "混合猎物",
+      "description": "击败3种敌对生物，每种至少6只。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "敌对生物击杀",
+          "target": 18,
+          "all_of": [
+            "hostile"
+          ]
+        },
+        {
+          "event": "kill",
+          "text": "至少击败6只的敌人种类",
+          "target": 3,
+          "all_of": [
+            "hostile"
+          ],
+          "distinct": true,
+          "distinct_minimum": 6
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "drifter_salvage",
+      "vendor": "drifter",
+      "kind": "daily",
+      "title": "危险回收",
+      "description": "亲自开采矿石16个，保留所得材料。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "mine",
+          "text": "开采天然矿石",
+          "target": 16,
+          "any_of": [
+            "ore"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:gunpowder",
+            "count": 8
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "drifter_extract",
+      "vendor": "drifter",
+      "kind": "daily",
+      "title": "带货归来",
+      "description": "完成一次正式野外回收委托。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成野外回收委托",
+          "target": 1,
+          "any_of": [
+            "field_recovery"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 150,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:obsidian",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "drifter_recovery",
+      "vendor": "drifter",
+      "kind": "activity",
+      "title": "野外回收委托",
+      "description": "可重复的原版回收支线：开始后击败敌人、开采资源，然后向浪客交付货物完成撤离。完整智谋比赛另行开放。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "击败敌对生物",
+          "target": 20,
+          "all_of": [
+            "hostile"
+          ]
+        },
+        {
+          "event": "mine",
+          "text": "开采天然矿石",
+          "target": 12,
+          "any_of": [
+            "ore"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "向浪客交付腐肉",
+          "target": 16,
+          "any_of": [
+            "minecraft:rotten_flesh"
+          ]
+        },
+        {
+          "event": "deliver",
+          "text": "向浪客交付煤炭",
+          "target": 16,
+          "any_of": [
+            "minecraft:coal"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 300,
+        "glimmer": 500,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      },
+      "completion_activity": "field_recovery"
+    },
+    {
+      "id": "drifter_weekly",
+      "vendor": "drifter",
+      "kind": "weekly",
+      "title": "回收作业",
+      "description": "本期野外支线：成功完成3次野外回收委托。完整智谋胜负与荧光机制另行开放。",
+      "icon": "bounty_drifter",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成野外回收委托",
+          "target": 3,
+          "any_of": [
+            "field_recovery"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 750,
+        "dust": 100,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 3
+          },
+          {
+            "item": "destiny2mod:weapon_3504336176_gun",
+            "count": 1
+          },
+          {
+            "item": "minecraft:coal",
+            "count": 32
+          },
+          {
+            "item": "minecraft:gunpowder",
+            "count": 16
+          },
+          {
+            "item": "minecraft:obsidian",
+            "count": 8
+          }
+        ],
+        "armor": false
+      }
+    }
+  ]
+}

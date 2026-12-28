@@ -1,0 +1,467 @@
+{
+  "archetypes": [
+    "destiny2mod:source_2516532331"
+  ],
+  "barrels": [
+    "destiny2mod:source_839105230"
+  ],
+  "magazines": [
+    "destiny2mod:source_2420895100"
+  ],
+  "trait1": [
+    "destiny2mod:source_1530804125"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 3089417789,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_839105230",
+    "magazine": "destiny2mod:source_2420895100"
+  },
+  "source_perks": [
+    {
+      "id": "source_2516532331",
+      "name": "电弧导体",
+      "description": "当受到电弧伤害时，这把武器的威力会提高并能抵抗进一步的电弧伤害。完成击杀可延长这种超载充能状态的持续时间。",
+      "inventory_hash": 2516532331,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/a4961c9b9db1aa3e14cc4953d497bbce.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_839105230",
+      "name": "箭头制退器",
+      "description": "轻微弯曲型枪管。\n  •  大幅增强对后坐力的控制\n  •  提高操控速度",
+      "inventory_hash": 839105230,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 2715839340,
+          "value": 30,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/8f7fb54687aa52a9c2595d90ce9c9417.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2420895100",
+      "name": "加大弹匣",
+      "description": "弹匣容量大幅提高。填装速度降低。\n  •  大幅增大弹匣容量\n  •  大幅降低填装速度\n  • 增加空中效率",
+      "inventory_hash": 2420895100,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 3871231066,
+          "value": 30,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": -20,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2714457168,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/66cfea124e24e73cca1ce6370b44ca7e.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1530804125",
+      "name": "超导体",
+      "description": "电弧导体激活时，射击有几率形成连锁闪电并归还弹药。",
+      "inventory_hash": 1530804125,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/bc6fccfab294303b14cb2e5bdeee97e4.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1067908860",
+      "name": "短枪机枪托",
+      "description": "容易抓握。\n  •  大幅提高操控速度",
+      "inventory_hash": 1067908860,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 2516532331,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 908
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2516532331,
+          "name": "电弧导体",
+          "description": "当受到电弧伤害时，这把武器的威力会提高并能抵抗进一步的电弧伤害。完成击杀可延长这种超载充能状态的持续时间。",
+          "icon": "/common/destiny2_content/icons/a4961c9b9db1aa3e14cc4953d497bbce.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 839105230,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 285
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 839105230,
+          "name": "箭头制退器",
+          "description": "轻微弯曲型枪管。\n  •  大幅增强对后坐力的控制\n  •  提高操控速度",
+          "icon": "/common/destiny2_content/icons/8f7fb54687aa52a9c2595d90ce9c9417.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 2715839340,
+              "value": 30,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 2420895100,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 851
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2420895100,
+          "name": "加大弹匣",
+          "description": "弹匣容量大幅提高。填装速度降低。\n  •  大幅增大弹匣容量\n  •  大幅降低填装速度\n  • 增加空中效率",
+          "icon": "/common/destiny2_content/icons/66cfea124e24e73cca1ce6370b44ca7e.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 3871231066,
+              "value": 30,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": -20,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2714457168,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 1530804125,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 909
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1530804125,
+          "name": "超导体",
+          "description": "电弧导体激活时，射击有几率形成连锁闪电并归还弹药。",
+          "icon": "/common/destiny2_content/icons/bc6fccfab294303b14cb2e5bdeee97e4.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 1067908860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 198
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1067908860,
+          "name": "短枪机枪托",
+          "description": "容易抓握。\n  •  大幅提高操控速度",
+          "icon": "/common/destiny2_content/icons/47f90d3f25a517166933f2b4eb38e9aa.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 3682088545,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 910
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3520552272,
+          "name": "夏日风暴",
+          "description": "装备此武器皮肤以改变赴险者的外观。",
+          "icon": "/common/destiny2_content/icons/b9afdd6732b33aafb3ab7b74d764614d.jpg",
+          "category": "exotic_new_submachinegun1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1445854248,
+          "name": "电贯雪青",
+          "description": "装备此武器皮肤以改变赴险者的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/74094fa6122e3af810c94dfd4c191b9b.jpg",
+          "category": "exotic_new_submachinegun1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2744195002,
+          "name": "第三轨道",
+          "description": "装备此武器皮肤以改变赴险者的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/9fa2187a8601d377a23b2d671e27e5ba.jpg",
+          "category": "exotic_new_submachinegun1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 301177215,
+          "name": "施乐机",
+          "description": "装备此武器皮肤以改变赴险者的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/aa1be1f88673c2b9d98451fa2a054e9d.jpg",
+          "category": "exotic_new_submachinegun1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 109428985,
+          "name": "野兔欢腾",
+          "description": "装备此武器皮肤以改变赴险者的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/2a8af874314c0f72a3a26b58472c041b.jpg",
+          "category": "exotic_new_submachinegun1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 792106598,
+      "initial": 2617688849,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 911
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2617688849,
+          "name": "赴险者催化",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v300_new_submachinegun1_masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3815768596,
+          "name": "赴险者催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。",
+          "icon": "/common/destiny2_content/icons/92577b2999d98670c8a6a98a9646eff8.jpg",
+          "category": "v300_new_submachinegun1_masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3969043896,
+          "name": "升级大师杰作",
+          "description": "使用赴险者和它的超导体连锁闪电消灭敌人可解锁此升级。",
+          "icon": "/common/destiny2_content/icons/171c66ca05570c05c95b262ac24d761f.jpg",
+          "category": "v300_new_submachinegun1_masterwork",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 30,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 905869860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 5
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 905869860,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3244015567,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_1067908860"
+  ],
+  "fixed_archetype": "destiny2mod:source_2516532331",
+  "fixed_traits": [
+    "destiny2mod:source_1530804125"
+  ]
+}

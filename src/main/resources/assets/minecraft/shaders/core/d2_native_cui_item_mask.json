@@ -1,0 +1,11 @@
+{
+  "vertex":"d2_native_cui_item_mask","fragment":"d2_native_cui_item_mask",
+  "blend":{"func":"add","srcrgb":"one","dstrgb":"1-srcalpha","srcalpha":"one","dstalpha":"1-srcalpha"},
+  "samplers":[{"name":"Sampler0"}],
+  "uniforms":[
+    {"name":"ModelViewMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"ProjMat","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"MaskRange","type":"float","count":4,"values":[0,0.00001,1,1.00001]},
+    {"name":"MaskAlphaFloor","type":"float","count":1,"values":[0]}
+  ]
+}

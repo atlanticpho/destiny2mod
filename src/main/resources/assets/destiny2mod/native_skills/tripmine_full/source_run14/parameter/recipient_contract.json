@@ -1,0 +1,1407 @@
+{
+  "schema": 1,
+  "item": 2946990961,
+  "selected_path": [
+    "C38F73/Work2",
+    "C3BA57/C31066",
+    "G6/Work4 kind16",
+    "C3BA81/C3106B"
+  ],
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "source_auto_start": {
+    "definition_flags": 9,
+    "mode342": 0,
+    "readers": [
+      "10EE680",
+      "10EAF00"
+    ]
+  },
+  "guardian_tags": {
+    "component": "80C3035E",
+    "definition_schema": "80809775",
+    "definition_offset": 360,
+    "vector": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "80000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "required": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "80000002",
+      "00000200",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "excluded": [
+      "08DF0000",
+      "02020108",
+      "00008502",
+      "014E0200",
+      "20000000",
+      "11186086",
+      "8133C012",
+      "D60244FD",
+      "5FFFF9C6",
+      "6DEFEFFD",
+      "00001D5F",
+      "00000000",
+      "00080000",
+      "00000000"
+    ],
+    "mask_offset": 12956,
+    "runtime30_68_not_recovered": true
+  },
+  "E0862153": {
+    "graph": "80C30362",
+    "channel": 172,
+    "export": {
+      "offset": 108604,
+      "namespace": "811C9DC5",
+      "hash": "E0862153",
+      "channel_index": 172,
+      "target_hash": "E0862153"
+    },
+    "bytecode": "42004c00",
+    "value": 1
+  },
+  "window": {
+    "component": "80C31069",
+    "getter": "4003 mode2 /1724420",
+    "parent10": "Original4004 serialized relative outer headers3024/3056/3088 resolve C31069 own component root224; root outer0. This is not an actor parent or a substituted MC health provider. Source window mutation and MC damage adapter remain separate.",
+    "hold_source_bits": "3D088889",
+    "decay_source_bits": "40800000",
+    "reader_denominator_bits": "3C23D70A",
+    "MC_amount": "min(1,dHP/maxHP + dGuardianShield/50 + dOvershield/actualPreOvershield) * .01; absent overshield contributes no delta",
+    "MC_amount_is_native_damage": false,
+    "original_outer_root": {
+      "component": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C31069.bin",
+        "bytes": 8331,
+        "sha256": "7759eab2287981cee0e3c95a1bdf3761ec05c43166934bb9830dd211a30d3a0a"
+      },
+      "headers": [
+        {
+          "offset": 7840,
+          "configuration_offset": 3024,
+          "instance_schema": "80804003",
+          "definition_schema": "80804004",
+          "outer_pointer_field": 3040,
+          "relative": -2816,
+          "actual_component_root": 224,
+          "root_source_header32": "6910c380fc3f8080980c00000000000000000000000000000000000000000000",
+          "root_outer_pointer": 0,
+          "original_header32": "6910c38004408080a01e00000000000000f5ffffffffffff0000000000000000"
+        },
+        {
+          "offset": 7904,
+          "configuration_offset": 3056,
+          "instance_schema": "80804003",
+          "definition_schema": "80804004",
+          "outer_pointer_field": 3072,
+          "relative": -2848,
+          "actual_component_root": 224,
+          "root_source_header32": "6910c380fc3f8080980c00000000000000000000000000000000000000000000",
+          "root_outer_pointer": 0,
+          "original_header32": "6910c38004408080e01e000000000000e0f4ffffffffffff0000000000000000"
+        },
+        {
+          "offset": 7968,
+          "configuration_offset": 3088,
+          "instance_schema": "80804003",
+          "definition_schema": "80804004",
+          "outer_pointer_field": 3104,
+          "relative": -2880,
+          "actual_component_root": 224,
+          "root_source_header32": "6910c380fc3f8080980c00000000000000000000000000000000000000000000",
+          "root_outer_pointer": 0,
+          "original_header32": "6910c38004408080201f000000000000c0f4ffffffffffff0000000000000000"
+        }
+      ],
+      "conclusion": "1724420 walks original4004 relative outer headers directly to C31069 own root224; no unresolved live actor parent writer is needed for this lookup",
+      "does_not_recover_9EA": true
+    }
+  },
+  "named_inputs": {
+    "source414_bytecode": "420042014a000203420242034a010302034c00",
+    "source414_expression": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                14.0,
+                14.0,
+                14.0,
+                14.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "op": "input",
+                  "kind": "object_channel",
+                  "key": "066031AE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    0.550000011920929,
+                    0.550000011920929,
+                    0.550000011920929,
+                    0.550000011920929
+                  ]
+                },
+                {
+                  "op": "input",
+                  "kind": "object_channel",
+                  "key": "E0862153"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "E0862153": "actual Guardian exported constant1",
+    "value23F78DB7": "C310A4 computed constant1",
+    "value9EAFCBCF": "The actual C310A4 actor instance now copies its source runtime template through the proved 1417A60 memcpy path. E3560 publicationSlot0 reads/retains the current float4, clears the actual publication bit and clamps +/-1e9; E2650 only copies that current value. The MC recipient scope has no additional dynamic publisher. This is a source-initialized value, not missing-input zero or viewer/caster progress. A future native live publisher is still not restored.",
+    "D3583E54": "C310A4 registered95B1 initializer E2A60 overwrites serialized local zero: actual recipient target entity+2C -> u32 LCG upper16 -> original float scale0x37800080 -> four equal lanes. MC explicitly maps targetId; native entity ID pool and later message writers are not restored."
+  },
+  "MC_recipient": "Only real ownC2E137 accepted positive actual HP/Guardian shield/overshield decrease on CLASS_CHOSEN ServerPlayer; Pre HIGHEST snapshot then Post LOWEST; never allLiving or a forged Guardian NPC bitvector",
+  "MC_response": "Real target pose and actual captured rendered Guardian body; original Work clocks/repeat flags preserved inside one explicit MC response window, then stop heads and retain existing original CPU tails; target death/removal/level loss also stops this MC response",
+  "MC_lifecycle": {
+    "head_window_source_seconds": 5,
+    "original_repeating_groups": [
+      2,
+      3
+    ],
+    "native_component_expiry": "Unknown scene5EA770+1BF8 timer0/4/8 producer; original C31069 expiry is not recovered and Work duration is not component lifetime",
+    "window_origin": "Explicit MC single-response policy, not original native total lifetime",
+    "late_receipt": "Keep actual cast simulation time; advance original damage window in <=1/60 source steps to actual elapsed, initialize original timeline at actual elapsed; do not replay historical poses or expired MC windows",
+    "retirement": "Stop source heads at MC response window; existing CPU tails drain before whole cast source_tail_retired"
+  },
+  "blocked": {
+    "C3109E": "Source12 admits only the three proven selector0 TP HEAD leaves via tripmine_head_contract; Work3/FF04497C and all other unprovided branches remain blocked. Native FP body factory/HEAD bone identity and world orange producer remain unresolved.",
+    "G23": "original NPC tag mapping to Minecraft actors unprovided"
+  },
+  "native_readers": [
+    {
+      "rva": "010E8781",
+      "instruction": "mov edx, dword ptr [rdx + 0x2c]",
+      "bytes": "8b522c"
+    },
+    {
+      "rva": "017244B0",
+      "instruction": "cmp qword ptr [rdi + 0x10], 0",
+      "bytes": "48837f1000"
+    }
+  ],
+  "sources": {
+    "80C3106B": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C3106B.bin",
+      "bytes": 8008,
+      "sha256": "8ce444c7840ea784c0cafa146f335d9ea06145e9bf757d9b0ab3bbc007ae5795"
+    },
+    "80C31066": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\visual_components\\raw\\80C31066.bin",
+      "bytes": 42104,
+      "sha256": "aa09bc06e55ecdb7ea6357a02115289e43453dac8661d03d3d5379b85c9ee2df"
+    },
+    "80C310A4": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C310A4.bin",
+      "bytes": 9472,
+      "sha256": "9bd718ce141d5f675a5661feacb15b8da78dedd05480cc3ff51ca2243ab4f154"
+    },
+    "80C30362": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C30362.bin",
+      "bytes": 112752,
+      "sha256": "323022c80e94c58ff5e9db479f23ae46b71ddf4d3a5d997df13de1f56ae24bce"
+    },
+    "80C3035E": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C3035E.bin",
+      "bytes": 672,
+      "sha256": "47d95e76236eff2fc598e8868133b4443fd1bf220f302fd5bdadfb901548a46b"
+    },
+    "80C304B0": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C304B0.bin",
+      "bytes": 65496,
+      "sha256": "0e024b9be3a40209f4842f550ac419f4b6b246b8d1794e38f7cbcd3ec63b20e1"
+    }
+  },
+  "orange_world_producer_found": false,
+  "visual_acceptance_passed": false,
+  "native_full_runtime_restored": false,
+  "original_D358_initializer": {
+    "schema": 1,
+    "source_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+    "component": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C310A4.bin",
+      "bytes": 9472,
+      "sha256": "9bd718ce141d5f675a5661feacb15b8da78dedd05480cc3ff51ca2243ab4f154"
+    },
+    "graph": "80C310A4",
+    "channel": "D3583E54",
+    "channel_index": 8,
+    "channel_row": 5152,
+    "definition_body": 3496,
+    "initializer_slot_offset": 300,
+    "definition_slots128": [
+      -1,
+      8,
+      -1
+    ],
+    "definition_raw_slots128": "ffffffff08000000ffffffff",
+    "reciprocal_headers": [
+      {
+        "offset": 1376,
+        "raw16": "a410c38097958080a80d000000000000"
+      },
+      {
+        "offset": 3496,
+        "raw16": "a410c380b19580806005000000000000"
+      }
+    ],
+    "registered_runtime": "808095B1",
+    "registered_method_ordinal": 5,
+    "registered_callback": "000E2A60",
+    "registered_method": {
+      "ordinal": 5,
+      "callback": "0x1400e2a60",
+      "signature": "3088896A",
+      "raw_flags": [
+        0,
+        0
+      ],
+      "entry_rva": "0x2224090"
+    },
+    "source_seed_field": "component_runtime+2C",
+    "source_seed_owner": "ACTUAL_SELECTED_RECIPIENT_TARGET_ENTITY",
+    "independent_new_allocation_field": "component_runtime+24",
+    "seed_binding_chain": [
+      "636F30 prepared+20 selected target",
+      "D92C0 edx target / esi new allocation",
+      "144B1B0 ecx target / r8d new allocation",
+      "DA1F0 ecx target",
+      "DA476 component+2C=target"
+    ],
+    "original_algorithm": {
+      "multiplier_u32": "0019660D",
+      "increment_u32": "3C6EF35F",
+      "arithmetic": "U32_WRAP_THEN_UNSIGNED_SHIFT_RIGHT16",
+      "integer_to_float": "CVTSI2SS_U32_UPPER16_EXACT",
+      "scale_rva": "021DDF00",
+      "scale_bits": "37800080",
+      "float_multiply": "IEEE754_BINARY32_SINGLE_MULTIPLICATION",
+      "output_lanes": 4,
+      "writer": "000E2B33"
+    },
+    "MC_policy": "ACTUAL_RECIPIENT_TARGET_ENTITY_ID_THEN_ORIGINAL_INITIALIZER",
+    "MC_seed_reader": "TripmineRecipientPacket.targetId; same target UUID validated by actual posed-surface consumer",
+    "native_entity_ID_pool_recovered": false,
+    "phase_virtual_actor_ID_is_seed": false,
+    "source_runtime_parameter_message_writer_recovered": false,
+    "superseded_conclusion": "Source local literal zero is only serialized storage. The selected registered initializer overwrites D358 before use; absence of an MC receiver message does not justify keeping zero.",
+    "actual_native_instructions": [
+      {
+        "rva": "00636F6A",
+        "instruction": "mov edi, dword ptr [r14 + 0x20]",
+        "bytes": "418b7e20"
+      },
+      {
+        "rva": "00636FF9",
+        "instruction": "mov edx, edi",
+        "bytes": "8bd7"
+      },
+      {
+        "rva": "00636FFB",
+        "instruction": "call 0x1400d92c0",
+        "bytes": "e8c022aaff"
+      },
+      {
+        "rva": "000D92F7",
+        "instruction": "mov edi, edx",
+        "bytes": "8bfa"
+      },
+      {
+        "rva": "000D930B",
+        "instruction": "mov r8d, esi",
+        "bytes": "448bc6"
+      },
+      {
+        "rva": "000D9311",
+        "instruction": "mov ecx, edi",
+        "bytes": "8bcf"
+      },
+      {
+        "rva": "000D9313",
+        "instruction": "call 0x14144b1b0",
+        "bytes": "e8981e3701"
+      },
+      {
+        "rva": "0144B1CC",
+        "instruction": "mov esi, ecx",
+        "bytes": "8bf1"
+      },
+      {
+        "rva": "0144B1D5",
+        "instruction": "mov edi, r8d",
+        "bytes": "418bf8"
+      },
+      {
+        "rva": "0144B461",
+        "instruction": "mov ebx, dword ptr [rax + 0x14]",
+        "bytes": "8b5814"
+      },
+      {
+        "rva": "0144B584",
+        "instruction": "mov edx, ebx",
+        "bytes": "8bd3"
+      },
+      {
+        "rva": "0144B58B",
+        "instruction": "mov ecx, esi",
+        "bytes": "8bce"
+      },
+      {
+        "rva": "0144B58D",
+        "instruction": "call 0x1400da1f0",
+        "bytes": "e85eecc8fe"
+      },
+      {
+        "rva": "000DA223",
+        "instruction": "mov edi, ecx",
+        "bytes": "8bf9"
+      },
+      {
+        "rva": "000DA26D",
+        "instruction": "add rbx, qword ptr [r8 + r9 + 8]",
+        "bytes": "4b035c0808"
+      },
+      {
+        "rva": "000DA276",
+        "instruction": "sub rbx, rax",
+        "bytes": "482bd8"
+      },
+      {
+        "rva": "000DA476",
+        "instruction": "mov dword ptr [rbx + 0x2c], edi",
+        "bytes": "897b2c"
+      },
+      {
+        "rva": "000E2A7D",
+        "instruction": "mov rsi, rcx",
+        "bytes": "488bf1"
+      },
+      {
+        "rva": "000E2ADC",
+        "instruction": "movsxd r9, dword ptr [rax + r11 + 0x12c]",
+        "bytes": "4e638c182c010000"
+      },
+      {
+        "rva": "000E2AE4",
+        "instruction": "cmp r9d, -1",
+        "bytes": "4183f9ff"
+      },
+      {
+        "rva": "000E2AEA",
+        "instruction": "imul ecx, dword ptr [rsi + 0x2c], 0x19660d",
+        "bytes": "694e2c0d661900"
+      },
+      {
+        "rva": "000E2AFB",
+        "instruction": "add ecx, 0x3c6ef35f",
+        "bytes": "81c15ff36e3c"
+      },
+      {
+        "rva": "000E2B01",
+        "instruction": "shr ecx, 0x10",
+        "bytes": "c1e910"
+      },
+      {
+        "rva": "000E2B04",
+        "instruction": "cvtsi2ss xmm0, rcx",
+        "bytes": "f3480f2ac1"
+      },
+      {
+        "rva": "000E2B09",
+        "instruction": "mulss xmm0, dword ptr [rip + 0x20fb3ef]",
+        "bytes": "f30f5905efb30f02"
+      },
+      {
+        "rva": "000E2B14",
+        "instruction": "shufps xmm1, xmm1, 0",
+        "bytes": "0fc6c900"
+      },
+      {
+        "rva": "000E2B20",
+        "instruction": "add rdx, 0x68",
+        "bytes": "4883c268"
+      },
+      {
+        "rva": "000E2B24",
+        "instruction": "shl rcx, 4",
+        "bytes": "48c1e104"
+      },
+      {
+        "rva": "000E2B28",
+        "instruction": "add rcx, rsi",
+        "bytes": "4803ce"
+      },
+      {
+        "rva": "000E2B2B",
+        "instruction": "add rdx, rcx",
+        "bytes": "4803d1"
+      },
+      {
+        "rva": "000E2B33",
+        "instruction": "movups xmmword ptr [rdx], xmm1",
+        "bytes": "0f110a"
+      }
+    ],
+    "examples": [
+      {
+        "seed_u32": "00000000",
+        "wrapped_u32": "3C6EF35F",
+        "upper16": 15470,
+        "value": 0.2360570728778839,
+        "value_bits": "3E71B8F2",
+        "lane_bits": [
+          "3E71B8F2",
+          "3E71B8F2",
+          "3E71B8F2",
+          "3E71B8F2"
+        ]
+      },
+      {
+        "seed_u32": "00000001",
+        "wrapped_u32": "3C88596C",
+        "upper16": 15496,
+        "value": 0.2364538013935089,
+        "value_bits": "3E7220F2",
+        "lane_bits": [
+          "3E7220F2",
+          "3E7220F2",
+          "3E7220F2",
+          "3E7220F2"
+        ]
+      },
+      {
+        "seed_u32": "00000024",
+        "wrapped_u32": "40014D33",
+        "upper16": 16385,
+        "value": 0.2500190734863281,
+        "value_bits": "3E800280",
+        "lane_bits": [
+          "3E800280",
+          "3E800280",
+          "3E800280",
+          "3E800280"
+        ]
+      },
+      {
+        "seed_u32": "00000058",
+        "wrapped_u32": "452A07D7",
+        "upper16": 17706,
+        "value": 0.2701762318611145,
+        "value_bits": "3E8A548A",
+        "lane_bits": [
+          "3E8A548A",
+          "3E8A548A",
+          "3E8A548A",
+          "3E8A548A"
+        ]
+      },
+      {
+        "seed_u32": "7FFFFFFF",
+        "wrapped_u32": "BC558D52",
+        "upper16": 48213,
+        "value": 0.7356832027435303,
+        "value_bits": "3F3C55BC",
+        "lane_bits": [
+          "3F3C55BC",
+          "3F3C55BC",
+          "3F3C55BC",
+          "3F3C55BC"
+        ]
+      },
+      {
+        "seed_u32": "80000000",
+        "wrapped_u32": "BC6EF35F",
+        "upper16": 48238,
+        "value": 0.7360646724700928,
+        "value_bits": "3F3C6EBC",
+        "lane_bits": [
+          "3F3C6EBC",
+          "3F3C6EBC",
+          "3F3C6EBC",
+          "3F3C6EBC"
+        ]
+      },
+      {
+        "seed_u32": "FFFFFFFF",
+        "wrapped_u32": "3C558D52",
+        "upper16": 15445,
+        "value": 0.23567558825016022,
+        "value_bits": "3E7154F1",
+        "lane_bits": [
+          "3E7154F1",
+          "3E7154F1",
+          "3E7154F1",
+          "3E7154F1"
+        ]
+      }
+    ]
+  },
+  "original_9EA_provider": {
+    "graph": "80C310A4",
+    "channel": 24,
+    "import_offset": 9224,
+    "import_key": "9EAFCBCF",
+    "namespace": "811C9DC5",
+    "namespace_semantics": "EMPTY_DEFAULT_NAMESPACE_NOT_PARENT_ACTOR",
+    "source_table_label": "parent",
+    "original_authored_baseline_proved": true,
+    "original_live_provider_recovered": false,
+    "actual_named_interface": {
+      "interface": {
+        "schema": "808095CE",
+        "index": 12232,
+        "row_rva": "0x447cce8",
+        "package": 4,
+        "entry": 5582,
+        "metadata_rva": "0x46ba480",
+        "metadata_size": 168,
+        "metadata_header_auxiliary_u32": 0,
+        "name_hash": "77EFBD4F",
+        "metadata_sha256": "015ccc0b185b9e07f46fd8252411e78fceb9664de0b4f4602a34fb91e39b9936",
+        "header_type": "80809AC3",
+        "declared_value_size": 40,
+        "native_identities": [
+          {
+            "descriptor": "0x1432dbcf0",
+            "identity_row_rva": "0x22302b0",
+            "identity_ordinal": null,
+            "name_hash": "77EFBD4F",
+            "identity_group": "other_immutable_group_not_initialized_by_primary_3423"
+          }
+        ]
+      },
+      "slot": "02879C70",
+      "accessor": {
+        "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C3A7FD.bin",
+        "bytes": 256,
+        "sha256": "35d849432e573e48fd71ea12782b1fdacb60c3736bf7fc8936350c36dcf8a46c"
+      },
+      "entries": [
+        {
+          "offset": 64,
+          "owner_schema": "808095B1",
+          "selector": 8
+        },
+        {
+          "offset": 88,
+          "owner_schema": "808095B1",
+          "selector": 9
+        },
+        {
+          "offset": 112,
+          "owner_schema": "808095B1",
+          "selector": 10
+        },
+        {
+          "offset": 136,
+          "owner_schema": "808095B1",
+          "selector": 11
+        },
+        {
+          "offset": 160,
+          "owner_schema": "808095B1",
+          "selector": 12
+        },
+        {
+          "offset": 184,
+          "owner_schema": "808095B1",
+          "selector": 13
+        },
+        {
+          "offset": 208,
+          "owner_schema": "808095B1",
+          "selector": 14
+        },
+        {
+          "offset": 232,
+          "owner_schema": "808095B1",
+          "selector": 15
+        }
+      ],
+      "all_row_lookup": {
+        "interface_ordinal": 5,
+        "selector": 13,
+        "callback": "000E0800"
+      },
+      "local_export_lookup": {
+        "interface_ordinal": 6,
+        "selector": 14,
+        "callback": "000E4330"
+      },
+      "binding": "E3D80/DD0E0 enumerates actual entity2C named-index interfaces; E0E10 follows admitted runtime namespace association records; E17A0 reads source import key and searches admitted producer local exports; existing import is not replaced"
+    },
+    "direct_wrapper_providers": [
+      {
+        "wrapper": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C304B0.bin",
+          "bytes": 65496,
+          "sha256": "0e024b9be3a40209f4842f550ac419f4b6b246b8d1794e38f7cbcd3ec63b20e1"
+        },
+        "interface_query": {
+          "found": true,
+          "table_origin": 56,
+          "seed": "BE739D29",
+          "bucket_count": 512,
+          "property_row_count": 549,
+          "bucket_header": 26160,
+          "row_header": 30288,
+          "probe_steps": [
+            {
+              "bucket": 346,
+              "source_offset": 28944,
+              "raw8_hex": "e95f154cfd000180",
+              "key": "4C155FE9",
+              "start": 253,
+              "count_flags": 32769
+            },
+            {
+              "bucket": 347,
+              "source_offset": 28952,
+              "raw8_hex": "4fbdef774e010100",
+              "key": "77EFBD4F",
+              "start": 334,
+              "count_flags": 1
+            }
+          ],
+          "selected": [
+            {
+              "ordinal": 334,
+              "source_offset": 43664,
+              "raw40_hex": "000000000000000000000000b19580806203c3801f9b8080d05d000000000000fda7c38000000000",
+              "u16_0": 0,
+              "u16_2": 0,
+              "u32_4": 0,
+              "u32_8": 0,
+              "type_at_c": "808095B1",
+              "component_at_10": "80C30362",
+              "reference_kind_at_14": "80809B1F",
+              "offset_at_18": 24016,
+              "accessor_at_20": "80C3A7FD"
+            }
+          ]
+        },
+        "graph": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\raw\\80C30362.bin",
+          "bytes": 112752,
+          "sha256": "323022c80e94c58ff5e9db479f23ae46b71ddf4d3a5d997df13de1f56ae24bce"
+        },
+        "local_export_count": 206,
+        "exports_9EA": []
+      },
+      {
+        "wrapper": {
+          "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\direct\\raw\\80C3BA57.bin",
+          "bytes": 6004,
+          "sha256": "d462f4e2b9f5f173a734a76dd5fa04ff81ffc1202511a77c24076517b844a062"
+        },
+        "interface_query": {
+          "found": true,
+          "table_origin": 56,
+          "seed": "DEF63B00",
+          "bucket_count": 64,
+          "property_row_count": 62,
+          "bucket_header": 1408,
+          "row_header": 1952,
+          "probe_steps": [
+            {
+              "bucket": 29,
+              "source_offset": 1656,
+              "raw8_hex": "4fbdef7720000100",
+              "key": "77EFBD4F",
+              "start": 32,
+              "count_flags": 1
+            }
+          ],
+          "selected": [
+            {
+              "ordinal": 32,
+              "source_offset": 3248,
+              "raw40_hex": "000000000000000000000000b19580806710c3801f9b8080600b000000000000fda7c38000000000",
+              "u16_0": 0,
+              "u16_2": 0,
+              "u32_4": 0,
+              "u32_8": 0,
+              "type_at_c": "808095B1",
+              "component_at_10": "80C31067",
+              "reference_kind_at_14": "80809B1F",
+              "offset_at_18": 2912,
+              "accessor_at_20": "80C3A7FD"
+            }
+          ]
+        },
+        "graph": {
+          "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\visual_components\\raw\\80C31067.bin",
+          "bytes": 5728,
+          "sha256": "9908a90e18f179a03b1dc3f601dff2a1e252fa3f5c555a1205a0ecafcdbcd369"
+        },
+        "local_export_count": 7,
+        "exports_9EA": []
+      },
+      {
+        "wrapper": {
+          "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_wrappers\\raw\\80C3BA81.bin",
+          "bytes": 8964,
+          "sha256": "f00e2d1a6a23f7d81231be11b21e6705831af1751e351dda43ac2f879ef978cc"
+        },
+        "interface_query": {
+          "found": true,
+          "table_origin": 56,
+          "seed": "BEA65265",
+          "bucket_count": 128,
+          "property_row_count": 87,
+          "bucket_header": 2272,
+          "row_header": 3328,
+          "probe_steps": [
+            {
+              "bucket": 127,
+              "source_offset": 3304,
+              "raw8_hex": "4fbdef772f000100",
+              "key": "77EFBD4F",
+              "start": 47,
+              "count_flags": 1
+            }
+          ],
+          "selected": [
+            {
+              "ordinal": 47,
+              "source_offset": 5224,
+              "raw40_hex": "000000000000000000000000b1958080a410c3801f9b8080100e000000000000fda7c38000000000",
+              "u16_0": 0,
+              "u16_2": 0,
+              "u32_4": 0,
+              "u32_8": 0,
+              "type_at_c": "808095B1",
+              "component_at_10": "80C310A4",
+              "reference_kind_at_14": "80809B1F",
+              "offset_at_18": 3600,
+              "accessor_at_20": "80C3A7FD"
+            }
+          ]
+        },
+        "graph": {
+          "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C310A4.bin",
+          "bytes": 9472,
+          "sha256": "9bd718ce141d5f675a5661feacb15b8da78dedd05480cc3ff51ca2243ab4f154"
+        },
+        "local_export_count": 12,
+        "exports_9EA": []
+      }
+    ],
+    "upstream_related_creation": {
+      "sequence": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\contact_components\\raw\\80C38F73.bin",
+        "bytes": 12368,
+        "sha256": "0565f89a0b2595f1cf7c1f19e7ab21c37e02ad650c1b70705da89352f92361e2"
+      },
+      "work": 2,
+      "offset": 3648,
+      "nested_selector_211B": 145,
+      "related_3F31_offset": 7256,
+      "related_selector": 145,
+      "related_wrapper": "80C3BA57",
+      "explicit_creation_inputs": [
+        {
+          "offset": 5584,
+          "key": "AC0E1403",
+          "bound_indices": [
+            1
+          ],
+          "expression": {
+            "op": "multiply_add",
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  20.0,
+                  20.0,
+                  20.0,
+                  20.0
+                ]
+              },
+              {
+                "op": "input",
+                "hash": "bound_owner_input"
+              },
+              {
+                "op": "constant",
+                "value": [
+                  40.0,
+                  40.0,
+                  40.0,
+                  40.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "offset": 5656,
+          "key": "DCF6345E",
+          "bound_indices": [
+            2
+          ],
+          "expression": {
+            "op": "input",
+            "hash": "bound_owner_input"
+          }
+        }
+      ],
+      "direction_parameter": "12422C84",
+      "scalar_parameter": "42AAE780",
+      "nested_creation_inputs": [],
+      "none_of_these_parameters_supplies_9EA": true,
+      "selector_semantics": "Original145 bits1/16/128 call source relationship/host/tag queries; not the9EA scalar and not an MC team boolean.",
+      "actual_MC_target_mapping_is_native_binding": false
+    },
+    "work16_creation": {
+      "sequence": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\visual_components\\raw\\80C31066.bin",
+        "bytes": 42104,
+        "sha256": "aa09bc06e55ecdb7ea6357a02115289e43453dac8661d03d3d5379b85c9ee2df"
+      },
+      "work": 4,
+      "offset": 18432,
+      "creation_kind": 0,
+      "parameters": [
+        {
+          "offset": 18736,
+          "key": "0EFDDEBB",
+          "bound_indices": [
+            4
+          ],
+          "expression": {
+            "op": "input",
+            "hash": "bound_owner_input"
+          }
+        },
+        {
+          "offset": 18808,
+          "key": "DCF6345E",
+          "bound_indices": [
+            5
+          ],
+          "expression": {
+            "op": "input",
+            "hash": "bound_owner_input"
+          }
+        },
+        {
+          "offset": 18880,
+          "key": "CCC92960",
+          "bound_indices": [
+            6
+          ],
+          "expression": {
+            "op": "input",
+            "hash": "bound_owner_input"
+          }
+        }
+      ],
+      "namespaces": [
+        "811C9DC5",
+        "811C9DC5",
+        "811C9DC5"
+      ],
+      "does_not_supply_9EA": true
+    },
+    "remaining": [
+      "Native live recipient property-set/namespace publishers are not recovered. The plain native Guardian declaration does not enumerate every possible live component.",
+      "The explicit MC recipient graph now has the proved native template-copy and retained current-value behavior. With no admitted MC publisher it retains that source value; this does not assert the value of every live native Guardian.",
+      "Selected A5B774 and C3A6F1 consume the actual graph snapshot. A5B774 original emission is not forced when its initialized input gives zero rate.",
+      "A real two-ServerPlayer positive PVP damage recipient has not been executed in this installation batch."
+    ],
+    "withdrawn_MC_policy": "MC_VIEWER_CASTER_RELATION_ENDPOINTS_NOT_NATIVE_PROVIDER",
+    "withdrawn_MC_endpoints": [
+      0,
+      1
+    ],
+    "current_MC_policy": "OWN_GRAPH_INITIALIZED_CURRENT_FLOAT4_NO_DYNAMIC_PUBLISHER",
+    "initialization_writer_recovered": true,
+    "dynamic_publisher_recovered": false
+  },
+  "selected_GPU_emission_boundary": {
+    "sequence": "80C3106B",
+    "work": 4,
+    "work_offset": 6424,
+    "particle": "80A5B774",
+    "CPU": "80A5B767",
+    "GPU_birth": "80A5B76C",
+    "GPU_update": "80A5B76D",
+    "GPU_prepare": "80A5B76E",
+    "raster": "80A5B773",
+    "original_work_selected": true,
+    "original_group_has_no_predicate": true,
+    "CPU_source_sha256": "757ee56632054e2d3e8a3f491ea2265b7fedd430e96289faa8b0b3cdb13422e6",
+    "CPU_AST_sha256": "33fce64a78adb57404581d754d23d4b438c809e4aef7441133977363965063d8",
+    "source_burst_descriptor": [
+      6,
+      1
+    ],
+    "source_burst_initial": 0,
+    "source_rate_descriptor": [
+      2,
+      3
+    ],
+    "source_rate_statement_offset": 99,
+    "rate_expression": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "lerp_const",
+          "constants": [
+            [
+              200.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              50.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "mad",
+                          "args": [
+                            {
+                              "op": "read",
+                              "address": [
+                                5,
+                                5,
+                                7
+                              ]
+                            },
+                            {
+                              "op": "constant",
+                              "value": [
+                                0.05000000074505806,
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            {
+                              "op": "constant",
+                              "value": [
+                                -0.5,
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "saturate",
+          "arg": {
+            "op": "spline8",
+            "constants": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                9.999998092651367,
+                0.0,
+                -18.799644470214844
+              ],
+              [
+                0.0,
+                -4.999989032745361,
+                1.0,
+                15.099733352661133
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.4999989867210388,
+                0.5999990105628967,
+                0.75
+              ],
+              [
+                0.8031920194625854,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "channel",
+                    "key": "9EAFCBCF"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_spline8_constants": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.999998092651367,
+        0.0,
+        -18.799644470214844
+      ],
+      [
+        0.0,
+        -4.999989032745361,
+        1.0,
+        15.099733352661133
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.4999989867210388,
+        0.5999990105628967,
+        0.75
+      ],
+      [
+        0.8031920194625854,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "distance_birth_absent_raw_EA": 255,
+    "source_CPU128_tail_upper_seconds": 4.050000190734863,
+    "CPU128_is_particle_lifetime": false,
+    "current_MC_result": "OWN_GRAPH_INITIALIZED_INPUT_AVAILABLE_ORIGINAL_RATE_UNFORCED",
+    "native_visual_layer_optional_proved": false,
+    "reason": "Selected Work receives the source-initialized current float4. The original CPU may allocate with zero births for that value; no made-up progress, endpoint or forced birth replaces it. Dynamic native publisher semantics remain unresolved.",
+    "historical_unproved_MC_endpoint_weights": [
+      0.0,
+      0.0
+    ]
+  },
+  "source13_corrections": {
+    "frozen_source12_catalog_sha256": "fbc7a2e0b737591871e5bac5fe55de18608159ac8f232e0700b4f93186d87976",
+    "previous_parent10_live_unknown_withdrawn": true,
+    "withdrawal_scope": "Only original4004 outer/root lookup; this does not close native hit mutation or9EA dynamic namespace provider",
+    "namespace_parent_actor_inference_withdrawn": true,
+    "source_9EA_mapping_restored": false,
+    "original_visual_payload_changed": false,
+    "original_Work_clock_changed": false,
+    "runtime_input_changed": true,
+    "runtime_input_change_scope": [
+      "D3583E54_SELECTED_ORIGINAL_INITIALIZER_USING_ACTUAL_MC_RECIPIENT_ID"
+    ],
+    "serialized_D358_zero_conclusion_withdrawn": true,
+    "strict_guardian_GPU_failure_retained": true
+  },
+  "source14_corrections": {
+    "predecessor_source13_catalog_sha256": "319c67b8cd4e43184a52ce766f9135f0945791ca58360df6433ba34fabb57e5b",
+    "guessed_9EA_relationship_removed": true,
+    "missing_originalOp92_zero_must_not_satisfy_selected_readers": true,
+    "required_consumers": [
+      {
+        "kind": "particle",
+        "sequence": "80C3106B",
+        "work": 4,
+        "particle": "80A5B774",
+        "CPU": "80A5B767",
+        "stage": 1,
+        "source_statement_offsets": [
+          40,
+          99
+        ]
+      },
+      {
+        "kind": "material",
+        "sequence": "80C3106B",
+        "work": 3,
+        "material": "80C3A6F1",
+        "stage": "Pixel"
+      }
+    ],
+    "strict_full_guardian_GPU_raster_gate_unchanged": true,
+    "D358_original_initializer_math_and_reader_proof_retained": true,
+    "old_body_visibility_depending_on_guessed9EA_is_not_current_restoration_evidence": true,
+    "HEAD_three_leaf_evidence_independent": true,
+    "original_visual_payload_changed": false,
+    "original_clock_or_TTL_changed": false
+  },
+  "original_9EA_initialization": {
+    "schema": 1,
+    "item": 2946990961,
+    "graph": "80C310A4",
+    "source": {
+      "path": "E:\\A2\\tripmine_source_20261016_run1\\direct_followup_20261018_run1\\selected_target_components\\raw\\80C310A4.bin",
+      "bytes": 9472,
+      "sha256": "9bd718ce141d5f675a5661feacb15b8da78dedd05480cc3ff51ca2243ab4f154"
+    },
+    "source_crc32": "364F3029",
+    "policy": "OWN_TEMPLATE_THEN_ORIGINAL_RETAINED_PUBLICATION_SLOT",
+    "initialization_writer_recovered": true,
+    "dynamic_publisher_recovered": false,
+    "missing_input_is_zero": false,
+    "actual_creation_keys": [
+      "0EFDDEBB",
+      "DCF6345E",
+      "CCC92960"
+    ],
+    "template": {
+      "start": 1376,
+      "bytes": 2116,
+      "source_flag_offset": 157,
+      "source_flag_value": 23,
+      "source_flag_mask": 2,
+      "copy_call": "01417B32",
+      "source_pointer": "original_resource+10 relative",
+      "size_field": "original_resource+88",
+      "value_offset": 2704,
+      "initial_float4_bits": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    "retained_channel": {
+      "index": 24,
+      "key": "9EAFCBCF",
+      "row_offset": 6944,
+      "publication_slot": 0,
+      "interpolation": null,
+      "bytecode_count": 0,
+      "namespace": "811C9DC5",
+      "import_offset": 9224
+    },
+    "original_current_reader": "000E2650",
+    "original_computed_branch": [
+      "000E36D5",
+      "000E3705",
+      "000E3742",
+      "000E3764",
+      "000E3A14"
+    ],
+    "clamp_initialization": {
+      "positive_initializer": "0003BEC0",
+      "negative_initializer": "0003BED0",
+      "ordered_CRT_entries": [
+        "02162588",
+        "02162590"
+      ],
+      "immutable_positive_source": "021E21C0",
+      "immutable_positive_float4_bits": [
+        "4E6E6B28",
+        "4E6E6B28",
+        "4E6E6B28",
+        "4E6E6B28"
+      ],
+      "positive_global": "0322B2D0",
+      "negative_global": "0322B2E0",
+      "negative_rule": "float4(0)-initialized_positive_global",
+      "offline_mutable_global_zeros_are_not_live_values": true
+    },
+    "source_scope": "Only the actual scope5 C3BA81/C310A4 recipient graph. HEAD scope6 does not borrow this value.",
+    "MC_scope": "Each admitted recipient actor has separate retained state. The MC scope has no additional 9EA publisher; no native live property-set list is emulated.",
+    "native_live_dynamic_publisher_scope": "Not recovered. Future actual publisher needs original admission/update rules; no caller may supply a guessed progress/relationship value.",
+    "acceptance": "No client run is claimed by this contract. Current single-client batch cannot enter the two-real-ServerPlayer PVP recipient path."
+  },
+  "current_MC_recipient_graph_revision": {
+    "source_initialized_import_available": true,
+    "dynamic_publisher_recovered": false,
+    "source_visual_payload_changed": false,
+    "source_clock_or_TTL_changed": false,
+    "real_PVP_recipient_client_run": false,
+    "source_constant_zero_is_not_a_forced_emission": true
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "schema": 1,
+  "source_sha256": "5d7a0c568cfbd98e6a4ab671afa5b7f2abdf27754d1a7789a7945d729e6f00c6",
+  "constants": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      100.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.056338001042604446,
+      0.056338001042604446,
+      0.0
+    ],
+    [
+      1.0,
+      0.28869199752807617,
+      0.0733409970998764,
+      0.0
+    ]
+  ],
+  "defaults": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.3490658402442932,
+      20.0,
+      10.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "stages": [
+    [
+      {
+        "offset": 4,
+        "target": [
+          5,
+          2,
+          6
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            5,
+            1,
+            7
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "offset": 13,
+        "target": [
+          5,
+          0,
+          0
+        ],
+        "expression": {
+          "op": "channel",
+          "key": "FF04497C"
+        }
+      },
+      {
+        "offset": 35,
+        "target": [
+          5,
+          2,
+          7
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "channel",
+                          "key": "FF04497C"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "offset": 57,
+        "target": [
+          5,
+          3,
+          4
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "channel",
+                          "key": "FF04497C"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "offset": 79,
+        "target": [
+          5,
+          1,
+          1
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              1.0,
+              0.056338001042604446,
+              0.056338001042604446,
+              0.0
+            ],
+            [
+              1.0,
+              0.28869199752807617,
+              0.0733409970998764,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "channel",
+                          "key": "FF04497C"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "offset": 87,
+        "target": [
+          2,
+          4,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 95,
+        "target": [
+          2,
+          5,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 103,
+        "target": [
+          1,
+          0,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 111,
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            5,
+            1
+          ]
+        }
+      }
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "birth_transform": 0,
+  "render_transform": 0,
+  "geometry_mode": 1,
+  "emission_span_bound": 0.0,
+  "descriptors": [
+    [
+      1,
+      3
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      19
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      6,
+      22
+    ],
+    [
+      6,
+      20
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ]
+  ],
+  "decoder_extension": {
+    "source_version": "245048.26.10.05.2202.v500_live.main",
+    "current_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+    "dispatch_table_rva": "00C2EA0C",
+    "opcode_handlers": {
+      "0E": "00C2B450",
+      "1F": "00C2BA93",
+      "2D": "00C2C090",
+      "33": "00C2C5D2",
+      "54": "00C2D743",
+      "57": "00C2D934",
+      "5A": "00C2DAB1",
+      "5D": "00C2E68A"
+    },
+    "extra_operand_bytes": {
+      "0E": 0,
+      "1F": 0,
+      "2D": 0,
+      "33": 0,
+      "54": 1,
+      "57": 0,
+      "5A": 0,
+      "5D": 0
+    },
+    "scene_vector_54": {
+      "getter": "00979D30",
+      "context_field": "28",
+      "scene_source": "scene3D190 snapshot from3A79120/3A79128",
+      "null_context": "original C2D802 selects float4 zero",
+      "valid_index": "copy exact float4 at table.data+16*index",
+      "out_of_range": "getter leaves scratch unchanged; never replace it with zero",
+      "port_input": "explicit resolved lookup result; no missing result fallback",
+      "provider_bound": false
+    },
+    "external_inputs_supplied": false,
+    "native_live_dispatch_verified": false,
+    "particle_gpu_attribute_abi_bound": false
+  }
+}

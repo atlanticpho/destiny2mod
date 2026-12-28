@@ -1,0 +1,283 @@
+{
+  "source": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\display\\inputs-v2\\raw\\80C3C506.bin",
+    "bytes": 368,
+    "sha256": "001463b91b6bcf002815a9b1d0077b88e084bc45b28168cf22e2f28db2d7ecbf"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 17,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ],
+      "values": [
+        74,
+        69,
+        21,
+        42,
+        41,
+        0,
+        66,
+        0,
+        15,
+        42,
+        41,
+        0,
+        66,
+        1,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "4a",
+        "45",
+        "15",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "00",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "01",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 2,
+      "offsets": [
+        208,
+        224
+      ],
+      "values": [
+        [
+          -0.27272701263427734,
+          1.545454978942871,
+          -2.2727270126342773,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "e0a28bbe78d1c53f5c7411c00000803f",
+        "0000803f000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 6,
+      "offsets": [
+        272,
+        288,
+        304,
+        320,
+        336,
+        352
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          30.0,
+          0.0,
+          10.0
+        ],
+        [
+          0.0,
+          100000.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ],
+        [
+          5.0,
+          10.0,
+          20.0,
+          40.0
+        ],
+        [
+          0.5,
+          90.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "0000c0410000f0410000000000002041",
+        "000000000050c3470000000000000000",
+        "000000000000803f000000000000003f",
+        "0000a040000020410000a04100002042",
+        "0000003f0000b442000000000000803f"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "input",
+                          "kind": "float",
+                          "extern": 69,
+                          "name": null,
+                          "index": 21
+                        }
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        -0.27272701263427734,
+                        1.545454978942871,
+                        -2.2727270126342773,
+                        1.0
+                      ]
+                    }
+                  ],
+                  "native_handler": "524EBE",
+                  "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                }
+              }
+            },
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 69,
+        "name": null,
+        "index": 21
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 74
+      },
+      {
+        "offset": 3,
+        "opcode": 42
+      },
+      {
+        "offset": 4,
+        "opcode": 41
+      },
+      {
+        "offset": 6,
+        "opcode": 66
+      },
+      {
+        "offset": 8,
+        "opcode": 15
+      },
+      {
+        "offset": 9,
+        "opcode": 42
+      },
+      {
+        "offset": 10,
+        "opcode": 41
+      },
+      {
+        "offset": 12,
+        "opcode": 66
+      },
+      {
+        "offset": 14,
+        "opcode": 14
+      },
+      {
+        "offset": 15,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "94de8ec9c1b1f97d0aa9c2582735ebdf67c1ad97a563d06078b9028981362f58",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80C3C506"
+}

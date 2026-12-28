@@ -1,0 +1,1679 @@
+{
+  "schema": 1,
+  "work_count": 1,
+  "inventory_hash": 375052471,
+  "source_version": "245114.26.10.13.2000.v500_live.main",
+  "sound_event_prefix": "hunter.blade_barrage.",
+  "output_channels": 2,
+  "sound_definitions": [
+    {
+      "sound": "80D4B2C0",
+      "binding": {
+        "entry_event": "6C0F502A",
+        "companion_event": null,
+        "bank": "80D4B2BF",
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "bank_version": 150,
+      "nodes": {
+        "6C0F502A": {
+          "id": "6C0F502A",
+          "kind": "CAkEvent",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "actions": [
+            "17BB66F9",
+            "0AA4AFDE",
+            "118EF69E",
+            "09B5082E",
+            "3C4E94E7"
+          ]
+        },
+        "17BB66F9": {
+          "id": "17BB66F9",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2B296B72",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "2B296B72": {
+          "id": "2B296B72",
+          "kind": "CAkSwitchCntr",
+          "parent": "183FF3E7",
+          "properties": {
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "06E36E29",
+          "default": "648999F4",
+          "switches": {
+            "2CA33BDB": [
+              "14C28C79"
+            ],
+            "5EC025C8": [
+              "14C28C79"
+            ],
+            "F502DD07": [
+              "14C28C79"
+            ],
+            "39774EE1": [
+              "09240CF7"
+            ],
+            "648999F4": [
+              "14C28C79"
+            ],
+            "79CBDED5": [
+              "14C28C79"
+            ],
+            "71AEC1DC": [
+              "14C28C79"
+            ]
+          }
+        },
+        "14C28C79": {
+          "id": "14C28C79",
+          "kind": "CAkRanSeqCntr",
+          "parent": "2B296B72",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "choices": [
+            {
+              "node": "060C0724",
+              "weight": 50000
+            },
+            {
+              "node": "1656E71E",
+              "weight": 50000
+            },
+            {
+              "node": "389BA35C",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0
+        },
+        "060C0724": {
+          "id": "060C0724",
+          "kind": "CAkSound",
+          "parent": "14C28C79",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "22A6C65B",
+          "silence": false
+        },
+        "1656E71E": {
+          "id": "1656E71E",
+          "kind": "CAkSound",
+          "parent": "14C28C79",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "28099DF6",
+          "silence": false
+        },
+        "389BA35C": {
+          "id": "389BA35C",
+          "kind": "CAkSound",
+          "parent": "14C28C79",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "27EFB84C",
+          "silence": false
+        },
+        "09240CF7": {
+          "id": "09240CF7",
+          "kind": "CAkSwitchCntr",
+          "parent": "2B296B72",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "20EB5ECE"
+            ],
+            "8D366FCB": [
+              "300B63C1",
+              "02B42B75",
+              "3894EC52"
+            ]
+          }
+        },
+        "20EB5ECE": {
+          "id": "20EB5ECE",
+          "kind": "CAkRanSeqCntr",
+          "parent": "09240CF7",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "choices": [
+            {
+              "node": "350C069F",
+              "weight": 50000
+            },
+            {
+              "node": "3596FAF5",
+              "weight": 50000
+            },
+            {
+              "node": "34A25BCB",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0
+        },
+        "350C069F": {
+          "id": "350C069F",
+          "kind": "CAkSound",
+          "parent": "20EB5ECE",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "22A6C65B",
+          "silence": false
+        },
+        "3596FAF5": {
+          "id": "3596FAF5",
+          "kind": "CAkSound",
+          "parent": "20EB5ECE",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "28099DF6",
+          "silence": false
+        },
+        "34A25BCB": {
+          "id": "34A25BCB",
+          "kind": "CAkSound",
+          "parent": "20EB5ECE",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "27EFB84C",
+          "silence": false
+        },
+        "300B63C1": {
+          "id": "300B63C1",
+          "kind": "CAkRanSeqCntr",
+          "parent": "09240CF7",
+          "properties": {
+            "0": 4.0,
+            "86": 155535133.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 437769590,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 1,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "choices": [
+            {
+              "node": "1E83316C",
+              "weight": 50000
+            },
+            {
+              "node": "1BB30F7E",
+              "weight": 50000
+            },
+            {
+              "node": "3BE877F9",
+              "weight": 50000
+            },
+            {
+              "node": "37F208A8",
+              "weight": 50000
+            },
+            {
+              "node": "2ADBFF61",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0
+        },
+        "1E83316C": {
+          "id": "1E83316C",
+          "kind": "CAkSound",
+          "parent": "300B63C1",
+          "properties": {
+            "0": -3.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1C8E05CE",
+          "silence": false
+        },
+        "1BB30F7E": {
+          "id": "1BB30F7E",
+          "kind": "CAkSound",
+          "parent": "300B63C1",
+          "properties": {
+            "0": -2.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3031A026",
+          "silence": false
+        },
+        "3BE877F9": {
+          "id": "3BE877F9",
+          "kind": "CAkSound",
+          "parent": "300B63C1",
+          "properties": {
+            "0": -3.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "2B588E57",
+          "silence": false
+        },
+        "37F208A8": {
+          "id": "37F208A8",
+          "kind": "CAkSound",
+          "parent": "300B63C1",
+          "properties": {
+            "0": -4.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "345189E3",
+          "silence": false
+        },
+        "2ADBFF61": {
+          "id": "2ADBFF61",
+          "kind": "CAkSound",
+          "parent": "300B63C1",
+          "properties": {
+            "0": -2.0,
+            "6": 95.0,
+            "12": -9.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "2216AF77",
+          "silence": false
+        },
+        "02B42B75": {
+          "id": "02B42B75",
+          "kind": "CAkRanSeqCntr",
+          "parent": "09240CF7",
+          "properties": {
+            "86": 187440523.0
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 763519902,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 573305630,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 100.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "choices": [
+            {
+              "node": "1ACAB81D",
+              "weight": 50000
+            },
+            {
+              "node": "216B0CC5",
+              "weight": 50000
+            },
+            {
+              "node": "0E6E7310",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0
+        },
+        "1ACAB81D": {
+          "id": "1ACAB81D",
+          "kind": "CAkSound",
+          "parent": "02B42B75",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3C2E395A",
+          "silence": false
+        },
+        "216B0CC5": {
+          "id": "216B0CC5",
+          "kind": "CAkSound",
+          "parent": "02B42B75",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1151A7FE",
+          "silence": false
+        },
+        "0E6E7310": {
+          "id": "0E6E7310",
+          "kind": "CAkSound",
+          "parent": "02B42B75",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "165BDD5D",
+          "silence": false
+        },
+        "3894EC52": {
+          "id": "3894EC52",
+          "kind": "CAkRanSeqCntr",
+          "parent": "09240CF7",
+          "properties": {},
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 809539960,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": false,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 0,
+          "transition_ms": 1000.0,
+          "choices": [
+            {
+              "node": "323BC969",
+              "weight": 50000
+            },
+            {
+              "node": "2E485FAB",
+              "weight": 50000
+            },
+            {
+              "node": "2755B527",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 0.0
+        },
+        "323BC969": {
+          "id": "323BC969",
+          "kind": "CAkSound",
+          "parent": "3894EC52",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "22A6C65B",
+          "silence": false
+        },
+        "2E485FAB": {
+          "id": "2E485FAB",
+          "kind": "CAkSound",
+          "parent": "3894EC52",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "28099DF6",
+          "silence": false
+        },
+        "2755B527": {
+          "id": "2755B527",
+          "kind": "CAkSound",
+          "parent": "3894EC52",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "27EFB84C",
+          "silence": false
+        },
+        "183FF3E7": {
+          "id": "183FF3E7",
+          "kind": "CAkActorMixer",
+          "parent": "04F45C7B",
+          "properties": {
+            "0": 6.0,
+            "6": 95.0,
+            "12": -9.0,
+            "86": 1.4594541666770183e-13
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 42,
+              "property_name": "positioning_type_blend_percent",
+              "accumulation": 1,
+              "scaling": 0,
+              "curve": 141711716,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 100.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "39FD3B24",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 627322964,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 1,
+              "property_name": "pitch_cents",
+              "accumulation": 2,
+              "scaling": 0,
+              "curve": 587510720,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 47187170,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "E729F6E8",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 786561467,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.2920542061328888,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 727046391,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 123738077,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": 0.0,
+                  "interpolation": 6
+                },
+                {
+                  "x": 100.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 9,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 598353688,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                },
+                {
+                  "x": 200.0,
+                  "y": -0.6451866030693054,
+                  "interpolation": 4
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2ACC9909",
+              "parameter_type": 0,
+              "property": 8,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 595481384,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": -1.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 45.0,
+                  "y": -1.0,
+                  "interpolation": 2
+                },
+                {
+                  "x": 100.0,
+                  "y": 0.0,
+                  "interpolation": 9
+                },
+                {
+                  "x": 500.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "2B296B72",
+            "3EF05316"
+          ]
+        },
+        "3EF05316": {
+          "id": "3EF05316",
+          "kind": "CAkRanSeqCntr",
+          "parent": "183FF3E7",
+          "properties": {
+            "0": -9.0,
+            "1": 610.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 0.005287035834044218
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "mode": 0,
+          "random_mode": 0,
+          "continuous": true,
+          "loops": 1,
+          "avoid": 1,
+          "transition_mode": 5,
+          "transition_ms": 60.0,
+          "choices": [
+            {
+              "node": "3D26B38C",
+              "weight": 50000
+            },
+            {
+              "node": "2393053E",
+              "weight": 50000
+            },
+            {
+              "node": "0AA95A2D",
+              "weight": 50000
+            }
+          ],
+          "transition_mod_min_ms": 0.0,
+          "transition_mod_max_ms": 10.0,
+          "transition_policy": "One source grain only (sLoopCount=1); no inter-grain transition is scheduled."
+        },
+        "3D26B38C": {
+          "id": "3D26B38C",
+          "kind": "CAkSound",
+          "parent": "3EF05316",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1C7C7C26",
+          "silence": false
+        },
+        "2393053E": {
+          "id": "2393053E",
+          "kind": "CAkSound",
+          "parent": "3EF05316",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "37442169",
+          "silence": false
+        },
+        "0AA95A2D": {
+          "id": "0AA95A2D",
+          "kind": "CAkSound",
+          "parent": "3EF05316",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "0D9778CD",
+          "silence": false
+        },
+        "04F45C7B": {
+          "id": "04F45C7B",
+          "kind": "CAkActorMixer",
+          "parent": "15798C39",
+          "properties": {},
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "002A90B7",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 597260398,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -1.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "F32F7A94",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 64221235,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": -50.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "183FF3E7"
+          ]
+        },
+        "15798C39": {
+          "id": "15798C39",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "0": -15.0,
+            "6": 80.0,
+            "12": -9.0,
+            "57": -9.0,
+            "86": 0.017568623647093773
+          },
+          "voice_curves": [],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 167364767,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "0DAF5669",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 1036773925,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 1.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 1033228430,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "04F45C7B"
+          ]
+        },
+        "0AA4AFDE": {
+          "id": "0AA4AFDE",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2AD95A07",
+          "action_properties": {},
+          "fade_curve": 4
+        },
+        "2AD95A07": {
+          "id": "2AD95A07",
+          "kind": "CAkSwitchCntr",
+          "parent": "34AB9310",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "3A781701"
+            ],
+            "8D366FCB": []
+          }
+        },
+        "3A781701": {
+          "id": "3A781701",
+          "kind": "CAkSound",
+          "parent": "2AD95A07",
+          "properties": {
+            "6": 100.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "1D5E0D16",
+          "silence": true
+        },
+        "34AB9310": {
+          "id": "34AB9310",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "2AD95A07",
+            "2E8E1D65"
+          ]
+        },
+        "2E8E1D65": {
+          "id": "2E8E1D65",
+          "kind": "CAkSwitchCntr",
+          "parent": "34AB9310",
+          "properties": {
+            "6": 75.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "group": "C290B13C",
+          "default": "FCE565B9",
+          "switches": {
+            "FCE565B9": [
+              "04CFEB9C"
+            ],
+            "8D366FCB": []
+          }
+        },
+        "04CFEB9C": {
+          "id": "04CFEB9C",
+          "kind": "CAkSound",
+          "parent": "2E8E1D65",
+          "properties": {
+            "6": 100.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "18D8D9F1",
+          "silence": true
+        },
+        "118EF69E": {
+          "id": "118EF69E",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "2E8E1D65",
+          "action_properties": {
+            "58": 500.0
+          },
+          "fade_curve": 4
+        },
+        "09B5082E": {
+          "id": "09B5082E",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "29B086D9",
+          "action_properties": {
+            "58": 900.0
+          },
+          "fade_curve": 4
+        },
+        "29B086D9": {
+          "id": "29B086D9",
+          "kind": "CAkSound",
+          "parent": "0CC9A94A",
+          "properties": {
+            "6": 80.0
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "media": "3C60C0DE",
+          "silence": false
+        },
+        "0CC9A94A": {
+          "id": "0CC9A94A",
+          "kind": "CAkActorMixer",
+          "parent": "37E29EA3",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "29B086D9"
+          ]
+        },
+        "37E29EA3": {
+          "id": "37E29EA3",
+          "kind": "CAkActorMixer",
+          "parent": "13880B71",
+          "properties": {
+            "0": -6.0,
+            "6": 79.0,
+            "57": -5.0,
+            "86": 2.833085843175877e-20
+          },
+          "voice_curves": [],
+          "other_source_properties": [],
+          "children": [
+            "0CC9A94A"
+          ]
+        },
+        "13880B71": {
+          "id": "13880B71",
+          "kind": "CAkActorMixer",
+          "parent": "00000000",
+          "properties": {
+            "57": -9.0,
+            "86": 3.250785084674135e-05
+          },
+          "voice_curves": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 0,
+              "property_name": "volume_db",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 807200214,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": -0.4988127648830414,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.7488113641738892,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "other_source_properties": [
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 13,
+              "property_name": "other",
+              "accumulation": 2,
+              "scaling": 2,
+              "curve": 923983927,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": -0.2056717723608017,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": -0.36904266476631165,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "2DC034AA",
+              "parameter_type": 0,
+              "property": 15,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 268715161,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 15.0,
+                  "y": 34.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 50.0,
+                  "interpolation": 4
+                }
+              ]
+            },
+            {
+              "schema": 1,
+              "bank_version": 150,
+              "parameter": "462B3CA3",
+              "parameter_type": 0,
+              "property": 2,
+              "property_name": "other",
+              "accumulation": 6,
+              "scaling": 0,
+              "curve": 444666276,
+              "points": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 25.0,
+                  "y": 30.0,
+                  "interpolation": 4
+                },
+                {
+                  "x": 100.0,
+                  "y": 60.0,
+                  "interpolation": 4
+                }
+              ]
+            }
+          ],
+          "children": [
+            "37E29EA3"
+          ]
+        },
+        "3C4E94E7": {
+          "id": "3C4E94E7",
+          "kind": "CAkActionPlay",
+          "parent": "00000000",
+          "properties": {},
+          "voice_curves": [],
+          "other_source_properties": [],
+          "target": "3EF05316",
+          "action_properties": {
+            "58": 1000.0
+          },
+          "fade_curve": 4
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "id": "0D9778CD",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/0d9778cd.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64EC7.bin",
+        "bytes": 8497,
+        "sha256": "a9d7c7639e3e20b00123ef98141bf4d3f7a8a29986a0c7368c1d65affbf4ce39"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\0d9778cd.ogg",
+        "bytes": 15279,
+        "sha256": "6312ffc021c567eb4498bac7cd9ddcb4ec1bfcacbbcbfa85dea39e677060d67e"
+      },
+      "frames": 46310,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64EC7.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 46310 (0:00.965 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 68 kbps\nplay duration: 46310 samples (0:00.965 seconds)\n"
+    },
+    {
+      "id": "1151A7FE",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/1151a7fe.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64EC8.bin",
+        "bytes": 27786,
+        "sha256": "1a8d3d9bbcfac409a936a70b0ae17f6e500a70d554703e29ff23108aa2bf0cc1"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\1151a7fe.ogg",
+        "bytes": 53188,
+        "sha256": "45072f0c4c6325750c94b088bbdf46b5f01b00680ef06664fca32865c70c2fff"
+      },
+      "frames": 155648,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64EC8.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 155648 (0:03.243 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 67 kbps\nplay duration: 155648 samples (0:03.243 seconds)\n"
+    },
+    {
+      "id": "165BDD5D",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/165bdd5d.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64EC9.bin",
+        "bytes": 29426,
+        "sha256": "4c5093c85e78e45cd5d863c8321b9520edb69205c2622b472bda264b0d6e01f6"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\165bdd5d.ogg",
+        "bytes": 56708,
+        "sha256": "fab45b52ae47cfcf548e69c0d5cdab40223e7f433383f8ebf7e2964342e9c6cf"
+      },
+      "frames": 169984,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64EC9.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 169984 (0:03.541 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 65 kbps\nplay duration: 169984 samples (0:03.541 seconds)\n"
+    },
+    {
+      "id": "1C7C7C26",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/1c7c7c26.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECA.bin",
+        "bytes": 7001,
+        "sha256": "590d114d9b4154d273e50023733bd607ceed8b03eb0f6f11c2e1106d31ca2498"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\1c7c7c26.ogg",
+        "bytes": 14476,
+        "sha256": "f3f22d03f3c4e38815d58e24b535014c839f0f82a5e87654c0da364351e2b34a"
+      },
+      "frames": 41071,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECA.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 41071 (0:00.856 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 41071 samples (0:00.856 seconds)\n"
+    },
+    {
+      "id": "1C8E05CE",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/1c8e05ce.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECB.bin",
+        "bytes": 51262,
+        "sha256": "dc2ff67adb8a4ccef666081420b8389a976a61ee386b8641c6e771688262a600"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\1c8e05ce.ogg",
+        "bytes": 92592,
+        "sha256": "30bd56256ddbd29e55e606c53f0614926adb2acc0bfb934c94d6d961745d3599"
+      },
+      "frames": 309040,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECB.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 309040 (0:06.438 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 62 kbps\nplay duration: 309040 samples (0:06.438 seconds)\n"
+    },
+    {
+      "id": "2216AF77",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/2216af77.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECC.bin",
+        "bytes": 44109,
+        "sha256": "af86043f2a14b4ccba33992c755648c85e612adefdece91179104c4bbb1b476d"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\2216af77.ogg",
+        "bytes": 86973,
+        "sha256": "bad84cee1ac081e897124461539922a72bc67e36f0699fff1d2943c216df6638"
+      },
+      "frames": 280941,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECC.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 280941 (0:05.853 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 59 kbps\nplay duration: 280941 samples (0:05.853 seconds)\n"
+    },
+    {
+      "id": "22A6C65B",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/22a6c65b.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECD.bin",
+        "bytes": 28021,
+        "sha256": "f258e75dd5082038b79c8a63094fda15f64bda30405bc4adc3b03e29a93e5bb2"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\22a6c65b.ogg",
+        "bytes": 51702,
+        "sha256": "4cb4d9c79ed6212586d682df3e05a2f7d4d98c1d48dacb903516c0f8eb1bd2e8"
+      },
+      "frames": 154145,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECD.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 154145 (0:03.211 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 68 kbps\nplay duration: 154145 samples (0:03.211 seconds)\n"
+    },
+    {
+      "id": "27EFB84C",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/27efb84c.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECE.bin",
+        "bytes": 29492,
+        "sha256": "dfe694e692580323931fa8150d09acaaadad63ade184843e61b77ffd9cad23cd"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\27efb84c.ogg",
+        "bytes": 56564,
+        "sha256": "f9afa30f7574bd1db0cb623fa2a86f13277f2424b463443faa570f2863bec357"
+      },
+      "frames": 169623,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECE.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 169623 (0:03.534 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 65 kbps\nplay duration: 169623 samples (0:03.534 seconds)\n"
+    },
+    {
+      "id": "28099DF6",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/28099df6.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ECF.bin",
+        "bytes": 27857,
+        "sha256": "216127f6e93779455edb3da0b2cb7327f97718b00387b23093d1d2b7baa99673"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\28099df6.ogg",
+        "bytes": 53185,
+        "sha256": "68c77e8c7b8e0128f193209a32b3c532f9bae4e40788411fc2828a1b024814b8"
+      },
+      "frames": 155645,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ECF.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 155645 (0:03.243 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 67 kbps\nplay duration: 155645 samples (0:03.243 seconds)\n"
+    },
+    {
+      "id": "2B588E57",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/2b588e57.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ED0.bin",
+        "bytes": 44954,
+        "sha256": "21ed0644887ac4ac73ce97285ae90f627318d6489187a5a28923dd120e4cf296"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\2b588e57.ogg",
+        "bytes": 83578,
+        "sha256": "312d0e00d6b70309ced22ec246f4b3bc61119aa5a8915ad9da2a04a6934f92a2"
+      },
+      "frames": 269846,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ED0.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 269846 (0:05.622 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 269846 samples (0:05.622 seconds)\n"
+    },
+    {
+      "id": "3031A026",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/3031a026.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ED1.bin",
+        "bytes": 47923,
+        "sha256": "00b310d6722a388038a3d5f6d71ac6b5b3ff7278b368b9135ec5d3412fd9acb2"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\3031a026.ogg",
+        "bytes": 85692,
+        "sha256": "07317d599187c344cf91f4791de57ad64b8773352d28d9866dcbc3a2fd51511b"
+      },
+      "frames": 286971,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ED1.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 286971 (0:05.979 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 286971 samples (0:05.979 seconds)\n"
+    },
+    {
+      "id": "345189E3",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/345189e3.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ED2.bin",
+        "bytes": 49375,
+        "sha256": "44a4d33e70c7e45976c02f40d8dd3d9844dc283b9ed57a9bf5c9d5f4ff513356"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\345189e3.ogg",
+        "bytes": 91008,
+        "sha256": "7b75914e2b91bfe556ce2d5f99259e38a2f9a184cbc708f427d7108f091ffd82"
+      },
+      "frames": 292541,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ED2.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 292541 (0:06.095 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 63 kbps\nplay duration: 292541 samples (0:06.095 seconds)\n"
+    },
+    {
+      "id": "37442169",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/37442169.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ED3.bin",
+        "bytes": 8505,
+        "sha256": "ea8ec0ca19e58417679b849d7d3823fb6c4b87669557cbace1d2e00c89ed257c"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\37442169.ogg",
+        "bytes": 16257,
+        "sha256": "23c66394d97534a47dd85f3fa9ce440969426c20ab1e98c97428a59de0dc3416"
+      },
+      "frames": 49069,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ED3.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 49069 (0:01.022 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 64 kbps\nplay duration: 49069 samples (0:01.022 seconds)\n"
+    },
+    {
+      "id": "3C2E395A",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/3c2e395a.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D64ED4.bin",
+        "bytes": 28345,
+        "sha256": "fd84061196bc08fc4084affe6522ad67eb1ee2a1421c894ad55f95dd5c5e8626"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\3c2e395a.ogg",
+        "bytes": 52227,
+        "sha256": "ec4407f7d1fcdc5f5f95cd6c10b84fb93689d7d76de98c3b34411449a192cc53"
+      },
+      "frames": 154624,
+      "sample_rate": 48000,
+      "channels": 2,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D64ED4.wem\nsample rate: 48000 Hz\nchannels: 2\nchannel mask: 0x3 / FL FR\nstream total samples: 154624 (0:03.221 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 69 kbps\nplay duration: 154624 samples (0:03.221 seconds)\n"
+    },
+    {
+      "id": "3C60C0DE",
+      "resource": "destiny2mod:sounds/hunter/blade_barrage/3c60c0de.ogg",
+      "original_WEM": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D635A7.bin",
+        "bytes": 2342,
+        "sha256": "1d85fc070f4bcf515a0e1c5f326b67e014c2dcf5852a6ff03ee6b208a6375aef"
+      },
+      "converted_OGG": {
+        "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\sounds\\hunter\\blade_barrage\\3c60c0de.ogg",
+        "bytes": 6820,
+        "sha256": "c7b3f68165eb24c275cb3e0123e8fb6599c00ac122c8efa06e5a1f4dc31d645b"
+      },
+      "frames": 24320,
+      "sample_rate": 48000,
+      "channels": 1,
+      "channel_policy": "Retain original stereo or mono; MC stereo output duplicates mono LFE across both channels",
+      "decoder_metadata": "decoding E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\wem\\80D635A7.wem\nsample rate: 48000 Hz\nchannels: 1\nchannel mask: 0x8 / LFE\nstream total samples: 24320 (0:00.507 seconds)\nencoding: libopus Opus\nlayout: flat\nmetadata from: Audiokinetic Wwise RIFF header\nbitrate: 34 kbps\nplay duration: 24320 samples (0:00.507 seconds)\n"
+    }
+  ],
+  "original_parameter_defaults": {
+    "002A90B7": {
+      "value": 0.0,
+      "builtin": 0,
+      "ramp": 0
+    },
+    "39FD3B24": {
+      "value": 1.0,
+      "builtin": 0,
+      "ramp": 0
+    },
+    "462B3CA3": {
+      "value": 0.0,
+      "builtin": 6,
+      "ramp": 0
+    },
+    "E729F6E8": {
+      "value": 1.0,
+      "builtin": 0,
+      "ramp": 0
+    }
+  },
+  "original_defaults_source": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\solar\\2216698406\\audio.json",
+    "bytes": 434634,
+    "sha256": "ebc5424a9c4c2dbff505c355dd254938ce6b99a89e26877ce5f72177e66b859e"
+  },
+  "source_work": {
+    "wrapper": "80A5BEDB",
+    "sequence": "80C38B1A",
+    "work": 1,
+    "offset": 12440,
+    "parent": 2,
+    "declared_parent_delay_seconds": 0.0333000011742115,
+    "sound_hash64": "193631A786D00000",
+    "sound_tag": "80D4B2C0",
+    "bank": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-media-245114\\raw\\80D4B2BF.bin",
+      "bytes": 6033,
+      "sha256": "e8c58d3c7a70e96e866319a7a6015d4a766b1d624f2b5c06c03c6f106713113c"
+    },
+    "sound": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\hunter-skills-20261022\\blade-audio-source-245114\\raw\\80D4B2C0.bin",
+      "bytes": 140,
+      "sha256": "028e5ed053505299469783fafe5788cd1905b14ff33f63e13016b9fbc0b38a7e"
+    }
+  },
+  "policy": "SOURCE_BANK_EVENT_GRAPH_ON_ACCEPTED_MC_BLADE_CAST",
+  "native_sequence_dispatch_verified": false,
+  "native_audio_DSP_complete": false,
+  "boundaries": [
+    "Actual accepted MC action/cast identity admits one source event after the declared parent delay. Source branch activation is not recovered.",
+    "Source Play action delays, playlist selection/order and perspective switch are consumed by the existing HIRC/PCM player.",
+    "Original stereo or mono channel count remains in OGG. MC stereo output duplicates the source mono LFE across both channels; buses, filters and DSP are not executed.",
+    "Unprovided non-perspective switch follows its own source default. Existing pinned source defaults supply supported voice RTPC inputs; MC supplies listener-owner and occlusion.",
+    "TP cast camera remains the current body presentation. This profile does not invent an independent FP super route."
+  ]
+}

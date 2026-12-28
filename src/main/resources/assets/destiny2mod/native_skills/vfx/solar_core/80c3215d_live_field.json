@@ -1,0 +1,3123 @@
+{
+  "schema": 1,
+  "kind": "live_field_particle_expressions",
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "variants": [
+    {
+      "mc_birth_seed": 123,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 456,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 789,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 1357,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 2468,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 31415,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 27182,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mc_birth_seed": 65535,
+      "lifetime_seconds": 0.3959999978542328,
+      "render_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "skill_input",
+                "key": "normalized_age"
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 2,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "splice",
+                    "components": [
+                      1
+                    ],
+                    "args": [
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "lerp_const",
+                        "constants": [
+                          [
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806,
+                            0.05000000074505806
+                          ],
+                          [
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104,
+                            0.44999998807907104
+                          ]
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "cubic",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "arg": {
+                                  "op": "skill_input",
+                                  "key": "normalized_age"
+                                }
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  -0.015588000416755676,
+                                  -0.708549976348877,
+                                  1.7241380214691162,
+                                  0.0
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "op": "lerp_const",
+                    "constants": [
+                      [
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809,
+                        -0.6970000267028809
+                      ],
+                      [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "cubic",
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "skill_input",
+                              "key": "normalized_age"
+                            }
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.0,
+                              0.0,
+                              -1.0,
+                              1.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "skill_input",
+                        "key": "normalized_age"
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        -1.0,
+                        1.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "generic_rows": [
+        {
+          "register": 0,
+          "expression": {
+            "op": "splice",
+            "components": [
+              3
+            ],
+            "args": [
+              {
+                "op": "splice",
+                "components": [
+                  2
+                ],
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      1.0,
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "fraction",
+                          "arg": {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "skill_input",
+                                "key": "clock_seconds"
+                              },
+                              {
+                                "op": "constant",
+                                "value": [
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612,
+                                  0.10000000149011612
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "subtract",
+                "args": [
+                  {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612,
+                              0.10000000149011612
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "GPU_consumed_lanes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "register": 1,
+          "expression": {
+            "op": "constant",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "valid_lanes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_valid_lanes": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "GPU_consumed_lanes": [
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "source_birth_stages": [
+    7,
+    0,
+    1,
+    6,
+    2,
+    3
+  ],
+  "live_source_stages": [
+    1,
+    4
+  ],
+  "maximum_expression_depth": 8,
+  "MC_adapters": {
+    "clock_seconds": "MC field elapsed seconds; source stage1 UV equations unchanged",
+    "normalized_age": "particle age/original lifetime",
+    "initial_Generic1_Z": 1,
+    "Generic1_W": "explicit MC layer visibility1 only; CPU producer unknown",
+    "source_ABI_recovered": false
+  },
+  "source_render_transform": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_program_sha256": "816d438ee2ab2bee9538d2ea38a40de9d5e6e2d1dfe00b273faa588380fe3b09",
+  "source_curves_sizes_colors_lifetimes_preserved": true
+}

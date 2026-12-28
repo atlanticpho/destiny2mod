@@ -1,0 +1,88 @@
+{
+  "item": 3769507633,
+  "actor": "80C2EAD8",
+  "model_component": "80C3A3BB",
+  "model": "80C33608",
+  "material": "80C33607",
+  "source_resource_version": "245114.26.10.13.2000",
+  "current_245114_reader_verified": false,
+  "source_actor": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\continuous-motion\\continuation-20261029\\current-staff-route\\raw\\80C2EAD8.bin",
+    "bytes": 14564,
+    "sha256": "7a1e6d0e0c7f91fa1d19e7208d963750e93e97769c5de787f50281dc19b306da"
+  },
+  "source_model_component": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\storm-arrival\\continuation-20261029\\staff-attack\\current-held-members\\raw\\80C3A3BB.bin",
+    "bytes": 2544,
+    "sha256": "bc17a713a41210d274fef6bc8460a0757c983dac2c4a205a27cc38082ee53309"
+  },
+  "selected_part": {
+    "part": 0,
+    "index_offset": 0,
+    "render_stage": 0,
+    "variant_shader_index": -1,
+    "index_count": 14156,
+    "material": "80C33607",
+    "lod": "MainGeom0",
+    "flags": 16384,
+    "primitive_type": 5,
+    "external_identifier": 0
+  },
+  "material_consumer_verified": true,
+  "shader_bone_palette_consumer_verified": true,
+  "material_consumer_proof": {
+    "vertex_DXBC_sha256": "b2125e3c0fa292771f6fef8ac943f58b973777828ee1ab7853de7a0375016482",
+    "same_shader_as_certified_Storm_Daybreak": true,
+    "selected_vertices_bone_zero": 7162,
+    "nonrestart_indices": 13115,
+    "source_bone_palette_rows": [
+      8,
+      9,
+      10
+    ],
+    "source_skin_word": "FFFFFFFF",
+    "source_skin_buffer": "80C3A649",
+    "vertex_named_host_inputs": [],
+    "pixel_named_host_inputs": [],
+    "pixel_outputs": [
+      "o0",
+      "o1",
+      "o2"
+    ],
+    "consumer": "NativeSolarMcMeshRenderer.drawRigidPart: original uint t1; actual final held affine C_cb1[8..10]; native GBuffer surface composition",
+    "required_shared_change": "Exact Staff model/material/MainGeom0 predicates at both bone checks and stage0-only prewarm",
+    "native_shader_executed": false,
+    "GL_run": false,
+    "MC_run": false
+  },
+  "geometry_correspondence": {
+    "legacy_geometry": {
+      "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\skill_meshes\\arc_staff.json",
+      "bytes": 6422418,
+      "sha256": "e782ac36ba35ff5e244a66dcc98e65feebbe05f8d21502b3f8138be4e4b8a195"
+    },
+    "matched_vertices": 7162,
+    "maximum_abs_error_model_pixels": 2.1834955745703155e-06,
+    "native_SNORM16_position": "position.xyz /32767 * model.translation.w + model.translation.xyz",
+    "serialized_mesh_basis": "(y,z,-x)*16",
+    "actual_loader_basis": "C(x,y,z)=(y,-z,-x)",
+    "consumer": "NativeSkillMeshAssets.loadGeometry Y inversion and sourceMetric; NativeHammerOfSolHeldSource.sourceModelToSourceWorld applies C and source metric once"
+  },
+  "MC_adapter": {
+    "lifetime": "Accepted ArcClassAbilities Staff parent cast + SuperClient budget + positive actual TP mesh draw in this same frame",
+    "placement": "Actual completed legacy mesh final posedToWorldRelative * pose matrix, no synthetic wrist or camera",
+    "clock": "Static base material has no host/named inputs and no action time input; Held.sourceTime stores MC action time as diagnostic metadata only",
+    "legacy_underlay": "Existing accepted mesh draw remains and supplies capture; native stage0 GBuffer is rendered at that same geometry",
+    "first_person": false
+  },
+  "excluded": [
+    "EA9E Work0 additional stage7",
+    "BBE0B10F body dynamic layers",
+    "native370B request creator",
+    "native entry/exit state selection",
+    "stage3/stage12/stage23"
+  ],
+  "runtime_admitted": true,
+  "source_only": true,
+  "visual_acceptance_passed": false
+}

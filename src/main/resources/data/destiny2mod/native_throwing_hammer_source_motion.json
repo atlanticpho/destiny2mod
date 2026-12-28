@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "inventory_hash": 852252789,
+  "source_wrapper": "80C38BC4",
+  "source_controller": "80C38B8F",
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "controller_source": {
+    "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\locked_prop_raw_run1\\80C38B8F.bin",
+    "bytes": 22296,
+    "sha256": "571d74c2804c5860cd4c3b7c5fff4051cad9146c13493001d1a5d8026e4c8bdf"
+  },
+  "modifier_source": {
+    "path": "E:\\A2\\solar_element_owners_20261013_run1\\raw\\80C30E50.bin",
+    "bytes": 27240,
+    "sha256": "d4eba65911370fc7f5b944badee6f36f8ab1e64fa524f94bb6eae3d4afd3c141"
+  },
+  "selected_modifier": {
+    "local": "CE3240C0",
+    "row": 31,
+    "schema": "80803685",
+    "definition_offset": 16480,
+    "projectile_hash64": "CA7D21F2931E0000",
+    "wrapper": "80C38BC4",
+    "callback": "18836A0 selected3685 ->output48/50; actual34B1 creator662F20 ->661FA0 ->29C1 ->BE6CD0 ->BDFF90"
+  },
+  "source_definition": {
+    "schema": "80802AA1",
+    "offset": 4960,
+    "initial_speed_bits": "42400000",
+    "initial_speed_source_units_per_second": 48.0,
+    "request_lerp_weight_bits": "3F800000",
+    "gravity_scale_bits": "3F8CCCCD",
+    "gravity_scale": 1.100000023841858,
+    "speed_equation": "F0 * request28 * lerp(1,request2C,F4) * runtime18C"
+  },
+  "creation_request": {
+    "schema": "808029C1",
+    "file_offset": 176,
+    "copy_bytes": 188,
+    "declared_native_value_size": 176,
+    "raw_hex": "00000000000000000000000000000000ffffffff0000803f0000803f0000803f00000000000000000000803f0000803f0000803f000000000000000000000000000000000000803f00000000000000000000803f0000803f0000803f0000803f000000000000000000000000000000000000000000000000000000000000803fffffffffffffffff00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000",
+    "speed_multiplier_offset": 40,
+    "speed_lerp_input_offset": 44,
+    "gravity_multiplier_offset": 48,
+    "copy_reader": "CD28B0: componentresource90 size; componentresource8 relative template ->CD2C46 memcpy. Actual frozen resource template, never offline dynamic storage.",
+    "selected_creator_overwrites": "661FA0 writes owner10, optional14/18 and41/A4; no writer to28/2C/30 before641D60 activation.",
+    "existing_override_boundary": "CD28B0 can return an existing matching override. This MC basic bridge creates no native29C1 override nodes."
+  },
+  "authority_velocity_feature": {
+    "policy": "MC_NO_NATIVE_AUTHORITY_VELOCITY_FEATURE",
+    "selected_multiplier": 1.0,
+    "reader": "BE029D initializesxmm7=1; BE09ED context3C; absent160owner ->BA3220 feature lookup; only17746A0 true and feature8>0 replaces it; BE0A39 writes18C.",
+    "native_live_feature_recovered": false,
+    "reason": "MC GuardianSkillProjectileEntity does not instantiate that native actor-feature registry. Preserve the actual absent-feature fallback, not an unknown input filled1."
+  },
+  "gravity": {
+    "native_global_acceleration_recovered": false,
+    "native_reader": "BD9376 runtime194; target160bit7 selectsA38680 config20 or1C; config0 multiplication;194; actualstepdt; down-axis velocity addition.",
+    "host_policy": "MC_HOST_ACCELERATION_IN_SOURCE_UNITS_PER_SECOND_SQUARED",
+    "host_source_units_per_second_squared": 9.80665,
+    "equation": "hostAcceleration * sourceGravityScale * request30 / (MC_TICKS_PER_SECOND^2 * SOURCE_UNITS_PER_BLOCK)",
+    "source_scale_is_acceleration": false
+  },
+  "mc_policy": {
+    "ticks_per_second": 20,
+    "integration": "NATIVE_TRAPEZOIDAL_POSITION_ON_MC_20HZ_STEP",
+    "native_integration": "BD9444/48 (oldVelocity+newVelocity)*initializedHalf; BD9548/9553 timesstepdt forposition. This equation is used at the explicit MC20Hz step; native optional forces/progress drag and global acceleration remain separate.",
+    "optional_progress_drag": "Originalrequest41 ->BE057F instance1E1; template41=0, creator6626D7 can overwrite frommain283. 662D1E writerinput+8 remains a separate live-input boundary; MC does not submit this native steering/progress state.",
+    "native_motion_hooks": "Optional BD8F80 context10/18/20/28 native motion callbacks remain separate; no complete native physics-runtime claim."
+  },
+  "immutable_initializers": {
+    "half": {
+      "initializer": "00039820",
+      "literal": "021D61F0",
+      "destination": "0302F9C0",
+      "value": 0.5
+    },
+    "speed_cap": {
+      "initializer": "00046CF0",
+      "literal": "02248B20",
+      "destination": "0335C690",
+      "value": 9999.0,
+      "baseline48_capped": false
+    }
+  },
+  "instructions": [
+    {
+      "rva": "0188392D",
+      "instruction": "mov dword ptr [rbx + 0x48], eax",
+      "bytes": "894348"
+    },
+    {
+      "rva": "01883938",
+      "instruction": "mov dword ptr [rcx + rbx + 0x50], eax",
+      "bytes": "89441950"
+    },
+    {
+      "rva": "00CD2BC3",
+      "instruction": "mov rdi, qword ptr [rsi + 0x90]",
+      "bytes": "488bbe90000000"
+    },
+    {
+      "rva": "00CD2C32",
+      "instruction": "lea rdx, [r15 + 8]",
+      "bytes": "498d5708"
+    },
+    {
+      "rva": "00CD2C36",
+      "instruction": "add rdx, rsi",
+      "bytes": "4803d6"
+    },
+    {
+      "rva": "00CD2C46",
+      "instruction": "call 0x141aafe3e",
+      "bytes": "e8f3d1dd00"
+    },
+    {
+      "rva": "00662217",
+      "instruction": "mov rcx, qword ptr [rip + 0x2432712]",
+      "bytes": "488b0d12274302"
+    },
+    {
+      "rva": "00662221",
+      "instruction": "mov rdx, qword ptr [rip + 0x2432e38]",
+      "bytes": "488b15382e4302"
+    },
+    {
+      "rva": "00662236",
+      "instruction": "call 0x140cd28b0",
+      "bytes": "e875066700"
+    },
+    {
+      "rva": "00BE6DAE",
+      "instruction": "call 0x140bdff90",
+      "bytes": "e8dd91ffff"
+    },
+    {
+      "rva": "00BD1A3D",
+      "instruction": "mov eax, dword ptr [rdi + 0xf0]",
+      "bytes": "8b87f0000000"
+    },
+    {
+      "rva": "00BD1A43",
+      "instruction": "mov dword ptr [rbx + 0x190], eax",
+      "bytes": "898390010000"
+    },
+    {
+      "rva": "00BD1A49",
+      "instruction": "movss xmm1, dword ptr [rdi + 0x180]",
+      "bytes": "f30f108f80010000"
+    },
+    {
+      "rva": "00BD1A77",
+      "instruction": "movss dword ptr [rbx + 0x194], xmm2",
+      "bytes": "f30f119394010000"
+    },
+    {
+      "rva": "00BE03C6",
+      "instruction": "movss xmm0, dword ptr [r14 + 0x28]",
+      "bytes": "f3410f104628"
+    },
+    {
+      "rva": "00BE03CC",
+      "instruction": "mulss xmm0, dword ptr [rsi + 0x190]",
+      "bytes": "f30f598690010000"
+    },
+    {
+      "rva": "00BE03DF",
+      "instruction": "movss xmm2, dword ptr [r15 + 0xf4]",
+      "bytes": "f3410f1097f4000000"
+    },
+    {
+      "rva": "00BE03E8",
+      "instruction": "movss xmm1, dword ptr [r14 + 0x2c]",
+      "bytes": "f3410f104e2c"
+    },
+    {
+      "rva": "00BE03EE",
+      "instruction": "call 0x1410d39f0",
+      "bytes": "e8fd354f00"
+    },
+    {
+      "rva": "00BE040B",
+      "instruction": "mulss xmm0, dword ptr [rsi + 0x190]",
+      "bytes": "f30f598690010000"
+    },
+    {
+      "rva": "00BE0432",
+      "instruction": "movss xmm1, dword ptr [r14 + 0x30]",
+      "bytes": "f3410f104e30"
+    },
+    {
+      "rva": "00BE0438",
+      "instruction": "mulss xmm1, dword ptr [rsi + 0x194]",
+      "bytes": "f30f598e94010000"
+    },
+    {
+      "rva": "00BE0A39",
+      "instruction": "movss dword ptr [rsi + 0x18c], xmm7",
+      "bytes": "f30f11be8c010000"
+    },
+    {
+      "rva": "00BE0AC2",
+      "instruction": "movss xmm7, dword ptr [rsi + 0x18c]",
+      "bytes": "f30f10be8c010000"
+    },
+    {
+      "rva": "00BE0ACA",
+      "instruction": "mulss xmm7, dword ptr [rsi + 0x190]",
+      "bytes": "f30f59be90010000"
+    },
+    {
+      "rva": "00BE0B5F",
+      "instruction": "mulps xmm5, xmmword ptr [rbp]",
+      "bytes": "0f596d00"
+    },
+    {
+      "rva": "00BE0B8B",
+      "instruction": "movups xmmword ptr [r14 + 0x40], xmm5",
+      "bytes": "410f116e40"
+    },
+    {
+      "rva": "00BD9376",
+      "instruction": "movss xmm7, dword ptr [r15 + 0x194]",
+      "bytes": "f3410f10bf94010000"
+    },
+    {
+      "rva": "00BD93EB",
+      "instruction": "mulss xmm2, dword ptr [rax]",
+      "bytes": "f30f5910"
+    },
+    {
+      "rva": "00BD940B",
+      "instruction": "mulss xmm2, xmm7",
+      "bytes": "f30f59d7"
+    },
+    {
+      "rva": "00BD9425",
+      "instruction": "mulss xmm2, xmm11",
+      "bytes": "f3410f59d3"
+    },
+    {
+      "rva": "00BD9438",
+      "instruction": "mulps xmm10, xmm0",
+      "bytes": "440f59d0"
+    },
+    {
+      "rva": "00BD9440",
+      "instruction": "addps xmm10, xmm8",
+      "bytes": "450f58d0"
+    },
+    {
+      "rva": "00BD9444",
+      "instruction": "addps xmm12, xmm10",
+      "bytes": "450f58e2"
+    },
+    {
+      "rva": "00BD9448",
+      "instruction": "mulps xmm12, xmmword ptr [rip + 0x2456570]",
+      "bytes": "440f592570654502"
+    },
+    {
+      "rva": "00BD9548",
+      "instruction": "mulss xmm6, xmm5",
+      "bytes": "f30f59f5"
+    },
+    {
+      "rva": "00BD9553",
+      "instruction": "mulps xmm0, xmm12",
+      "bytes": "410f59c4"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "actor": "80C304B0",
+  "profiles": {
+    "2747500761": {
+      "support_in_grip_source": [
+        0.028728628531098366,
+        -0.2084655612707138,
+        -0.14519332349300385
+      ],
+      "source": {
+        "policy": "actual_same_prop_native_grip_support_in_inverse_grip_frame",
+        "component": "E:\\destiny2mod-workspace\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\props_run3\\raw\\80C38C27.bin",
+        "component_sha256": "e8c876c76b54d5ed7d1a956daf931f9c38f1a87f0f5cb89bc0e591ca13c5d239",
+        "grip_offset": 768,
+        "support_offset": 864,
+        "grip_name": "2E085C75",
+        "support_name": "92F2F49E",
+        "source_version": "245048.26.10.05.2202.v500_live.main",
+        "runtime_mesh_inverse_grip_max_error": 1.1608045202837758e-07
+      },
+      "model_root_contact_points_source": {
+        "grip": [
+          -0.02320452407002449,
+          0.2420898973941803,
+          0.078856460750103
+        ],
+        "support": [
+          6.095568494401959e-10,
+          0.0,
+          0.0
+        ]
+      },
+      "model": "80C34226",
+      "mesh_resource": "destiny2mod:skill_meshes/hammer_of_sol.json",
+      "mesh_sha256": "fff9613fea6988d285b5366c03e972d53b2340fd493d3324af98a4e7c72b9838",
+      "two_handed": false,
+      "MC_adapter": "Hammer of Sol retains its separately admitted legacy grip mapping; no Maul frame assumption"
+    },
+    "2747500760": {
+      "support_in_grip_source": [
+        0.202296182513237,
+        0.6103341579437256,
+        0.015920313075184822
+      ],
+      "source": {
+        "policy": "actual_same_prop_native_grip_support_in_inverse_grip_frame",
+        "component": "E:\\destiny2mod-workspace\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\props_run3\\raw\\80C2F2E6.bin",
+        "component_sha256": "2f350d61fadc37c6b714f42f3c289a0139ab4e559db4ab73f8b2615ca84f6130",
+        "grip_offset": 768,
+        "support_offset": 960,
+        "grip_name": "2E085C75",
+        "support_name": "92F2F49E",
+        "source_version": "245048.26.10.05.2202.v500_live.main",
+        "runtime_mesh_inverse_grip_max_error": 1.1748124517652059e-07
+      },
+      "model_root_contact_points_source": {
+        "grip": [
+          -0.05169565603137016,
+          -0.2975625991821289,
+          0.09234662353992462
+        ],
+        "support": [
+          0.07718571275472641,
+          0.33157244324684143,
+          0.0567997470498085
+        ]
+      },
+      "model": "80C3B392",
+      "mesh_resource": "destiny2mod:skill_meshes/burning_maul.json",
+      "mesh_sha256": "c2f38b7e1c7f68713830384315187e223e847c53f4dbda1c51c4fb2cf57bf8cd",
+      "two_handed": true,
+      "MC_adapter": "completed Maul body locator is model-root relative; do not apply stored legacy grip inverse again; same-frame source wrist trajectories drive MC limb fitting, not a permanent grip/support lock"
+    }
+  }
+}

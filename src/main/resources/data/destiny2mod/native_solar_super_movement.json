@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "native_schema": "8080639C",
+  "native_image_sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064",
+  "source_physical_receipt": {
+    "path": "E:/destiny2mod-workspace/research/runs/user-feedback-20261021/super-mobility/solar-own-639c-physical-command-current.json",
+    "sha256": "d98b8fa538b4cc8e526f94d6e3fb6194f01e48b9eca17ce7c926c5494a6d61a1"
+  },
+  "source_dispatch_receipt": {
+    "path": "E:/destiny2mod-workspace/research/runs/user-feedback-20261021/super-mobility/method12-owned-lifecycle-static-current.json",
+    "sha256": "a0af8c504ed2654b8ac79d567a74547c0b29ba05c7f5243999767148311d6acd"
+  },
+  "persistent_speed_jump_boost_recovered": false,
+  "native_delta_scale_bits": "41F00000",
+  "original_consumers": {
+    "initialize": "00CE5130",
+    "update": "00CE4D80",
+    "lifetime": "00CE0C5B",
+    "physical_velocity_write": "0026CA00",
+    "definition_command_offset": "8C0",
+    "native_clock_conversion": "010D2220 / 673200.0"
+  },
+  "mc_adapter": {
+    "phase_policy": "MC_CONFIRMED_PAID_INITIAL_ACTION_PHASE",
+    "phase_actions": [
+      86,
+      119
+    ],
+    "phase_is_recovered_native_generic_lifecycle": false,
+    "branch_policy": "MC_GROUND_AND_VERTICAL_CONTACT_SELECT_SOURCE_ZERO_BRANCH",
+    "native_live_d4_recovered": false,
+    "native_unbound_d4_inputs": [
+      "actor+1E9",
+      "CDF010 predicted collision query"
+    ],
+    "metric_authority": "com.atlanticpho.destiny2mod.ability.NativeSkillMetric",
+    "ticks_per_second": 20,
+    "time_policy": "SOURCE_NORMALIZED_CLOCK_DURATION_ON_MC_20HZ",
+    "native_clock_physical_seconds_independently_recovered": false,
+    "source_velocity_policy": "NativeSkillMetric.blocks(source_velocity)/20",
+    "axes": "Source Z-up to MC Y-up; horizontal XY to MC XZ",
+    "physical_integration": "Apply source velocity command after accepted normal Flight and vanilla MC integration; preserve MC collision/gravity",
+    "capture_policy": "Authoritative server capped velocity/direction/targets; owner-only identity-bound prediction",
+    "source_normalize_instruction_bit_equivalence": false,
+    "end_on_actual_mc_ground_contact": true,
+    "natural_visual_tail_policy": "ELAPSED_INITIAL_VISUAL_AND_SAME_RELEASED_PAID_CAST_ONLY",
+    "visual_tail_boundary": "Only the remaining own command duration; never create/restart Flight or continue after cancel/replacement/death/contact. Client may restore the older accepted movement action."
+  },
+  "initialization_order_correction": {
+    "previous_summary": "targets captured before speed cap",
+    "actual": "CE53C4..CE53CE writes capped vector to rsp+20; CE53DF reads rsp+28, so target capture is after cap",
+    "original_direction": "Normalized horizontal direction captured before cap; positive uniform cap preserves direction"
+  },
+  "profiles": [
+    {
+      "inventory_hash": 2747500761,
+      "action": 86,
+      "source_main": "80C3D626",
+      "source_main_path": "E:/destiny2mod-workspace/art/abilities/d2_skills_245048_20261010/priority_actions_20261012/owned_run1/raw/80C3D626.bin",
+      "source_main_sha256": "31f213e6b6d67d6cfee50ec68b7ff2f125313e92075906668283f05f0cb14d40",
+      "definition_offset": 18008,
+      "command_offset": 20248,
+      "command_sha256": "a5bba5de2435935699db49a9d642240231fd405d6ec00181c7184e2e53d62e31",
+      "raw_hex": "c59d1c8101010000ae47a13f000010419a99993d0000000000000000cdcccc3d000000000000000000000000000080bf000000000000000000000000000000000000000000000000",
+      "d4_nonzero": [
+        1.2599999904632568,
+        9.0,
+        0.07500000298023224,
+        0.0,
+        0.0,
+        0.10000000149011612,
+        0.0,
+        0.0
+      ],
+      "d4_zero": [
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "inventory_hash": 2747500760,
+      "action": 119,
+      "source_main": "80C3B34B",
+      "source_main_path": "E:/destiny2mod-workspace/art/abilities/d2_skills_245048_20261010/priority_actions_20261012/owned_run1/raw/80C3B34B.bin",
+      "source_main_sha256": "2e22fc74fe84f31c2b1d6e98a03f9a57541599be857b9e86651406a885c172e5",
+      "definition_offset": 17048,
+      "command_offset": 19288,
+      "command_sha256": "e8dc98c40805e83b712d4c9da4880a093ff0b124f721617a5fe02834d46ec309",
+      "raw_hex": "c59d1c8101010000cdcc8c3f000040419a99993d00000000000000000000003f000000000000803f00000000000080bf000000000000000000000000000000000000000000000000",
+      "d4_nonzero": [
+        1.100000023841858,
+        12.0,
+        0.07500000298023224,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "d4_zero": [
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

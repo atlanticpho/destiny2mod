@@ -1,0 +1,433 @@
+{
+  "source": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\actions\\recursive-complete\\auxiliary-closure\\dependencies\\raw\\80C31083.bin",
+    "bytes": 352,
+    "sha256": "f1d9fee564f13434c57f82c5c0a2aefcc78e21cb1ee8139cb197db4896559785"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 35,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "values": [
+        66,
+        0,
+        74,
+        77,
+        0,
+        2,
+        66,
+        1,
+        12,
+        92,
+        33,
+        131,
+        49,
+        61,
+        41,
+        0,
+        66,
+        2,
+        3,
+        42,
+        42,
+        41,
+        0,
+        66,
+        3,
+        15,
+        42,
+        41,
+        0,
+        13,
+        66,
+        4,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "42",
+        "00",
+        "4a",
+        "4d",
+        "00",
+        "02",
+        "42",
+        "01",
+        "0c",
+        "5c",
+        "21",
+        "83",
+        "31",
+        "3d",
+        "29",
+        "00",
+        "42",
+        "02",
+        "03",
+        "2a",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "03",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "0d",
+        "42",
+        "04",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 5,
+      "offsets": [
+        224,
+        240,
+        256,
+        272,
+        288
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.8695650100708008,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "0000803f000000000000000000000000",
+        "0000803f000000000000000000000000",
+        "d09b5e3f000000000000000000000000",
+        "000000c0000040400000000000000000",
+        "0000803f000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 1,
+      "offsets": [
+        336
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "merge",
+              "count": 2,
+              "args": [
+                {
+                  "op": "merge",
+                  "count": 1,
+                  "args": [
+                    {
+                      "op": "subtract",
+                      "args": [
+                        {
+                          "op": "constant",
+                          "value": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "op": "input",
+                          "kind": "float",
+                          "extern": 77,
+                          "name": null,
+                          "index": 0
+                        }
+                      ]
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "cubic",
+                      "args": [
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "arg": {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "saturate",
+                              "arg": {
+                                "op": "multiply",
+                                "args": [
+                                  {
+                                    "op": "swizzle",
+                                    "components": [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                    ],
+                                    "arg": {
+                                      "op": "input",
+                                      "kind": "object_channel",
+                                      "key": "2183313D",
+                                      "name": null
+                                    }
+                                  },
+                                  {
+                                    "op": "constant",
+                                    "value": [
+                                      0.8695650100708008,
+                                      0.0,
+                                      0.0,
+                                      0.0
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            -2.0,
+                            3.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      ],
+                      "native_handler": "524EBE",
+                      "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 77,
+        "name": null,
+        "index": 0
+      },
+      {
+        "kind": "object_channel",
+        "key": "2183313D",
+        "name": null
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66
+      },
+      {
+        "offset": 2,
+        "opcode": 74
+      },
+      {
+        "offset": 5,
+        "opcode": 2
+      },
+      {
+        "offset": 6,
+        "opcode": 66
+      },
+      {
+        "offset": 8,
+        "opcode": 12
+      },
+      {
+        "offset": 9,
+        "opcode": 92
+      },
+      {
+        "offset": 14,
+        "opcode": 41
+      },
+      {
+        "offset": 16,
+        "opcode": 66
+      },
+      {
+        "offset": 18,
+        "opcode": 3
+      },
+      {
+        "offset": 19,
+        "opcode": 42
+      },
+      {
+        "offset": 20,
+        "opcode": 42
+      },
+      {
+        "offset": 21,
+        "opcode": 41
+      },
+      {
+        "offset": 23,
+        "opcode": 66
+      },
+      {
+        "offset": 25,
+        "opcode": 15
+      },
+      {
+        "offset": 26,
+        "opcode": 42
+      },
+      {
+        "offset": 27,
+        "opcode": 41
+      },
+      {
+        "offset": 29,
+        "opcode": 13
+      },
+      {
+        "offset": 30,
+        "opcode": 66
+      },
+      {
+        "offset": 32,
+        "opcode": 14
+      },
+      {
+        "offset": 33,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "783e2a439315e0309f0a162720be3daf3717ba991cae43bcadf766885668dd99",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80C31083"
+}

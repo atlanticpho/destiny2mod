@@ -1,0 +1,471 @@
+{
+  "source": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\actions\\recursive-complete\\auxiliary-closure\\dependencies\\raw\\80C31091.bin",
+    "bytes": 400,
+    "sha256": "ecbe4673d1d8d67fb58e84bb6addf17d09abc057ead64a930feed4f785c24c39"
+  },
+  "arrays": {
+    "bytecode": {
+      "field_offset": 48,
+      "stride": 1,
+      "count": 35,
+      "offsets": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "values": [
+        66,
+        0,
+        74,
+        1,
+        0,
+        47,
+        42,
+        67,
+        1,
+        92,
+        94,
+        72,
+        228,
+        16,
+        41,
+        0,
+        42,
+        41,
+        0,
+        66,
+        3,
+        15,
+        42,
+        41,
+        0,
+        3,
+        40,
+        3,
+        41,
+        26,
+        66,
+        4,
+        14,
+        82,
+        0
+      ],
+      "raw_bytes": [
+        "42",
+        "00",
+        "4a",
+        "01",
+        "00",
+        "2f",
+        "2a",
+        "43",
+        "01",
+        "5c",
+        "5e",
+        "48",
+        "e4",
+        "10",
+        "29",
+        "00",
+        "2a",
+        "29",
+        "00",
+        "42",
+        "03",
+        "0f",
+        "2a",
+        "29",
+        "00",
+        "03",
+        "28",
+        "03",
+        "29",
+        "1a",
+        "42",
+        "04",
+        "0e",
+        "52",
+        "00"
+      ]
+    },
+    "constants": {
+      "field_offset": 64,
+      "stride": 16,
+      "count": 5,
+      "offsets": [
+        224,
+        240,
+        256,
+        272,
+        288
+      ],
+      "values": [
+        [
+          0.37171050906181335,
+          0.5163825154304504,
+          1.0,
+          0.5261788368225098
+        ],
+        [
+          8.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "d750be3ea531043f0000803fa8b3063f",
+        "00000041000000000000000000000000",
+        "00002041000000000000000000000000",
+        "00000000000000000000803f00000000",
+        "00000000000000000000000000000000"
+      ]
+    },
+    "defaults": {
+      "field_offset": 96,
+      "stride": 16,
+      "count": 4,
+      "offsets": [
+        336,
+        352,
+        368,
+        384
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_bytes": [
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000",
+        "00000000000000000000000000000000"
+      ]
+    }
+  },
+  "AST": {
+    "status": "decoded",
+    "outputs": {
+      "0": {
+        "type": "vec4",
+        "expression": {
+          "op": "merge",
+          "count": 3,
+          "args": [
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "arg": {
+                "op": "multiply",
+                "args": [
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.37171050906181335,
+                      0.5163825154304504,
+                      1.0,
+                      0.5261788368225098
+                    ]
+                  },
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "multiply",
+                      "args": [
+                        {
+                          "op": "lerp",
+                          "args": [
+                            {
+                              "op": "constant",
+                              "value": [
+                                10.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            {
+                              "op": "constant",
+                              "value": [
+                                8.0,
+                                0.0,
+                                0.0,
+                                0.0
+                              ]
+                            },
+                            {
+                              "op": "saturate",
+                              "arg": {
+                                "op": "jitter",
+                                "arg": {
+                                  "op": "input",
+                                  "kind": "float",
+                                  "extern": 1,
+                                  "name": "Frame",
+                                  "index": 0
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "arg": {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "cubic",
+                              "args": [
+                                {
+                                  "op": "swizzle",
+                                  "components": [
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                  ],
+                                  "arg": {
+                                    "op": "saturate",
+                                    "arg": {
+                                      "op": "swizzle",
+                                      "components": [
+                                        0,
+                                        0,
+                                        0,
+                                        0
+                                      ],
+                                      "arg": {
+                                        "op": "input",
+                                        "kind": "object_channel",
+                                        "key": "5E48E410",
+                                        "name": null
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "op": "constant",
+                                  "value": [
+                                    0.0,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                  ]
+                                }
+                              ],
+                              "native_handler": "524EBE",
+                              "original_add_order": "(c0*x+c1)*(x*x)+(c2*x+c3)"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "bindings": [],
+    "inputs": [
+      {
+        "kind": "float",
+        "extern": 1,
+        "name": "Frame",
+        "index": 0
+      },
+      {
+        "kind": "object_channel",
+        "key": "5E48E410",
+        "name": null
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66
+      },
+      {
+        "offset": 2,
+        "opcode": 74
+      },
+      {
+        "offset": 5,
+        "opcode": 47
+      },
+      {
+        "offset": 6,
+        "opcode": 42
+      },
+      {
+        "offset": 7,
+        "opcode": 67
+      },
+      {
+        "offset": 9,
+        "opcode": 92
+      },
+      {
+        "offset": 14,
+        "opcode": 41
+      },
+      {
+        "offset": 16,
+        "opcode": 42
+      },
+      {
+        "offset": 17,
+        "opcode": 41
+      },
+      {
+        "offset": 19,
+        "opcode": 66
+      },
+      {
+        "offset": 21,
+        "opcode": 15
+      },
+      {
+        "offset": 22,
+        "opcode": 42
+      },
+      {
+        "offset": 23,
+        "opcode": 41
+      },
+      {
+        "offset": 25,
+        "opcode": 3
+      },
+      {
+        "offset": 26,
+        "opcode": 40
+      },
+      {
+        "offset": 27,
+        "opcode": 3
+      },
+      {
+        "offset": 28,
+        "opcode": 41
+      },
+      {
+        "offset": 30,
+        "opcode": 66
+      },
+      {
+        "offset": 32,
+        "opcode": 14
+      },
+      {
+        "offset": 33,
+        "opcode": 82
+      }
+    ],
+    "bytecode_sha256": "bacfdfa91f5708586cd8e5de4b2d7df973cac2e757ef0f186aeb88dc93dda65c",
+    "values_evaluated": false,
+    "source_AST_only": true
+  },
+  "values_evaluated": false,
+  "tag": "80C31091"
+}

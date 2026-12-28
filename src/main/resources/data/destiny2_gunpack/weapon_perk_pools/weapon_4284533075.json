@@ -1,0 +1,420 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1818108773"
+  ],
+  "barrels": [
+    "destiny2mod:source_1840239774"
+  ],
+  "magazines": [
+    "destiny2mod:source_3142289711"
+  ],
+  "trait1": [
+    "destiny2mod:source_2057080438"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 4284533075,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_1840239774",
+    "magazine": "destiny2mod:source_3142289711"
+  },
+  "source_perks": [
+    {
+      "id": "source_1818108773",
+      "name": "两歧思维",
+      "description": "使用此武器命中目标会积累治疗充能。当武器有充能时，对盟友腰射可不消耗弹药治疗他们，并从备弹中填装此武器弹匣。快速治疗会提升武器伤害并在盟友处生成线虫。",
+      "inventory_hash": 1818108773,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/d751d01115ab6c53103d1e3ed799903b.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1840239774",
+      "name": "槽化枪管",
+      "description": "极轻型枪管。\n  •  大幅提高操控速度\n  •  略微提高稳定性",
+      "inventory_hash": 1840239774,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/260eba9dd149dbb94b1306c9ed4dd8db.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3142289711",
+      "name": "精确弹药",
+      "description": "射程提高。\n  •  增加射程",
+      "inventory_hash": 3142289711,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2057080438",
+      "name": "造义",
+      "description": "使用此武器的最后一击会生成一个线虫巢，周期性地产生线虫。在已有的线虫巢附近用此武器造成最后一击时，会改为生成一个线虫。",
+      "inventory_hash": 2057080438,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/2d5fe28cfb79560e7609d98b037eead3.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_990298390",
+      "name": "手托枪托",
+      "description": "经优化提高对后坐力控制。\n  •  提高稳定性",
+      "inventory_hash": 990298390,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/11fe23229c61287c89916f094b26652f.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1818108773,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1833
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1818108773,
+          "name": "两歧思维",
+          "description": "使用此武器命中目标会积累治疗充能。当武器有充能时，对盟友腰射可不消耗弹药治疗他们，并从备弹中填装此武器弹匣。快速治疗会提升武器伤害并在盟友处生成线虫。",
+          "icon": "/common/destiny2_content/icons/d751d01115ab6c53103d1e3ed799903b.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 1840239774,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 231
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1840239774,
+          "name": "槽化枪管",
+          "description": "极轻型枪管。\n  •  大幅提高操控速度\n  •  略微提高稳定性",
+          "icon": "/common/destiny2_content/icons/260eba9dd149dbb94b1306c9ed4dd8db.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 3142289711,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 210
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3142289711,
+          "name": "精确弹药",
+          "description": "射程提高。\n  •  增加射程",
+          "icon": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 2057080438,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1834
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2057080438,
+          "name": "造义",
+          "description": "使用此武器的最后一击会生成一个线虫巢，周期性地产生线虫。在已有的线虫巢附近用此武器造成最后一击时，会改为生成一个线虫。",
+          "icon": "/common/destiny2_content/icons/2d5fe28cfb79560e7609d98b037eead3.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 990298390,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 53
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 990298390,
+          "name": "手托枪托",
+          "description": "经优化提高对后坐力控制。\n  •  提高稳定性",
+          "icon": "/common/destiny2_content/icons/11fe23229c61287c89916f094b26652f.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 1231208388,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 1526776238,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1835
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 595355908,
+          "name": "苦艾",
+          "description": "装备此武器皮肤以改变鲁扎库之役的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/7350f69a8cfacb67ffed1c3a78bfe327.jpg",
+          "category": "v950_new_machinegun0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 595355909,
+          "name": "极致陪伴",
+          "description": "装备此武器皮肤以改变鲁扎库之役的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/a450b49bd2b19a4ec740f23466869011.jpg",
+          "category": "v950_new_machinegun0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1244242902,
+          "name": "镀金飞蛾",
+          "description": "装备此武器皮肤以改变鲁扎库之役的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/1d1aaf17c0d2277f0e226d8c2bec34bb.jpg",
+          "category": "v950_new_machinegun0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2240097604,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 7
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2240097604,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2285636663,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 2325294452,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 232908218,
+          "name": "鲁扎库之役催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/44236d5ef42fc6f0789dc5cfe3d5eb2a.jpg",
+          "category": "v950.new.machinegun0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_990298390"
+  ],
+  "fixed_archetype": "destiny2mod:source_1818108773",
+  "fixed_traits": [
+    "destiny2mod:source_2057080438"
+  ]
+}

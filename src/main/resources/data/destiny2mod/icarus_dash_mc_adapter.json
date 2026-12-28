@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "inventory_hash": 83039195,
+  "runtime_scope": "icarus_core_air_dash_MC_adapter",
+  "native_timing_confirmed": false,
+  "native_clip_recovered": false,
+  "source_identity": {
+    "resource_version": "245114.26.10.13.2000.v500_live.main",
+    "inventory_tag": "80DE1135",
+    "local_parameter_key": "CA4FA14F",
+    "wrapper": "80C37847",
+    "modifier_component": "80C37846",
+    "boundary": "Item-owned modifier identity only. Shared generic template sequences are not an Icarus clip or timing proof."
+  },
+  "MC_adapter": {
+    "duration_ticks": 7,
+    "cooldown_ticks": 100,
+    "horizontal_blocks_per_second": 12.0,
+    "vertical_policy": "preserve_actual_owner_vertical_velocity",
+    "direction_policy": "server_yaw_and_actual_WASD_normalized_default_forward",
+    "ordinary_glide_policy": "cancel_accepted_ordinary_glide_at_dash_start",
+    "release_policy": "stop_forcing_horizontal_velocity_preserve_existing_momentum",
+    "menu_exit_policy": "actual_client_screen_exit_sends_CANCEL_for_exact_server_accepted_instance"
+  },
+  "unimplemented": [
+    "native_Icarus_animation_and_FX",
+    "native_displacement_and_cooldown_algorithm",
+    "dash_during_paid_super",
+    "Heat_Rises_extra_dash",
+    "airborne_rapid_final_blow_cure"
+  ]
+}

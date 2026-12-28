@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "events": [
+    {
+      "skill": "fusion",
+      "sequence": "80C3CABF",
+      "work": 1,
+      "offset": 9840,
+      "component": "80C2F963",
+      "source": {
+        "path": "E:\\A2\\fusion_source_20261016_run1\\impact_components\\raw\\80C3CABF.bin",
+        "bytes": 34384,
+        "sha256": "2566d8a9209ca8c7663155e8b3276b685e2f6a828eaf53ec97f0831b61d68694"
+      },
+      "shape_schema": "80809138",
+      "shape_source_offset": 11160,
+      "shape_raw": "020000000000c0401000000000000000",
+      "source_radius": 6,
+      "selection": {
+        "parent_group": 0,
+        "source_timeline": {
+          "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\native_skills\\fusion_full\\source_run2\\parameter\\timeline.json",
+          "bytes": 90983,
+          "sha256": "43ec0fbb51fabecfbb13add97e4f38b1c277efb741079e7d6c13a622f215b22f"
+        },
+        "root_group_has_no_predicate": true,
+        "direct_child_schema": "80803F34",
+        "direct_child_offset": 12960,
+        "direct_child_original": "000000000000000063f9c2800100000000000000000000000000000000000000",
+        "sibling_work28_sphere8_is_not_this_selection": true
+      },
+      "query_scale": {
+        "definition_offset": 10040,
+        "original": {
+          "profile": "latest",
+          "offset": 10040,
+          "bytecode": [
+            74,
+            1,
+            76,
+            0
+          ],
+          "normalized_bytecode": [
+            74,
+            1,
+            76,
+            0
+          ],
+          "constants": [],
+          "expression": {
+            "op": "input",
+            "hash": "bound_query_scale"
+          },
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": 74,
+              "index": 1
+            },
+            {
+              "offset": 2,
+              "opcode": 76,
+              "index": 0
+            }
+          ]
+        },
+        "bound_index": 0,
+        "bound_key": "99B1D826",
+        "MC_policy": "explicit_MC_query_scale1_not_a_recovered_native_live_value"
+      },
+      "falloff_bytecode": "4a0029002a290045002a29004c00",
+      "falloff_constant_bits": [
+        [
+          0,
+          1067834197,
+          0,
+          0
+        ],
+        [
+          0,
+          3211820551,
+          0,
+          0
+        ],
+        [
+          0,
+          3221260801,
+          0,
+          0
+        ],
+        [
+          1065353216,
+          1070823335,
+          0,
+          0
+        ],
+        [
+          0,
+          1050253722,
+          1065353216,
+          1065353216
+        ]
+      ],
+      "curve_input": "1726180: proximity=clamp(1-distance/effectiveRadius); 98 receives 1-proximity. Java caller supplies distance/effectiveRadius; source expression saturates it.",
+      "MC_inputs": "Actual contact frame, MC hostile colliders/occlusion and explicit query scale1; source radius6 is converted by NativeSkillMetric. Maximum health12/scorch40 remain MC values; original actor categories are not manufactured."
+    },
+    {
+      "skill": "incendiary",
+      "sequence": "80C378C2",
+      "work": 0,
+      "offset": 3856,
+      "component": "80A5BA34",
+      "source": {
+        "path": "E:\\A2\\incendiary_source_20261016_run1\\impact_components\\raw\\80C378C2.bin",
+        "bytes": 11472,
+        "sha256": "fa44d39d36e9da4c05a6bbf071869b50ac45d51a2de2ccc5b497244c5ba029cb"
+      },
+      "component_source": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\own_events\\raw\\80A5BA34.bin",
+        "bytes": 1472,
+        "sha256": "94ed0cbdc6fe61cb4573bbe8c58b1ede87b556daa036633ff20ef63db53f4a04"
+      },
+      "shape_schema": "80809138",
+      "shape_source_offset": 5176,
+      "shape_raw": "020000006666f6401000000000000000",
+      "falloff_bytecode": "4a0029002a290045002a29004c00",
+      "falloff_constant_bits": [
+        [
+          0,
+          0,
+          0,
+          3184806968
+        ],
+        [
+          0,
+          0,
+          0,
+          1071975519
+        ],
+        [
+          0,
+          3362439550,
+          0,
+          3226543422
+        ],
+        [
+          1065353216,
+          1184252005,
+          1061326684,
+          1070236384
+        ],
+        [
+          0,
+          1034147594,
+          1034147728,
+          1050253722
+        ]
+      ],
+      "MC_inputs": "Actual MC contact transform, hostile living colliders and line of sight. Source query scale is explicitly bridged as 1; native actor category mapping remains unresolved."
+    },
+    {
+      "skill": "tripmine",
+      "sequence": "80C38F73",
+      "work": 2,
+      "offset": 3648,
+      "component": "80C2E137",
+      "source": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\contact_components\\raw\\80C38F73.bin",
+        "bytes": 12368,
+        "sha256": "0565f89a0b2595f1cf7c1f19e7ab21c37e02ad650c1b70705da89352f92361e2"
+      },
+      "component_source": {
+        "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\direct\\raw\\80C2E137.bin",
+        "bytes": 1472,
+        "sha256": "1fbc47ff3d3b2f01d5cb5cbd25918906de1d96e85e00a110eae7d6b065f334aa"
+      },
+      "shape_schema": "80809132",
+      "shape_source_offset": 4968,
+      "shape_raw": "04000000000000410000a0410000904100005841000070410000803f0000000018000000000000002cc4c3807f220584",
+      "falloff_bytecode": "4a0029002a290045002a29004c00",
+      "falloff_constant_bits": [
+        [
+          0,
+          1067834197,
+          0,
+          0
+        ],
+        [
+          0,
+          3211820551,
+          0,
+          0
+        ],
+        [
+          0,
+          3221260801,
+          0,
+          0
+        ],
+        [
+          1065353216,
+          1070823335,
+          0,
+          0
+        ],
+        [
+          0,
+          1050253722,
+          1065353216,
+          1065353216
+        ]
+      ],
+      "MC_inputs": "Actual MC contact transform, hostile living colliders and line of sight. Source query scale is explicitly bridged as 1; native actor category mapping remains unresolved."
+    }
+  ],
+  "damage_shape": {
+    "path": "E:\\A2\\tripmine_source_20261016_run1\\damage_run1\\own_events\\raw\\80C3C42C.bin",
+    "bytes": 1040,
+    "sha256": "b471a442d2e1217caaee5ae37ea4a548944d4632b0a94f7a50aa30bf5ac37d01"
+  },
+  "tripmine_proximity": {
+    "reader": "28B0C0 type4 ->287510; angular/radial remaps10433E0",
+    "source_values": [
+      8.0,
+      20.0,
+      18.0,
+      13.5,
+      15.0,
+      1.0
+    ],
+    "displacement70": [
+      -0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rule": "Point relative to frame -8*axis; near plane7/cos; angular fade13.5..18 degrees; radial fade15/cos..20; multiply clamped factors, feed1-proximity to the original Work29 curve98.",
+    "MC_numeric_boundary": "Java trig and MC epsilon1e-6; mutable native tolerance globals are not inferred from offline zeros"
+  },
+  "source_trigger_delay_seconds": 0.699999988079071,
+  "readers": [
+    {
+      "rva": "00BDE0F7",
+      "instruction": "mov r9d, dword ptr [r14 + 0x1b8]",
+      "bytes": "458b8eb8010000"
+    },
+    {
+      "rva": "00BE1035",
+      "instruction": "movss dword ptr [rdx + 0x104], xmm3",
+      "bytes": "f30f119a04010000"
+    },
+    {
+      "rva": "00BE11DA",
+      "instruction": "comiss xmm0, dword ptr [rsi + 0x108]",
+      "bytes": "0f2f8608010000"
+    },
+    {
+      "rva": "00BE12A8",
+      "instruction": "mov word ptr [rsi + 0xc0], 0x101",
+      "bytes": "66c786c00000000101"
+    },
+    {
+      "rva": "00BE1394",
+      "instruction": "call 0x140be76b0",
+      "bytes": "e817630000"
+    },
+    {
+      "rva": "00BE7921",
+      "instruction": "mov ecx, dword ptr [r8 + rax + 0x240]",
+      "bytes": "418b8c0040020000"
+    },
+    {
+      "rva": "00BE7A34",
+      "instruction": "call 0x140bda0e0",
+      "bytes": "e8a726ffff"
+    },
+    {
+      "rva": "00BDA215",
+      "instruction": "call 0x140be4500",
+      "bytes": "e8e6a20000"
+    },
+    {
+      "rva": "0028B2B0",
+      "instruction": "call 0x140287510",
+      "bytes": "e85bc2ffff"
+    },
+    {
+      "rva": "00287596",
+      "instruction": "movss xmm9, dword ptr [rbx + 4]",
+      "bytes": "f3440f104b04"
+    },
+    {
+      "rva": "00287679",
+      "instruction": "movss xmm0, dword ptr [rbx + 8]",
+      "bytes": "f30f104308"
+    },
+    {
+      "rva": "0028769C",
+      "instruction": "movss xmm1, dword ptr [rbx + 0x18]",
+      "bytes": "f30f104b18"
+    },
+    {
+      "rva": "0028773B",
+      "instruction": "movss xmm0, dword ptr [rbx + 0xc]",
+      "bytes": "f30f10430c"
+    },
+    {
+      "rva": "00287825",
+      "instruction": "movss xmm1, dword ptr [rbx + 0x10]",
+      "bytes": "f30f104b10"
+    },
+    {
+      "rva": "0028782F",
+      "instruction": "movss xmm0, dword ptr [rbx + 0x14]",
+      "bytes": "f30f104314"
+    },
+    {
+      "rva": "0028787F",
+      "instruction": "call 0x1410433e0",
+      "bytes": "e85cbbdb00"
+    },
+    {
+      "rva": "002878B7",
+      "instruction": "call 0x1410433e0",
+      "bytes": "e824bbdb00"
+    }
+  ],
+  "supersedes": "C38F73 labelled contact-only; .7 labelled cleanup-only; Fusion-style sphere used for Tripmine damage.",
+  "unresolved": [
+    "Native actor-kind mapping for the two Work29 recipient branches. MC hostile collider admission is explicit.",
+    "Native damage component values are not converted directly to MC health. Existing MC maximum damage/scorch values remain adapters."
+  ],
+  "visual_acceptance_passed": false,
+  "packaged_sources": {
+    "80C2E137": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run10/damage/80c2e137.bin",
+      "bytes": 1472,
+      "sha256": "1fbc47ff3d3b2f01d5cb5cbd25918906de1d96e85e00a110eae7d6b065f334aa"
+    },
+    "80C3C42C": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run10/damage/80c3c42c.bin",
+      "bytes": 1040,
+      "sha256": "b471a442d2e1217caaee5ae37ea4a548944d4632b0a94f7a50aa30bf5ac37d01"
+    }
+  }
+}

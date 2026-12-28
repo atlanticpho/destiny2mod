@@ -1,0 +1,408 @@
+{
+  "archetypes": [
+    "destiny2mod:source_1656957541"
+  ],
+  "barrels": [
+    "destiny2mod:source_332773068"
+  ],
+  "magazines": [
+    "destiny2mod:source_1687452232"
+  ],
+  "trait1": [
+    "destiny2mod:source_3275789089"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 417164956,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_332773068",
+    "magazine": "destiny2mod:source_1687452232"
+  },
+  "source_perks": [
+    {
+      "id": "source_1656957541",
+      "name": "充能射击",
+      "description": "按住扳机充能成为一次追踪射击，可在击中目标时爆炸并燃烧。",
+      "inventory_hash": 1656957541,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/56d8cdec7f559eeedf5d86a188dc888e.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_332773068",
+      "name": "高爆弹药",
+      "description": "经优化改善武器的爆炸有效载荷。\n  •  大幅扩大爆炸范围\n  •  略微降低操控速度\n  •  略微降低弹头速度",
+      "inventory_hash": 332773068,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "tubes",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_1687452232",
+      "name": "液态线圈",
+      "description": "充能时间延长，伤害提高。\n  •  提高命中伤害\n  •  延缓充能时间",
+      "inventory_hash": 1687452232,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "batteries",
+      "source_stats": [
+        {
+          "statTypeHash": 4043523819,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4006394725,
+          "value": -1,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/01e813d983526b009b4e1c700a1d0081.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3275789089",
+      "name": "盾牌迷途",
+      "description": "能量相匹配的护盾爆炸可使附近战斗人员迷失方向。",
+      "inventory_hash": 3275789089,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/89ce94bd4588e16713cd3b001d8b18c8.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_862848869",
+      "name": "聚合物握把",
+      "description": "握把使用较轻质材料制作。\n  •  提高操控速度",
+      "inventory_hash": 862848869,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "grips",
+      "source_stats": [
+        {
+          "statTypeHash": 943549884,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/c7111f59ce527eefed89ea29359b2960.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 1656957541,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1464
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1656957541,
+          "name": "充能射击",
+          "description": "按住扳机充能成为一次追踪射击，可在击中目标时爆炸并燃烧。",
+          "icon": "/common/destiny2_content/icons/56d8cdec7f559eeedf5d86a188dc888e.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 1656112293,
+      "initial": 332773068,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1465
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 332773068,
+          "name": "高爆弹药",
+          "description": "经优化改善武器的爆炸有效载荷。\n  •  大幅扩大爆炸范围\n  •  略微降低操控速度\n  •  略微降低弹头速度",
+          "icon": "/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+          "category": "tubes",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 930927103,
+      "initial": 1687452232,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 400
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1687452232,
+          "name": "液态线圈",
+          "description": "充能时间延长，伤害提高。\n  •  提高命中伤害\n  •  延缓充能时间",
+          "icon": "/common/destiny2_content/icons/01e813d983526b009b4e1c700a1d0081.png",
+          "category": "batteries",
+          "stats": [
+            {
+              "statTypeHash": 4043523819,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4006394725,
+              "value": -1,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 3275789089,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1466
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3275789089,
+          "name": "盾牌迷途",
+          "description": "能量相匹配的护盾爆炸可使附近战斗人员迷失方向。",
+          "icon": "/common/destiny2_content/icons/89ce94bd4588e16713cd3b001d8b18c8.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 514622187,
+      "initial": 862848869,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 220
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 862848869,
+          "name": "聚合物握把",
+          "description": "握把使用较轻质材料制作。\n  •  提高操控速度",
+          "icon": "/common/destiny2_content/icons/c7111f59ce527eefed89ea29359b2960.png",
+          "category": "grips",
+          "stats": [
+            {
+              "statTypeHash": 943549884,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 1231208388,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 2944552963,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1467
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1360105767,
+          "name": "雅恩格利佩尔",
+          "description": "装备此武器皮肤以改变冰霜巨人的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/f592d29f72613f8747b6138ca9da055e.jpg",
+          "category": "v410_new_scout_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2272772784,
+          "name": "追梦者",
+          "description": "装备此武器皮肤以改变冰霜巨人的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/325f5d4ad799bd9d384cec24c595c602.jpg",
+          "category": "v410_new_scout_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 525967465,
+          "name": "火巨人奢靡",
+          "description": "装备此皮肤以改变冰霜巨人的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/7417c47fa8c72c740a6118a5f3b918c7.jpg",
+          "category": "v410_new_scout_rifle0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 905869860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 5
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 905869860,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3244015567,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 1316913858,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 862513617,
+          "name": "冰霜巨人催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/0fe10511fa234ae3432f51d608a6abd2.jpg",
+          "category": "v410.new.scout_rifle0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_862848869"
+  ],
+  "fixed_archetype": "destiny2mod:source_1656957541",
+  "fixed_traits": [
+    "destiny2mod:source_3275789089"
+  ]
+}

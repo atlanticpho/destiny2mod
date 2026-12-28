@@ -1,0 +1,244 @@
+{
+  "quests": [
+    {
+      "id": "shaxx_range",
+      "vendor": "shaxx",
+      "kind": "daily",
+      "title": "远距命中",
+      "description": "弓、弩和枪械都可以参加。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "至少12格外的远程击杀",
+          "target": 15,
+          "all_of": [
+            "hostile",
+            "ranged"
+          ],
+          "min_distance": 12
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:arrow",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "shaxx_shield",
+      "vendor": "shaxx",
+      "kind": "daily",
+      "title": "盾牌纪律",
+      "description": "用原版盾牌有效格挡敌对生物的攻击。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "shield",
+          "text": "成功格挡",
+          "target": 12
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "shaxx_melee",
+      "vendor": "shaxx",
+      "kind": "daily",
+      "title": "近战节奏",
+      "description": "使用原版剑或斧完成近战击杀。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "近战击杀",
+          "target": 20,
+          "all_of": [
+            "hostile",
+            "melee"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "shaxx_assessment_bounty",
+      "vendor": "shaxx",
+      "kind": "daily",
+      "title": "完成战斗考核",
+      "description": "先开始正式的荒野战斗考核，再完成其全部目标。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "通过荒野战斗考核",
+          "target": 1,
+          "any_of": [
+            "shaxx_assessment"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 150,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:leather",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "shaxx_assessment",
+      "vendor": "shaxx",
+      "kind": "activity",
+      "title": "荒野战斗考核",
+      "description": "可重复的正式单人PvE：主动开始后在真实世界战斗。训练假人不计数，三项全部达标即完成。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "击败敌对生物",
+          "target": 20,
+          "all_of": [
+            "hostile"
+          ]
+        },
+        {
+          "event": "kill",
+          "text": "至少12格外远程击杀",
+          "target": 5,
+          "all_of": [
+            "hostile",
+            "ranged"
+          ],
+          "min_distance": 12
+        },
+        {
+          "event": "shield",
+          "text": "盾牌成功格挡",
+          "target": 8
+        }
+      ],
+      "reward": {
+        "reputation": 300,
+        "glimmer": 500,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      },
+      "completion_activity": "shaxx_assessment"
+    },
+    {
+      "id": "shaxx_weekly",
+      "vendor": "shaxx",
+      "kind": "weekly",
+      "title": "战斗训练",
+      "description": "通过三次正式荒野战斗考核；完成后可以再次开始下一场。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "通过荒野战斗考核",
+          "target": 3,
+          "any_of": [
+            "shaxx_assessment"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 750,
+        "dust": 100,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 3
+          },
+          {
+            "item": "minecraft:arrow",
+            "count": 64
+          },
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 16
+          },
+          {
+            "item": "minecraft:leather",
+            "count": 8
+          }
+        ],
+        "armor": true
+      }
+    },
+    {
+      "id": "shaxx_competitive",
+      "vendor": "shaxx",
+      "kind": "weekly",
+      "title": "竞技表现",
+      "description": "完成三场正式竞技比赛。",
+      "icon": "bounty_shaxx",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成竞技比赛",
+          "target": 3,
+          "any_of": [
+            "competitive"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 1000,
+        "dust": 50,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_prism",
+            "count": 1
+          }
+        ],
+        "armor": true
+      },
+      "unavailable_reason": "正式竞技比赛尚未开放"
+    }
+  ]
+}
+

@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "inventory_hash": 4220332374,
+  "particle": "80C3601F",
+  "program": "80C36019",
+  "material": "80C3601C",
+  "binding_status": "confirmed_configured_item_owned_sequence_resource",
+  "chain": {
+    "item": "80DE1091",
+    "wrapper": "80A5B1F0",
+    "component": "80A5B1EE",
+    "entity": "80C3114F",
+    "sequence": "80C36022",
+    "sequence_owner_offset": 296,
+    "work": {
+      "group": "work",
+      "index": 3,
+      "offset": 6456,
+      "schema": "808067B9",
+      "name_hash": "EE679010",
+      "parent": 3,
+      "start": 0.0,
+      "particle_references": [
+        "80C3601F"
+      ],
+      "particles": [
+        "80C3601F"
+      ]
+    }
+  },
+  "program_sha256": "3fb148da1d79b6e3d897f22760a7fae0da6d6695a6739d4e8789e7ff62686759",
+  "pixel_sha256": "97c1bff0886473baa2595a4c64f5d18d351c076ff3567491215f5c5c405f9889",
+  "vertex_sha256": "1bf70a420b59cc6cf79ba1ccd79c61da150f1bf3eeac2cd687e83f62218aa698",
+  "render_expressions": {
+    "color_rgb": {
+      "op": "lerp_const",
+      "constants": [
+        [
+          0.06847800314426422,
+          0.05448000133037567,
+          0.34670400619506836,
+          0.0
+        ],
+        [
+          0.46950599551200867,
+          0.29353299736976624,
+          1.0,
+          0.0
+        ]
+      ],
+      "arg": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "arg": {
+          "op": "saturate",
+          "arg": {
+            "op": "spline4",
+            "constants": [
+              [
+                7.338315963745117,
+                2.638957977294922,
+                0.0,
+                0.0
+              ],
+              [
+                -6.197964191436768,
+                -5.128427982330322,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.3399829864501953,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.14948700368404388,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.49027198553085327,
+                1.0,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "skill_input",
+                  "key": "normalized_age"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "saturate",
+          "arg": {
+            "op": "spline4",
+            "constants": [
+              [
+                -1681.69287109375,
+                -236.61636352539062,
+                -0.09886699914932251,
+                0.0
+              ],
+              [
+                287.3277893066406,
+                102.92810821533203,
+                1.8417749404907227,
+                0.0
+              ],
+              [
+                -2.1666669845581055,
+                -14.055011749267578,
+                -3.3869481086730957,
+                0.0
+              ],
+              [
+                0.0,
+                1.6155569553375244,
+                1.6440399885177612,
+                0.0
+              ],
+              [
+                0.0,
+                0.10999999940395355,
+                0.2150000035762787,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "skill_input",
+                  "key": "normalized_age"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "swizzle",
+          "components": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "arg": {
+            "op": "saturate",
+            "arg": {
+              "op": "cubic",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "skill_input",
+                      "key": "emitter_strength"
+                    }
+                  }
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    30.0,
+                    -61.0,
+                    32.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "color_fade": {
+      "op": "constant",
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "copied_longitudinal": {
+      "op": "skill_input",
+      "key": "point_longitudinal"
+    }
+  },
+  "source_lifetime_seconds": 0.4000000059604645,
+  "source_emission_span_bound": 0.0,
+  "source_lifetime_descriptor": {
+    "descriptor": 10,
+    "bank": 6,
+    "vec4_register": 3,
+    "component": "z"
+  },
+  "source_render_fields": {
+    "p0.w": "external source longitudinal input; copied to bank2:2.w by stage4",
+    "p1.xyz": "source position copied from external bank2:3.xyz through bank2:5 to bank1:1.xyz by stage3",
+    "p1.w": "source normalized point age (descriptor0); original VS disables point strictly when p1.w>.999000013",
+    "p3.xyz": "render_expressions.color_rgb, original spline/lerp of source RGB constants12/13",
+    "p4.xy": "external source yaw/pitch defining ribbon width vector; program does not write these lanes",
+    "p4.z": "render_expressions.color_fade (source constant0)",
+    "p4.w": "render_expressions.opacity (source spline1 * source emitter-factor cubic)",
+    "half_width": "original VS constant.449999988, no age-based width curve"
+  },
+  "mc_adapter": {
+    "history": "One actual synchronized previous-tick projectile position per MC tick plus the interpolated render head; each point expires at source .4000000059604645 seconds",
+    "age": "(MC unpaused time-point birth)/original lifetime -> source descriptor0 p1.w; source curves determine opacity and RGB",
+    "emitter_strength": "Accepted live MC emitter1 -> original unbound bank5:0.z, using its unchanged source cubic",
+    "p0_w": "Cumulative actual world-path distance from first observed MC projectile point; original ribbon host coordinate remains unbound",
+    "p4_xy": "MC world up projected perpendicular to actual projectile velocity supplies world width direction; source yaw/pitch producer remains unbound",
+    "source_basis": "The source center/width shader equations are evaluated after consistent world-basis adaptation; no global180 rotation or width applied twice",
+    "birth_frame": "Source0x5D math decoded, but original frame0/1 pose providers remain unbound; MC actual-history frame is an explicit adaptation",
+    "units": "One shader world unit -> one MC block, explicit adapter; native physical units independently unverified",
+    "scene": "MC world depth copied before drawing; inverse MC projection supplies linear depth for unchanged saturate(2*(sceneDepth-clipW)); neutral exposure1/no source fog",
+    "cleanup": "Immediate drop on actual projectile removal/rest/invisibility or world exit; no independent lingering effect after cancellation",
+    "limits": "128 points per actual entity; reset bridges exceeding8 blocks/tick; draw96-block range; Iris pack path unsupported",
+    "scope": "Original source ribbon material/curves/width/gates plus explicit MC host; not the full original emitter, selection, impact or scene system"
+  },
+  "checks": {
+    "render_samples": 516,
+    "closed_expression_max_error": 0.0,
+    "render_samples_reused_from": {
+      "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\native_vfx_port_20261012\\shield_second_program_run1\\output\\source_program.json",
+      "bytes": 432186,
+      "sha256": "eb816886e28bec17e77e886e9ef95a30ddbfd0e5417b8a9a4fb8a97034db4c74"
+    },
+    "new_numeric_sample_evaluations": 0,
+    "unbound_external_reads_not_zero_filled": true
+  },
+  "native_emitter_complete": false,
+  "native_sequence_execution": false,
+  "partial_effect": true,
+  "production_installed": false,
+  "game_verified": false,
+  "visual_review_required": true,
+  "full_skill_acceptance": false,
+  "lifetime_seconds": 0.4000000059604645,
+  "point_expressions": {
+    "color": {
+      "op": "lerp_const",
+      "constants": [
+        [
+          0.06847800314426422,
+          0.05448000133037567,
+          0.34670400619506836,
+          0.0
+        ],
+        [
+          0.46950599551200867,
+          0.29353299736976624,
+          1.0,
+          0.0
+        ]
+      ],
+      "arg": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "arg": {
+          "op": "saturate",
+          "arg": {
+            "op": "spline4",
+            "constants": [
+              [
+                7.338315963745117,
+                2.638957977294922,
+                0.0,
+                0.0
+              ],
+              [
+                -6.197964191436768,
+                -5.128427982330322,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                2.3399829864501953,
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.14948700368404388,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.49027198553085327,
+                1.0,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "skill_input",
+                  "key": "normalized_age"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "op": "multiply",
+      "args": [
+        {
+          "op": "saturate",
+          "arg": {
+            "op": "spline4",
+            "constants": [
+              [
+                -1681.69287109375,
+                -236.61636352539062,
+                -0.09886699914932251,
+                0.0
+              ],
+              [
+                287.3277893066406,
+                102.92810821533203,
+                1.8417749404907227,
+                0.0
+              ],
+              [
+                -2.1666669845581055,
+                -14.055011749267578,
+                -3.3869481086730957,
+                0.0
+              ],
+              [
+                0.0,
+                1.6155569553375244,
+                1.6440399885177612,
+                0.0
+              ],
+              [
+                0.0,
+                0.10999999940395355,
+                0.2150000035762787,
+                1.0
+              ]
+            ],
+            "arg": {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "skill_input",
+                  "key": "normalized_age"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "swizzle",
+          "components": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "arg": {
+            "op": "saturate",
+            "arg": {
+              "op": "cubic",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "skill_input",
+                      "key": "emitter_strength"
+                    }
+                  }
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    30.0,
+                    -61.0,
+                    32.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "color_fade": {
+      "op": "constant",
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "source_geometry": {
+    "buffer": "t2 Buffer<float4>",
+    "float4_per_point": 5,
+    "address": {
+      "current": "base + 5*row",
+      "center": "base + 5*row + 1",
+      "neighbor": "base + stride*(row+1) + 1; last row uses row-1 then 2*current-neighbor",
+      "source_base_cb": "VS cb0[37].x",
+      "source_stride_cb": "VS cb0[38].x",
+      "source_count_cb": "VS cb0[117].x",
+      "source_visibility_cb": "VS cb0[120].x"
+    },
+    "fields": [
+      {
+        "index": 0,
+        "lanes": "w",
+        "role": "longitudinal alpha gate; copied to v0.x and v3.w",
+        "binding": "external ribbon host input; 80C36019 does not define this field"
+      },
+      {
+        "index": 1,
+        "lanes": "xyz,w",
+        "role": "local center, normalized age/deactivation scalar",
+        "binding": "p1.w>0.999000013 suppresses VS alpha; source program owner resolves age"
+      },
+      {
+        "index": 2,
+        "lanes": "xyzw",
+        "role": "not read by this VS/PS",
+        "binding": "preserve raw field when available"
+      },
+      {
+        "index": 3,
+        "lanes": "xyz",
+        "role": "linear source RGB, PS color",
+        "binding": "source program descriptor 7 -> constants 12/13 color lerp, exported by program tool"
+      },
+      {
+        "index": 4,
+        "lanes": "xy,z,w",
+        "role": "width yaw/pitch radians in SOURCE world axes, color fade, opacity",
+        "binding": "xy external ribbon host; z/w source program output"
+      }
+    ],
+    "vertex_order": "vertexId 2*row = negative side, 2*row+1 = positive side; source side UV is 0 or 1",
+    "topology": "two vertices per point; consecutive rows form an open strip; MC may submit quads [2i,2i+1,2i+3,2i+2]",
+    "half_width": 0.449999988,
+    "width_scale_source": "fixed VS literal; not SourceFrame-scaled",
+    "width_direction": "(cos(yaw)*cos(pitch),sin(yaw)*cos(pitch),sin(-pitch))",
+    "tangent": "next world center-current; <=1e-5 fallback source (1,0,0); last extrapolates; pointCount<=1 uses source local origin as next",
+    "maximum_point_count": null,
+    "closed_loop": false,
+    "closed_loop_boundary": "No wrap or closure in this VS. Original host capacity/draw range remains external.",
+    "source_unit": "shader world units; physical unit not independently identified here",
+    "coordinate_boundary": "p1 local xyz is transformed by source cb1 columns; width angles expand directly in source world axes. Map center/width/eye together. No global 180-degree workaround."
+  },
+  "source_proof": {
+    "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\native_vfx_port_20261012\\shield_second_program_run1\\output_run2\\source_program.json",
+    "bytes": 432943,
+    "sha256": "f59c0afb8917d8983e8dc5a04be9227183d83e7049d4bc67a3909d464e6cdc80"
+  },
+  "half_width": 0.449999988,
+  "angle_start": 5.0,
+  "angle_span": 10.0,
+  "textures": [],
+  "source_layer_only": true,
+  "visual_acceptance": false
+}

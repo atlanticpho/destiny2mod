@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "item": 2747500761,
+  "policy": "ACTUAL_WORK23_SCREEN_DIRECT_LUT_FIELDS_TO_ORIGINAL_COLOUR_PASS",
+  "works": [
+    {
+      "sequence": "80C3D634",
+      "work": 9,
+      "screen": "80C2F222",
+      "source": {
+        "path": "E:\\A2\\hammer_of_sol_cast_held_20261018_run1\\auxiliary\\raw\\80C2F222.bin",
+        "bytes": 80,
+        "sha256": "43f807d162e2f8a1db050e24785dd83fc2714d40a1f97dd2d9c5758955d5aa3d"
+      },
+      "original80": "500000000000000001000000ff0000000000a0400000704100000000000000000000000000000000ffffffffd5a5c380eea4c380ffffffffffffffffffffffffda8cc380db8cc380002474491be32584",
+      "LUTs": [
+        {
+          "source_offset": 44,
+          "texture": "80C3A5D5",
+          "MC_binding": "38:1:texture"
+        },
+        {
+          "source_offset": 48,
+          "texture": "80C3A4EE",
+          "MC_binding": "38:2:texture"
+        }
+      ],
+      "current_basic_cast_observed": true,
+      "source_gates_and_timing_unchanged": true
+    },
+    {
+      "sequence": "80C3D634",
+      "work": 14,
+      "screen": "80C2FA76",
+      "source": {
+        "path": "E:\\A2\\hammer_of_sol_cast_held_20261018_run1\\auxiliary\\raw\\80C2FA76.bin",
+        "bytes": 80,
+        "sha256": "ab33a21c970a40398e887d57d5b4ab0431ef7ab547a9294610d0de9026c8efcb"
+      },
+      "original80": "500000000000000001000000ff010000000080400000c04000000000000000000000000000000000ffffffff79a7c38079a7c380ffffffffffffffffffffffffc4a5c380dca5c3800024744985e82584",
+      "LUTs": [
+        {
+          "source_offset": 44,
+          "texture": "80C3A779",
+          "MC_binding": "38:1:texture"
+        },
+        {
+          "source_offset": 48,
+          "texture": "80C3A779",
+          "MC_binding": "38:2:texture"
+        }
+      ],
+      "current_basic_cast_observed": false,
+      "source_gates_and_timing_unchanged": true
+    },
+    {
+      "sequence": "80C3D634",
+      "work": 15,
+      "screen": "80C2FA77",
+      "source": {
+        "path": "E:\\A2\\hammer_of_sol_cast_held_20261018_run1\\auxiliary\\raw\\80C2FA77.bin",
+        "bytes": 80,
+        "sha256": "ea6c0f997d6a66f6d6f3180a6b1e57ecd007c3f44401c91e7bf105dfebef7933"
+      },
+      "original80": "500000000000000001000000ff000000000020410000a04000000000000000000000000000000000ffffffff79a7c38079a7c380ffffffffffffffffffffffff97f0c3800ca9a5800024744987e82584",
+      "LUTs": [
+        {
+          "source_offset": 44,
+          "texture": "80C3A779",
+          "MC_binding": "38:1:texture"
+        },
+        {
+          "source_offset": 48,
+          "texture": "80C3A779",
+          "MC_binding": "38:2:texture"
+        }
+      ],
+      "current_basic_cast_observed": false,
+      "source_gates_and_timing_unchanged": true
+    }
+  ],
+  "readers": [
+    "NativeSolarMcScreenFrame.collect reads actual Screen+2C/+30 into Effect.firstLut/secondLut",
+    "NativeSolarMcScreenRenderer.colour sourceLuts pass binds 38:1/38:2 and uploads the exact source texture"
+  ],
+  "new_original_texture": "80C3A5D5",
+  "white_texture_substitution": false,
+  "screen_skipped": false,
+  "source_visual_bytes_modified": false,
+  "scope": "Direct Screen LUT provider closure only; no source colour/weight/geometry/timing changes and no new conditional screen admission",
+  "visual_acceptance_passed": false
+}

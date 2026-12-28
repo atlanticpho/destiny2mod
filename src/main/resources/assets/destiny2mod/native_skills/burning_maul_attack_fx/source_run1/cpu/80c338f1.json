@@ -1,0 +1,1358 @@
+{
+  "schema": 1,
+  "source_sha256": "fcbb5f495052caa888e9acc3f4a5a290776f7d192bb4ede4477f3ac15651bd0e",
+  "constants": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.75,
+      0.5,
+      1.0,
+      0.0
+    ],
+    [
+      1.2999999523162842,
+      0.6499999761581421,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      0.5,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -2.8399500846862793,
+      13.69282341003418,
+      0.0,
+      0.0
+    ],
+    [
+      1.0841540098190308,
+      -30.74996566772461,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      20.421459197998047,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      -3.3643240928649902,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.6566669940948486,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.4000000059604645,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      4.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.30000001192092896,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.4000000059604645,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "defaults": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      1.919862151145935
+    ],
+    [
+      110.0,
+      0.30000001192092896,
+      0.0,
+      0.0
+    ],
+    [
+      50.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      5.0,
+      0.0
+    ]
+  ],
+  "stages": [
+    [
+      {
+        "offset": 4,
+        "target": [
+          5,
+          0,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            5,
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "offset": 12,
+        "target": [
+          5,
+          1,
+          4
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            5,
+            0,
+            4
+          ]
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "offset": 29,
+        "target": [
+          1,
+          3,
+          4
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "arg": {
+            "op": "saturate",
+            "arg": {
+              "op": "cubic",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "read",
+                      "address": [
+                        1,
+                        4,
+                        4
+                      ]
+                    }
+                  }
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "offset": 51,
+        "target": [
+          1,
+          3,
+          5
+        ],
+        "expression": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "lerp_const",
+              "constants": [
+                [
+                  0.5,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.5,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "arg": {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "read",
+                            "address": [
+                              1,
+                              4,
+                              6
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "op": "constant",
+              "value": [
+                2.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 70,
+        "target": [
+          1,
+          3,
+          7
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              0.25,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4000000059604645,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "read",
+                        "address": [
+                          1,
+                          5,
+                          4
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "offset": 89,
+        "target": [
+          2,
+          2,
+          7
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              1.5,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "read",
+                        "address": [
+                          1,
+                          5,
+                          5
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "offset": 108,
+        "target": [
+          4,
+          0,
+          1
+        ],
+        "expression": {
+          "op": "lerp_const",
+          "constants": [
+            [
+              -0.30000001192092896,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.4000000059604645,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "arg": {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "arg": {
+                      "op": "saturate",
+                      "arg": {
+                        "op": "read",
+                        "address": [
+                          1,
+                          5,
+                          6
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "offset": 116,
+        "target": [
+          2,
+          4,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 124,
+        "target": [
+          2,
+          5,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 132,
+        "target": [
+          2,
+          6,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 140,
+        "target": [
+          1,
+          0,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            6,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 153,
+        "target": [
+          2,
+          7,
+          1
+        ],
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "op": "read",
+              "address": [
+                2,
+                5,
+                1
+              ]
+            },
+            {
+              "op": "read",
+              "address": [
+                4,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 161,
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            7,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "offset": 196,
+        "target": [
+          1,
+          2,
+          1
+        ],
+        "expression": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "lerp_const",
+              "constants": [
+                [
+                  0.75,
+                  0.5,
+                  1.0,
+                  0.0
+                ],
+                [
+                  1.2999999523162842,
+                  0.6499999761581421,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "arg": {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "read",
+                            "address": [
+                              1,
+                              4,
+                              5
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "op": "lerp_const",
+              "constants": [
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "arg": {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "read",
+                            "address": [
+                              1,
+                              0,
+                              7
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "offset": 229,
+        "target": [
+          1,
+          3,
+          6
+        ],
+        "expression": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    0.5,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "spline4",
+                    "constants": [
+                      [
+                        -2.8399500846862793,
+                        13.69282341003418,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        1.0841540098190308,
+                        -30.74996566772461,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        20.421459197998047,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        1.0,
+                        -3.3643240928649902,
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.0,
+                        0.6566669940948486,
+                        1.0,
+                        1.0
+                      ]
+                    ],
+                    "arg": {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "read",
+                          "address": [
+                            1,
+                            0,
+                            7
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "lerp_const",
+              "constants": [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  2.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "arg": {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "read",
+                            "address": [
+                              1,
+                              4,
+                              7
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "offset": 234,
+        "target": [
+          1,
+          4,
+          4
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 239,
+        "target": [
+          1,
+          4,
+          5
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 244,
+        "target": [
+          1,
+          4,
+          6
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 249,
+        "target": [
+          1,
+          4,
+          7
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 254,
+        "target": [
+          1,
+          5,
+          4
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 259,
+        "target": [
+          1,
+          5,
+          5
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 264,
+        "target": [
+          1,
+          5,
+          6
+        ],
+        "expression": {
+          "op": "random"
+        }
+      }
+    ],
+    []
+  ],
+  "birth_transform": 0,
+  "render_transform": 1,
+  "geometry_mode": 0,
+  "emission_span_bound": 0.0,
+  "descriptors": [
+    [
+      1,
+      3
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      6,
+      22
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      6,
+      19
+    ],
+    [
+      6,
+      20
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ]
+  ],
+  "decoder_extension": {
+    "source_version": "245048.26.10.05.2202.v500_live.main",
+    "current_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+    "dispatch_table_rva": "00C2EA0C",
+    "opcode_handlers": {
+      "0E": "00C2B450",
+      "1F": "00C2BA93",
+      "2D": "00C2C090",
+      "33": "00C2C5D2",
+      "54": "00C2D743",
+      "57": "00C2D934",
+      "5A": "00C2DAB1",
+      "5D": "00C2E68A"
+    },
+    "extra_operand_bytes": {
+      "0E": 0,
+      "1F": 0,
+      "2D": 0,
+      "33": 0,
+      "54": 1,
+      "57": 0,
+      "5A": 0,
+      "5D": 0
+    },
+    "scene_vector_54": {
+      "getter": "00979D30",
+      "context_field": "28",
+      "scene_source": "scene3D190 snapshot from3A79120/3A79128",
+      "null_context": "original C2D802 selects float4 zero",
+      "valid_index": "copy exact float4 at table.data+16*index",
+      "out_of_range": "getter leaves scratch unchanged; never replace it with zero",
+      "port_input": "explicit resolved lookup result; no missing result fallback",
+      "provider_bound": false
+    },
+    "external_inputs_supplied": false,
+    "native_live_dispatch_verified": false,
+    "particle_gpu_attribute_abi_bound": false
+  }
+}

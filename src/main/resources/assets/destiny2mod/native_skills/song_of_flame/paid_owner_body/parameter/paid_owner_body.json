@@ -1,0 +1,147 @@
+{
+  "native_actor": "80C30359",
+  "sequence": "80C34B19",
+  "work": 0,
+  "source_stage": 7,
+  "source_work": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\warlock\\actors\\components\\raw\\80C34B19.bin",
+    "bytes": 4864,
+    "sha256": "6dbfa2f74bd02126a0b4d68a44e1211c7471f8176b4da4a1326ef7ca8f6265e8"
+  },
+  "source_offset": 3304,
+  "original_work": "c59d1c8100000000080000000000000000000000000000000000000005000000ff00000055a6a580862c05840000000018000000000000000000000000000000000000000000000000000000000000000400000000000000d0000000000000000100000000000000e000000000000000010000000000000001000000000000000000000000000000000000000000000000000000000000000400000000000000d8000000000000000100000000000000e800000000000000010000000000000001000000000000000000000000000000000000000000000000000000000000000400000000000000e0000000000000000100000000000000f000000000000000010000000000000001000000000000000000000000000000000000000000000000000000b89f80800400000000000000090080800000000042004c000000000000000000b89f8080010000000000000090008080000000000000803f0000803f0000803f0000803f000000000000000000000000b89f80800400000000000000090080800000000042004c000000000000000000b89f8080010000000000000090008080000000000000803f0000803f0000803f0000803f000000000000000000000000b89f80800400000000000000090080800000000042004c000000000000000000b89f8080010000000000000090008080000000000000803f0000803f0000803f0000803f00000000cf918080",
+  "override": "80A5A655",
+  "original_override": "c4000000000000008000000000000000ffffffffffffffffffffffffffff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff05000000000000002800000000000000a6a7c3800000803f0000000000000000000000000000000000000000b89f8080050000000000000014008080000000004ea6a5804fa6a58050a6a58051a6a58054a6a580",
+  "source_override": {
+    "path": "E:\\A2\\solar-super-continuation-20261028b\\song\\exact-source\\raw\\80A5A655.bin",
+    "bytes": 196,
+    "sha256": "409dfba950a72679d02590f2d602b2263b0e45fb9cda72f235d119177a5a466f"
+  },
+  "materials": [
+    "80A5A64E",
+    "80A5A64F",
+    "80A5A650",
+    "80A5A651",
+    "80A5A654"
+  ],
+  "selected_material": "80A5A64E",
+  "strength": {
+    "profile": "latest",
+    "offset": 3384,
+    "bytecode": [
+      66,
+      0,
+      76,
+      0
+    ],
+    "normalized_bytecode": [
+      66,
+      0,
+      76,
+      0
+    ],
+    "constants": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "expression": {
+      "op": "constant",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": 66,
+        "index": 0
+      },
+      {
+        "offset": 2,
+        "opcode": 76,
+        "index": 0
+      }
+    ]
+  },
+  "native_actor_lifetime_seconds": 0.8,
+  "native_indefinite_work_flags": "00000008",
+  "MC_adapter": "The actual paid Song owner admits the original indefinite additional material. One immutable owner snapshot supplies its four named inputs. Actual rest geometry, UVs and per-part placement supply a general MC flat-surface adapter for the original local-perspective XY sampling branch. Physical UV metrics and topology-derived shading normals apply to captured geometry without armor IDs, part-name appearance rules, hand-authored masks, colour, alpha, strength or clock adjustments. Original geometry normals retain the original vertex extrusion; the separate shading normal enters only the MC vertex entry bridge. Unsupported source gates, missing bind data or singular UV charts keep the existing original bind/posed transport. The original0.8s30359 actor is neither extended nor looped.",
+  "native_sustained_creator_recovered": false,
+  "source_asset_version": "245114",
+  "native_algorithm_version": "retained245048",
+  "native_image_sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064",
+  "parent_queries": [
+    "6A1BA590",
+    "A7A7FE43",
+    "B2EBA402"
+  ],
+  "local_owner_query": "DC44E70B",
+  "source_work_clock_repeated": false,
+  "native_parent_getter_contracts": {
+    "6A1BA590": {
+      "name": "linear_velocity",
+      "owner": "8080916A",
+      "selector": 25,
+      "getter_RVA": "0026EE10",
+      "XYZ": "world physical velocity",
+      "W": 0
+    },
+    "A7A7FE43": {
+      "name": "interpolated_world_position",
+      "owner": "80802938",
+      "selector": 2,
+      "getter_RVA": "006E3D10 ->0079D820",
+      "XYZ": "interpolated actor world point",
+      "W": 1
+    },
+    "B2EBA402": {
+      "name": "is_crouching",
+      "owner": "80802E08",
+      "selector": 53,
+      "getter_RVA": "00704F20",
+      "state": "runtime+6F4 bit0",
+      "output": "float0/1 broadcast; setter15/7048F0 publishes through source config+780"
+    }
+  },
+  "MC_owner_input_policy": {
+    "sample": "one actual interpolated owner root and physical crouch state shared by every actual part draw in one surface frame",
+    "position": "space.positionFromMc(owner.getPosition(actualPartial)); per-part affine reconstructs actual captured world geometry, with owner-local root bridge only for unknown custom bind scopes",
+    "velocity": "space.vectorFromMc((current collision-resolved root - previous tick root) * SharedConstants.TICKS_PER_SECOND), W0; explicit MC per-simulation-second bridge",
+    "crouching": "owner.isCrouching(), not key state",
+    "native_actor_factory_recreated": false,
+    "query_miss_control": "Offline historical comparison only. Production binds the actual four named rows."
+  },
+  "MC_common_bind_contract": {
+    "source_reader": "A64E nativeValue59 / A64F original o5=unskinned POSITION; original PS uses model-space XY and YZ independently of world-position/Fresnel",
+    "actual_input": "ModelPart.getInitialPose hierarchy in model blocks; actual composed PoseStack at cube or real bend emission; same captured actual world vertex",
+    "axis_bridge": "MC common model (-Z forward,+X left,-Y up) to source (+X forward,+Y left,+Z up); actual MC model root retained, no fitted translation",
+    "placement": "B * actualPartWorldFromCommonBind * C^-1; all source distance scaling taken from NativeSkillMetric, double camera origin retained until cast-local subtraction",
+    "normal_and_tangent": "inverse actual object affine applied to the actual captured world directions; original VS transforms and normalizes again",
+    "native_Guardian_mesh_or_bounds_recovered": false,
+    "original_shader_formula_modified": false,
+    "unknown_custom_bind_identity_invented": false
+  },
+  "MC_surface_shading_adapter": {
+    "authorization": "User explicitly permits general geometry adaptation and forbids armor-specific cases.",
+    "domain": "Actual captured common-bind geometry and UVs; no inferred native Guardian mesh, model bounds or IA format.",
+    "metric": "Area-weighted RMS lengths of actual triangle dP/du and dP/dv over this surface; the actual atlas origin is retained. No fitted phase, scale scan or selected body region.",
+    "chart": "Each nondegenerate affine quad maps actual UV to a physical-scale two-dimensional coordinate field, with its real normal providing the third direction. Its inverse object affine reconstructs the actual world surface.",
+    "shading_normal": "Angle-weighted adjacent-face fans at actual shared edges within the same captured placement. Shared-position tolerance follows the float capture precision. Existing atlas discontinuities are retained.",
+    "geometry_normal": "Actual captured normal remains the original NORMAL0 input. The native vertex body, including its0.002 extrusion, is unchanged. An extra MC_SHADING_NORMAL attribute changes only the normal varying consumed by the unchanged pixel body.",
+    "source_gate": "Original local-context DC44 and actual View13.y select the effective XY branch. The original YZ branch retains its original transport.",
+    "vertex_transport": "80-byte MC surface layout has the original four vec4 streams followed by the independent shading normal. Original64-byte paths use their original pipeline.",
+    "fallback": "Missing actual bind frame or degenerate/non-affine UV preserves original bind/posed transport; no invented armor classification.",
+    "native_Guardian_ABI_recovered": false,
+    "original_vertex_body_modified": false,
+    "original_pixel_body_modified": false,
+    "original_textures_blend_colour_alpha_strength_time_modified": false,
+    "actual_client_visual_acceptance": false
+  }
+}

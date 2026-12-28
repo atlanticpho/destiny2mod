@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "item": 2747500760,
+  "selected_works": [
+    {
+      "sequence": "80C3B374",
+      "work": 2,
+      "offset": 17288,
+      "source": {
+        "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\priority_actions_20261012\\owned_run1\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original120": "bf782cec00000200000000000000000000000000000000000000000003000000ff0000000000000004000000000000005800000000000000010000000000000068000000000000000100000000000000010000000000000000000000000000000000000000000000dde0664fc59d1c810000000000000000",
+      "expression_bytecode": "42004c00",
+      "constant_bits": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "selector": 255,
+      "namespace": "811C9DC5",
+      "target": "4F66E0DD",
+      "source_restore_zero_on_end": false,
+      "provider": {
+        "component": "80C2F252",
+        "source": {
+          "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\priority_actions_20261012\\owned_run1\\raw\\80C2F252.bin",
+          "bytes": 1712,
+          "sha256": "8db5df496c07e7e64476ea171616fefdd727f6f22536fc68dee1c62182fc43bd"
+        },
+        "schema": "80808757",
+        "interface_offset": 1280,
+        "raw48": "f0ffffffffffffffa3a6c3800000000000000000000000000000000000000000dde0664f010000000000000000000000"
+      }
+    }
+  ],
+  "native_image": {
+    "path": "E:\\destiny2mod-template-1.21.10\\build\\divinity-world-cage-20261008\\current-native-review\\current-metadata-stage2-image.bin",
+    "bytes": 158314496,
+    "sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031"
+  },
+  "native_instruction_checks": [
+    {
+      "rva": "011161A8",
+      "instruction": "mov ecx, 3",
+      "bytes": "b903000000"
+    },
+    {
+      "rva": "0142FDB2",
+      "instruction": "movzx r8d, byte ptr [rsi + 0x20]",
+      "bytes": "440fb64620"
+    },
+    {
+      "rva": "0142FE10",
+      "instruction": "mov eax, dword ptr [rsi + 0x68]",
+      "bytes": "8b4668"
+    },
+    {
+      "rva": "0142FE33",
+      "instruction": "call 0x1400d7170",
+      "bytes": "e83873cafe"
+    },
+    {
+      "rva": "01116359",
+      "instruction": "lea r8, [rdi + 0x28]",
+      "bytes": "4c8d4728"
+    },
+    {
+      "rva": "01116365",
+      "instruction": "call 0x1410ed660",
+      "bytes": "e8f672fdff"
+    },
+    {
+      "rva": "011163CF",
+      "instruction": "call 0x14008d920",
+      "bytes": "e84c75f7fe"
+    },
+    {
+      "rva": "0142FCDB",
+      "instruction": "cmp byte ptr [rax + 0x70], sil",
+      "bytes": "40387070"
+    }
+  ],
+  "callback_registry": {
+    "initializer": "1116190",
+    "kind": 3,
+    "start08": "142FD70",
+    "tick30": "142FE70->1116210",
+    "end10": "142FC90",
+    "stop18": "142FC90",
+    "seek38": "1430200"
+  },
+  "publish_policy": "NO_WRITE_FROM_INITIALIZER_OR_BIND_ONLY",
+  "MC_binding": "Only this source virtual root actor has its actual declared named875C provider; no live global parameter pool is reproduced",
+  "zero_duration": "10EA430 invokes slot30 before zero remaining FINISH; shared WorkClock preserves this ordering",
+  "held_5F_relationship_recovered": false,
+  "visual_acceptance_passed": false
+}

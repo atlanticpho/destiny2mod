@@ -1,0 +1,786 @@
+{
+  "schema": 1,
+  "layouts": {
+    "hover": {
+      "events": {
+        "01E4E6D8": [
+          {
+            "node": 87,
+            "property": "000000002EDF31FA",
+            "flags": 0,
+            "value_kind": "float4",
+            "keys": [
+              {
+                "duration": 180,
+                "target": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "curve": "80A9F491"
+              }
+            ]
+          },
+          {
+            "node": 87,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 180,
+                "target": 1.0,
+                "curve": "80A9F491"
+              }
+            ]
+          }
+        ],
+        "CAFCD803": [
+          {
+            "node": 87,
+            "property": "000000002EDF31FA",
+            "flags": 0,
+            "value_kind": "float4",
+            "keys": [
+              {
+                "duration": 180,
+                "target": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "curve": "80A9F491"
+              }
+            ]
+          },
+          {
+            "node": 87,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 180,
+                "target": 0.0,
+                "curve": "80A9F491"
+              }
+            ]
+          }
+        ]
+      },
+      "active_event": "01E4E6D8",
+      "inactive_event": "CAFCD803"
+    },
+    "selection": {
+      "events": {
+        "4BA9B146": [
+          {
+            "node": 86,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 175,
+                "target": 0.699999988079071,
+                "curve": "80A9F491"
+              }
+            ]
+          },
+          {
+            "node": 89,
+            "property": "54EEB14AB43500B3",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 175,
+                "target": 0.0,
+                "curve": "80A9F945"
+              }
+            ]
+          }
+        ],
+        "AC08D40B": [
+          {
+            "node": 86,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 175,
+                "target": 1.0,
+                "curve": "80A9F491"
+              }
+            ]
+          },
+          {
+            "node": 89,
+            "property": "54EEB14AB43500B3",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 370,
+                "target": 1.0,
+                "curve": "80A9F494"
+              }
+            ]
+          }
+        ]
+      },
+      "active_event": "AC08D40B",
+      "inactive_event": "4BA9B146"
+    },
+    "sideHover": {
+      "events": {
+        "01E4E6D8": [
+          {
+            "node": 3,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 300,
+                "target": 1.0,
+                "curve": "80A9F492"
+              }
+            ]
+          }
+        ],
+        "CAFCD803": [
+          {
+            "node": 3,
+            "property": "00000000E8D34C93",
+            "flags": 0,
+            "value_kind": "float",
+            "keys": [
+              {
+                "duration": 500,
+                "target": 0.6000000238418579,
+                "curve": "80A9F492"
+              }
+            ]
+          }
+        ]
+      },
+      "active_event": "01E4E6D8",
+      "inactive_event": "CAFCD803"
+    }
+  },
+  "curves": {
+    "80A9F491": {
+      "sha256": "21d93ee4d8913d1b4650a4c5d03673671e0d92e3b095a14ea789994e00823e84",
+      "expression": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "args": [
+          {
+            "op": "saturate",
+            "args": [
+              {
+                "op": "cubic",
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "args": [
+                          {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "args": [
+                              {
+                                "op": "input",
+                                "hash": "segment_fraction"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "constant",
+                    "value": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "80A9F945": {
+      "sha256": "3e20cdc65bab61ea87a533a9f8bc5d8fb1fc58fb5681cdc3d9dd3b0e75dec680",
+      "expression": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "args": [
+          {
+            "op": "saturate",
+            "args": [
+              {
+                "op": "spline4_const",
+                "constants": [
+                  [
+                    0.16745500266551971,
+                    0.276324987411499,
+                    -0.5286870002746582,
+                    -36.1473388671875
+                  ],
+                  [
+                    0.8338490128517151,
+                    0.7484279870986938,
+                    2.3998260498046875,
+                    97.84188842773438
+                  ],
+                  [
+                    0.0,
+                    0.03199400007724762,
+                    -1.0779039859771729,
+                    -86.24176025390625
+                  ],
+                  [
+                    0.0,
+                    -0.005268999841064215,
+                    0.23969300091266632,
+                    25.547210693359375
+                  ],
+                  [
+                    0.0,
+                    0.3388890027999878,
+                    0.6388890147209167,
+                    0.8666669726371765
+                  ]
+                ],
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "args": [
+                          {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "args": [
+                              {
+                                "op": "input",
+                                "hash": "segment_fraction"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "80A9F494": {
+      "sha256": "c9ad8c4659411755e712f5b286bc8edd103d2b6377f9bf25cdb68ad99a4d1e7d",
+      "expression": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "args": [
+          {
+            "op": "saturate",
+            "args": [
+              {
+                "op": "spline8_const",
+                "constants": [
+                  [
+                    -267.518310546875,
+                    34.915557861328125,
+                    3.2685511112213135,
+                    0.43603700399398804
+                  ],
+                  [
+                    57.59449768066406,
+                    -24.1241455078125,
+                    -5.352328777313232,
+                    -1.4692360162734985
+                  ],
+                  [
+                    1.0,
+                    7.1878862380981445,
+                    3.426577091217041,
+                    1.6535049676895142
+                  ],
+                  [
+                    0.0,
+                    -0.14341099560260773,
+                    0.1111539974808693,
+                    0.3809109926223755
+                  ],
+                  [
+                    0.028410999104380608,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    -0.4007889926433563,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.7167109847068787,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.6559110283851624,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.0,
+                    0.05555599927902222,
+                    0.20000000298023224,
+                    0.49444401264190674
+                  ],
+                  [
+                    0.8888890147209167,
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "args": [
+                          {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "args": [
+                              {
+                                "op": "input",
+                                "hash": "segment_fraction"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "80A9F492": {
+      "sha256": "a1879878e68b8c3263f151411b628b4b97143cf7f93d81d49b3d889186b0e421",
+      "expression": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "args": [
+          {
+            "op": "saturate",
+            "args": [
+              {
+                "op": "spline8_const",
+                "constants": [
+                  [
+                    0.0,
+                    633.103271484375,
+                    15.9691162109375,
+                    1.450863003730774
+                  ],
+                  [
+                    0.0,
+                    -99.9708251953125,
+                    -10.473922729492188,
+                    -2.5933609008789062
+                  ],
+                  [
+                    16.58173370361328,
+                    7.994196891784668,
+                    3.628916025161743,
+                    2.196268081665039
+                  ],
+                  [
+                    0.0,
+                    0.050686001777648926,
+                    0.1227950006723404,
+                    0.21024799346923828
+                  ],
+                  [
+                    0.15393300354480743,
+                    -0.2940959930419922,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    -0.9701560139656067,
+                    0.19287100434303284,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    1.5099040269851685,
+                    0.4966700077056885,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.3083469867706299,
+                    0.6046180129051208,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.0,
+                    0.005555999930948019,
+                    0.05555599927902222,
+                    0.20000000298023224
+                  ],
+                  [
+                    0.4277780055999756,
+                    0.8666669726371765,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "args": [
+                  {
+                    "op": "swizzle",
+                    "components": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "args": [
+                      {
+                        "op": "saturate",
+                        "args": [
+                          {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "args": [
+                              {
+                                "op": "input",
+                                "hash": "segment_fraction"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "geometry": {
+    "cell_width": 0.09259258955717087,
+    "cell_height": 0.05277777835726738,
+    "text_height": 0.02500000037252903,
+    "side_padding": 0.01666666753590107,
+    "input_width": 0.0694444477558136,
+    "input_height": 0.04722222313284874,
+    "underline_y": 0.05277777835726738,
+    "underline_width": 0.02500000037252903,
+    "underline_height": 0.0055555556900799274,
+    "underline_colour": [
+      0.9058824181556702,
+      0.9058824181556702,
+      0.9058824181556702,
+      1.0
+    ],
+    "underline_alpha": 0.699999988079071
+  },
+  "sprite": "destiny2mod:native_character/80a9f496",
+  "provenance": {
+    "layout": "80A9F9DF",
+    "sha256": "95dce46f0c8d61766a7a1fbf96fef926c90d4a27a71315159c41f3bbb1fb91e1",
+    "parent_layout": "80A9F9E1",
+    "import_base": 28,
+    "hover": "DC78F0/DCCE50 -> 9B4690, 01E4E6D8 / CAFCD803",
+    "selection": "800BFB220FAA055B -> C9EBE0; CA0D70 reads c0 bit15 and sends AC08D40B / 4BA9B146 through 9B4860",
+    "inputs": "node100:522 -> node76:2569; node100:519 -> node76:2579; node77:2053.0 -> node86/87:1029",
+    "MC_adapter": "The existing four MC pages supply tab entries and selected page. Native hover and selection clocks remain separate. Source font styles and explicit size overrides are prepared at reload.",
+    "complete_header_background": false,
+    "game_started": false,
+    "visual_acceptance": false
+  },
+  "labels": {
+    "titan": {"en": "Titan", "zh": "泰坦", "source": "MC_adapter"},
+    "hunter": {"en": "Hunter", "zh": "猎人", "source": "MC_adapter"},
+    "warlock": {"en": "Warlock", "zh": "术士", "source": "MC_adapter"},
+    "solar": {"en": "Solar", "zh": "烈日", "source": "MC_adapter"},
+    "arc": {"en": "Arc", "zh": "电弧", "source": "MC_adapter"},
+    "void": {"en": "Void", "zh": "虚空", "source": "MC_adapter"},
+    "stasis": {"en": "Stasis", "zh": "冰影", "source": "MC_adapter"},
+    "strand": {"en": "Strand", "zh": "缚丝", "source": "MC_adapter"},
+    "prismatic": {"en": "Prismatic", "zh": "棱镜", "source": "MC_adapter"},
+    "experience": {"en": "XP Level", "zh": "经验等级", "source": "MC_adapter"},
+    "character": {
+      "hash": "1A082B62",
+      "en": "Character",
+      "zh": "角色"
+    },
+    "inventory": {
+      "hash": "49FA47F5",
+      "en": "Inventory",
+      "zh": "物品栏"
+    },
+    "triumphs": {
+      "hash": "454EB005",
+      "en": "Triumphs",
+      "zh": "成就"
+    },
+    "collections": {
+      "hash": "9D0B474A",
+      "en": "Collections",
+      "zh": "收藏品"
+    },
+    "sparrows": {
+      "hash": "A04566F6",
+      "en": "Sparrows",
+      "zh": "快雀"
+    },
+    "emotes": {
+      "hash": "C033C416",
+      "en": "Emotes",
+      "zh": "动作"
+    },
+    "vault": {
+      "hash": "4EC172B3",
+      "en": "Vault",
+      "zh": "保险库"
+    },
+    "equipToggle": {
+      "hash": "33CCD570",
+      "en": "Toggle: Equip",
+      "zh": "切换：装备"
+    },
+    "vaultToggle": {
+      "hash": "C43090F7",
+      "en": "Toggle: Vault",
+      "zh": "切换：保险库"
+    },
+    "stats": {
+      "hash": "33B7C27D",
+      "en": "Gear Stats",
+      "zh": "装备数据"
+    },
+    "dismiss": {
+      "hash": "ED69E274",
+      "en": "Dismiss",
+      "zh": "返回"
+    },
+    "mods": {
+      "hash": "87D5FF55",
+      "en": "MOD CUSTOMIZATION",
+      "zh": "模组自定义"
+    }
+  },
+  "header": {
+    "height": 0.08611110597848892,
+    "colour": [
+      0.4745098054409027,
+      0.5254902243614197,
+      0.5254902243614197,
+      1.0
+    ],
+    "sprite": "destiny2mod:native_character/80a9f496",
+    "identity_left": 0.0694444477558136,
+    "identity_top": 0.01666666753590107,
+    "emblem_size": 0.08888889104127884,
+    "name_left": 0.10833333432674408,
+    "name_height": 0.04722222313284874,
+    "name_width": 0.4462963342666626,
+    "name_alpha": 0.949999988079071,
+    "MC_adapter": "Equipped player namecard supplies icon, banner and colour. Name, class, synced branch and XP come from MC.",
+    "accent": [
+      12.0,
+      3.0
+    ],
+    "accent_alpha": 0.699999988079071,
+    "name_shadow": [
+      0.0,
+      0.0,
+      0.0,
+      0.19607843458652496
+    ],
+    "name_offset": [
+      1.0,
+      1.0
+    ]
+  },
+  "fonts": {
+    "name": {
+      "font": "destiny2mod:native_character_name",
+      "size": 38,
+      "source_style": "E9F7F169",
+      "source_node": 26,
+      "variant": "80A02005",
+      "language_context": 648
+    },
+    "tab": {
+      "font": "destiny2mod:native_character_tab",
+      "size": 20,
+      "source_style": "5F4398E5",
+      "source_node": 86,
+      "variant": "80A02005",
+      "language_context": 648
+    },
+    "input": {
+      "font": "destiny2mod:native_character_input",
+      "size": 22,
+      "source_style": "6DFE676D",
+      "source_node": 75,
+      "variant": "80A02005",
+      "language_context": 648
+    }
+  },
+  "input_parameters": {
+    "previous": {
+      "string": "02BDE246",
+      "parameter": "AC3FA7C4",
+      "dispatch": "193DDAB -> EAX16 ->193E1EF"
+    },
+    "next": {
+      "string": "AAEE758C",
+      "parameter": "910DA0E5",
+      "dispatch": "193DBC1 -> EAX17 ->193E1EF"
+    },
+    "reader_sha256": "504eab2b1dc877414e98b01640622a89cc83b93e9f669e3ae9b596a637e6c75c",
+    "reader_version": "245114.26.10.13.2000.v500_live.main",
+    "MC_adapter": "Actual configured previous/next menu key supplies the PC-font glyph. These use the menu-input dispatcher, not gameplay action16/17."
+  },
+  "footer": {
+    "height": 57.0,
+    "underlay_top": -6.0,
+    "tint": [
+      0.0117647061124444,
+      0.0117647061124444,
+      0.019607843831181526,
+      1.0
+    ],
+    "alpha": 0.30000001192092896,
+    "right": 51.0,
+    "row_top": 9.0,
+    "row_height": 36.0,
+    "text_top": 3.0,
+    "text_height": 27.0,
+    "gap": 18.0,
+    "colour": [
+      0.9176470637321472,
+      0.9176470637321472,
+      0.9176470637321472,
+      1.0
+    ],
+    "source": {
+      "build": "245298.26.11.11.2000.v500_live.main",
+      "layout": "80A9F9E1:134 -> 80A9F919:28,33,35 -> 80A9F4AE:2",
+      "labels": "80A9F9E1:154,266;80A9F919:11;80A9FE36:6436",
+      "style": "66003755",
+      "white": "80A9F497",
+      "toggle": "80A5E005:459,1708, reference screenshot",
+      "MC_adapter": "Client bindings, current inventory source, menu PC font and line metrics. No simulated account or profile."
+    }
+  },
+  "side": {
+    "owner": "80A9FE36:1895/80A9FE35:23/80A9F612:1",
+    "left": 1864,
+    "top": 516,
+    "size": 48,
+    "key_size": 36,
+    "rail_width": 2,
+    "rail_height": 256,
+    "rail_alpha": 0.20000000298023224,
+    "rail": "destiny2mod:subclass_card/decoration/tooltip_banner_gradient",
+    "source": "5/17:80A9F4AD/80A9F511. Same decoded RGBA with opposite V. 13:80A9F611. 11:95EFFAB5. 15 hidden in FE35:37.",
+    "rail_sha": "9595b9fb81b753455e7d3045970dfcad5f9c40f17ec49a89f18d57ffd830f7b2",
+    "MC_adapter": "Right key and gear share the menu hit target. Normal and hover opacity from node 3. No fabricated loadout state."
+  }
+}

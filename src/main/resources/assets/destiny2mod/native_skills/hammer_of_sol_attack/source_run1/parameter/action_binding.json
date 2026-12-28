@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "inventory_hash": 2747500761,
+  "body_action": "A18A7702",
+  "body_clip": "80A8A8AE",
+  "source": {
+    "path": "E:\\A2\\solar_hammer_full_20261018_run1\\attack_action\\raw\\80A8A8AE.bin",
+    "bytes": 9208,
+    "sha256": "dffb1d556a1d600376dd223e89174334db2304c06b7c8bf197c95ee75c4e9b15"
+  },
+  "main": {
+    "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\remaining_actions_mesh_20261012\\mesh\\props_run3\\raw\\80C3D63D.bin",
+    "bytes": 19584,
+    "sha256": "ad11ed03e7f30bda6f80ad744f6c63599b667aa9bb35d6a049e074f55bc701f6"
+  },
+  "embedded_action": 11296,
+  "source_action_definition": 15136,
+  "source_action_pair": "02778aa1c59d1c81",
+  "actual_body_selection": {
+    "actor": "80C304B0",
+    "actions": "80C2FFB0",
+    "bank": "80C2FF98",
+    "selector": "80C2FF9C",
+    "selector_row": 140,
+    "bank_row": 881,
+    "hash64": "FF57A912510B0000",
+    "unconditional_weight": 1
+  },
+  "converted_animation": {
+    "path": "E:\\destiny2mod-template-1.21.10\\src\\main\\resources\\assets\\destiny2mod\\guardian_animations\\native_245048_priority_action_a18a7702_a8ae.json",
+    "bytes": 171632,
+    "sha256": "87b67e7216b17abe7a21c93b6b930dd9e42640858878d7f764340cab038d60bb"
+  },
+  "converted_contract": {
+    "path": "E:\\A2\\solar_hammer_full_20261018_run1\\attack_action\\converted_run1\\source\\80A8A8AE.source_contract.json",
+    "bytes": 8585,
+    "sha256": "ec25f366e1a678266f7eaf9063dcaaa5ccc47d0d328f9c19fc52321599c7a761"
+  },
+  "source_frames": 48,
+  "MC_length_ticks": 32,
+  "target_scope": "upper_body",
+  "source_admitted_joints": 61,
+  "source_total_joints": 72,
+  "cast_action_unchanged": {
+    "key": "141000BF",
+    "clip": "80A8A8FE",
+    "MC_action": 86
+  },
+  "markers": {
+    "frame0": [
+      "8C1A marker4",
+      "8C12 50A8D7E2",
+      "8C13 audio"
+    ],
+    "frame15": "8C13 audio; not a proven projectile release",
+    "frame36": "8C1A marker1",
+    "frame45": "8C1A marker47"
+  },
+  "source_duration_getters": {
+    "default365C98": 0.066600002348423,
+    "default365C9C": 0.30000001192092896,
+    "primary": "364D selector15/6606D0→default365C+9C; marker/lifecycle callers still govern actual release",
+    "secondary": "364D selector16/662D60→default365C+98"
+  },
+  "FP": {
+    "exact_A18_key_in_C3E653": false,
+    "independent_selected_clip_verified": false,
+    "MC_body_fallback_only": true,
+    "source_weapon_context_fallback_not_closed": true
+  },
+  "MC_release_scheduler": "Root explicit MC actual attack transport; no audio marker or Work13 is relabelled a release",
+  "native_runtime_reimplemented": false,
+  "visual_acceptance_passed": false
+}

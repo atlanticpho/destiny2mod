@@ -1,0 +1,430 @@
+{
+  "archetypes": [
+    "destiny2mod:source_389268985"
+  ],
+  "barrels": [
+    "destiny2mod:source_3525010810"
+  ],
+  "magazines": [
+    "destiny2mod:source_2822142346"
+  ],
+  "trait1": [
+    "destiny2mod:source_2360347339"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 2376481550,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_3525010810",
+    "magazine": "destiny2mod:source_2822142346"
+  },
+  "source_perks": [
+    {
+      "id": "source_389268985",
+      "name": "电弧陷阱",
+      "description": "榴弹粘附在表面并连锁其他地雷形成电光效果。",
+      "inventory_hash": 389268985,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/9a2325b8fabb212687e547179caac6ba.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3525010810",
+      "name": "高速发射",
+      "description": "弹头飞行速度和瞄准速度均有提高的枪管。\n  •  大幅提高操控速度\n  •  提高弹头速度",
+      "inventory_hash": 3525010810,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "tubes",
+      "source_stats": [
+        {
+          "statTypeHash": 2523465841,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/dfad5d8b00b79c4393943b791a624874.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2822142346",
+      "name": "高速弹药",
+      "description": "榴弹重量轻，飞行速度快。\n  •  提高弹头速度\n  •  提高填装速度",
+      "inventory_hash": 2822142346,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines_gl",
+      "source_stats": [
+        {
+          "statTypeHash": 2523465841,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 4188031367,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/2a2b757cd73305126990cd19ad011a2c.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_2360347339",
+      "name": "即兴弹药",
+      "description": "最后一击会在短时间内增加所有来源的弹药量表进度。",
+      "inventory_hash": 2360347339,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/27f988cc5d7e9f8e48479b0519f831a0.png",
+      "effect_implemented": false
+    },
+    {
+      "id": "source_3465198467",
+      "name": "复合枪托",
+      "description": "为武器配备两用枪托。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+      "inventory_hash": 3465198467,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "stocks",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/7c616b3d2d0e97bf8948b1371b3007bb.png",
+      "effect_implemented": false
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 389268985,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1461
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 389268985,
+          "name": "电弧陷阱",
+          "description": "榴弹粘附在表面并连锁其他地雷形成电光效果。",
+          "icon": "/common/destiny2_content/icons/9a2325b8fabb212687e547179caac6ba.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 1656112293,
+      "initial": 3525010810,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 251
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3525010810,
+          "name": "高速发射",
+          "description": "弹头飞行速度和瞄准速度均有提高的枪管。\n  •  大幅提高操控速度\n  •  提高弹头速度",
+          "icon": "/common/destiny2_content/icons/dfad5d8b00b79c4393943b791a624874.png",
+          "category": "tubes",
+          "stats": [
+            {
+              "statTypeHash": 2523465841,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 4246926293,
+      "initial": 2822142346,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 347
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2822142346,
+          "name": "高速弹药",
+          "description": "榴弹重量轻，飞行速度快。\n  •  提高弹头速度\n  •  提高填装速度",
+          "icon": "/common/destiny2_content/icons/2a2b757cd73305126990cd19ad011a2c.png",
+          "category": "magazines_gl",
+          "stats": [
+            {
+              "statTypeHash": 2523465841,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 4188031367,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 2360347339,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1462
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2360347339,
+          "name": "即兴弹药",
+          "description": "最后一击会在短时间内增加所有来源的弹药量表进度。",
+          "icon": "/common/destiny2_content/icons/27f988cc5d7e9f8e48479b0519f831a0.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 2575784089,
+      "initial": 3465198467,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 192
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3465198467,
+          "name": "复合枪托",
+          "description": "为武器配备两用枪托。\n  •  略微提高稳定性\n  •  略微提高操控速度",
+          "icon": "/common/destiny2_content/icons/7c616b3d2d0e97bf8948b1371b3007bb.png",
+          "category": "stocks",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 3143425209,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1463
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3925195811,
+          "name": "一统主义",
+          "description": "装备此武器皮肤以改变混乱无序的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/3d8c3ba84834b96bdd5be1cc06026a80.jpg",
+          "category": "v410_new_grenade_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3264152240,
+          "name": "顺服",
+          "description": "装备此武器皮肤以改变混乱无序的外观。你账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/99b3a8e41fc81d6ae7b9a842ecc4a259.jpg",
+          "category": "v410_new_grenade_launcher0_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 7,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 2240097604,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 7
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2240097604,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2285636663,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type_hash": 1002755676,
+      "initial": 1498917124,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 84
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 1498917124,
+          "name": "空催化插槽",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v400.empty.exotic.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1178660677,
+          "name": "混乱无序催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。\n\n使用此武器消灭目标以解锁这项升级。",
+          "icon": "/common/destiny2_content/icons/7dc9402e8ba43c0d50351a943b8c240f.jpg",
+          "category": "v410.new.grenade_launcher0.masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3465198467"
+  ],
+  "fixed_archetype": "destiny2mod:source_389268985",
+  "fixed_traits": [
+    "destiny2mod:source_2360347339"
+  ]
+}

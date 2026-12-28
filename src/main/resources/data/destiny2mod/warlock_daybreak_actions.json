@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "inventory_hash": 2274196886,
+  "source_actor": "80A5AA11",
+  "source_weapon_component": "80C34CE7",
+  "source_table": "34B2 +8F0 / 381D +20 / 365F +30 / 3662",
+  "swings": [
+    {
+      "action": 260,
+      "successor_action": 266,
+      "source_row": "71F749CB",
+      "source_key": "F1A6F9FE",
+      "source_bank_row": 1118,
+      "source_clip": "80A8A962",
+      "clip": "native_245298_priority_action_f1a6f9fe_a962",
+      "buffer_from_seconds": 0.5,
+      "chain_from_seconds": 0.800000011920929,
+      "chain_through_seconds": 1.065999984741211,
+      "secondary_request_seconds": 0.066600002348423,
+      "projectile_request_seconds": 0.33399999141693115
+    },
+    {
+      "action": 266,
+      "successor_action": 260,
+      "source_row": "71F749C8",
+      "source_key": "03E0B5D1",
+      "source_bank_row": 1117,
+      "source_clip": "80A8A960",
+      "clip": "native_245298_priority_action_03e0b5d1_a960",
+      "buffer_from_seconds": 0.5,
+      "chain_from_seconds": 0.8299999833106995,
+      "chain_through_seconds": 1.059999942779541,
+      "secondary_request_seconds": 0.066600002348423,
+      "projectile_request_seconds": 0.33399999141693115
+    }
+  ],
+  "window_basis": "3662 +50/+54/+58; weapon request 65F030 and buffered dispatch 664410. First successor hash resolves against 3662 +10; 662D10 commits selected ordinal and restarts its clock.",
+  "release_basis": "Selected 365C +9C at unit source rate writes primary deadline 298. BFDE30 compares the owner clock 288 and submits the primary 381D +68 pattern through 17BFEC0, 660510 and the 364D scheduler; the base held weapon has no additional timed burst rows. MC dispatches on the first server tick at or after this deadline.",
+  "native_release_timing_confirmed": true
+}

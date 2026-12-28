@@ -1,0 +1,1261 @@
+{
+  "schema": 1,
+  "source_sha256": "951d8fc2dd8bef566d4fb77773d7ae362b87b078998201d0b8d35abafc8a68ba",
+  "constants": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.7000000476837158,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.0999999046325684,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      1.2000000476837158,
+      1.2000000476837158,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2000000476837158,
+      1.2000000476837158,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2000000476837158,
+      1.2000000476837158,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2000000476837158,
+      1.2000000476837158,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2000000476837158,
+      1.2000000476837158,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "defaults": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.30000001192092896,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "stages": [
+    [
+      {
+        "offset": 4,
+        "target": [
+          5,
+          1,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            5,
+            1,
+            4
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "offset": 13,
+        "target": [
+          5,
+          0,
+          0
+        ],
+        "expression": {
+          "op": "channel",
+          "key": "A7A7FE43"
+        }
+      },
+      {
+        "offset": 24,
+        "target": [
+          5,
+          2,
+          4
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "arg": {
+            "op": "channel",
+            "key": "A7A7FE43"
+          }
+        }
+      },
+      {
+        "offset": 35,
+        "target": [
+          5,
+          2,
+          5
+        ],
+        "expression": {
+          "op": "swizzle",
+          "components": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "arg": {
+            "op": "channel",
+            "key": "A7A7FE43"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "offset": 43,
+        "target": [
+          2,
+          2,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "offset": 51,
+        "target": [
+          2,
+          3,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            8,
+            4
+          ]
+        }
+      },
+      {
+        "offset": 59,
+        "target": [
+          2,
+          4,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            8,
+            5
+          ]
+        }
+      },
+      {
+        "offset": 67,
+        "target": [
+          2,
+          5,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            8,
+            6
+          ]
+        }
+      },
+      {
+        "offset": 75,
+        "target": [
+          2,
+          6,
+          4
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            8,
+            7
+          ]
+        }
+      },
+      {
+        "offset": 83,
+        "target": [
+          2,
+          6,
+          5
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            9,
+            4
+          ]
+        }
+      },
+      {
+        "offset": 91,
+        "target": [
+          2,
+          6,
+          6
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            9,
+            5
+          ]
+        }
+      },
+      {
+        "offset": 99,
+        "target": [
+          2,
+          6,
+          7
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            9,
+            6
+          ]
+        }
+      },
+      {
+        "offset": 107,
+        "target": [
+          2,
+          7,
+          4
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            9,
+            7
+          ]
+        }
+      },
+      {
+        "offset": 115,
+        "target": [
+          2,
+          7,
+          5
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            10,
+            4
+          ]
+        }
+      },
+      {
+        "offset": 123,
+        "target": [
+          1,
+          7,
+          6
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            1,
+            10,
+            6
+          ]
+        }
+      },
+      {
+        "offset": 142,
+        "target": [
+          1,
+          0,
+          0
+        ],
+        "expression": {
+          "op": "merge22",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.2000000476837158,
+                1.2000000476837158,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "merge13",
+                  "args": [
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        3,
+                        7
+                      ]
+                    },
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        2,
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 161,
+        "target": [
+          1,
+          1,
+          0
+        ],
+        "expression": {
+          "op": "merge22",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.2000000476837158,
+                1.2000000476837158,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "merge13",
+                  "args": [
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        5,
+                        7
+                      ]
+                    },
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        4,
+                        7
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 180,
+        "target": [
+          1,
+          2,
+          0
+        ],
+        "expression": {
+          "op": "merge22",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.2000000476837158,
+                1.2000000476837158,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "merge13",
+                  "args": [
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        6,
+                        5
+                      ]
+                    },
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        6,
+                        4
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 199,
+        "target": [
+          1,
+          3,
+          0
+        ],
+        "expression": {
+          "op": "merge22",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.2000000476837158,
+                1.2000000476837158,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "merge13",
+                  "args": [
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        6,
+                        7
+                      ]
+                    },
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        6,
+                        6
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "offset": 218,
+        "target": [
+          1,
+          4,
+          0
+        ],
+        "expression": {
+          "op": "merge22",
+          "args": [
+            {
+              "op": "constant",
+              "value": [
+                1.2000000476837158,
+                1.2000000476837158,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "merge13",
+                  "args": [
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        7,
+                        5
+                      ]
+                    },
+                    {
+                      "op": "read",
+                      "address": [
+                        2,
+                        7,
+                        4
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "offset": 226,
+        "target": [
+          2,
+          4,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 234,
+        "target": [
+          2,
+          5,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            3,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 242,
+        "target": [
+          1,
+          5,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      {
+        "offset": 250,
+        "target": [
+          1,
+          6,
+          1
+        ],
+        "expression": {
+          "op": "read",
+          "address": [
+            2,
+            5,
+            1
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "offset": 283,
+        "target": [
+          1,
+          7,
+          5
+        ],
+        "expression": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "lerp_const",
+              "constants": [
+                [
+                  1.7000000476837158,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  2.0999999046325684,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "arg": {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "read",
+                            "address": [
+                              1,
+                              10,
+                              5
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "cubic",
+                  "args": [
+                    {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "saturate",
+                        "arg": {
+                          "op": "read",
+                          "address": [
+                            1,
+                            5,
+                            7
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "op": "constant",
+                      "value": [
+                        0.0,
+                        0.0,
+                        1.0,
+                        0.0
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "offset": 288,
+        "target": [
+          1,
+          7,
+          7
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 293,
+        "target": [
+          1,
+          8,
+          4
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 298,
+        "target": [
+          1,
+          8,
+          5
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 303,
+        "target": [
+          1,
+          8,
+          6
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 308,
+        "target": [
+          1,
+          8,
+          7
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 313,
+        "target": [
+          1,
+          9,
+          4
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 318,
+        "target": [
+          1,
+          9,
+          5
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 323,
+        "target": [
+          1,
+          9,
+          6
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 328,
+        "target": [
+          1,
+          9,
+          7
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 333,
+        "target": [
+          1,
+          10,
+          4
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 338,
+        "target": [
+          1,
+          10,
+          5
+        ],
+        "expression": {
+          "op": "random"
+        }
+      },
+      {
+        "offset": 343,
+        "target": [
+          1,
+          10,
+          6
+        ],
+        "expression": {
+          "op": "random"
+        }
+      }
+    ],
+    []
+  ],
+  "birth_transform": 0,
+  "render_transform": 0,
+  "geometry_mode": 1,
+  "emission_span_bound": 0.0,
+  "descriptors": [
+    [
+      1,
+      23
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      1,
+      24
+    ],
+    [
+      1,
+      20
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      19
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      6,
+      22
+    ],
+    [
+      6,
+      20
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      1,
+      27
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      28
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      0
+    ]
+  ],
+  "decoder_extension": {
+    "source_version": "245048.26.10.05.2202.v500_live.main",
+    "current_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+    "dispatch_table_rva": "00C2EA0C",
+    "opcode_handlers": {
+      "0E": "00C2B450",
+      "1F": "00C2BA93",
+      "2D": "00C2C090",
+      "33": "00C2C5D2",
+      "54": "00C2D743",
+      "57": "00C2D934",
+      "5A": "00C2DAB1",
+      "5D": "00C2E68A"
+    },
+    "extra_operand_bytes": {
+      "0E": 0,
+      "1F": 0,
+      "2D": 0,
+      "33": 0,
+      "54": 1,
+      "57": 0,
+      "5A": 0,
+      "5D": 0
+    },
+    "scene_vector_54": {
+      "getter": "00979D30",
+      "context_field": "28",
+      "scene_source": "scene3D190 snapshot from3A79120/3A79128",
+      "null_context": "original C2D802 selects float4 zero",
+      "valid_index": "copy exact float4 at table.data+16*index",
+      "out_of_range": "getter leaves scratch unchanged; never replace it with zero",
+      "port_input": "explicit resolved lookup result; no missing result fallback",
+      "provider_bound": false
+    },
+    "external_inputs_supplied": false,
+    "native_live_dispatch_verified": false,
+    "particle_gpu_attribute_abi_bound": false
+  }
+}

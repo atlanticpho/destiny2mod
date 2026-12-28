@@ -1,0 +1,1048 @@
+{
+  "source_start": {
+    "schema": 1,
+    "scope": "Read-only actual Well accepted activation -> BDCA clock; no production edits, no MC/Gradle",
+    "native_image": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\native-weapon-third-person-20261019\\native-image\\synthetic-image.bin",
+      "sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064"
+    },
+    "sources": [
+      {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\warlock\\actors\\raw\\80C3BD85.bin",
+        "bytes": 64016,
+        "sha256": "c47712db976cc6f8e4111888f520e2c177fc63cf3f894984afb6fae89cc80cab"
+      },
+      {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\warlock\\well-continuous-owned\\raw\\80C3BDBE.bin",
+        "bytes": 592,
+        "sha256": "7be8405615ede2c45b88a847e5cd4e62891bee5307e7c5eb6e94908085d7bbb8"
+      },
+      {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\warlock\\well-continuous-owned\\raw\\80C3BDCA.bin",
+        "bytes": 54384,
+        "sha256": "db34f305fb00a4361d86af94e8766670ef6c2f2c4785eccb5e6a89b1bb2a50d4"
+      },
+      {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\warlock\\well-continuous-owned\\raw\\80C2F62B.bin",
+        "bytes": 10084,
+        "sha256": "8ed5f950146eb2d259ffe357c415ebd842a144ba75ca0cd65ac6b1f5a0ace4fb"
+      }
+    ],
+    "private_interface": {
+      "source": "80C3BD85",
+      "definition_offset": 12520,
+      "field_offset": 13504,
+      "accessor_hash_offset": 13512,
+      "target": "80C3BDBE",
+      "definition_interface": "80802E07",
+      "instance_interface": "80802E06",
+      "row14": {
+        "offset": 400,
+        "owner_schema": "80802E05",
+        "selector": 108
+      },
+      "callback": "B02540",
+      "read_slot": "runtime+600"
+    },
+    "sequence_link": {
+      "wrapper": "80C2F62B",
+      "row_offset": 856,
+      "from_component": "80C3BD85",
+      "source_field_offset": 13008,
+      "source_schema": "8080918C",
+      "to_sequence": "80C3BDCA",
+      "to_offset": 11848,
+      "to_schema": "80809190"
+    },
+    "actual_start_chain": [
+      "2E05:53 AFB8E0 accepted branch AFB943",
+      "B05680 B05725 AFE2B0 private2E06",
+      "B05731 FA63E0 row14",
+      "80C3BDBE row14 ->2E05:108 B02540 runtime+600",
+      "BDCA from F62B explicit field binding",
+      "B05745 CCAA20(runtime+2F8,BDCAhandle)",
+      "CCAC60 kind18 recipient context to runtime+18",
+      "CCA660 CCA6DE zero elapsed ->CCA6E4 10EDDB0"
+    ],
+    "instructions": [
+      {
+        "rva": "00AFB943",
+        "bytes": "e8389d0000",
+        "instruction": "call 0x140b05680"
+      },
+      {
+        "rva": "00B05725",
+        "bytes": "e8868bffff",
+        "instruction": "call 0x140afe2b0"
+      },
+      {
+        "rva": "00B05731",
+        "bytes": "e8aa0c4a00",
+        "instruction": "call 0x140fa63e0"
+      },
+      {
+        "rva": "00B0573E",
+        "bytes": "488d8bf8020000",
+        "instruction": "lea rcx, [rbx + 0x2f8]"
+      },
+      {
+        "rva": "00B05745",
+        "bytes": "e8d6521c00",
+        "instruction": "call 0x140ccaa20"
+      },
+      {
+        "rva": "00FA63F5",
+        "bytes": "480580010000",
+        "instruction": "add rax, 0x180"
+      },
+      {
+        "rva": "00FA6411",
+        "bytes": "ffd0",
+        "instruction": "call rax"
+      },
+      {
+        "rva": "00B02546",
+        "bytes": "4881c100060000",
+        "instruction": "add rcx, 0x600"
+      },
+      {
+        "rva": "00B02550",
+        "bytes": "e87b4bb400",
+        "instruction": "call 0x1416470d0"
+      },
+      {
+        "rva": "00CCAA38",
+        "bytes": "8bd3",
+        "instruction": "mov edx, ebx"
+      },
+      {
+        "rva": "00CCAA3A",
+        "bytes": "e8a1a15cff",
+        "instruction": "call 0x140294be0"
+      },
+      {
+        "rva": "00CCAA47",
+        "bytes": "e814020000",
+        "instruction": "call 0x140ccac60"
+      },
+      {
+        "rva": "00CCAA4F",
+        "bytes": "e80cfcffff",
+        "instruction": "call 0x140cca660"
+      },
+      {
+        "rva": "00CCAD28",
+        "bytes": "b212",
+        "instruction": "mov dl, 0x12"
+      },
+      {
+        "rva": "00CCAD48",
+        "bytes": "e8532d4200",
+        "instruction": "call 0x1410edaa0"
+      },
+      {
+        "rva": "00CCAD54",
+        "bytes": "0f114018",
+        "instruction": "movups xmmword ptr [rax + 0x18], xmm0"
+      },
+      {
+        "rva": "00CCA6DE",
+        "bytes": "0f57c9",
+        "instruction": "xorps xmm1, xmm1"
+      },
+      {
+        "rva": "00CCA6E4",
+        "bytes": "e8c7364200",
+        "instruction": "call 0x1410eddb0"
+      }
+    ],
+    "TP_action": {
+      "work": 30,
+      "source_offset": 32904,
+      "schema": "8080334B",
+      "request_key": "62684025",
+      "current_MC_action": 108,
+      "ancestor_groups": [
+        18,
+        17,
+        16,
+        13,
+        12,
+        11,
+        0
+      ],
+      "actual_start_zero_offset_to_sequence_proven": false,
+      "reason": "Source group16 requires channel0<0.0001; group17 channel2<0.0001. Another serial group14 can wait for channel0 finish. Do not replace these actual inputs with a ground flag.",
+      "allowed_MC_adapter": "A scene can use actual accepted paid-cast action instance/start as explicit MC admission/clock; this is not proof that body-action and BDCA original clocks coincide."
+    },
+    "all15_work4": [
+      {
+        "work": 2,
+        "particle": "80C3BD89",
+        "cpu": "80C347F8",
+        "material": "80C3BD88",
+        "pose_group_selectors": [
+          2
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 3,
+        "particle": "80C34801",
+        "cpu": "80C347FE",
+        "material": "80C346CB",
+        "pose_group_selectors": [
+          2
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [
+          {
+            "owner": "NativeHammerOfSolCastHeldSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80A683A8",
+          "80D8A17C"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 5,
+        "particle": "80C3BD8F",
+        "cpu": "80C34808",
+        "material": "80C3BD8C",
+        "pose_group_selectors": [
+          2
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 6,
+        "particle": "80C3BD97",
+        "cpu": "80C3BD90",
+        "material": "80C3BD94",
+        "pose_group_selectors": [
+          3,
+          4
+        ],
+        "named_cpu_channels": [
+          "3557489A"
+        ],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 9,
+        "particle": "80C3BD9B",
+        "cpu": "80C3150C",
+        "material": "80C3BD9A",
+        "pose_group_selectors": [
+          2
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [
+          "NativeHammerOfSolCastHeldSourceAssetPins"
+        ],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 13,
+        "particle": "80C3BDA2",
+        "cpu": "80C3BD9C",
+        "material": "80C3BD9F",
+        "pose_group_selectors": [
+          5,
+          6
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [
+          {
+            "owner": "NativeSolarWarlockEventSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A448"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 14,
+        "particle": "80C3BDAA",
+        "cpu": "80C4423D",
+        "material": "80C3BDA5",
+        "pose_group_selectors": [
+          1
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [
+          "NativeHammerOfSolCastHeldSourceAssetPins"
+        ],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 15,
+        "particle": "80C3BDAF",
+        "cpu": "80C3BDAD",
+        "material": "80C3BDAE",
+        "pose_group_selectors": [
+          6,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 16,
+        "particle": "80C3BDB5",
+        "cpu": "80C3BDB0",
+        "material": "80C3BDB3",
+        "pose_group_selectors": [
+          6,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [
+          {
+            "owner": "NativeSolarWarlockEventSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A127",
+          "80D8A475"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 18,
+        "particle": "80C3BDC9",
+        "cpu": "80C3BDC0",
+        "material": "80C3483C",
+        "pose_group_selectors": [
+          6,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [],
+        "cpu_owners": [],
+        "material_owners": [
+          {
+            "owner": "NativeHammerOfSolCastHeldSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A448"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": false
+      },
+      {
+        "work": 20,
+        "particle": "80A5B6AA",
+        "cpu": "80A5B6A2",
+        "material": "80A5B6A5",
+        "pose_group_selectors": [
+          5,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "cpu_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "material_owners": [
+          {
+            "owner": "NativeThermiteSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A041"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": true
+      },
+      {
+        "work": 21,
+        "particle": "80A5B6AF",
+        "cpu": "80A5B6AB",
+        "material": "80A5B6AC",
+        "pose_group_selectors": [
+          5,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "cpu_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "material_owners": [
+          {
+            "owner": "NativeThermiteSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A041"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": true
+      },
+      {
+        "work": 22,
+        "particle": "80A5B6B8",
+        "cpu": "80A5B6B0",
+        "material": "80A5B6B7",
+        "pose_group_selectors": [
+          5,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "cpu_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "material_owners": [
+          {
+            "owner": "NativeThermiteSourceAssetPins",
+            "stages": [
+              "Vertex",
+              "Pixel"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80A683AB",
+          "80D8A448"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": true
+      },
+      {
+        "work": 23,
+        "particle": "80A5B6BC",
+        "cpu": "80A5B6B9",
+        "material": "80A5B6BA",
+        "pose_group_selectors": [
+          7,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "cpu_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "material_owners": [
+          {
+            "owner": "NativeSolarSourceAssetPins",
+            "stages": [
+              "Pixel",
+              "Vertex"
+            ]
+          }
+        ],
+        "texture_tags": [
+          "80D8A36C",
+          "80D8A452"
+        ],
+        "missing_textures": [],
+        "core_resource_graph_present": true
+      },
+      {
+        "work": 24,
+        "particle": "80A5B6C1",
+        "cpu": "80A5B6BF",
+        "material": "80A5B6C0",
+        "pose_group_selectors": [
+          5,
+          4
+        ],
+        "named_cpu_channels": [],
+        "particle_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "cpu_owners": [
+          "NativeThermiteSourceAssetPins"
+        ],
+        "material_owners": [
+          {
+            "owner": "NativeSolarSourceAssetPins",
+            "stages": [
+              "Pixel",
+              "Vertex"
+            ]
+          }
+        ],
+        "texture_tags": [],
+        "missing_textures": [],
+        "core_resource_graph_present": true
+      }
+    ],
+    "minimum_resource_closed_subtree": {
+      "work4": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "ancestors": [
+        0,
+        1,
+        8,
+        9,
+        10
+      ],
+      "required_serial_sibling_work": [
+        19
+      ],
+      "groups": [
+        {
+          "group": "group",
+          "index": 0,
+          "offset": 13384,
+          "schema": "808091E3",
+          "name_hash": "811C9DC5",
+          "parent": -1,
+          "start": 0.0,
+          "kind": 1,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ],
+          "repeat_count": 0,
+          "repeat_forever": false,
+          "start_predicate": null,
+          "finish_predicate": null,
+          "children": [
+            65536,
+            720896,
+            3538945,
+            3604481,
+            3670017,
+            1900544
+          ]
+        },
+        {
+          "group": "group",
+          "index": 1,
+          "offset": 13504,
+          "schema": "808091E3",
+          "name_hash": "78478A92",
+          "parent": 0,
+          "start": 0.0,
+          "kind": 1,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ],
+          "repeat_count": 0,
+          "repeat_forever": false,
+          "start_predicate": null,
+          "finish_predicate": null,
+          "children": [
+            131072,
+            262144,
+            327680,
+            524288
+          ]
+        },
+        {
+          "group": "group",
+          "index": 8,
+          "offset": 14296,
+          "schema": "808091E3",
+          "name_hash": "0B192299",
+          "parent": 1,
+          "start": 0.0,
+          "kind": 1,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ],
+          "repeat_count": 0,
+          "repeat_forever": false,
+          "start_predicate": null,
+          "finish_predicate": null,
+          "children": [
+            589824
+          ]
+        },
+        {
+          "group": "group",
+          "index": 9,
+          "offset": 14392,
+          "schema": "808091E5",
+          "name_hash": "708E1362",
+          "parent": 8,
+          "start": 0.0,
+          "kind": 0,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ],
+          "repeat_count": 0,
+          "repeat_forever": false,
+          "start_predicate": null,
+          "finish_predicate": null,
+          "children": [
+            1245185,
+            655360
+          ]
+        },
+        {
+          "group": "group",
+          "index": 10,
+          "offset": 14496,
+          "schema": "808091E3",
+          "name_hash": "78478A92",
+          "parent": 9,
+          "start": 0.0,
+          "kind": 1,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ],
+          "repeat_count": 0,
+          "repeat_forever": false,
+          "start_predicate": null,
+          "finish_predicate": null,
+          "children": [
+            1310721,
+            1376257,
+            1441793,
+            1507329,
+            1572865
+          ]
+        }
+      ],
+      "works": [
+        {
+          "group": "work",
+          "index": 19,
+          "offset": 28804,
+          "schema": "808091D7",
+          "name_hash": "811C9DC5",
+          "parent": 9,
+          "start": 0.15000000596046448,
+          "kind": 0,
+          "flags": 4,
+          "delay_range": [
+            0.15000000596046448,
+            0.15000000596046448
+          ],
+          "duration_range": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "group": "work",
+          "index": 20,
+          "offset": 28840,
+          "schema": "808067B9",
+          "name_hash": "B9566DEE",
+          "parent": 10,
+          "start": 0.0,
+          "particle_references": [
+            "80A5B6AA"
+          ],
+          "particles": [
+            "80A5B6AA"
+          ],
+          "kind": 4,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        },
+        {
+          "group": "work",
+          "index": 21,
+          "offset": 29432,
+          "schema": "808067B9",
+          "name_hash": "BC1C96F1",
+          "parent": 10,
+          "start": 0.0,
+          "particle_references": [
+            "80A5B6AF"
+          ],
+          "particles": [
+            "80A5B6AF"
+          ],
+          "kind": 4,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.20000000298023224,
+            0.20000000298023224
+          ]
+        },
+        {
+          "group": "work",
+          "index": 22,
+          "offset": 30024,
+          "schema": "808067B9",
+          "name_hash": "993C0AD4",
+          "parent": 10,
+          "start": 0.0,
+          "particle_references": [
+            "80A5B6B8"
+          ],
+          "particles": [
+            "80A5B6B8"
+          ],
+          "kind": 4,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.05000000074505806,
+            0.05000000074505806
+          ]
+        },
+        {
+          "group": "work",
+          "index": 23,
+          "offset": 30616,
+          "schema": "808067B9",
+          "name_hash": "79DC795C",
+          "parent": 10,
+          "start": 0.0,
+          "particle_references": [
+            "80A5B6BC"
+          ],
+          "particles": [
+            "80A5B6BC"
+          ],
+          "kind": 4,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.05000000074505806,
+            0.05000000074505806
+          ]
+        },
+        {
+          "group": "work",
+          "index": 24,
+          "offset": 31208,
+          "schema": "808067B9",
+          "name_hash": "1D7A303B",
+          "parent": 10,
+          "start": 0.0,
+          "particle_references": [
+            "80A5B6C1"
+          ],
+          "particles": [
+            "80A5B6C1"
+          ],
+          "kind": 4,
+          "flags": 0,
+          "delay_range": [
+            0.0,
+            0.0
+          ],
+          "duration_range": [
+            0.10000000149011612,
+            0.10000000149011612
+          ]
+        }
+      ],
+      "new_particle_CPU_material_texture_export_required": false,
+      "notes": [
+        "Group9 is serial: original Work19 kind0 delay0.15000000596 then group10, not a manually guessed .15 event.",
+        "Preserve source group scheduler and particle tails; emit once, do not loop to fill field lifetime.",
+        "Routes5 kind11 and7 kind0 use actual owner pose; route4 identity; selected Work23 uses7,4; otherfour use5,4.",
+        "No named CPU channels in selectedfive. Shader/extern bindings remain original existing source runtime inputs."
+      ]
+    },
+    "actual_bones": {
+      "component": "80C3ACBF",
+      "requirement": [
+        25,
+        -1,
+        0
+      ],
+      "chest": {
+        "source_row": 1504,
+        "name": "6DFE676D",
+        "pose_selector": 11,
+        "local_bits": [
+          "3F000001",
+          "3F000000",
+          "3EFFFFFF",
+          "3EFFFFFE",
+          "00000000",
+          "00000000",
+          "00000000",
+          "3F7FFFFE"
+        ]
+      },
+      "right_hand": {
+        "source_row": 2512,
+        "name": "BB30B1A8",
+        "pose_selector": 22,
+        "local_bits": [
+          "00000000",
+          "00000000",
+          "00000000",
+          "3F800000",
+          "00000000",
+          "00000000",
+          "00000000",
+          "3F7FFFFE"
+        ]
+      },
+      "MC_adapter": "Same-frame actual CHEST / RIGHT_HAND captures composed with original local rows; no owner-position fallback. Selected five do not require these bone routes."
+    },
+    "remaining": {
+      "work6_named_CPU_input": "3557489A unresolved; gate this work, never substitute a constant",
+      "sustained_field": "Actual6492 provider selected by2E05:24 actor query still unknown; no native30s visual provider identified",
+      "BE47": "Short placed scene remains original repeat0; cannot loop it as sustained light field"
+    },
+    "production_changed": false,
+    "client_launched": false,
+    "visual_acceptance": false
+  },
+  "selected_work4": [
+    2,
+    3,
+    5,
+    6,
+    9,
+    13,
+    14,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "particle_subtree_root_children": {
+    "0": [
+      [
+        "g",
+        1
+      ]
+    ],
+    "1": [
+      [
+        "g",
+        4
+      ],
+      [
+        "g",
+        5
+      ],
+      [
+        "g",
+        8
+      ]
+    ],
+    "4": [
+      [
+        "w",
+        2
+      ],
+      [
+        "w",
+        3
+      ],
+      [
+        "w",
+        5
+      ],
+      [
+        "w",
+        6
+      ]
+    ],
+    "6": [
+      [
+        "w",
+        9
+      ]
+    ],
+    "7": [
+      [
+        "w",
+        13
+      ],
+      [
+        "w",
+        14
+      ],
+      [
+        "w",
+        15
+      ],
+      [
+        "w",
+        16
+      ],
+      [
+        "w",
+        18
+      ]
+    ]
+  },
+  "clock_adapter": "Actual paid START acceptedStart/publication; NativeSkillClientClock continuous receipt ordinal. No action108 absolute-zero equivalence claim.",
+  "field_start_replaced_particles": [
+    "80C3BD89",
+    "80C34801",
+    "80C3BD8F",
+    "80C3BD97",
+    "80C3BD9B",
+    "80C3BDA2",
+    "80C3BDAA",
+    "80C3BDAF",
+    "80C3BDB5",
+    "80C3BDC9",
+    "80A5B6AA",
+    "80A5B6AF",
+    "80A5B6B8",
+    "80A5B6BC",
+    "80A5B6C1"
+  ],
+  "serial_wait": {
+    "group": 9,
+    "work": 19,
+    "delay_seconds": 0.15000000596046448,
+    "next_group": 10
+  },
+  "unresolved": {
+    "3557489A": "Work6 CPU original named input; requires its real provider",
+    "TP_action108_absolute_clock": "Action108 is separately channel0/channel2 gated; original zero offset to actual MC action is unproved",
+    "continuous6492": "Separate actor request provider remains unresolved; BDCA is initial, with no invented continuous loop"
+  },
+  "staging_only": false,
+  "production_installed": true,
+  "GPU_executed": false,
+  "visual_acceptance": false,
+  "selected_work23": [
+    1,
+    7,
+    8,
+    10,
+    11
+  ],
+  "selected_work33": [
+    12
+  ],
+  "auxiliary_original_gates_modified": false,
+  "selected_work5": [
+    0,
+    4
+  ],
+  "Work5_original_durations_and_materials": true,
+  "body_overlay_host_binding": "Actual posed paid caster skin/hand captured by shared MC mesh consumer; original Work clocks and shaders unchanged"
+}

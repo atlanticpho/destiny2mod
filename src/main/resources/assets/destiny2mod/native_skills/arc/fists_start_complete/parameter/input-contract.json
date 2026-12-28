@@ -1,0 +1,853 @@
+{
+  "schema": 3,
+  "source_sequence": "80C3D860",
+  "source": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\user-feedback-20261030\\fists-fx-source\\roots\\raw\\80C3D860.bin",
+    "bytes": 35360,
+    "sha256": "75b46c4ba81289d808e59093bd921ffdcea8cfbe6e6a00bc8457f93fdfea7d65"
+  },
+  "all_32_source_Works_inventoried": true,
+  "all_16_direct_particle_declarations_preserved": true,
+  "selected_additional_particle_works": [
+    11,
+    12,
+    25,
+    26,
+    27,
+    30
+  ],
+  "particle_requirements": [
+    {
+      "work": 11,
+      "particle": "80C3A2A6",
+      "CPU": "80C3A29F",
+      "material": "80C3A2A5",
+      "selectors": [
+        5,
+        6
+      ],
+      "all_original_slots": {
+        "0": "80C3A29F",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C3A2A5"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 1,
+          "register": 1,
+          "lanes": [
+            3
+          ],
+          "stage": 4,
+          "source_instruction_offset": 131
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 1,
+            "register": 1,
+            "lanes": [
+              3
+            ],
+            "stage": 4,
+            "source_instruction_offset": 131
+          },
+          "descriptor_matches": [
+            30
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarParticleRecordUpdate.finishOriginalRenderRecord",
+            "stage": "After record stage5/geometry; descriptor5 actual lifetime * descriptor0 actual normalized age",
+            "MC_first_record_policy": "Only initial observed MC allocation elapsed0; original allocation history is not recovered"
+          },
+          "unknown_not_substituted": false
+        }
+      ],
+      "remaining_named_keys": [],
+      "host0_source_writer": null,
+      "render_categories": {
+        "category": 7,
+        "geometry": 0
+      },
+      "enabled": false
+    },
+    {
+      "work": 12,
+      "particle": "80C3A2A8",
+      "CPU": "80C3A2A7",
+      "material": "80C3A2A5",
+      "selectors": [
+        5,
+        6
+      ],
+      "all_original_slots": {
+        "0": "80C3A2A7",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C3A2A5"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 1,
+          "register": 1,
+          "lanes": [
+            3
+          ],
+          "stage": 4,
+          "source_instruction_offset": 134
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 1,
+            "register": 1,
+            "lanes": [
+              3
+            ],
+            "stage": 4,
+            "source_instruction_offset": 134
+          },
+          "descriptor_matches": [
+            30
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarParticleRecordUpdate.finishOriginalRenderRecord",
+            "stage": "After record stage5/geometry; descriptor5 actual lifetime * descriptor0 actual normalized age",
+            "MC_first_record_policy": "Only initial observed MC allocation elapsed0; original allocation history is not recovered"
+          },
+          "unknown_not_substituted": false
+        }
+      ],
+      "remaining_named_keys": [],
+      "host0_source_writer": null,
+      "render_categories": {
+        "category": 7,
+        "geometry": 0
+      },
+      "enabled": false
+    },
+    {
+      "work": 25,
+      "particle": "80C3D85F",
+      "CPU": "80C3D85B",
+      "material": "80C3D85D",
+      "selectors": [
+        8,
+        6
+      ],
+      "all_original_slots": {
+        "0": "80C3D85B",
+        "8": "80C345E6",
+        "12": "80C3483A",
+        "20": "80C3D85C",
+        "24": "80C3D85D"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 5,
+          "register": 2,
+          "lanes": [
+            0
+          ],
+          "stage": 0,
+          "source_instruction_offset": 4
+        },
+        {
+          "kind": "bank_lanes",
+          "bank": 5,
+          "register": 2,
+          "lanes": [
+            1
+          ],
+          "stage": 0,
+          "source_instruction_offset": 29
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 5,
+            "register": 2,
+            "lanes": [
+              0
+            ],
+            "stage": 0,
+            "source_instruction_offset": 4
+          },
+          "descriptor_matches": [
+            40
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarWarlockMeleeParticleScene.Batch.allocate",
+            "stage": "Before source stage7/0, supplyOriginalDescriptor0x28(initialSceneScalar(actualBounds))",
+            "MC_provider": "MC scene has no Destiny scene cell interface; existing explicit absent-provider branch returns original literal1, not inferred live native sample"
+          },
+          "unknown_not_substituted": false
+        },
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 5,
+            "register": 2,
+            "lanes": [
+              1
+            ],
+            "stage": 0,
+            "source_instruction_offset": 29
+          },
+          "descriptor_matches": [
+            51
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarWarlockMeleeParticleScene.Batch.allocate and NativeSolarOwnedParticleRuntime.prepareEmitterFrame",
+            "stage": "Source view/bounds actual distance; descriptor0x33 is scaled surface distance before stage7/0 and stage1",
+            "MC_provider": "Original distance arithmetic exists, but current Fists Inputs.bounds returns Bounds(0,0,0,0); no actual pose/bounds producer is connected. Prior v2 actual-sampled claim is withdrawn."
+          },
+          "unknown_not_substituted": false,
+          "actual_MC_spatial_bounds_connected": false
+        }
+      ],
+      "remaining_named_keys": [],
+      "host0_source_writer": null,
+      "render_categories": {
+        "category": 7,
+        "geometry": 0
+      },
+      "enabled": false
+    },
+    {
+      "work": 26,
+      "particle": "80C3A352",
+      "CPU": "80C346C3",
+      "material": "80C3A351",
+      "selectors": [
+        7
+      ],
+      "all_original_slots": {
+        "0": "80C346C3",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C3A351"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 5,
+          "register": 3,
+          "lanes": [
+            0
+          ],
+          "stage": 0,
+          "source_instruction_offset": 4
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 5,
+            "register": 3,
+            "lanes": [
+              0
+            ],
+            "stage": 0,
+            "source_instruction_offset": 4
+          },
+          "descriptor_matches": [
+            40
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarWarlockMeleeParticleScene.Batch.allocate",
+            "stage": "Before source stage7/0, supplyOriginalDescriptor0x28(initialSceneScalar(actualBounds))",
+            "MC_provider": "MC scene has no Destiny scene cell interface; existing explicit absent-provider branch returns original literal1, not inferred live native sample"
+          },
+          "unknown_not_substituted": false
+        }
+      ],
+      "remaining_named_keys": [],
+      "host0_source_writer": {
+        "native_current245114_publisher_closed": true,
+        "source_proof": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\current-host0-actual-publisher.json",
+          "sha256": "4c1240f940bf478c8212799561212312772df2036169836637156852c7013bcb",
+          "bytes": 4012
+        },
+        "helper_manifest": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\host-clock-staging-manifest.json",
+          "sha256": "dedbd697f8764998e772dbdd202e2630f256faeaa7510d9e657ca3ede2aea1f9",
+          "bytes": 1387
+        },
+        "MC_global_clock_adapter": "NativeFistsSourceHostScalars.mcWorld(actualPartialTick).scalars()",
+        "original_normal_clock_present": "host0 global source seconds modulo28800, host1 same actual publisher",
+        "does_not_reset_to_cast_or_Work_age": true,
+        "native_global_epoch_or_clock_presence_recovered": false
+      },
+      "render_categories": {
+        "category": 7,
+        "geometry": 1
+      },
+      "enabled": false
+    },
+    {
+      "work": 27,
+      "particle": "80C346CC",
+      "CPU": "80C346C8",
+      "material": "80C346CB",
+      "selectors": [
+        7
+      ],
+      "all_original_slots": {
+        "0": "80C346C8",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C346CB"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 5,
+          "register": 1,
+          "lanes": [
+            2
+          ],
+          "stage": 0,
+          "source_instruction_offset": 4
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 5,
+            "register": 1,
+            "lanes": [
+              2
+            ],
+            "stage": 0,
+            "source_instruction_offset": 4
+          },
+          "descriptor_matches": [
+            40
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarWarlockMeleeParticleScene.Batch.allocate",
+            "stage": "Before source stage7/0, supplyOriginalDescriptor0x28(initialSceneScalar(actualBounds))",
+            "MC_provider": "MC scene has no Destiny scene cell interface; existing explicit absent-provider branch returns original literal1, not inferred live native sample"
+          },
+          "unknown_not_substituted": false
+        }
+      ],
+      "remaining_named_keys": [],
+      "host0_source_writer": {
+        "native_current245114_publisher_closed": true,
+        "source_proof": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\current-host0-actual-publisher.json",
+          "sha256": "4c1240f940bf478c8212799561212312772df2036169836637156852c7013bcb",
+          "bytes": 4012
+        },
+        "helper_manifest": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\host-clock-staging-manifest.json",
+          "sha256": "dedbd697f8764998e772dbdd202e2630f256faeaa7510d9e657ca3ede2aea1f9",
+          "bytes": 1387
+        },
+        "MC_global_clock_adapter": "NativeFistsSourceHostScalars.mcWorld(actualPartialTick).scalars()",
+        "original_normal_clock_present": "host0 global source seconds modulo28800, host1 same actual publisher",
+        "does_not_reset_to_cast_or_Work_age": true,
+        "native_global_epoch_or_clock_presence_recovered": false
+      },
+      "render_categories": {
+        "category": 8,
+        "geometry": 0
+      },
+      "enabled": false
+    },
+    {
+      "work": 30,
+      "particle": "80C3A358",
+      "CPU": "80C346D3",
+      "material": "80C3250E",
+      "selectors": [
+        9,
+        6
+      ],
+      "all_original_slots": {
+        "0": "80C346D3",
+        "8": "80C346D4",
+        "12": "80C32506",
+        "20": "80C3A354",
+        "24": "80C3250E"
+      },
+      "generic_analyzer_reads": [
+        {
+          "kind": "bank_lanes",
+          "bank": 5,
+          "register": 3,
+          "lanes": [
+            3
+          ],
+          "stage": 0,
+          "source_instruction_offset": 4
+        },
+        {
+          "kind": "named_channel",
+          "key": "3557489A",
+          "stage": 0
+        },
+        {
+          "kind": "named_channel",
+          "key": "3557489A",
+          "stage": 1
+        }
+      ],
+      "source_descriptor_writer_joins": [
+        {
+          "input": {
+            "kind": "bank_lanes",
+            "bank": 5,
+            "register": 3,
+            "lanes": [
+              3
+            ],
+            "stage": 0,
+            "source_instruction_offset": 4
+          },
+          "descriptor_matches": [
+            40
+          ],
+          "resolved_actual_existing_runtime_writer": {
+            "writer": "NativeSolarWarlockMeleeParticleScene.Batch.allocate",
+            "stage": "Before source stage7/0, supplyOriginalDescriptor0x28(initialSceneScalar(actualBounds))",
+            "MC_provider": "MC scene has no Destiny scene cell interface; existing explicit absent-provider branch returns original literal1, not inferred live native sample"
+          },
+          "unknown_not_substituted": false
+        },
+        {
+          "input": {
+            "kind": "named_channel",
+            "key": "3557489A",
+            "stage": 0
+          },
+          "descriptor_matches": [],
+          "resolved_actual_existing_runtime_writer": null,
+          "unknown_not_substituted": true
+        },
+        {
+          "input": {
+            "kind": "named_channel",
+            "key": "3557489A",
+            "stage": 1
+          },
+          "descriptor_matches": [],
+          "resolved_actual_existing_runtime_writer": null,
+          "unknown_not_substituted": true
+        }
+      ],
+      "remaining_named_keys": [
+        "3557489A"
+      ],
+      "host0_source_writer": {
+        "native_current245114_publisher_closed": true,
+        "source_proof": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\current-host0-actual-publisher.json",
+          "sha256": "4c1240f940bf478c8212799561212312772df2036169836637156852c7013bcb",
+          "bytes": 4012
+        },
+        "helper_manifest": {
+          "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\host-clock-staging-manifest.json",
+          "sha256": "dedbd697f8764998e772dbdd202e2630f256faeaa7510d9e657ca3ede2aea1f9",
+          "bytes": 1387
+        },
+        "MC_global_clock_adapter": "NativeFistsSourceHostScalars.mcWorld(actualPartialTick).scalars()",
+        "original_normal_clock_present": "host0 global source seconds modulo28800, host1 same actual publisher",
+        "does_not_reset_to_cast_or_Work_age": true,
+        "native_global_epoch_or_clock_presence_recovered": false
+      },
+      "render_categories": {
+        "category": 7,
+        "geometry": 0
+      },
+      "enabled": false,
+      "required_named_input_identity": {
+        "key": "3557489A",
+        "exact_FNV_dictionary_name": "system_camera_distance",
+        "name_is_not_a_value_or_writer_join": true,
+        "native_named_publisher_or_reader_join_pending": true,
+        "no_active_or_castAge_substitution": true
+      }
+    }
+  ],
+  "original_source_routes": {
+    "sequence": "80C3D860",
+    "source": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\user-feedback-20261030\\fists-fx-source\\roots\\raw\\80C3D860.bin",
+      "bytes": 35360,
+      "sha256": "75b46c4ba81289d808e59093bd921ffdcea8cfbe6e6a00bc8457f93fdfea7d65"
+    },
+    "groups": [
+      {
+        "offset": 34832,
+        "fields": [
+          0,
+          1,
+          0,
+          1,
+          62
+        ]
+      },
+      {
+        "offset": 34838,
+        "fields": [
+          1,
+          1,
+          1,
+          1,
+          63
+        ]
+      },
+      {
+        "offset": 34844,
+        "fields": [
+          2,
+          1,
+          2,
+          1,
+          63
+        ]
+      },
+      {
+        "offset": 34850,
+        "fields": [
+          3,
+          1,
+          3,
+          1,
+          60
+        ]
+      },
+      {
+        "offset": 34856,
+        "fields": [
+          4,
+          1,
+          4,
+          1,
+          60
+        ]
+      },
+      {
+        "offset": 34862,
+        "fields": [
+          5,
+          1,
+          5,
+          1,
+          63
+        ]
+      },
+      {
+        "offset": 34868,
+        "fields": [
+          6,
+          1,
+          6,
+          1,
+          95
+        ]
+      },
+      {
+        "offset": 34874,
+        "fields": [
+          7,
+          1,
+          7,
+          1,
+          188
+        ]
+      },
+      {
+        "offset": 34880,
+        "fields": [
+          8,
+          1,
+          8,
+          1,
+          63
+        ]
+      },
+      {
+        "offset": 34886,
+        "fields": [
+          9,
+          1,
+          9,
+          1,
+          188
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "index": 0,
+        "offset": 34912,
+        "kind": 13,
+        "start": 0,
+        "count": 1,
+        "flags": 62,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 1,
+        "offset": 34928,
+        "kind": 0,
+        "start": 1,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 2,
+        "offset": 34944,
+        "kind": 0,
+        "start": 2,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 3,
+        "offset": 34960,
+        "kind": 2,
+        "start": 3,
+        "count": 1,
+        "flags": 60,
+        "name": "98DA9A6B",
+        "actor": 255
+      },
+      {
+        "index": 4,
+        "offset": 34976,
+        "kind": 2,
+        "start": 4,
+        "count": 1,
+        "flags": 60,
+        "name": "BB30B1A8",
+        "actor": 255
+      },
+      {
+        "index": 5,
+        "offset": 34992,
+        "kind": 11,
+        "start": 5,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 6,
+        "offset": 35008,
+        "kind": 1,
+        "start": 6,
+        "count": 1,
+        "flags": 95,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 7,
+        "offset": 35024,
+        "kind": 2,
+        "start": 7,
+        "count": 1,
+        "flags": 188,
+        "name": "6DFE676D",
+        "actor": 255
+      },
+      {
+        "index": 8,
+        "offset": 35040,
+        "kind": 9,
+        "start": 8,
+        "count": 1,
+        "flags": 63,
+        "name": "811C9DC5",
+        "actor": 255
+      },
+      {
+        "index": 9,
+        "offset": 35056,
+        "kind": 2,
+        "start": 9,
+        "count": 1,
+        "flags": 188,
+        "name": "811C9DC5",
+        "actor": 255
+      }
+    ],
+    "poses": [
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ]
+    ],
+    "flags": [
+      62,
+      63,
+      63,
+      60,
+      60,
+      63,
+      95,
+      60,
+      63,
+      60
+    ],
+    "external": [
+      [
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ]
+    ]
+  },
+  "current_actual_host_source_proof": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\persistent\\current-host0-actual-publisher.json",
+  "unknown355_not_substituted": true,
+  "required_before_whole_startup_enable": [
+    "actual355 namespace provider",
+    "Root-composed all sixteen particle dispatch and nonparticle display/body consumers",
+    "native source selector reader/MC entity fallback facts",
+    "original parent FX lifecycle and actual host END/STOP integration"
+  ],
+  "runtime_admitted": false,
+  "whole_skill_test_allowed": false,
+  "native_creator_phase_verified": false,
+  "visual_acceptance": false,
+  "previous_frozen_contract": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\arc-integration-20261028\\client-check\\native-next-20261029\\fists-complete-20261030\\startup\\asset-stage-v2\\parameter\\input-contract.json",
+    "sha256": "a7bc18888672ba8edbf48fcee7d3bc72e4f104aeadd305a0dfb2033b8012bfb9",
+    "bytes": 18171
+  },
+  "corrections": [
+    "Host0 native current publisher is now closed with an explicit MC global-clock adapter.",
+    "W25 actual sampled spatial bounds claim withdrawn: current Fists Input.bounds is constant0.",
+    "3557489A is exact dictionary name system_camera_distance, never body strength; actual named publisher join still required."
+  ],
+  "no_runtime_or_whole_skill_enablement": true
+}

@@ -1,0 +1,739 @@
+{
+  "schema": 1,
+  "source_version": "245048.26.10.05.2202.v500_live.main",
+  "inventory_hash": 4220332374,
+  "particle": "80C36016",
+  "program": "80C36014",
+  "material": "80C36015",
+  "program_sha256": "a2a8dc75de4ccbb2134a705756f4188ace1b095d6e97888e1f3cace8920ea8fa",
+  "pixel_sha256": "bc1f99959f36e4b17390d9f250fb03d3672fa982175546621300e3a7bd6e2e61",
+  "vertex_sha256": "52daac51e1fa9a654e7e7a3ad40d606b47704d5eb7db9e8c6bcca165400b4661",
+  "uniform_expression_abi": "vec4 trees; skill_input returns scalar splatted to4; exported uniform trees use only clock_seconds/speed_blocks_per_second; all other ops match particle_curves.Machine",
+  "uniform_expressions": {
+    "size": {
+      "op": "lerp_const",
+      "constants": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "arg": {
+        "op": "swizzle",
+        "components": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "arg": {
+          "op": "saturate",
+          "arg": {
+            "op": "cubic",
+            "args": [
+              {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "multiply",
+                      "args": [
+                        {
+                          "op": "skill_input",
+                          "key": "speed_blocks_per_second"
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            0.05000000074505806,
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "op": "constant",
+                "value": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cb10": {
+      "op": "merge22",
+      "args": [
+        {
+          "op": "constant",
+          "value": [
+            0.75,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "merge13",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              2.0,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.10000000149011612,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cb11": {
+      "op": "merge22",
+      "args": [
+        {
+          "op": "constant",
+          "value": [
+            0.20000000298023224,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "merge13",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              2.200000047683716,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.4000000059604645,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "generic0_unused_by_this_PS": {
+      "op": "merge22",
+      "args": [
+        {
+          "op": "constant",
+          "value": [
+            0.20000000298023224,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "op": "subtract",
+          "args": [
+            {
+              "op": "merge13",
+              "args": [
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              2.200000047683716,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "fraction",
+                      "arg": {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "skill_input",
+                            "key": "clock_seconds"
+                          },
+                          {
+                            "op": "constant",
+                            "value": [
+                              0.4000000059604645,
+                              0.0,
+                              0.0,
+                              0.0
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "constant",
+              "value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sample_fields": [
+    "clock_seconds",
+    "speed_blocks_per_second",
+    "cb10",
+    "cb11",
+    "size_cb14_w"
+  ],
+  "angle_start": 76.811,
+  "angle_span": 76.398,
+  "source_geometry": {
+    "geometry_mode": 0,
+    "birth_transform": 0,
+    "render_transform": 0,
+    "vertex_corners": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "vertex_uv": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "triangle_strip_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "unrotated_local_corner": [
+      ".25*corner.y",
+      "corner.x"
+    ],
+    "rotated_local_corner": [
+      "q.x*cos(roll)+q.y*sin(roll)",
+      "q.y*cos(roll)-q.x*sin(roll)"
+    ],
+    "world_position": "center+axis*(rotated_q.x*size)+normalize(cross(axis,camera-center))*(rotated_q.y*size)",
+    "unrotated_axis_full_extent_per_size": 0.5,
+    "unrotated_side_full_extent_per_size": 2.0,
+    "angular_start_degrees": 76.811,
+    "angular_span_degrees": 76.398,
+    "angular_alpha": "saturate((abs(dot(axis,normalize(camera-center)))-cos(start))/(cos(start+span)-cos(start)))",
+    "range_alpha": "saturate(min(10000-distance,.25*distance-1))",
+    "source_vs_alpha": "particle_flag>.999000013 ? 0 : angular_alpha*range_alpha*external_visibility",
+    "native_clip_reject_below": 9.99999997e-07,
+    "singularity": "cross(axis,camera-center)==0 is singular in source; MC port may reject, not invent geometry"
+  },
+  "source_adapter": {
+    "authorization": "Only accepted live server-owned GuardianSkillProjectileEntity with inventoryHash4220332374",
+    "dispatch": "One original quad centered on actual shield projectile each frame; no fabricated trailing births",
+    "host_scalar_1": "MC unpaused level.gameTime/20 seconds (shared clock; not recovered native engine scalar)",
+    "bank5_3_x": "MC accepted projectile visibility1; source stage0 only copies it and stage1 does not read it",
+    "bank5_3_y": "MC actual projectile motion.length()*20 blocks/second; native semantic unbound",
+    "cb124_x": "MC accepted projectile exists1; source external27 field77 producer unbound",
+    "frame_center": "MC actual projectile interpolated world position, explicit cb1 translation with source v1.xyz=0",
+    "frame_axis": "Normalized actual MC projectile velocity supplies cb1 Z; original emitter orientation not recovered",
+    "source_v1_w_rotation_radians": 0.0,
+    "source_v0_w_particle_flag": 0.0,
+    "units": "One source shader world unit maps to one MC block; explicit MC unit adaptation",
+    "lifecycle": "Only actual server projectile lifetime; discard/death/switch ends draw. Source field20 remains in program defaults, no unproved20s MC afterlife",
+    "fade": "Only original VS angular/range gates and original PS radial mask; no new age/size/opacity envelope",
+    "gameplay": "No client damage, energy, hit or extra projectile; visual frame follows server entity"
+  },
+  "source_proof": {
+    "path": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\native_vfx_port_20261012\\shield_program_run1\\output\\shield_throw_source_program.json",
+    "bytes": 462145,
+    "sha256": "a1d0ba5f6e299974cb2369b8811745260ff173ccc7c5c2b540dd2c3d93d07a76"
+  },
+  "native_host_consumer_recovered": false,
+  "native_emitter_complete": false,
+  "native_sequence_execution": false,
+  "partial_effect": true,
+  "game_verified": false,
+  "visual_review_required": true,
+  "full_skill_acceptance": false,
+  "textures": [
+    {
+      "texture": "destiny2mod:native_skills/vfx/848bec71a6b96fad2607a783626102bf3ea4f960ea691c522352c451145f4e59_m0",
+      "srgb": false,
+      "wrap": [
+        true,
+        true
+      ],
+      "lod": [
+        -0.5,
+        0.0,
+        7,
+        0.0
+      ],
+      "mips": [
+        {
+          "texture": "destiny2mod:native_skills/vfx/848bec71a6b96fad2607a783626102bf3ea4f960ea691c522352c451145f4e59_m0",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/848bec71a6b96fad2607a783626102bf3ea4f960ea691c522352c451145f4e59_m0.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m0.png",
+          "sha256": "848bec71a6b96fad2607a783626102bf3ea4f960ea691c522352c451145f4e59",
+          "width": 128,
+          "height": 128,
+          "mip": 0
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/eaf59849409e3551a4768068c9ed9fc80075410bee7d0e0bb4b5815d2b40b990_m1",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/eaf59849409e3551a4768068c9ed9fc80075410bee7d0e0bb4b5815d2b40b990_m1.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m1.png",
+          "sha256": "eaf59849409e3551a4768068c9ed9fc80075410bee7d0e0bb4b5815d2b40b990",
+          "width": 64,
+          "height": 64,
+          "mip": 1
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/f26e5470561999230922f0e0249604b1f9576ddbacf5352486d048ccd89755b2_m2",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/f26e5470561999230922f0e0249604b1f9576ddbacf5352486d048ccd89755b2_m2.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m2.png",
+          "sha256": "f26e5470561999230922f0e0249604b1f9576ddbacf5352486d048ccd89755b2",
+          "width": 32,
+          "height": 32,
+          "mip": 2
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/a26341cf04493fceb52d71ec30cf6dec5d43b8d79270dad8470d5058a86f66ca_m3",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/a26341cf04493fceb52d71ec30cf6dec5d43b8d79270dad8470d5058a86f66ca_m3.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m3.png",
+          "sha256": "a26341cf04493fceb52d71ec30cf6dec5d43b8d79270dad8470d5058a86f66ca",
+          "width": 16,
+          "height": 16,
+          "mip": 3
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/28883a0f14a9c31044869a6258750084184911434280150fbf67df8851910d8b_m4",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/28883a0f14a9c31044869a6258750084184911434280150fbf67df8851910d8b_m4.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m4.png",
+          "sha256": "28883a0f14a9c31044869a6258750084184911434280150fbf67df8851910d8b",
+          "width": 8,
+          "height": 8,
+          "mip": 4
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/8f5bca38dcd75c70e3e03e1356b06284175be65df0420e9f4f4abe15c04bbf28_m5",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/8f5bca38dcd75c70e3e03e1356b06284175be65df0420e9f4f4abe15c04bbf28_m5.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m5.png",
+          "sha256": "8f5bca38dcd75c70e3e03e1356b06284175be65df0420e9f4f4abe15c04bbf28",
+          "width": 4,
+          "height": 4,
+          "mip": 5
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/e46168f2bdbb12e828ee7359e2086e94afc9d16085498f6dc47a76b85c3dcf7a_m6",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/e46168f2bdbb12e828ee7359e2086e94afc9d16085498f6dc47a76b85c3dcf7a_m6.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m6.png",
+          "sha256": "e46168f2bdbb12e828ee7359e2086e94afc9d16085498f6dc47a76b85c3dcf7a",
+          "width": 2,
+          "height": 2,
+          "mip": 6
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/10023e5c821b554bdeeceaad561ab0148697f4f389bf84ace558ed32fe0c27e2_m7",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/10023e5c821b554bdeeceaad561ab0148697f4f389bf84ace558ed32fe0c27e2_m7.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80A683A8_92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd_native2_m7.png",
+          "sha256": "10023e5c821b554bdeeceaad561ab0148697f4f389bf84ace558ed32fe0c27e2",
+          "width": 1,
+          "height": 1,
+          "mip": 7
+        }
+      ],
+      "source_tag": "80A683A8",
+      "slot": 0,
+      "source_sampler": {
+        "max_lod": 3.4028235e+38,
+        "max_anisotropy": 1,
+        "min_lod": 0.0,
+        "address_u": 1,
+        "address_v": 1,
+        "filter": 21,
+        "tag": "80C3A804",
+        "mip_bias": -0.5,
+        "address_w": 1,
+        "index": 0,
+        "border_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "native_mip_count": 8,
+      "source_full_mip_bytes_sha256": "92f8ea53083cb454316a1fc9860440ede819deee30e2fad6039c15111cbc8bdd"
+    },
+    {
+      "texture": "destiny2mod:native_skills/vfx/a2c6ed90ad2520fa3ac15dc4305ed0f11c8d6b87f9344b8859905c64948bfc45_m0",
+      "srgb": true,
+      "wrap": [
+        true,
+        true
+      ],
+      "lod": [
+        -0.5,
+        0.0,
+        9,
+        0.0
+      ],
+      "mips": [
+        {
+          "texture": "destiny2mod:native_skills/vfx/a2c6ed90ad2520fa3ac15dc4305ed0f11c8d6b87f9344b8859905c64948bfc45_m0",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/a2c6ed90ad2520fa3ac15dc4305ed0f11c8d6b87f9344b8859905c64948bfc45_m0.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m0.png",
+          "sha256": "a2c6ed90ad2520fa3ac15dc4305ed0f11c8d6b87f9344b8859905c64948bfc45",
+          "width": 512,
+          "height": 512,
+          "mip": 0
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/e682154779216015b97ccc2a5aa31ca986427bbe1f4e797e02bed1112667a18d_m1",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/e682154779216015b97ccc2a5aa31ca986427bbe1f4e797e02bed1112667a18d_m1.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m1.png",
+          "sha256": "e682154779216015b97ccc2a5aa31ca986427bbe1f4e797e02bed1112667a18d",
+          "width": 256,
+          "height": 256,
+          "mip": 1
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/47cc166da52043c0a7213cc7674fa677c7968b1a430b5ccc6307e78c7123121c_m2",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/47cc166da52043c0a7213cc7674fa677c7968b1a430b5ccc6307e78c7123121c_m2.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m2.png",
+          "sha256": "47cc166da52043c0a7213cc7674fa677c7968b1a430b5ccc6307e78c7123121c",
+          "width": 128,
+          "height": 128,
+          "mip": 2
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/0bc888fa4227e815b5dd9b27b3ac15910223d9b3c55fc6c97a1d2a9d29496610_m3",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/0bc888fa4227e815b5dd9b27b3ac15910223d9b3c55fc6c97a1d2a9d29496610_m3.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m3.png",
+          "sha256": "0bc888fa4227e815b5dd9b27b3ac15910223d9b3c55fc6c97a1d2a9d29496610",
+          "width": 64,
+          "height": 64,
+          "mip": 3
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/bdb7afc84a61165c9c5262bf5335d897911f3f6cc9b70b5f2dfd664b15cdaa02_m4",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/bdb7afc84a61165c9c5262bf5335d897911f3f6cc9b70b5f2dfd664b15cdaa02_m4.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m4.png",
+          "sha256": "bdb7afc84a61165c9c5262bf5335d897911f3f6cc9b70b5f2dfd664b15cdaa02",
+          "width": 32,
+          "height": 32,
+          "mip": 4
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/9b3101efdfd851054a4a9a9e16f6ca83857b963cb6772181508c66616371e5cc_m5",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/9b3101efdfd851054a4a9a9e16f6ca83857b963cb6772181508c66616371e5cc_m5.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m5.png",
+          "sha256": "9b3101efdfd851054a4a9a9e16f6ca83857b963cb6772181508c66616371e5cc",
+          "width": 16,
+          "height": 16,
+          "mip": 5
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/ce957cda9144eaa8e3f7cbc1bf4c6dcc3ea5593c2a3b90e1a5e020705d1eb9f5_m6",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/ce957cda9144eaa8e3f7cbc1bf4c6dcc3ea5593c2a3b90e1a5e020705d1eb9f5_m6.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m6.png",
+          "sha256": "ce957cda9144eaa8e3f7cbc1bf4c6dcc3ea5593c2a3b90e1a5e020705d1eb9f5",
+          "width": 8,
+          "height": 8,
+          "mip": 6
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/1c62cf392b778d9b93aeb836d1e2d8371d611a4d5f17bdebf4cad60405fdfcf2_m7",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/1c62cf392b778d9b93aeb836d1e2d8371d611a4d5f17bdebf4cad60405fdfcf2_m7.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m7.png",
+          "sha256": "1c62cf392b778d9b93aeb836d1e2d8371d611a4d5f17bdebf4cad60405fdfcf2",
+          "width": 4,
+          "height": 4,
+          "mip": 7
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/2b46694394c3175a13c94115c3fddb467d069b89d80017564fd41998157fd57f_m8",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/2b46694394c3175a13c94115c3fddb467d069b89d80017564fd41998157fd57f_m8.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m8.png",
+          "sha256": "2b46694394c3175a13c94115c3fddb467d069b89d80017564fd41998157fd57f",
+          "width": 2,
+          "height": 2,
+          "mip": 8
+        },
+        {
+          "texture": "destiny2mod:native_skills/vfx/36f04991e579fac4f9baee04d5fdd372da5f28f54f5a3028337854427d67b4e8_m9",
+          "file": "assets/destiny2mod/textures/native_skills/vfx/36f04991e579fac4f9baee04d5fdd372da5f28f54f5a3028337854427d67b4e8_m9.png",
+          "source": "E:\\destiny2mod-template-1.21.10\\art\\abilities\\d2_skills_245048_20261010\\skill_effects_20261012\\material_run1\\textures\\80D8A475_fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7_native2_m9.png",
+          "sha256": "36f04991e579fac4f9baee04d5fdd372da5f28f54f5a3028337854427d67b4e8",
+          "width": 1,
+          "height": 1,
+          "mip": 9
+        }
+      ],
+      "source_tag": "80D8A475",
+      "slot": 1,
+      "source_sampler": {
+        "max_lod": 3.4028235e+38,
+        "max_anisotropy": 1,
+        "min_lod": 0.0,
+        "address_u": 1,
+        "address_v": 1,
+        "filter": 21,
+        "tag": "80C3A804",
+        "mip_bias": -0.5,
+        "address_w": 1,
+        "index": 0,
+        "border_color": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "native_mip_count": 10,
+      "source_full_mip_bytes_sha256": "fb774c7cb7cd6c4ab3740ba0fd38e7701025039d2cabae437f7dc553d2f8d4c7"
+    }
+  ],
+  "visual_acceptance": false,
+  "source_layer_only": true,
+  "adapter": {
+    "geometry": "One original 1:4 quad at each alive server shield projectile, original swapped corners/UV and original angle/distance gates; no invented cloud or trail births",
+    "frame": "MC velocity supplies source frame Z, source world metre maps to one MC block; particle local position and roll zero, visibility one. Original attachment/distribution unresolved",
+    "clock": "Unpaused MC world seconds modulo 28800 supplies the explicitly declared clock_seconds input",
+    "speed": "Actual synchronized projectile velocity times 20 supplies speed_blocks_per_second; original bank5:3.y host meaning unconfirmed",
+    "scene": "Neutral exposure 1, no Destiny scene fog contribution; MC hard depth",
+    "scope": "Original material and closed VM uniform expressions only; no impact branch or second undecoded particle, no original complete shield VFX claim"
+  }
+}

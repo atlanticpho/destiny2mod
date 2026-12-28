@@ -1,0 +1,160 @@
+{
+  "item": 2747500760,
+  "phases": [
+    {
+      "mc_phase": "EVENT5_HEAVY_CONTACT",
+      "wrapper": "80D9087A",
+      "source": {
+        "path": "E:\\A2\\solar_burning_maul_20261018_run1\\melee_damage_followup\\actual_contact_actors\\raw\\80D9087A.bin",
+        "bytes": 2132,
+        "sha256": "93824e58aaeecef317e495ebddddbf6177ae9d0b31c2a271aba08d19bcad997d"
+      },
+      "sequences": [
+        {
+          "sequence": "80D918A8",
+          "source": {
+            "path": "E:\\A2\\solar_burning_maul_20261018_run1\\melee_damage_followup\\actual_contact_components\\raw\\80D918A8.bin",
+            "bytes": 4976,
+            "sha256": "b719abd4851434bacc697327225ea358dd6e3cf64522c97f282f1e43f869f177"
+          },
+          "nodes": [
+            {
+              "group": "group",
+              "index": 0,
+              "offset": 3192,
+              "schema": "808091E3",
+              "name_hash": "811C9DC5",
+              "parent": -1,
+              "start": 0.0
+            },
+            {
+              "group": "group",
+              "index": 1,
+              "offset": 3288,
+              "schema": "808091E3",
+              "name_hash": "0C39E4F3",
+              "parent": 0,
+              "start": 0.0
+            },
+            {
+              "group": "work",
+              "index": 0,
+              "offset": 3464,
+              "schema": "808067B9",
+              "name_hash": "8BFCE4A9",
+              "parent": 1,
+              "start": 0.0,
+              "particle_references": [
+                "80D918A7"
+              ],
+              "particles": [
+                "80D918A7"
+              ],
+              "kind": 4,
+              "flags": "00000000",
+              "configured_delay_range": [
+                0.0,
+                0.0
+              ],
+              "configured_duration_range": [
+                0.20000000298023224,
+                0.20000000298023224
+              ]
+            },
+            {
+              "group": "work",
+              "index": 1,
+              "offset": 4056,
+              "schema": "808067B9",
+              "name_hash": "895BD757",
+              "parent": 1,
+              "start": 0.0,
+              "particle_references": [
+                "FFFFFFFF"
+              ],
+              "particles": [],
+              "kind": 4,
+              "flags": "00000000",
+              "configured_delay_range": [
+                0.0,
+                0.0
+              ],
+              "configured_duration_range": [
+                9.999999747378752e-05,
+                9.999999747378752e-05
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "branch": "Only original873F event5 with explicit original A9FEBC settings and actual zero-query default-material feedback frame",
+  "damage": false,
+  "autonomous_motion_proved": false,
+  "advancing_pillar": false,
+  "behavior": {
+    "component": "80D8A174",
+    "kind": "original2AB4 state provider",
+    "key": "6ED9E9EF",
+    "live_value_unknown": true
+  },
+  "dynamic_particle": {
+    "sequence": "80D918A8",
+    "runtime_nested160": 560,
+    "definition_nested": 2528,
+    "slot": 0,
+    "entry_offset": 4784,
+    "candidates": [
+      {
+        "source_offset": 4816,
+        "original8": "0100000001000100",
+        "required_bits": [
+          0
+        ],
+        "excluded_bits": [
+          1
+        ],
+        "particle": "80D918A4"
+      },
+      {
+        "source_offset": 4824,
+        "original8": "0100020001000100",
+        "required_bits": [
+          2
+        ],
+        "excluded_bits": [
+          1
+        ],
+        "particle": "80D918A4"
+      },
+      {
+        "source_offset": 4832,
+        "original8": "0100030001000100",
+        "required_bits": [
+          3
+        ],
+        "excluded_bits": [
+          1
+        ],
+        "particle": "80D918A4"
+      },
+      {
+        "source_offset": 4840,
+        "original8": "0000ffff0000ffff",
+        "required_bits": [],
+        "excluded_bits": [],
+        "particle": "80D918A4"
+      }
+    ],
+    "resolved_resource_for_all_bitsets": "80D918A4",
+    "unknown_live_tag_bits_not_assigned": true,
+    "reader": "18F69F0 ->18F6E60 writes6D92+38;38C1F0 resolves sequence198/1AC"
+  },
+  "MC": {
+    "contact_pose": "actual own event5 point/orientation; explicit host adapter, not recovered native scene",
+    "state_key": "Not supplied: neither admitted CPU nor material consumes this key",
+    "source_units": "NativeSkillMetric; no authored geometry scaling override"
+  },
+  "visual_acceptance_passed": false
+}

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "item": 2747500760,
+  "sequence": "80C3B374",
+  "particle_works": [
+    41,
+    42,
+    43
+  ],
+  "works": [
+    {
+      "sequence": "80C3B374",
+      "work_index": 41,
+      "source_offset": 41512,
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261027e\\titan\\mode2-native-current\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original56": "cad47259000015002000000000000000000000000000a0400000a04004000000ff000000000000000100000000000000e800000000000000",
+      "runtime40": "00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000",
+      "runtime_schema": "808067B8",
+      "particles": [
+        {
+          "ordinal": 0,
+          "source_offset": 41808,
+          "pose_definition_offset": 41848,
+          "original24": "01000000000000001800000000000000a32dc380ffffffff",
+          "source_location_count": 1,
+          "selectors": [
+            5
+          ],
+          "particle": "80C32DA3",
+          "dynamic_index": -1
+        }
+      ]
+    },
+    {
+      "sequence": "80C3B374",
+      "work_index": 42,
+      "source_offset": 42104,
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261027e\\titan\\mode2-native-current\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original56": "a5400ff6000015002000000000000000000000000000a0400000a04004000000ff000000000000000100000000000000e800000000000000",
+      "runtime40": "00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000",
+      "runtime_schema": "808067B8",
+      "particles": [
+        {
+          "ordinal": 0,
+          "source_offset": 42400,
+          "pose_definition_offset": 42440,
+          "original24": "01000000000000001800000000000000ac2dc380ffffffff",
+          "source_location_count": 1,
+          "selectors": [
+            9
+          ],
+          "particle": "80C32DAC",
+          "dynamic_index": -1
+        }
+      ]
+    },
+    {
+      "sequence": "80C3B374",
+      "work_index": 43,
+      "source_offset": 42696,
+      "source": {
+        "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261027e\\titan\\mode2-native-current\\raw\\80C3B374.bin",
+        "bytes": 47288,
+        "sha256": "4bd0a53a63ab308a06048cd48afdc949207aff0a876ca3cd03a8f4e032f52090"
+      },
+      "original56": "8a53da68000015002000000000000000000000000000a0400000a04004000000ff000000000000000100000000000000e800000000000000",
+      "runtime40": "00000000000000000000000000000000000000000000000000000000ffffffff0000000000000000",
+      "runtime_schema": "808067B8",
+      "particles": [
+        {
+          "ordinal": 0,
+          "source_offset": 42992,
+          "pose_definition_offset": 43032,
+          "original24": "01000000000000001800000000000000b52dc380ffffffff",
+          "source_location_count": 1,
+          "selectors": [
+            5
+          ],
+          "particle": "80C32DB5",
+          "dynamic_index": -1
+        }
+      ]
+    }
+  ],
+  "source_inputs": [
+    "8B399753",
+    "5033FF29"
+  ],
+  "native_getter": {
+    "channel": "5033FF29",
+    "root_source": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261027e\\titan\\mode2-native-current\\raw\\80C3B34B.bin",
+      "bytes": 73888,
+      "sha256": "2e22fc74fe84f31c2b1d6e98a03f9a57541599be857b9e86651406a885c172e5"
+    },
+    "root_property_offset": 18344,
+    "accessor": {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\solar-super-feedback-20261025\\continuation-20261027e\\titan\\logical-getter-current\\raw\\80C3A59B.bin",
+      "bytes": 88,
+      "sha256": "8e8eb1ac9cb752392627da28bf7aab489de6f1adc2bdf1a3e5fd1d3f39d66fdf"
+    },
+    "owner_schema": "80802E05",
+    "selector": 8,
+    "callback": "00B049B0",
+    "value": "decoded runtime protected2C0, broadcast float4",
+    "polling": "runtime byte963",
+    "native_image_sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064",
+    "method_table_rva": "02393EF0",
+    "instruction_checks": [
+      {
+        "rva": "00B049C0",
+        "instruction": "call 0x140fa3340",
+        "bytes": "e87be94900"
+      },
+      {
+        "rva": "00B049C5",
+        "instruction": "shufps xmm0, xmm0, 0",
+        "bytes": "0fc6c000"
+      },
+      {
+        "rva": "00B049C9",
+        "instruction": "movups xmmword ptr [rbx], xmm0",
+        "bytes": "0f1103"
+      },
+      {
+        "rva": "00B049CC",
+        "instruction": "movzx eax, byte ptr [rdi + 0x963]",
+        "bytes": "0fb68763090000"
+      },
+      {
+        "rva": "00FA3344",
+        "instruction": "movss xmm0, dword ptr [rcx + 0x2c0]",
+        "bytes": "f30f1081c0020000"
+      }
+    ],
+    "original_2C0_writer_recovered": false
+  },
+  "MC_adapter": {
+    "policy": "SAME_PAID_MAUL_AUTHORITATIVE_REMAINING_FRACTION",
+    "native_2C0_units_recovered": false,
+    "source_value": "same owner/cast GuardianRoamingSuperStatePacket remaining/maximum; source-clock elapsed subtracted once",
+    "absent": "wait for an actual same-cast sample; retain its last value across packet retirement until actual END/STOP",
+    "actual_END_or_STOP": 0,
+    "root_4F66_zero_aliased": false,
+    "constant_fallback": false
+  },
+  "geometry_mode": 1,
+  "required_geometry_parameter": "burning_maul_mode2_geometry",
+  "adjacency_history_required": false,
+  "original_repeat_duration_seconds": 5,
+  "untouched": [
+    "accepted grip",
+    "models",
+    "body actions",
+    "96B4D901 held gate"
+  ],
+  "visual_acceptance_passed": false
+}

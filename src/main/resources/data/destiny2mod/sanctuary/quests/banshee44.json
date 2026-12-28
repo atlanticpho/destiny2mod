@@ -1,0 +1,277 @@
+{
+  "quests": [
+    {
+      "id": "banshee_auto_rifle",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "自动步枪校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 30,
+          "all_of": [
+            "hostile",
+            "family:auto_rifle"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_hand_cannon",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "手炮校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 20,
+          "all_of": [
+            "hostile",
+            "family:hand_cannon"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_pulse_rifle",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "脉冲步枪校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 25,
+          "all_of": [
+            "hostile",
+            "family:pulse_rifle"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_scout_rifle",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "斥候步枪校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 20,
+          "all_of": [
+            "hostile",
+            "family:scout_rifle"
+          ],
+          "min_distance": 12
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:redstone",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_sniper_rifle",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "狙击校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 12,
+          "all_of": [
+            "hostile",
+            "family:sniper_rifle"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_bow",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "弓弩校准",
+      "description": "使用对应武器家族击败敌人；弓弩包括原版弓和弩。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "对应武器击杀",
+          "target": 20,
+          "all_of": [
+            "hostile",
+            "family:bow"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:arrow",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_ore",
+      "vendor": "banshee44",
+      "kind": "daily",
+      "title": "金属试料",
+      "description": "亲自开采矿石并保留所得材料；不计入枪械实践的枪族悬赏数量。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "mine",
+          "text": "亲自开采天然铁矿/铜矿 12 个",
+          "target": 12,
+          "any_of": [
+            "minecraft:iron_ore",
+            "minecraft:deepslate_iron_ore",
+            "minecraft:copper_ore",
+            "minecraft:deepslate_copper_ore"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:coal",
+            "count": 8
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "banshee_weekly",
+      "vendor": "banshee44",
+      "kind": "weekly",
+      "title": "枪械实践",
+      "description": "完成8项枪族悬赏，覆盖3个武器家族。对应枪械悬赏完成即记录，不要求先领取。",
+      "icon": "bounty_banshee44",
+      "objectives": [
+        {
+          "event": "quest_complete",
+          "text": "完成枪族悬赏",
+          "target": 8,
+          "all_of": [
+            "banshee44",
+            "weapon_bounty"
+          ]
+        },
+        {
+          "event": "bounty_family",
+          "text": "覆盖武器家族",
+          "target": 3,
+          "distinct": true
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 750,
+        "dust": 100,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 4
+          },
+          {
+            "item": "destiny2mod:weapon_1946491241_gun",
+            "count": 1
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "item": "minecraft:copper_ingot",
+            "count": 32
+          },
+          {
+            "item": "minecraft:redstone",
+            "count": 32
+          }
+        ],
+        "armor": false
+      }
+    }
+  ]
+}

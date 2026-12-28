@@ -1,0 +1,145 @@
+{
+  "item": 375052468,
+  "items": [
+    375052468,
+    375052469
+  ],
+  "format": 1,
+  "stages": [],
+  "CPU": {
+    "80C354E8": {
+      "source": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/cpu/80c354e8.bin",
+        "bytes": 912,
+        "sha256": "0508a0a5aed0db27e3a4071b79063f67424003b2834309992d6861c0c3de90bf"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/cpu/80c354e8.json",
+        "bytes": 13336,
+        "sha256": "ee603a27cc9293bb82a19f040d5da7ff6a29005f8a07dcb751bd36501d1a57b8"
+      }
+    },
+    "80C354F0": {
+      "source": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/cpu/80c354f0.bin",
+        "bytes": 896,
+        "sha256": "858f903ecae282f5a9dec531a57aae6498b7d13bb8cf140ca6c4537b97daece8"
+      },
+      "AST": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/cpu/80c354f0.json",
+        "bytes": 11097,
+        "sha256": "03edb07c68782db423a48c2798da058f45cf40a1c2069ef2824d4e4d32acff8a"
+      }
+    }
+  },
+  "particles": [
+    {
+      "tag": "80C354EB",
+      "source": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/particle/80c354eb.bin",
+        "bytes": 72,
+        "sha256": "fc120f13557c4bede8f75020e4230dc6b483b663cfec815eb4284bdda054bf8a"
+      },
+      "slots": {
+        "0": "80C354E8",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C33A48"
+      }
+    },
+    {
+      "tag": "80C354F4",
+      "source": {
+        "resource": "destiny2mod:native_skills/hunter_golden/contact_source/particle/80c354f4.bin",
+        "bytes": 72,
+        "sha256": "d5bead8849f63734047c58483f63922dc889923d48a5e307ff17083d37e5e204"
+      },
+      "slots": {
+        "0": "80C354F0",
+        "8": "FFFFFFFF",
+        "12": "FFFFFFFF",
+        "20": "FFFFFFFF",
+        "24": "80C354F3"
+      }
+    }
+  ],
+  "parameters": {
+    "golden_contact_timeline": {
+      "resource": "destiny2mod:native_skills/hunter_golden/contact_source/parameter/timeline.json",
+      "bytes": 6490,
+      "sha256": "b4f3915fedeb3167da723796236c6449cd21c2d11994ad8f27cecf9efd840636"
+    },
+    "golden_contact_emitters": {
+      "resource": "destiny2mod:native_skills/hunter_golden/contact_source/parameter/emitters.json",
+      "bytes": 2201,
+      "sha256": "89aeaa17024d303f509d897d5bd0f819ce72cbed9ad1cb14f1e72db341ced07b"
+    },
+    "golden_contact_routes": {
+      "resource": "destiny2mod:native_skills/hunter_golden/contact_source/parameter/routes.json",
+      "bytes": 1385,
+      "sha256": "ddf5338c65cfd0462dbe7ce6ed4bed6c78502eeaaa35c585d1f27ccca8667f21"
+    }
+  },
+  "textures": {},
+  "models": {},
+  "model_buffers": {},
+  "skeletons": {},
+  "scene": {},
+  "dependencies": {
+    "NativeThermiteSourceAssetPins": "cc68b85abefd268fd66fe2095e7db6cbd5eec0bc766044f4d8f20a7cb7d9ce6a",
+    "NativeSolarSourceAssetPins": "bcaec7597cc17bbd087b0420f33bc957bce5dc233bb669b10392413e45ca2e06"
+  },
+  "reused_textures": [
+    {
+      "tag": "80D8A36A",
+      "owner": "NativeSolarSourceAssetPins",
+      "payload_sha256": "1b3ddbfafb8d6c90cef8758faae79d29fe72ed8910d1ca573406d5f840518cf5"
+    },
+    {
+      "tag": "80D8A395",
+      "owner": "NativeSolarSourceAssetPins",
+      "payload_sha256": "a817d6d12c2f6466ba16ab0e58d4e159bade01eab3e2aae3e354d129ee33b74b"
+    }
+  ],
+  "reused_stages": [
+    {
+      "material": "80C33A48",
+      "stage": "Vertex",
+      "owner": "NativeThermiteSourceAssetPins",
+      "body_sha256": "475eac9adbceec101a39e84154507c60c76ba054958b3204dd549b4d8fa85527",
+      "wrapper_sha256": "6f2dbca50ecd65a3e4368546db2cb6e680bea8075691492857474cb74f2f896b"
+    },
+    {
+      "material": "80C33A48",
+      "stage": "Pixel",
+      "owner": "NativeThermiteSourceAssetPins",
+      "body_sha256": "2bcb2d17e4e39b4b64a0262b1b36c11c5acdd836f199d5f16b093bdc8931f994",
+      "wrapper_sha256": "f0f2000b40ba04c9e85ae18c3fcac807668d90934e4a2d84e24c3a9bbefa0d2c"
+    },
+    {
+      "material": "80C354F3",
+      "stage": "Vertex",
+      "owner": "NativeThermiteSourceAssetPins",
+      "body_sha256": "309e3b6681232eedc50278e7d4dccdc59982be34b6de8b46d625994dc2481bc0",
+      "wrapper_sha256": "b64137994143b8f4df30158f6adfc5cada6ea30b1d9ffdad0a7880de9b0563be"
+    },
+    {
+      "material": "80C354F3",
+      "stage": "Pixel",
+      "owner": "NativeThermiteSourceAssetPins",
+      "body_sha256": "87429f22a180dd052763ebd6a92658bdf33fa7c2ddd0b07d340fd7a0985ffd3e",
+      "wrapper_sha256": "0c0f91be33cb1acdd255ea7e922f381f41393e6c1af1fba3666fbf5b9be6c555"
+    }
+  ],
+  "source_only": true,
+  "runtime_admitted": false,
+  "whole_skill_test_allowed": false,
+  "MC_adapter": "Accepted Golden contact position/normal -> original owner frame; original routes1/2 and Work/CPU lifetime retained",
+  "source_entity": "80A5A664",
+  "source_sequence": "80C354F7",
+  "visual_acceptance_passed": false,
+  "unimplemented_work_kinds": [
+    29
+  ]
+}

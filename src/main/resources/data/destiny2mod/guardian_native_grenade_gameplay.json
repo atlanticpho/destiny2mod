@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "parameter_origin": "MC_adapter",
+  "native_release_timing_confirmed": false,
+  "release_policy": "Fixed explicit MC event at tick7, inherited from existing MC throw convention; not an animation-duration fraction.",
+  "balance_rationale": "MC health/blocks, bounded projectile counts and duration, shared single-charge cooldown. Source game numerical values remain separate and unresolved.",
+  "entries": [
+    {
+      "inventory_hash": 1582574009,
+      "element": "arc",
+      "behaviour": "arcbolt",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 6,
+      "radius": 5,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "在附近目标之间引起连锁闪电的手雷。",
+        "description_sha256": "86b8c865e060e8a4d15329f095b9dc7ade23c777956c2e93a3fb50fddf3ff3b5"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 4198689901,
+      "element": "arc",
+      "behaviour": "flux",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 14,
+      "radius": 3,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 18,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可粘附在目标身上的高爆手雷。",
+        "description_sha256": "b2c83def2b64a7e8e472018538003f9bec0ea9872cd3909d6704ffa4f10cb6ab"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 146194908,
+      "element": "arc",
+      "behaviour": "skip",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 4,
+      "radius": 7,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 4,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "命中时分裂产生多个射弹追击目标的手雷。",
+        "description_sha256": "aedd7e4ec7adc80f438e36ccf772fc6df628a626007ab89421920a93f48e4de9"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 2216698406,
+      "element": "solar",
+      "behaviour": "solar",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 2,
+      "radius": 3,
+      "duration_ticks": 100,
+      "interval_ticks": 10,
+      "scorch_stacks": 10,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可迸发出烈日之光的手雷，对困在其中的目标造成持续性伤害及灼烧效果。",
+        "description_sha256": "7ed922e3f46a0a6310480ff3909013a104f9a4515465cfdf085ee32923e9b826"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ],
+      "damage_event": {
+        "kind": "SOLAR_FIELD",
+        "native_component": "unresolved",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      }
+    },
+    {
+      "inventory_hash": 1013086087,
+      "element": "solar",
+      "behaviour": "fusion",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 12,
+      "radius": 2.5,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 40,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 18,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可粘附在目标身上的高爆手雷，爆炸时对其造成伤害及中等灼烧效果。",
+        "description_sha256": "3a7b1f8da4685201c55a91afd9f5b1cc849380dc64fab66deba0c96d6ea12098"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ],
+      "damage_event": {
+        "kind": "FUSION",
+        "native_component": "80C2F963",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      },
+      "source_radius": 6,
+      "radius_origin": "native_source_common_metric",
+      "radius_query_scale": "Explicit MC input 1; original bound input 99B1D826 live producer remains unknown"
+    },
+    {
+      "inventory_hash": 2202441959,
+      "element": "solar",
+      "behaviour": "firebolt",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 5,
+      "radius": 6,
+      "duration_ticks": 16,
+      "interval_ticks": 1,
+      "scorch_stacks": 15,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 8,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "能够对附近目标释放伤害性烈日光束，并对其造成轻微灼烧效果的手雷。",
+        "description_sha256": "7510ca72f3825b42374d493126ca5f7334373c128d2032440cbd192da1e772d8"
+      },
+      "limits": [
+        "MC adapter: 8-tick contact scan delay, at most3 visible distinct targets within6 blocks; real target-locked swept bolts speed0.75/tick and lifetime12, original host target/prefab producer unresolved."
+      ],
+      "damage_event": {
+        "kind": "FIREBOLT",
+        "native_component": "80C2FCFF",
+        "native_controller": "80C2FD01",
+        "parent_terminal_component": "80C2FCA9",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      }
+    },
+    {
+      "inventory_hash": 2581086849,
+      "element": "solar",
+      "behaviour": "incendiary",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 8,
+      "radius": 3.85,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 60,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 40,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可燃焰爆裂并对附近目标造成严重灼烧效果的手雷。",
+        "description_sha256": "e0e416a2164ee1e96e6788055aba3a1902dd56292129701dc84dedcf8178d35f"
+      },
+      "limits": [
+        "MC adapter: 40-tick fuse starts at actual release and persists across swept bounces; numerical values are not native-source values."
+      ],
+      "damage_event": {
+        "kind": "INCENDIARY",
+        "native_component": "80A5BA34",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      },
+      "source_radius": 7.699999809265137,
+      "radius_origin": "native_source_common_metric"
+    },
+    {
+      "inventory_hash": 2946990961,
+      "element": "solar",
+      "behaviour": "tripmine",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 12,
+      "radius": 4,
+      "duration_ticks": 400,
+      "interval_ticks": 10,
+      "scorch_stacks": 40,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可粘附在表面上的高爆手雷，在目标穿过它的激光触发装置时引爆，对其造成伤害及中等灼烧效果。",
+        "description_sha256": "8d6c51592b8c4fbaf410b85bc577fb6f6fb370a893489fff818ac0fabf96d1e0"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ],
+      "damage_event": {
+        "kind": "TRIPMINE",
+        "native_component": "80C2E137",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true,
+        "radius_role": "Legacy packet metadata only; actual damage uses selected C3C42C convex and287510 proximity."
+      }
+    },
+    {
+      "inventory_hash": 3199702642,
+      "element": "solar",
+      "behaviour": "swarm",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 3,
+      "radius": 3,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 10,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 9,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "命中时会发生爆炸的手雷，可释放出多个无人机追踪附近目标。每个无人机可对受影响的目标造成轻微的灼烧效果。",
+        "description_sha256": "8f35ae7782706e23b28b1ab81c449a04697d3b143ca456eeafb6060d1338c052"
+      },
+      "limits": [
+        "Selected source deployment and motion plus C3B0E5 target policy are integrated: sphere6source units, bound scale1, refresh67252source ticks, predicate tree, sampled-distance ranking, final reachability and periodic retargeting with valid-target retention on empty query.",
+        "MC supplies actors/team/liveness, colliders, body-centre targeting samples, world occlusion, contact frame, units2/block and20Hz; clearance, lifetime80 and damage3 remain adaptations. Original3904 parts are not invented for MC actors; development diagnostics are not user visual acceptance."
+      ],
+      "damage_event": {
+        "kind": "SWARM",
+        "native_component": "80C3111A",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      },
+      "source_radius": 6.0,
+      "radius_origin": "native_source_common_metric"
+    },
+    {
+      "inventory_hash": 3969294337,
+      "element": "solar",
+      "behaviour": "thermite",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 3,
+      "radius": 5,
+      "duration_ticks": 130,
+      "interval_ticks": 15,
+      "scorch_stacks": 15,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "能向前发射一道燃烧火焰的手雷，对路径上的目标造成伤害及灼烧效果。",
+        "description_sha256": "7c501fc1bd4ef3f31f4462d6224056b4332816bf17bf3cc7a25b25d7e78de780"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ],
+      "damage_event": {
+        "kind": "THERMITE",
+        "native_component": "80C2EF4B",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      }
+    },
+    {
+      "inventory_hash": 1841016428,
+      "element": "solar",
+      "behaviour": "healing",
+      "release_tick": 7,
+      "cooldown_ticks": 600,
+      "damage": 0,
+      "radius": 3,
+      "duration_ticks": 160,
+      "interval_ticks": 10,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可在击中时治疗友军并制造仁慈烈日光能能量球的手雷，拾取能量球时可为友军提供恢复效果。",
+        "description_sha256": "4d460bf8b695392b0f39e2e8389fd1789f3e683f7c1e6d4eef8d2899e210f807"
+      },
+      "limits": [
+        "MC owns paid release, 3-block cure radius, 4 HP cure, 1.25-block pickup, 80-tick regeneration and 160-tick orb lifetime; these are adaptation choices.",
+        "Original cast, projectile, actual 2AA1 contact response and shared pickup presentation are wired through the pinned Healing catalog; original factory input producers remain unknown and user visual acceptance is separate."
+      ],
+      "damage_event": {
+        "kind": "NONE",
+        "native_component": "none",
+        "values_origin": "MC_adapter",
+        "shared_executor_is_not_event_selection": true
+      }
+    },
+    {
+      "inventory_hash": 1016030582,
+      "element": "void",
+      "behaviour": "vortex",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 2,
+      "radius": 3,
+      "duration_ticks": 100,
+      "interval_ticks": 10,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可产生涡流将目标吸入其中，对困在其中的目标造成持续性伤害的手雷。",
+        "description_sha256": "5fc01c78ef8dbbcac4c1ec4d52b4296e0cd614e90993e7c600ea5327cff68818"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1255073825,
+      "element": "void",
+      "behaviour": "spike",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 2,
+      "radius": 4,
+      "duration_ticks": 100,
+      "interval_ticks": 10,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可吸附在任意表面并散发出连续不断的伤害性虚空之光的手雷。",
+        "description_sha256": "a1eb6a073636ad9896bcd0d6c3c1af4c0461cd22ca071457ea3d68d0b41b09dd"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1514173218,
+      "element": "void",
+      "behaviour": "scatter",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 3,
+      "radius": 4,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 6,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可分裂出大量子弹药并造成可覆盖大片区域的多次爆炸的手雷。",
+        "description_sha256": "84f38057d478efc4635ab57e9cec37dd14115e090d755e70cb039d8acb0f7fa3"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1547656727,
+      "element": "void",
+      "behaviour": "magnetic",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 7,
+      "radius": 3,
+      "duration_ticks": 17,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 16,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可粘附在目标身上并发生两次爆炸的手雷。",
+        "description_sha256": "80e6f56fce7ed3cf978104b203329c790b69fdf5cdc32c87247874769477e9a2"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 2265076177,
+      "element": "void",
+      "behaviour": "suppressor",
+      "release_tick": 7,
+      "cooldown_ticks": 1000,
+      "damage": 6,
+      "radius": 4,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 16,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "一种能造成 压制效果的高爆手雷，可以使目标在短时间内无法使用 技能。",
+        "description_sha256": "28a94784d351a7a93b4d6700f36a8fbe5504a53f874e61642fa00b876c5e3cca"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 2809141585,
+      "element": "void",
+      "behaviour": "wall",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 2,
+      "radius": 5,
+      "duration_ticks": 100,
+      "interval_ticks": 10,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "可产生一堵燃烧着虚空之光的横向墙壁的手雷。",
+        "description_sha256": "d0195379d6b3efd5c63be9190a3e0f08504d745f3868917d9025fbea4fb8f7d8"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 3232422679,
+      "element": "void",
+      "behaviour": "axion",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 6,
+      "radius": 8,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 3,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "命中后可迸发出追踪目标的多个小型光束的虚空光能。",
+        "description_sha256": "16af72330acb36d9595a6f0aa514ba014d36792df0a451a41a92b880dfac2eca"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1399216,
+      "element": "stasis",
+      "behaviour": "duskfield",
+      "release_tick": 7,
+      "cooldown_ticks": 1000,
+      "damage": 0,
+      "radius": 4,
+      "duration_ticks": 120,
+      "interval_ticks": 10,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 40,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "手雷会在撞击时碎裂，留下一片减速目标的力场，未离开力场范围的敌人会被冻结。",
+        "description_sha256": "f1a1bc61e531704cc5a7f141024f943ba0c7bfbb6e690bd8dcef8d060c8b2186"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1399217,
+      "element": "stasis",
+      "behaviour": "glacier",
+      "release_tick": 7,
+      "cooldown_ticks": 1000,
+      "damage": 0,
+      "radius": 3,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 40,
+      "slow_ticks": 0,
+      "projectiles": 0,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "手雷可制造出冰影水晶所形成的墙壁以阻挡伤害和冻结目标；可以碎裂这些墙壁来制造伤害。",
+        "description_sha256": "1ae675ba343d79d7cad73ecf5d5bff9a422ec4e47145c0e533ab6842fb8c214b"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1399219,
+      "element": "stasis",
+      "behaviour": "coldsnap",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 0,
+      "radius": 8,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 40,
+      "slow_ticks": 0,
+      "projectiles": 3,
+      "speed": 0.9,
+      "delay_ticks": 0,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "手雷命中后会冻结敌人并释放另一颗跟踪雷来寻找并冻结目标。",
+        "description_sha256": "f096830ba6da46aca53ef315e18863cd1cced817d9edee1d262b75356b16284d"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    },
+    {
+      "inventory_hash": 1399218,
+      "element": "stasis",
+      "behaviour": "shatter",
+      "release_tick": 7,
+      "cooldown_ticks": 900,
+      "damage": 4,
+      "radius": 4,
+      "duration_ticks": 1,
+      "interval_ticks": 1,
+      "scorch_stacks": 0,
+      "freeze_ticks": 0,
+      "slow_ticks": 0,
+      "projectiles": 6,
+      "speed": 0.9,
+      "delay_ticks": 14,
+      "semantic_source": {
+        "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+        "description_zh": "一种会粘附在战斗人员身上，然后爆炸成锋利冰影弹片的手雷。弹片会在表面弹射，对路径上的一切造成伤害。命中被冻结的目标会立即将其击碎并造成额外伤害。",
+        "description_sha256": "2a3607bd10c9f063cff53a09ab72b4075ed00f87e614ccd9801fe172ad48c06c"
+      },
+      "limits": [
+        "MC numerical and geometry adaptation; no native release event or full original VFX has been recovered."
+      ]
+    }
+  ],
+  "spatial_unit_policy": "native_skill_metric.json; source_radius overrides historical baked radius only for source-confirmed consumers; other radii remain MC adapters"
+}

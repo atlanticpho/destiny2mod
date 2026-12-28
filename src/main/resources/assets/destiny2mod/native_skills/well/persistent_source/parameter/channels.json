@@ -1,0 +1,67 @@
+{
+  "key": "EC8490C7",
+  "initial_value_bits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "initial_active_references": 0,
+  "work2": {
+    "work": 4,
+    "offset": 12104,
+    "raw112": "40b02aed000002000000000000000000000000000000803f0000803f02000000ff0000000000000000000000c59d1c810f000000000000004000000000000000010000000000000060000000000000000100000000000000010000000000000000000000000000000000000000000000",
+    "code": "4a0029002a290042000f2a29004c00",
+    "expression": {
+      "op": "swizzle",
+      "components": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "arg": {
+        "op": "saturate",
+        "arg": {
+          "op": "cubic",
+          "args": [
+            {
+              "op": "swizzle",
+              "components": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "arg": {
+                "op": "saturate",
+                "arg": {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "input",
+                    "key": "original_progress_input0"
+                  }
+                }
+              }
+            },
+            {
+              "op": "constant_bits",
+              "words": [
+                3221072950,
+                1077859867,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

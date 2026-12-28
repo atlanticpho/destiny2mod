@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "policy": "DEFAULT_GUARDIAN_CAMERA_TO_MC_STANDING_EYE",
+  "native_metre_claim": false,
+  "dynamic_camera_recovered": false,
+  "mc_standing_eye_height": 1.62,
+  "mc_standing_height": 1.8,
+  "source_anchor": {
+    "actor": "80C304B0",
+    "component": "80C3ACBF",
+    "component_sha256": "a99e9cdd5e9009e3b27440bb16006117a9dc2ed63a0ee7f1342317650dc6e0a9",
+    "named_key": "973771A3",
+    "row_file_offset": 2176,
+    "row_bytes_hex": "0000000000000000000000000000803f0000000000000000e27ad43ffeff7f3f0000000000000000a371379725f82584",
+    "translation_z": 1.6600000858306885,
+    "parent_index": 0,
+    "parent_bone": "E5685C1A",
+    "parent_bind": "identity rotation, zero translation, scale 1",
+    "reader": "17E82F3 named key ->17E8329 B9F230;17E832E selects result+20 row;17E8336/17E833E read row quaternion/translationScale",
+    "reader_boundary": "Static default row and its reader verified. Dynamic row selection, camera overrides and actor world scale are not asserted recovered.",
+    "evidence_script": "scripts/verify_native_skill_metric.py"
+  },
+  "conversion": "MC length = authored source length * MC standing eye height / authored default root-to-fp_camera height; one isotropic ratio for every skill",
+  "applies_to": ["source geometry", "source-local sockets and offsets", "source particle positions and velocities", "source spatial light inputs", "source query hulls and radii", "source travel lengths and speeds"],
+  "not_lengths": ["time", "angles", "unit direction", "quaternion", "counts", "damage", "source branch conditions", "MC player pose", "MC terrain and numerical collision tolerances"],
+  "unknowns": "The source default camera is the common anatomical reference, not a complete Guardian mesh height or absolute-world metre proof. MC-only combat/transport parameters retain explicit MC provenance until their own source consumers are recovered. Historical per-catalog units_per_block and Thermite twelve-block fit are superseded by this policy."
+}

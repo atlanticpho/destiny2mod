@@ -1,0 +1,220 @@
+{
+  "archetypes": [
+    "destiny2mod:source_3468089894"
+  ],
+  "barrels": [
+    "destiny2mod:source_466087222",
+    "destiny2mod:source_3250034553"
+  ],
+  "magazines": [
+    "destiny2mod:source_791862061"
+  ],
+  "trait1": [],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 4138415950,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_466087222",
+    "magazine": "destiny2mod:source_791862061"
+  },
+  "source_perks": [
+    {
+      "id": "source_3468089894",
+      "name": "攻击型框架",
+      "description": "高伤害，高后坐力。",
+      "inventory_hash": 3468089894,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/64209c4fd20513b33109c374179d0958.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/115ad0b2c5d49f34c27a61f36073a3592269dfc74e62cc5fb7da662189081518.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_466087222",
+      "name": "光膛枪",
+      "description": "平滑型霰弹枪枪管。大幅度提高射程，但会增大弹头散布范围。",
+      "inventory_hash": 466087222,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/893c134549afba522b3cbd2e43fdf4fa.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/908471e9878582f4c7ea8dae181f8026d41892e9a600a10095bb01387293ef19.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3250034553",
+      "name": "锻造膛线",
+      "description": "远射程型枪管。\n  •  增加射程",
+      "inventory_hash": 3250034553,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/2b9eb6d4489cffc18c10223279198bcc.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/0b74ec6138d794267072f1ecd5e2f2fad3f9888323a70d7eb855b194e36bab3d.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_791862061",
+      "name": "突击弹匣",
+      "description": "经优化适用于快速作战的霰弹枪弹匣。\n  •  大幅提高稳定性\n  •  提高射速",
+      "inventory_hash": 791862061,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 4284893193,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 155624089,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/953cfdeb2703978b1ab449b991b98989.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/f3935d116ee31f6deeab64e58a62bf31f8c42b16bcf8e8bbf4e9d649fcff67ef.png",
+      "icon_width": 96,
+      "icon_height": 96
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 3468089894,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 21
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3468089894,
+          "name": "攻击型框架",
+          "description": "高伤害，高后坐力。",
+          "icon": "/common/destiny2_content/icons/64209c4fd20513b33109c374179d0958.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 466087222,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 1032
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 466087222,
+          "name": "光膛枪",
+          "description": "平滑型霰弹枪枪管。大幅度提高射程，但会增大弹头散布范围。",
+          "icon": "/common/destiny2_content/icons/893c134549afba522b3cbd2e43fdf4fa.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3250034553,
+          "name": "锻造膛线",
+          "description": "远射程型枪管。\n  •  增加射程",
+          "icon": "/common/destiny2_content/icons/2b9eb6d4489cffc18c10223279198bcc.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 791862061,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 325
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 791862061,
+          "name": "突击弹匣",
+          "description": "经优化适用于快速作战的霰弹枪弹匣。\n  •  大幅提高稳定性\n  •  提高射速",
+          "icon": "/common/destiny2_content/icons/953cfdeb2703978b1ab449b991b98989.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 4284893193,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 155624089,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": []
+}

@@ -1,0 +1,770 @@
+{
+  "item": 3199702642,
+  "source": {
+    "path": "E:\\A2\\swarm_source_20261016_run1\\child_components\\raw\\80C30451.bin",
+    "bytes": 2352,
+    "sha256": "3e4128843c15198c6f5cc2c90a35397f32c3998faff877d2c9e23640aca6bdf0"
+  },
+  "programs": {
+    "age": {
+      "profile": "latest",
+      "offset": 976,
+      "bytecode": [
+        74,
+        0,
+        42,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        74,
+        0,
+        42,
+        76,
+        0
+      ],
+      "constants": [],
+      "expression": {
+        "op": "saturate",
+        "args": [
+          {
+            "op": "input",
+            "hash": "input"
+          }
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 74,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 42
+        },
+        {
+          "offset": 3,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    },
+    "distance": {
+      "profile": "latest",
+      "offset": 1064,
+      "bytecode": [
+        74,
+        0,
+        41,
+        0,
+        66,
+        0,
+        66,
+        1,
+        21,
+        42,
+        42,
+        41,
+        0,
+        66,
+        2,
+        15,
+        42,
+        41,
+        0,
+        67,
+        3,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        74,
+        0,
+        41,
+        0,
+        66,
+        0,
+        66,
+        1,
+        21,
+        42,
+        42,
+        41,
+        0,
+        66,
+        2,
+        15,
+        42,
+        41,
+        0,
+        67,
+        3,
+        76,
+        0
+      ],
+      "constants": [
+        [
+          -0.33333298563957214,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.6666669845581055,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "expression": {
+        "op": "lerp_const",
+        "constants": [
+          [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "args": [
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "args": [
+              {
+                "op": "saturate",
+                "args": [
+                  {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "args": [
+                                  {
+                                    "op": "multiply_add",
+                                    "args": [
+                                      {
+                                        "op": "swizzle",
+                                        "components": [
+                                          0,
+                                          0,
+                                          0,
+                                          0
+                                        ],
+                                        "args": [
+                                          {
+                                            "op": "input",
+                                            "hash": "input"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": [
+                                          -0.33333298563957214,
+                                          0.0,
+                                          0.0,
+                                          0.0
+                                        ]
+                                      },
+                                      {
+                                        "op": "constant",
+                                        "value": [
+                                          1.6666669845581055,
+                                          0.0,
+                                          0.0,
+                                          0.0
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          -2.0,
+                          3.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 74,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 4,
+          "opcode": 66,
+          "index": 0
+        },
+        {
+          "offset": 6,
+          "opcode": 66,
+          "index": 1
+        },
+        {
+          "offset": 8,
+          "opcode": 21
+        },
+        {
+          "offset": 9,
+          "opcode": 42
+        },
+        {
+          "offset": 10,
+          "opcode": 42
+        },
+        {
+          "offset": 11,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 13,
+          "opcode": 66,
+          "index": 2
+        },
+        {
+          "offset": 15,
+          "opcode": 15
+        },
+        {
+          "offset": 16,
+          "opcode": 42
+        },
+        {
+          "offset": 17,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 19,
+          "opcode": 67,
+          "index": 3
+        },
+        {
+          "offset": 21,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    },
+    "turnScale": {
+      "profile": "latest",
+      "offset": 1152,
+      "bytecode": [
+        74,
+        0,
+        41,
+        0,
+        42,
+        41,
+        0,
+        66,
+        0,
+        15,
+        42,
+        41,
+        0,
+        67,
+        1,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        74,
+        0,
+        41,
+        0,
+        42,
+        41,
+        0,
+        66,
+        0,
+        15,
+        42,
+        41,
+        0,
+        67,
+        1,
+        76,
+        0
+      ],
+      "constants": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "expression": {
+        "op": "lerp_const",
+        "constants": [
+          [
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "args": [
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "args": [
+              {
+                "op": "saturate",
+                "args": [
+                  {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "args": [
+                              {
+                                "op": "swizzle",
+                                "components": [
+                                  0,
+                                  0,
+                                  0,
+                                  0
+                                ],
+                                "args": [
+                                  {
+                                    "op": "input",
+                                    "hash": "input"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 74,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 4,
+          "opcode": 42
+        },
+        {
+          "offset": 5,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 7,
+          "opcode": 66,
+          "index": 0
+        },
+        {
+          "offset": 9,
+          "opcode": 15
+        },
+        {
+          "offset": 10,
+          "opcode": 42
+        },
+        {
+          "offset": 11,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 13,
+          "opcode": 67,
+          "index": 1
+        },
+        {
+          "offset": 15,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    },
+    "clock": {
+      "profile": "latest",
+      "offset": 1256,
+      "bytecode": [
+        74,
+        0,
+        42,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        74,
+        0,
+        42,
+        76,
+        0
+      ],
+      "constants": [],
+      "expression": {
+        "op": "saturate",
+        "args": [
+          {
+            "op": "input",
+            "hash": "input"
+          }
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 74,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 42
+        },
+        {
+          "offset": 3,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    },
+    "speed": {
+      "profile": "latest",
+      "offset": 2080,
+      "bytecode": [
+        66,
+        0,
+        74,
+        0,
+        41,
+        0,
+        42,
+        42,
+        41,
+        0,
+        66,
+        1,
+        15,
+        42,
+        41,
+        0,
+        3,
+        76,
+        0
+      ],
+      "normalized_bytecode": [
+        66,
+        0,
+        74,
+        0,
+        41,
+        0,
+        42,
+        42,
+        41,
+        0,
+        66,
+        1,
+        15,
+        42,
+        41,
+        0,
+        3,
+        76,
+        0
+      ],
+      "constants": [
+        [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        [
+          -0.699999988079071,
+          3.299999952316284,
+          -2.0,
+          0.4000000059604645
+        ]
+      ],
+      "expression": {
+        "op": "multiply",
+        "args": [
+          {
+            "op": "constant",
+            "value": [
+              10.0,
+              10.0,
+              10.0,
+              10.0
+            ]
+          },
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "args": [
+              {
+                "op": "saturate",
+                "args": [
+                  {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "args": [
+                          {
+                            "op": "saturate",
+                            "args": [
+                              {
+                                "op": "saturate",
+                                "args": [
+                                  {
+                                    "op": "swizzle",
+                                    "components": [
+                                      0,
+                                      0,
+                                      0,
+                                      0
+                                    ],
+                                    "args": [
+                                      {
+                                        "op": "input",
+                                        "hash": "input"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          -0.699999988079071,
+                          3.299999952316284,
+                          -2.0,
+                          0.4000000059604645
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": 66,
+          "index": 0
+        },
+        {
+          "offset": 2,
+          "opcode": 74,
+          "index": 0
+        },
+        {
+          "offset": 4,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 6,
+          "opcode": 42
+        },
+        {
+          "offset": 7,
+          "opcode": 42
+        },
+        {
+          "offset": 8,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 10,
+          "opcode": 66,
+          "index": 1
+        },
+        {
+          "offset": 12,
+          "opcode": 15
+        },
+        {
+          "offset": 13,
+          "opcode": 42
+        },
+        {
+          "offset": 14,
+          "opcode": 41,
+          "index": 0
+        },
+        {
+          "offset": 16,
+          "opcode": 3
+        },
+        {
+          "offset": 17,
+          "opcode": 76,
+          "index": 0
+        }
+      ]
+    }
+  },
+  "turn_radians_per_second": 12.566370964050293,
+  "max_speed_change": 3.0,
+  "runtime160": {
+    "reader": "B8CE0",
+    "writers": [
+      "B8365..B8388 external +=delta after valid/previously active/held-point gate",
+      "BB01D..BB025 owner +=actual step delta under same gate",
+      "B6C8B writes zero in component cleanup; upstream trigger unresolved"
+    ],
+    "meaning": "active motion elapsed seconds, retained across target changes/loss; target writer C99AB/C99B3 ->B79C0, selected caller955D50"
+  },
+  "source_flags48": [
+    3,
+    0,
+    0,
+    0,
+    0
+  ],
+  "selected_MC_path": "B7CA0 external step; B9F20 ballistic caller argument false; optional turnScale caller gate zero",
+  "unknown": [],
+  "MC_bridge": "server target identity, physical contact frame, units2/block and20tick integration",
+  "visual_acceptance_passed": false,
+  "targeting_contract": "targeting_feedback.json"
+}

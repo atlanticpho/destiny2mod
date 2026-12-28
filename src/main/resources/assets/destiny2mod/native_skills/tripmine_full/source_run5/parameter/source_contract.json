@@ -1,0 +1,97 @@
+{
+  "item": 2946990961,
+  "sources": {
+    "80C2E130": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c2e130.bin",
+      "bytes": 23536,
+      "sha256": "141146a14d56c87f831abca53748d54213978e1892479286fea2a425c733d70f"
+    },
+    "80C38F6B": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c38f6b.bin",
+      "bytes": 1960,
+      "sha256": "85bb8d36257081e59b83ff3d723c8278477b2a8f126fb4596444046b482768eb"
+    },
+    "80C38F6D": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c38f6d.bin",
+      "bytes": 6880,
+      "sha256": "593269b1cfebc707e05bd7f8fe84d749184baf044bfe4a9b0da57e7a9d2fce7b"
+    },
+    "80C3A88A": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c3a88a.bin",
+      "bytes": 88,
+      "sha256": "1d74a7e4d26769a519cbc93c614726d7a094caea6937a904f68c98317539dc09"
+    },
+    "80C3A88B": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c3a88b.bin",
+      "bytes": 88,
+      "sha256": "1c60a630398b7de1b1c95f18534827886c18c858f304be4d51cda8379b16e6ef"
+    },
+    "80C3C429": {
+      "resource": "destiny2mod:native_skills/tripmine_full/source_run5/source/80c3c429.bin",
+      "bytes": 2548,
+      "sha256": "b9a1db5c63326ec53ab1b9ca6741eab7fe4df7e2350d8b072e4366b9fee42b5b"
+    }
+  },
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "readers": [
+    {
+      "rva": "00BDE0F7",
+      "instruction": "mov r9d, dword ptr [r14 + 0x1b8]",
+      "bytes": "458b8eb8010000"
+    },
+    {
+      "rva": "00BDE106",
+      "instruction": "mov rdx, qword ptr [r14 + 0x1c0]",
+      "bytes": "498b96c0010000"
+    },
+    {
+      "rva": "01812EF5",
+      "instruction": "mov eax, dword ptr [rdx + 0x148]",
+      "bytes": "8b8248010000"
+    },
+    {
+      "rva": "01812F21",
+      "instruction": "mov rax, qword ptr [rdx + 0x150]",
+      "bytes": "488b8250010000"
+    },
+    {
+      "rva": "01812F31",
+      "instruction": "call 0x140635870",
+      "bytes": "e83a29e2fe"
+    }
+  ],
+  "selected_MC_edges": {
+    "cast": "C2E12D/C38F64+C38F69",
+    "projectile": "C2E136/C38F6C",
+    "contact_controller": "C2E130+240/C2E139/C38F73",
+    "armed": "Actual settled contact ->BF0630 mask204 ->1812E80 ->C3C429/C44B8B",
+    "detonation": "Selected source convex query +predicates +visibility ->BF0B02/BDE040 ->C3C3FA/C44B68"
+  },
+  "original_event_callers_restored": true,
+  "original_314_318_writers_restored": true,
+  "original_host4_writer_restored": false,
+  "MC_inputs": {
+    "source_units_per_block": 2,
+    "source_carrier_axis": "+X into support; authored kind10/11 routes turn the cone outward; rigid model reads carrier not particle route0",
+    "arming_ticks": 0,
+    "damage_radius_blocks": 4,
+    "host4": "Only C44B7B UV wander uses the live MC animation clock",
+    "C417_3178": "Source snapshot104/108 elapsed/.7 and104>0 after actual BDE040 trigger; source parent kept until .7s"
+  },
+  "original_constant": {
+    "graph": "80C38F6D",
+    "key": "1AA7B881",
+    "index": 14,
+    "expression": {
+      "op": "constant",
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "visual_acceptance_passed": false,
+  "source_policy": "tripmine_source_policy"
+}

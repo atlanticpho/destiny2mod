@@ -1,0 +1,497 @@
+{
+  "archetypes": [
+    "destiny2mod:source_4045839491"
+  ],
+  "barrels": [
+    "destiny2mod:source_3661387068"
+  ],
+  "magazines": [
+    "destiny2mod:source_3142289711"
+  ],
+  "trait1": [
+    "destiny2mod:source_4115637021"
+  ],
+  "trait2": [],
+  "origin": [],
+  "source_inventory_hash": 2907129557,
+  "initial_plugs": {
+    "barrel": "destiny2mod:source_3661387068",
+    "magazine": "destiny2mod:source_3142289711"
+  },
+  "source_perks": [
+    {
+      "id": "source_4045839491",
+      "name": "烈日灼烧",
+      "description": "可发射爆破弹药，并高亮显示受到烈日弹丸伤害的目标。",
+      "inventory_hash": 4045839491,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "intrinsics",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/212ffce06b84421dabe4fe730fd6ce77.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/e254b8f95fd4f25a84aa29ea823d3865c3bed086ffc5d67af5c1a8d3a3a0e886.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3661387068",
+      "name": "枪膛修正钮",
+      "description": "稳定型枪管附件。\n  •  提高稳定性\n  •  可一定程度上控制后坐方向\n  •  略微降低操控速度",
+      "inventory_hash": 3661387068,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "barrels",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 2715839340,
+          "value": 10,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": -5,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/0b451cbccc7f11f6aec9c153e59474cb.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/ce76768eb20da88373b9a121713239fbc7ad5d0b37faea37867a0e15e243b389.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3142289711",
+      "name": "精确弹药",
+      "description": "射程提高。\n  •  增加射程",
+      "inventory_hash": 3142289711,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "magazines",
+      "source_stats": [
+        {
+          "statTypeHash": 1240592695,
+          "value": 10,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/802f2cbcf65d76465798c7026e285b761aa01c3f340abf55e749f25ea16399d1.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_4115637021",
+      "name": "烈日爆炸",
+      "description": "被烈日弹丸击败的目标会在烈日能量中爆炸，灼烧附近的目标。",
+      "inventory_hash": 4115637021,
+      "slot": "PERK2",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "frames",
+      "source_stats": [],
+      "source_icon_url": "/common/destiny2_content/icons/4ff1dfdeee6dbd253c39dbad3361c1d5.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/a0709c354ccf4224c719ad6a27d3c863ecf10f4c8da1f44a37e6ef0a8f550d2b.png",
+      "icon_width": 96,
+      "icon_height": 96
+    },
+    {
+      "id": "source_3917450714",
+      "name": "糙面握把",
+      "description": "高握把摩擦力。\n  •  大幅提高操控速度\n  •  略微降低稳定性",
+      "inventory_hash": 3917450714,
+      "slot": "PERK1",
+      "type": "SOURCE_METADATA",
+      "params": {},
+      "source_category": "grips",
+      "source_stats": [
+        {
+          "statTypeHash": 155624089,
+          "value": -5,
+          "isConditionallyActive": false
+        },
+        {
+          "statTypeHash": 943549884,
+          "value": 15,
+          "isConditionallyActive": false
+        }
+      ],
+      "source_icon_url": "/common/destiny2_content/icons/f1a31e1710aac5b4fb1715d174093199.png",
+      "effect_implemented": false,
+      "icon": "destiny2_shared:textures/by_content/a3ed3f9a6ddb1674d1fe488b772df85519dbb2bc750177cffe4f2d4794eda96d.png",
+      "icon_width": 96,
+      "icon_height": 96
+    }
+  ],
+  "source_sockets": [
+    {
+      "index": 0,
+      "type_hash": 3956125808,
+      "initial": 4045839491,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 868
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 4045839491,
+          "name": "烈日灼烧",
+          "description": "可发射爆破弹药，并高亮显示受到烈日弹丸伤害的目标。",
+          "icon": "/common/destiny2_content/icons/212ffce06b84421dabe4fe730fd6ce77.png",
+          "category": "intrinsics",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type_hash": 3362409147,
+      "initial": 3661387068,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 850
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3661387068,
+          "name": "枪膛修正钮",
+          "description": "稳定型枪管附件。\n  •  提高稳定性\n  •  可一定程度上控制后坐方向\n  •  略微降低操控速度",
+          "icon": "/common/destiny2_content/icons/0b451cbccc7f11f6aec9c153e59474cb.png",
+          "category": "barrels",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 2715839340,
+              "value": 10,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": -5,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type_hash": 3815406785,
+      "initial": 3142289711,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 210
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3142289711,
+          "name": "精确弹药",
+          "description": "射程提高。\n  •  增加射程",
+          "icon": "/common/destiny2_content/icons/d85024478504205359c7fb52dbc4f6b6.png",
+          "category": "magazines",
+          "stats": [
+            {
+              "statTypeHash": 1240592695,
+              "value": 10,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "type_hash": 1215804697,
+      "initial": 4115637021,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 869
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 4115637021,
+          "name": "烈日爆炸",
+          "description": "被烈日弹丸击败的目标会在烈日能量中爆炸，灼烧附近的目标。",
+          "icon": "/common/destiny2_content/icons/4ff1dfdeee6dbd253c39dbad3361c1d5.png",
+          "category": "frames",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "type_hash": 514622187,
+      "initial": 3917450714,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 448
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3917450714,
+          "name": "糙面握把",
+          "description": "高握把摩擦力。\n  •  大幅提高操控速度\n  •  略微降低稳定性",
+          "icon": "/common/destiny2_content/icons/f1a31e1710aac5b4fb1715d174093199.png",
+          "category": "grips",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": -5,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 943549884,
+              "value": 15,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 6,
+      "type_hash": 1409801693,
+      "initial": 2931483505,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 870
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 2931483505,
+          "name": "默认皮肤",
+          "description": "将武器重置为默认外观。",
+          "icon": "/common/destiny2_content/icons/3bb544f2136894a13a73875639f376d5.png",
+          "category": "exotic_all_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1630611952,
+          "name": "红矮人",
+          "description": "装备此武器皮肤以改变烈日弹丸的外观。",
+          "icon": "/common/destiny2_content/icons/a5a17824b021c67870d62ec0fd0afcd4.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3686084858,
+          "name": "夸克星",
+          "description": "装备此武器皮肤以改变烈日弹丸的外观。您账号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/aefdfb00a4b94e11e48c2f3d8e831bde.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1409366784,
+          "name": "燃烧之红",
+          "description": "装备此武器装饰品以改变烈日弹丸的外观。你帐号中的所有角色都将解锁获得的皮肤。",
+          "icon": "/common/destiny2_content/icons/43aabdda156ffe4606d8443c28532a84.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 683481680,
+          "name": "Vex爆炸",
+          "description": "装备此武器皮肤以改变烈日弹丸的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/cdd8c75b22402125e5d465bc7b776f14.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 1960441750,
+          "name": "突破射击",
+          "description": "装备此武器皮肤以改变烈日弹丸的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/1a7bcd638423bd2e40af6f4604bee60f.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 2704911691,
+          "name": "热恋",
+          "description": "装备此武器皮肤以改变烈日弹丸的外观。已解锁的皮肤可供你账号中的所有角色使用。",
+          "icon": "/common/destiny2_content/icons/43ea51c001614bbffc973b533e061a33.jpg",
+          "category": "exotic_new_hand_cannon1_skins",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "type_hash": 3013937058,
+      "initial": 3617228241,
+      "source_flags": 7,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 871
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 3617228241,
+          "name": "烈日弹丸催化",
+          "description": "可以将异域催化插入此插槽。\n\n查看成就中的异域催化部分，了解在哪里可以获得催化。",
+          "icon": "/common/destiny2_content/icons/62890cb9e33bbed6a3587a1064dc860e.png",
+          "category": "v300_new_hand_cannon1_masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 354293076,
+          "name": "烈日弹丸催化",
+          "description": "将此武器升级为大师杰作。升级后，武器将获得强化能力，如提高的属性和/或额外的特性。",
+          "icon": "/common/destiny2_content/icons/4a37bd1fc1756b09f509396557937832.jpg",
+          "category": "v300_new_hand_cannon1_masterwork",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 223776600,
+          "name": "升级大师杰作",
+          "description": "使用烈日弹丸和它的烈日爆炸能力消灭敌人可解锁此升级。",
+          "icon": "/common/destiny2_content/icons/171c66ca05570c05c95b262ac24d761f.jpg",
+          "category": "v300_new_hand_cannon1_masterwork",
+          "stats": [
+            {
+              "statTypeHash": 155624089,
+              "value": 20,
+              "isConditionallyActive": false
+            },
+            {
+              "statTypeHash": 1240592695,
+              "value": 30,
+              "isConditionallyActive": false
+            }
+          ],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "type_hash": 0,
+      "initial": 0,
+      "source_flags": 1,
+      "visible": false,
+      "sets": [],
+      "plugs": []
+    },
+    {
+      "index": 9,
+      "type_hash": 1282012138,
+      "initial": 905869860,
+      "source_flags": 6,
+      "visible": true,
+      "sets": [
+        {
+          "field": "reusablePlugSetHash",
+          "hash": 5
+        }
+      ],
+      "plugs": [
+        {
+          "hash": 905869860,
+          "name": "击杀记录器",
+          "description": "记录使用武器消灭的敌人数量。",
+          "icon": "/common/destiny2_content/icons/2fa9b8e2b358de10643b14a058094f4b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        },
+        {
+          "hash": 3244015567,
+          "name": "熔炉竞技场击杀记录器",
+          "description": "记录使用武器击败熔炉竞技场对手的数量。",
+          "icon": "/common/destiny2_content/icons/b444ae01d264d6242d7a114fc6f23b9b.png",
+          "category": "v400.plugs.weapons.masterworks.trackers",
+          "stats": [],
+          "implementation": null,
+          "currently_available_in_definition": true
+        }
+      ]
+    }
+  ],
+  "source_extra_perks": [
+    "destiny2mod:source_3917450714"
+  ],
+  "fixed_archetype": "destiny2mod:source_4045839491",
+  "fixed_traits": [
+    "destiny2mod:source_4115637021"
+  ]
+}

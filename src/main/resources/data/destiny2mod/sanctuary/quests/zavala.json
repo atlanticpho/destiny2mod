@@ -1,0 +1,219 @@
+{
+  "quests": [
+    {
+      "id": "zavala_clear",
+      "vendor": "zavala",
+      "kind": "daily",
+      "title": "边境清剿",
+      "description": "在世界中击败原版或MOD敌对生物，至少包含两种敌人。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "击败敌对生物",
+          "target": 30,
+          "all_of": [
+            "hostile"
+          ]
+        },
+        {
+          "event": "kill",
+          "text": "不同敌人种类",
+          "target": 2,
+          "all_of": [
+            "hostile"
+          ],
+          "distinct": true
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "zavala_depths",
+      "vendor": "zavala",
+      "kind": "daily",
+      "title": "地下扫荡",
+      "description": "在Y≤40的地下战斗并设置不同位置的照明。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "地下击败敌人",
+          "target": 16,
+          "all_of": [
+            "hostile"
+          ],
+          "max_y": 40
+        },
+        {
+          "event": "place",
+          "text": "地下放置光源",
+          "target": 4,
+          "any_of": [
+            "light"
+          ],
+          "distinct": true,
+          "max_y": 40
+        }
+      ],
+      "reward": {
+        "reputation": 150,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:torch",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "zavala_solar",
+      "vendor": "zavala",
+      "kind": "daily",
+      "title": "烈日压制",
+      "description": "使用烈日枪械或已识别的烈日伤害击败敌人。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "kill",
+          "text": "烈日击杀",
+          "target": 20,
+          "all_of": [
+            "hostile",
+            "element:solar"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 75,
+        "glimmer": 150,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:arrow",
+            "count": 16
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "zavala_patrol",
+      "vendor": "zavala",
+      "kind": "daily",
+      "title": "先锋巡逻",
+      "description": "完成一次野外清剿或扫描巡逻。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成野外巡逻",
+          "target": 1,
+          "any_of": [
+            "patrol"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 150,
+        "glimmer": 300,
+        "dust": 0,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          }
+        ],
+        "armor": false
+      }
+    },
+    {
+      "id": "zavala_weekly",
+      "vendor": "zavala",
+      "kind": "weekly",
+      "title": "先锋勤务",
+      "description": "本期巡逻支线：完成3次野外巡逻。大型先锋行动另行开放。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成野外巡逻",
+          "target": 3,
+          "any_of": [
+            "patrol"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 500,
+        "glimmer": 750,
+        "dust": 100,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_core",
+            "count": 3
+          },
+          {
+            "item": "minecraft:cooked_beef",
+            "count": 16
+          },
+          {
+            "item": "minecraft:torch",
+            "count": 32
+          },
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 8
+          }
+        ],
+        "armor": true
+      }
+    },
+    {
+      "id": "zavala_nightfall",
+      "vendor": "zavala",
+      "kind": "weekly",
+      "title": "日落攻坚",
+      "description": "完成一场日落高难行动。",
+      "icon": "bounty_zavala",
+      "objectives": [
+        {
+          "event": "activity",
+          "text": "完成日落行动",
+          "target": 1,
+          "any_of": [
+            "nightfall"
+          ]
+        }
+      ],
+      "reward": {
+        "reputation": 750,
+        "glimmer": 1000,
+        "dust": 150,
+        "items": [
+          {
+            "item": "destiny2mod:enhancement_prism",
+            "count": 2
+          }
+        ],
+        "armor": true
+      },
+      "unavailable_reason": "日落行动尚未开放"
+    }
+  ]
+}
+

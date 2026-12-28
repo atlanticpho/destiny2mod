@@ -1,0 +1,146 @@
+{
+  "vertex": "d2_projectile_beam",
+  "fragment": "d2_projectile_beam",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    },
+    {
+      "name": "SourceMask"
+    },
+    {
+      "name": "SourcePalette"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Tint",
+      "type": "float",
+      "count": 3,
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Control",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "UVTransform",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SourceScale",
+      "type": "float",
+      "count": 1,
+      "values": [
+        2.375
+      ]
+    },
+    {
+      "name": "MaskMix",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Mode",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "PalettePhase",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "PaletteMaxLod",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "MaskTransform",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
