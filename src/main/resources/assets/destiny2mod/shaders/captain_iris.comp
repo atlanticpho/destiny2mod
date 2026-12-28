@@ -1,0 +1,119 @@
+#version 430 core
+// One invocation owns a complete quad, including the half-aligned boundary
+// between adjacent 54-byte Iris ENTITY vertices. No readback or atomics.
+layout(local_size_x=64) in;
+layout(std430,binding=0) readonly buffer Rest { uint src[]; };
+layout(std430,binding=1) readonly buffer Poses { float pose[]; };
+layout(std430,binding=2) writeonly buffer Entity { uint dst[]; };
+uniform int QuadCount;
+uniform int PoseStride;
+uniform int PoseBase;
+uniform int OrderStart;
+uniform bool Vanilla;
+
+vec3 skin(uint base, uint at) {
+    vec3 p=uintBitsToFloat(uvec3(src[at],src[at+1],src[at+2]));
+    uint ids=src[at+5];
+    precise vec3 sum=vec3(0);
+    for(uint i=0;i<4;i++,ids>>=8) {
+        float w=uintBitsToFloat(src[at+6+i]);
+        if(w==0.0)break;
+        uint m=base+(ids&255u)*12u;
+        precise vec3 v=vec3(pose[m],pose[m+4],pose[m+8])*p.x
+                     +vec3(pose[m+1],pose[m+5],pose[m+9])*p.y
+                     +vec3(pose[m+2],pose[m+6],pose[m+10])*p.z
+                     +vec3(pose[m+3],pose[m+7],pose[m+11]);
+        sum+=w*v;
+    }
+    return sum;
+}
+vec3 unit(vec3 v) {
+    float d=dot(v,v);
+    return d==0.0?v:v*(1.0/sqrt(d));
+}
+uint norm8(vec3 n,float w) {
+    uvec4 b=uvec4(ivec4(vec4(n,w)*127.0))&255u;
+    return b.x|(b.y<<8)|(b.z<<16)|(b.w<<24);
+}
+uint shorts(float a,float b) {
+    return (uint(int(a))&65535u)|(uint(int(b))<<16);
+}
+uint join16(uint a,uint b) {return (a>>16)|(b<<16);}
+vec3 skinNormal(uint base, uint at) {
+    uint first=uint(QuadCount)*40u+(at/10u)*3u;
+    vec3 n=uintBitsToFloat(uvec3(src[first],src[first+1],src[first+2]));
+    uint ids=src[at+5];
+    vec3 sum=vec3(0);
+    for(uint i=0;i<4;i++,ids>>=8) {
+        float w=uintBitsToFloat(src[at+6+i]);
+        if(w==0.0)break;
+        uint m=base+(ids&255u)*12u;
+        sum+=w*(vec3(pose[m],pose[m+4],pose[m+8])*n.x+
+                vec3(pose[m+1],pose[m+5],pose[m+9])*n.y+
+                vec3(pose[m+2],pose[m+6],pose[m+10])*n.z);
+    }
+    return unit(sum);
+}
+void main() {
+    uint q=gl_GlobalInvocationID.x, instance=gl_GlobalInvocationID.y;
+    if(q>=uint(QuadCount))return;
+    uint outQuad=instance*uint(QuadCount)+q;
+    uint sourceInstance=instance+uint(PoseBase);
+    uint color=0xffffffffu;
+    if(OrderStart>=0){
+        uint index=floatBitsToUint(pose[uint(OrderStart)+uint(PoseBase*QuadCount)+outQuad]);
+        q=index%uint(QuadCount);
+        sourceInstance=index/uint(QuadCount);
+        color=0x5ae1cdb4u;
+    }
+    uint base=sourceInstance*uint(PoseStride);
+    vec3 p[4]; vec2 uv[4];
+    for(uint i=0;i<4;i++) {
+        uint at=q*40u+i*10u;
+        p[i]=skin(base+12u,at);
+        uv[i]=uintBitsToFloat(uvec2(src[at+3],src[at+4]));
+    }
+    if(Vanilla){
+        for(uint i=0;i<4;i++){
+            uint o=outQuad*36u+i*9u;
+            uvec3 a=floatBitsToUint(p[i]);
+            dst[o]=a.x;dst[o+1]=a.y;dst[o+2]=a.z;dst[o+3]=color;
+            dst[o+4]=floatBitsToUint(uv[i].x);dst[o+5]=floatBitsToUint(uv[i].y);
+            dst[o+6]=shorts(pose[base+2],pose[base+3]);
+            dst[o+7]=shorts(pose[base],pose[base+1]);
+            dst[o+8]=norm8(skinNormal(base+12u,q*40u+i*10u),0.0);
+        }
+        return;
+    }
+    // Match Iris NormalHelper's flat QUADS branch after local skinning.
+    // Preserve the subtraction and sum order of the CPU quad normal.
+    // Fused operations here can change the last packed normal bit.
+    precise vec3 x=p[2]-p[0],y=p[3]-p[1];
+    precise vec3 face=x.yzx*y.zxy-x.zxy*y.yzx;
+    precise float squared=face.x*face.x+(face.y*face.y+face.z*face.z);
+    precise vec3 n=squared==0.0?vec3(0.0):face*(1.0/sqrt(squared));
+    vec3 e1=p[1]-p[0],e2=p[2]-p[0];
+    vec2 d1=uv[1]-uv[0],d2=uv[2]-uv[0];
+    float det=d1.x*d2.y-d2.x*d1.y;
+    float r=det==0.0?1.0:1.0/det;
+    vec3 t=unit(r*(d2.y*e1-d1.y*e2)),b=unit(r*(d1.x*e2-d2.x*e1));
+    uint normal=norm8(n,0.0), tangent=norm8(t,dot(b,cross(t,n))<0.0?-1.0:1.0);
+    uvec2 mid=floatBitsToUint((uv[0]+uv[1]+uv[2]+uv[3])*0.25);
+    uint light=shorts(pose[base],pose[base+1]),overlay=shorts(pose[base+2],pose[base+3]);
+    uint entity=shorts(pose[base+4],pose[base+5]),item=shorts(pose[base+6],0.0);
+    uint o=outQuad*54u;
+    for(uint i=0;i<4;i+=2,o+=27) {
+        uvec3 a=floatBitsToUint(p[i]),z=floatBitsToUint(p[i+1]);
+        uvec2 u=floatBitsToUint(uv[i]),v=floatBitsToUint(uv[i+1]);
+        dst[o]=a.x; dst[o+1]=a.y; dst[o+2]=a.z; dst[o+3]=color;
+        dst[o+4]=u.x; dst[o+5]=u.y; dst[o+6]=overlay; dst[o+7]=light;
+        dst[o+8]=normal; dst[o+9]=entity; dst[o+10]=item|(mid.x<<16);
+        dst[o+11]=join16(mid.x,mid.y); dst[o+12]=join16(mid.y,tangent);
+        dst[o+13]=join16(tangent,z.x); dst[o+14]=join16(z.x,z.y);
+        dst[o+15]=join16(z.y,z.z); dst[o+16]=join16(z.z,color);
+        dst[o+17]=join16(color,v.x); dst[o+18]=join16(v.x,v.y);
+        dst[o+19]=join16(v.y,overlay); dst[o+20]=join16(overlay,light);
+        dst[o+21]=join16(light,normal); dst[o+22]=join16(normal,entity);
+        dst[o+23]=join16(entity,item); dst[o+24]=mid.x; dst[o+25]=mid.y; dst[o+26]=tangent;
+    }
+}

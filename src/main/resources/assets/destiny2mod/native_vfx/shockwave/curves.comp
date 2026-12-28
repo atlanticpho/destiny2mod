@@ -1,0 +1,25 @@
+#version 430 core
+layout(local_size_x=1) in;
+layout(std430,binding=1) writeonly buffer Result { vec4 particleOut[]; };
+uniform float NormalizedAge;
+uniform float ExternalRadius;
+uniform float ExternalScale;
+vec4 nativeCubic(vec4 t,vec4 c) { return (c.x*t+c.y)*(t*t)+(c.z*t+c.w); }
+vec4 nativeSpline(vec4 t,vec4 a,vec4 b,vec4 c,vec4 d,vec4 knots) {
+    vec4 values=(a*t+b)*(t*t)+(c*t+d);
+    bvec4 passed=greaterThanEqual(t,knots);
+    // Piecewise cubic with a final endpoint. Exactly one lane contributes for ordered knots.
+    return vec4((passed.x!=passed.y?values.x:0.0)+(passed.y!=passed.z?values.y:0.0)
+               +(passed.z!=passed.w?values.z:0.0)+(passed.w?values.w:0.0));
+}
+void main() {
+    float distortion=((uintBitsToFloat(uvec4(0x3da3d70au,0x3f800000u,0x3f800000u,0x3f800000u))*(clamp(nativeCubic((clamp(vec4(NormalizedAge),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3ec05f4au,0x3ee92fb2u,0x3e2ce209u,0x00000000u))),0.0,1.0)).xxxx)).x;
+    float radius=((((uintBitsToFloat(uvec4(0x3fa00000u,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(NormalizedAge),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3f20e51du,0xbfedfc6eu,0x400ec4ebu,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x40500000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3fa00000u,0x3f800000u,0x3f800000u,0x3f800000u))))*(uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(ExternalRadius),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3fc00000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)))))*(uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(clamp(((vec4(ExternalScale)).xxxx*uintBitsToFloat(uvec4(0x40b1c717u,0x3f800000u,0x3f800000u,0x3f800000u))+uintBitsToFloat(uvec4(0xc0b55552u,0xbf800000u,0xbf800000u,0xbf800000u))),0.0,1.0),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3fa00000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)))))).x;
+    float dissolve=((uintBitsToFloat(uvec4(0x3f000000u,0x3f800000u,0x3f800000u,0x3f800000u))*(clamp(nativeCubic((clamp(vec4(NormalizedAge),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3e92493du,0x3f36db62u,0x00000000u,0x00000000u))),0.0,1.0)).xxxx)).x;
+    float brightness=((uintBitsToFloat(uvec4(0x41200000u,0x3f800000u,0x3f800000u,0x3f800000u))*clamp(nativeSpline((clamp(vec4(NormalizedAge),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3e7c91d1u,0xc151e4e2u,0x43fbc1f2u,0x00000000u)),uintBitsToFloat(uvec4(0x3f49c087u,0x41f940c8u,0xc4ba2187u,0x00000000u)),uintBitsToFloat(uvec4(0xbd08882fu,0xc1b2861eu,0x44b76cceu,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0x40aa7377u,0xc3f06f08u,0x3f800000u)),uintBitsToFloat(uvec4(0x00000000u,0x3f1f9b89u,0x3f7381d8u,0x3f800000u))),0.0,1.0))).x;
+    float opacity=((uintBitsToFloat(uvec4(0x3f000000u,0x3f800000u,0x3f800000u,0x3f800000u))*clamp(nativeSpline((clamp(vec4(NormalizedAge),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x419b3c83u,0x3e04fca4u,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0xc10c07d9u,0x3f0ef60eu,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0xbf8feda6u,0xbfc0d4c3u,0x00000000u)),uintBitsToFloat(uvec4(0x3f800000u,0x3f82b2d1u,0x3f517460u,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0x3c88893bu,0x3e99999au,0x3f800000u))),0.0,1.0))).x;
+    particleOut[0]=vec4(0,0,0,NormalizedAge);
+    particleOut[1]=vec4(0); // Explicit stationary, unrotated host emitter.
+    particleOut[2]=vec4(0,distortion,radius,dissolve);
+    particleOut[3]=vec4(brightness,opacity,0,0); // Host random rotation fixed to zero.
+}

@@ -1,0 +1,107 @@
+#version 430 core
+// Match SourceMeshSkinning.deform + BedrockPolyMesh.emit. The output is the
+// existing MC/Iris entity buffer, not a custom shader-pack vertex ABI.
+layout(local_size_x=64) in;
+layout(std430,binding=0) readonly buffer Rest { uint rest[]; };
+layout(std430,binding=1) readonly buffer Influences { uint influences[]; };
+layout(std430,binding=2) readonly buffer Palette { float palette[]; };
+layout(std430,binding=3) buffer Output { uint outputWords[]; };
+layout(std430,binding=4) readonly buffer PreviousPalette { float previousPalette[]; };
+layout(std430,binding=5) writeonly buffer PreviousPositions { vec4 previousPositions[]; };
+uniform int CornerCount,VertexStride,PositionOffset,NormalOffset,UvOffset,MidOffset,TangentOffset,InvertV;
+uniform mat4 Pose;
+uniform mat3 PoseNormal;
+uniform bool PreviousValid;
+uniform mat4 PreviousClip;
+
+float readRest(uint c,uint channel){return uintBitsToFloat(rest[c*10u+channel]);}
+mat4 boneMatrix(uint bone,uint offset){
+    uint o=bone*32u+offset;
+    return mat4(vec4(palette[o],palette[o+1u],palette[o+2u],palette[o+3u]),
+        vec4(palette[o+4u],palette[o+5u],palette[o+6u],palette[o+7u]),
+        vec4(palette[o+8u],palette[o+9u],palette[o+10u],palette[o+11u]),
+        vec4(palette[o+12u],palette[o+13u],palette[o+14u],palette[o+15u]));
+}
+mat4 previousBoneMatrix(uint bone){
+    uint o=bone*32u;
+    return mat4(vec4(previousPalette[o],previousPalette[o+1u],previousPalette[o+2u],previousPalette[o+3u]),
+        vec4(previousPalette[o+4u],previousPalette[o+5u],previousPalette[o+6u],previousPalette[o+7u]),
+        vec4(previousPalette[o+8u],previousPalette[o+9u],previousPalette[o+10u],previousPalette[o+11u]),
+        vec4(previousPalette[o+12u],previousPalette[o+13u],previousPalette[o+14u],previousPalette[o+15u]));
+}
+// Each invocation owns six consecutive corners. Even the 54-byte Iris stride
+// thus ends on a uint boundary; no two invocations RMW the same packed word.
+void storeByte(uint byteOffset,uint value){
+    uint word=byteOffset>>2u,shift=(byteOffset&3u)*8u,mask=255u<<shift;
+    outputWords[word]=(outputWords[word]&~mask)|((value&255u)<<shift);
+}
+void storeInt(uint byteOffset,uint value){
+    if((byteOffset&3u)==0u){outputWords[byteOffset>>2u]=value;return;}
+    for(uint b=0u;b<4u;b++)storeByte(byteOffset+b,value>>(b*8u));
+}
+void storeFloat(uint byteOffset,float value){storeInt(byteOffset,floatBitsToUint(value));}
+int packedNormal(float x){return int(clamp(x,-1.0,1.0)*127.0);}
+float decodedNormal(int x){return float(x)/127.0;}
+float safeRsqrt(float v){return v==0.0?1.0:1.0/sqrt(v);}
+uint packTangent(vec3 t,float w){
+    return (uint(int(t.x*127.0))&255u)|((uint(int(t.y*127.0))&255u)<<8u)
+        |((uint(int(t.z*127.0))&255u)<<16u)|((uint(int(w*127.0))&255u)<<24u);
+}
+// Actual Iris 1.8.14 NormalHelper.computeTangentSmooth. It projects the three
+// positions with the already byte-quantized vertex normal before UV derivation.
+uint tangentFor(vec3 n,vec3 a,vec3 b,vec3 c,vec2 ua,vec2 ub,vec2 uc){
+    a-=dot(a,n)*n;b-=dot(b,n)*n;c-=dot(c,n)*n;
+    vec3 e1=b-a,e2=c-a;vec2 d1=ub-ua,d2=uc-ua;
+    float determinant=d1.x*d2.y-d2.x*d1.y;
+    float reciprocal=determinant==0.0?1.0:1.0/determinant;
+    vec3 t=reciprocal*(d2.y*e1-d1.y*e2);
+    t*=safeRsqrt(dot(t,t));
+    vec3 bitangent=reciprocal*(-d2.x*e1+d1.x*e2);
+    bitangent*=safeRsqrt(dot(bitangent,bitangent));
+    float w=dot(bitangent,cross(t,n))<0.0?-1.0:1.0;
+    return packTangent(t,w);
+}
+void main(){
+    uint first=gl_GlobalInvocationID.x*6u;
+    if(first>=uint(CornerCount))return;
+    for(uint triangle=0u;triangle<2u;triangle++){
+        uint start=first+triangle*3u;if(start>=uint(CornerCount))break;
+        vec3 p[3],n[3];vec2 uv[3];
+        for(uint j=0u;j<3u;j++){
+            uint corner=start+j,base=corner*10u;
+            vec3 restP=vec3(readRest(corner,0u),readRest(corner,1u),readRest(corner,2u))/16.0;
+            vec3 restN=vec3(readRest(corner,5u),readRest(corner,6u),readRest(corner,7u));
+            vec3 sumP=vec3(0.0),sumN=vec3(0.0);
+            vec3 previousP=vec3(0.0);
+            uint begin=rest[base+8u],count=rest[base+9u];
+            for(uint influence=0u;influence<count;influence++){
+                uint at=(begin+influence)*2u,bone=influences[at];float weight=uintBitsToFloat(influences[at+1u]);
+                vec3 transformedP=(boneMatrix(bone,0u)*vec4(restP,1.0)).xyz;
+                vec3 transformedN=mat3(boneMatrix(bone,16u))*restN;
+                sumP=fma(vec3(weight),transformedP,sumP);sumN=fma(vec3(weight),transformedN,sumN);
+                if(PreviousValid)previousP=fma(vec3(weight),(previousBoneMatrix(bone)*vec4(restP,1.0)).xyz,previousP);
+            }
+            if(dot(sumN,sumN)>1e-12)sumN*=inversesqrt(dot(sumN,sumN));
+            p[j]=(Pose*vec4(sumP,1.0)).xyz;
+            if(PreviousValid)previousPositions[corner]=PreviousClip*vec4(previousP,1.0);
+            vec3 posedNormal=PoseNormal*sumN;
+            ivec3 encodedNormal=ivec3(packedNormal(posedNormal.x),packedNormal(posedNormal.y),packedNormal(posedNormal.z));
+            n[j]=vec3(decodedNormal(encodedNormal.x),decodedNormal(encodedNormal.y),decodedNormal(encodedNormal.z));
+            uv[j]=vec2(readRest(corner,3u),readRest(corner,4u));if(InvertV!=0)uv[j].y=1.0-uv[j].y;
+            uint outBase=corner*uint(VertexStride);
+            for(uint component=0u;component<3u;component++){
+                storeFloat(outBase+uint(PositionOffset)+component*4u,p[j][component]);
+                storeByte(outBase+uint(NormalOffset)+component,uint(encodedNormal[component]));
+            }
+            storeFloat(outBase+uint(UvOffset),uv[j].x);storeFloat(outBase+uint(UvOffset)+4u,uv[j].y);
+        }
+        if(TangentOffset>=0){
+            vec2 mid=(uv[0]+uv[1]+uv[2])/3.0;
+            for(uint j=0u;j<3u;j++){
+                uint outBase=(start+j)*uint(VertexStride);
+                storeFloat(outBase+uint(MidOffset),mid.x);storeFloat(outBase+uint(MidOffset)+4u,mid.y);
+                storeInt(outBase+uint(TangentOffset),tangentFor(n[j],p[0],p[1],p[2],uv[0],uv[1],uv[2]));
+            }
+        }
+    }
+}

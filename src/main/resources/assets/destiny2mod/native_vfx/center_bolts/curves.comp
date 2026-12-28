@@ -1,0 +1,89 @@
+#version 430 core
+layout(local_size_x=1) in;
+layout(std430,binding=0) readonly buffer BirthInputs { vec4 birthIn[]; };
+layout(std430,binding=1) writeonly buffer Result { vec4 particleOut[]; };
+uniform float Elapsed;
+uniform uint Seed;
+// BirthInputs: host axis XYZ / birth seconds. No native emitter shape is claimed.
+float random16(inout uint state) {
+    state=state*0x19660du+0x3c6ef35fu;
+    return float(state>>16u)*uintBitsToFloat(0x37800080u);
+}
+vec4 nativeCubic(vec4 t,vec4 c) { return (c.x*t+c.y)*(t*t)+(c.z*t+c.w); }
+vec4 nativeSpline(vec4 t,vec4 a,vec4 b,vec4 c,vec4 d,vec4 knots) {
+    vec4 values=(a*t+b)*(t*t)+(c*t+d);
+    bvec4 passed=greaterThanEqual(t,knots);
+    // Piecewise cubic with a final endpoint. Exactly one lane contributes for ordered knots.
+    return vec4((passed.x!=passed.y?values.x:0.0)+(passed.y!=passed.z?values.y:0.0)
+               +(passed.z!=passed.w?values.z:0.0)+(passed.w?values.w:0.0));
+}
+void main() {
+    uint id=gl_GlobalInvocationID.x;
+    vec4 birth=birthIn[id];
+    vec4 p[8],q[8],material[1],emitter[1];
+    for(int i=0;i<8;i++){p[i]=vec4(0);q[i]=vec4(0);}
+    material[0]=vec4(0);emitter[0]=vec4(1,clamp(Elapsed/0.4,0.0,1.0),0,0);
+    p[0]=uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u));
+    p[1]=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));
+    p[2]=uintBitsToFloat(uvec4(0x00000000u,0xbf800000u,0x00000000u,0x3dcccccdu));
+    p[3]=uintBitsToFloat(uvec4(0x00000000u,0xbf800000u,0x00000000u,0x3e800000u));
+    p[4]=uintBitsToFloat(uvec4(0x41a00000u,0x41700000u,0x41a00000u,0x00000000u));
+    p[5]=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));
+    p[6]=uintBitsToFloat(uvec4(0x40000000u,0x00000000u,0x00000000u,0x00000000u));
+    q[2]=vec4(normalize(birth.xyz),0);
+    q[3]=vec4(0); // Host birth position: grenade center.
+    uint state=Seed+id*7919u;
+    vec4 value0=(uintBitsToFloat(uvec4(0x437a0000u,0x3f800000u,0x3f800000u,0x3f800000u))+clamp(nativeSpline((clamp(vec4(emitter[0].y),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0xc001af29u,0xbfee8ba0u,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0x3f800000u,0x3f781659u,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0x00000000u,0x3e428f5cu,0x3f051eb8u,0x3f800000u))),0.0,1.0)*(uintBitsToFloat(uvec4(0x44bb8000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x437a0000u,0x3f800000u,0x3f800000u,0x3f800000u))));
+    emitter[0].z=value0.x;
+    vec4 value1=vec4(random16(state));
+    p[6].z=value1.x;
+    vec4 value2=vec4(random16(state));
+    p[6].w=value2.x;
+    vec4 value3=vec4(random16(state));
+    p[7].x=value3.x;
+    vec4 value4=vec4(random16(state));
+    p[7].y=value4.x;
+    vec4 value5=vec4(random16(state));
+    p[7].z=value5.x;
+    vec4 value6=vec4(p[6].z);
+    p[5].x=value6.x;
+    vec4 value7=((uintBitsToFloat(uvec4(0x3d4ccccdu,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(p[6].w),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0xbe3c3c5cu,0x3ebc3c3au,0x3f50f0e9u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3dcccccdu,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3d4ccccdu,0x3f800000u,0x3f800000u,0x3f800000u))))*(clamp(nativeCubic((clamp(vec4(p[7].x),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx);
+    p[5].z=value7.x;
+    vec4 value8=vec4(p[7].y);
+    p[5].w=value8.x;
+    vec4 value9=((uintBitsToFloat(uvec4(0x40c00000u,0x40400000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(p[7].x),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x41100000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x40c00000u,0x40400000u,0x3f800000u,0x3f800000u))))*(uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(p[2].w),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3f9c0000u,0xbee00000u,0xbfe40000u,0x3f800000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3fc00000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)))));
+    p[3].xyz=value9.xyz;
+    vec4 value10=(uintBitsToFloat(uvec4(0x3e19999au,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(p[7].z),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0xbd94aec9u,0x3f5c0725u,0x3e5a3ad2u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3f000000u,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3e19999au,0x3f800000u,0x3f800000u,0x3f800000u))));
+    p[6].x=value10.x;
+    vec4 value11=(uintBitsToFloat(uvec4(0x3d4ccccdu,0x3f800000u,0x3f800000u,0x3f800000u))*(clamp(nativeCubic((clamp(vec4(p[6].w),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx);
+    p[6].y=value11.x;
+    vec4 value12=(uintBitsToFloat(uvec4(0x3da3d70au,0x3f800000u,0x3f800000u,0x3f800000u))+(clamp(nativeCubic((clamp(vec4(p[6].w),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x3f900008u,0xbe000043u,0x00000000u,0x00000000u))),0.0,1.0)).xxxx*(uintBitsToFloat(uvec4(0x3dcccccdu,0x3f800000u,0x3f800000u,0x3f800000u))-uintBitsToFloat(uvec4(0x3da3d70au,0x3f800000u,0x3f800000u,0x3f800000u))));
+    material[0].z=value12.x;
+    vec4 value13=vec4(q[2].xyz,0.0);
+    q[4].xyz=value13.xyz;
+    vec4 value14=vec4(q[3].xyz,0.0);
+    q[5].xyz=value14.xyz;
+    vec4 value15=vec4(q[4].xyz,0.0);
+    q[6].xyz=value15.xyz;
+    vec4 value16=vec4(q[6].xyz,0.0);
+    p[1].xyz=value16.xyz;
+    vec4 value17=vec4(q[5].xyz,0.0);
+    q[7].xyz=value17.xyz;
+    vec4 value18=vec4(q[7].xyz,0.0);
+    p[2].xyz=value18.xyz;
+    // Bank 0 scalar is retained as the source lifetime candidate.
+    // Using it to normalize age is a host binding, distinct from material cb0.
+    float age=(Elapsed-birth.w)/max(material[0].z,0.000001);
+    p[3].w=clamp(age,0.0,1.0);
+    vec4 value19=(uintBitsToFloat(uvec4(0xbf000000u,0xbf800000u,0xbf800000u,0xbf800000u))*(clamp(nativeCubic((clamp(vec4(p[3].w),0.0,1.0)).xxxx,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u))),0.0,1.0)).xxxx);
+    p[5].y=value19.x;
+    vec4 value20=vec4(p[1].w);
+    q[2].w=value20.x;
+    vec4 value21=vec4((uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u))).x,(vec4(p[5].y)).xyz);
+    p[4].xy=value21.xy;
+    vec4 value22=vec4((uintBitsToFloat(uvec4(0x40000000u,0x3f800000u,0x00000000u,0x00000000u))).xy,((vec4(p[4].xy,0.0,0.0)-uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u)))).xy);
+    p[0].xyzw=value22.xyzw;
+    if(age<0.0 || age>=1.0)p[3].w=1.0;
+    for(int i=0;i<8;i++)particleOut[id*9u+uint(i)]=p[i];
+    particleOut[id*9u+8u]=emitter[0];
+}
