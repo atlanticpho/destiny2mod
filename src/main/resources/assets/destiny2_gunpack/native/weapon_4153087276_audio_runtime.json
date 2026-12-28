@@ -1,0 +1,1956 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_4153087276",
+  "local_shot": [
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_local_254543103",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_local_445774983",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_local_15803390",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_local_1028384080"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_remote_259392032",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_remote_281402864",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_remote_275875776",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_remote_863468906",
+    "destiny2_gunpack:weapon_4153087276.runtime_shot_remote_1028384080"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_4153087276.runtime_dry_local_767324459"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_4153087276.runtime_dry_remote_1055174412"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [],
+      "remote": []
+    },
+    "outside": {
+      "local": [],
+      "remote": []
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80d53abf_154127144"
+    },
+    {
+      "time": 0.1,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80a61b52_641851933"
+    },
+    {
+      "time": 0.5,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80d53ac2_384559602"
+    },
+    {
+      "time": 0.6333333,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80a60e88_704509103"
+    },
+    {
+      "time": 1.3333333,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80a60e6d_656681140"
+    },
+    {
+      "time": 1.4666667,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80d53ac5_499685561"
+    },
+    {
+      "time": 1.8333333,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80a61b52_641851933"
+    },
+    {
+      "time": 2.0333333,
+      "effect": "destiny2_gunpack:weapon_4153087276.runtime_reload_remote_80d53acb_796394598"
+    }
+  ],
+  "reload_length": 3.5,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CF9305",
+      "node": {
+        "offset": 28032,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 8,
+        "start": 0.0,
+        "hash64": "24493943CF4A0000",
+        "sound": "80D53FBA",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 19848,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D53FB9",
+      "sound": "80D53FBA",
+      "event": "5FE871DF",
+      "play": [
+        714223419,
+        251907455,
+        1028384080
+      ],
+      "stop": [
+        176571388
+      ],
+      "breaks": [],
+      "properties": [],
+      "seeks": [
+        {
+          "target": 251907455,
+          "source_xml": "<object name=\"CAkActionSeek\" index=\"65\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"9237\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"9238\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"9242\" type=\"sid\" name=\"ulID\" value=\"518944565\" />\n\t\t\t\t<field offset=\"9246\" type=\"u16\" name=\"ulActionType\" value=\"7683\" valuefmt=\"0x1E03 [Seek_E_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"9248\" type=\"tid\" name=\"idExt\" value=\"251907455\" />\n\t\t\t\t\t<field offset=\"9252\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"9253\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"9254\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"9255\" type=\"uni\" name=\"pValue\" value=\"100\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"9259\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"SeekActionParams\">\n\t\t\t\t\t\t<field offset=\"9260\" type=\"u8\" name=\"bIsSeekRelativeToDuration\" value=\"1\" valuefmt=\"0x01\" />\n\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t<field offset=\"9261\" type=\"f32\" name=\"fSeekValue\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9265\" type=\"f32\" name=\"fSeekValueMin\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9269\" type=\"f32\" name=\"fSeekValueMax\" value=\"0.8999999761581421\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<field offset=\"9273\" type=\"u8\" name=\"bSnapToNearestMarker\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"9274\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+        }
+      ],
+      "cross_stops": [
+        {
+          "target": 176571388,
+          "banks": [
+            "80D53FB9"
+          ],
+          "runtime_status": "retained_source_stop; native object mixer not executed"
+        }
+      ],
+      "mc_per_shot_grain": true
+    },
+    "dry_fire": {
+      "component": "80A6DCDB",
+      "node": {
+        "offset": 2912,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "1E2BDE11EE7F0000",
+        "sound": "80D48B31",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2752,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D48B30",
+      "sound": "80D48B31",
+      "event": "B62A5B60",
+      "play": [
+        1061353579
+      ],
+      "stop": [],
+      "breaks": [],
+      "properties": [],
+      "seeks": [],
+      "cross_stops": []
+    },
+    "environment": null,
+    "environment_layers": [],
+    "sustained": {
+      "loop_roots": [
+        251907455
+      ],
+      "onset_roots": [
+        714223419,
+        1028384080
+      ],
+      "end": {
+        "component": "80CF9305",
+        "node": {
+          "offset": 28032,
+          "schema": "80806640",
+          "name": "811C9DC5",
+          "parent": 0,
+          "flags_raw": 8,
+          "start": 0.0,
+          "hash64": "24493943CF4A0000",
+          "sound": "80D53FBA",
+          "immediate_root": true,
+          "parent_chain": [
+            {
+              "index": 0,
+              "offset": 19848,
+              "schema": "808091E3",
+              "name": "811C9DC5",
+              "parent": -1,
+              "flags_raw": 0,
+              "start": 0.0
+            }
+          ],
+          "dispatch_status": "admitted_immediate_root"
+        },
+        "bank": "80D53FB9",
+        "sound": "80D53FBA",
+        "event": "79223BA5",
+        "play": [
+          176571388
+        ],
+        "stop": [
+          455702693,
+          251907455
+        ],
+        "breaks": [],
+        "properties": [],
+        "seeks": [],
+        "cross_stops": [
+          {
+            "target": 455702693,
+            "banks": [
+              "80D53FB9"
+            ],
+            "runtime_status": "retained_source_stop; native object mixer not executed"
+          },
+          {
+            "target": 251907455,
+            "banks": [
+              "80D53FB9"
+            ],
+            "runtime_status": "retained_source_stop; native object mixer not executed"
+          }
+        ]
+      },
+      "entry_event": "5FE871DF",
+      "companion_event": "79223BA5",
+      "seek_actions": [
+        {
+          "target": 251907455,
+          "source_xml": "<object name=\"CAkActionSeek\" index=\"65\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"9237\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"9238\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"9242\" type=\"sid\" name=\"ulID\" value=\"518944565\" />\n\t\t\t\t<field offset=\"9246\" type=\"u16\" name=\"ulActionType\" value=\"7683\" valuefmt=\"0x1E03 [Seek_E_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"9248\" type=\"tid\" name=\"idExt\" value=\"251907455\" />\n\t\t\t\t\t<field offset=\"9252\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"9253\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"9254\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"9255\" type=\"uni\" name=\"pValue\" value=\"100\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"9259\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"SeekActionParams\">\n\t\t\t\t\t\t<field offset=\"9260\" type=\"u8\" name=\"bIsSeekRelativeToDuration\" value=\"1\" valuefmt=\"0x01\" />\n\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t<field offset=\"9261\" type=\"f32\" name=\"fSeekValue\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9265\" type=\"f32\" name=\"fSeekValueMin\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9269\" type=\"f32\" name=\"fSeekValueMax\" value=\"0.8999999761581421\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<field offset=\"9273\" type=\"u8\" name=\"bSnapToNearestMarker\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"9274\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+        }
+      ]
+    },
+    "no_separate_environment": null
+  },
+  "remote_reload_complete": true,
+  "unresolved_remote_reload": [],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed",
+  "sustained": {
+    "schema": 1,
+    "local": {
+      "start": [
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_start_local_254543103",
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_start_local_1028384080"
+      ],
+      "loop": [
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_loop_local_445774983",
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_loop_local_15803390"
+      ],
+      "grains": [],
+      "end": {
+        "inside": [
+          "destiny2_gunpack:weapon_4153087276.runtime_sustain_end_inside_local_241587348"
+        ],
+        "outside": [
+          "destiny2_gunpack:weapon_4153087276.runtime_sustain_end_outside_local_241587348"
+        ]
+      }
+    },
+    "remote": {
+      "start": [
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_start_remote_259392032",
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_start_remote_281402864",
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_start_remote_1028384080"
+      ],
+      "loop": [
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_loop_remote_275875776",
+        "destiny2_gunpack:weapon_4153087276.runtime_sustain_loop_remote_863468906"
+      ],
+      "grains": [],
+      "end": {
+        "inside": [
+          "destiny2_gunpack:weapon_4153087276.runtime_sustain_end_inside_remote_874448626"
+        ],
+        "outside": [
+          "destiny2_gunpack:weapon_4153087276.runtime_sustain_end_outside_remote_874448626"
+        ]
+      }
+    },
+    "source": {
+      "loop_roots": [
+        251907455
+      ],
+      "onset_roots": [
+        714223419,
+        1028384080
+      ],
+      "end": {
+        "component": "80CF9305",
+        "node": {
+          "offset": 28032,
+          "schema": "80806640",
+          "name": "811C9DC5",
+          "parent": 0,
+          "flags_raw": 8,
+          "start": 0.0,
+          "hash64": "24493943CF4A0000",
+          "sound": "80D53FBA",
+          "immediate_root": true,
+          "parent_chain": [
+            {
+              "index": 0,
+              "offset": 19848,
+              "schema": "808091E3",
+              "name": "811C9DC5",
+              "parent": -1,
+              "flags_raw": 0,
+              "start": 0.0
+            }
+          ],
+          "dispatch_status": "admitted_immediate_root"
+        },
+        "bank": "80D53FB9",
+        "sound": "80D53FBA",
+        "event": "79223BA5",
+        "play": [
+          176571388
+        ],
+        "stop": [
+          455702693,
+          251907455
+        ],
+        "breaks": [],
+        "properties": [],
+        "seeks": [],
+        "cross_stops": [
+          {
+            "target": 455702693,
+            "banks": [
+              "80D53FB9"
+            ],
+            "runtime_status": "retained_source_stop; native object mixer not executed"
+          },
+          {
+            "target": 251907455,
+            "banks": [
+              "80D53FB9"
+            ],
+            "runtime_status": "retained_source_stop; native object mixer not executed"
+          }
+        ]
+      },
+      "entry_event": "5FE871DF",
+      "companion_event": "79223BA5",
+      "seek_actions": [
+        {
+          "target": 251907455,
+          "source_xml": "<object name=\"CAkActionSeek\" index=\"65\" _bank_version=\"150\">\n\t\t\t\t<field offset=\"9237\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"9238\" type=\"u32\" name=\"dwSectionSize\" value=\"33\" valuefmt=\"0x21\" />\n\t\t\t\t<field offset=\"9242\" type=\"sid\" name=\"ulID\" value=\"518944565\" />\n\t\t\t\t<field offset=\"9246\" type=\"u16\" name=\"ulActionType\" value=\"7683\" valuefmt=\"0x1E03 [Seek_E_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"9248\" type=\"tid\" name=\"idExt\" value=\"251907455\" />\n\t\t\t\t\t<field offset=\"9252\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"9253\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"9254\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"9255\" type=\"uni\" name=\"pValue\" value=\"100\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"9259\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"SeekActionParams\">\n\t\t\t\t\t\t<field offset=\"9260\" type=\"u8\" name=\"bIsSeekRelativeToDuration\" value=\"1\" valuefmt=\"0x01\" />\n\t\t\t\t\t\t<object name=\"RandomizerModifier\">\n\t\t\t\t\t\t\t<field offset=\"9261\" type=\"f32\" name=\"fSeekValue\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9265\" type=\"f32\" name=\"fSeekValueMin\" value=\"0.0\" />\n\t\t\t\t\t\t\t<field offset=\"9269\" type=\"f32\" name=\"fSeekValueMax\" value=\"0.8999999761581421\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<field offset=\"9273\" type=\"u8\" name=\"bSnapToNearestMarker\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"9274\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+        }
+      ]
+    },
+    "adapter": "Source-owned onset/companion lifecycle; TriggerRate grains follow actual MC confirmed-round cadence; admitted continuous loop voices keep their instance; release or absent confirmations stop the voice and play the owned companion",
+    "source_seek_rtpc_dsp_executed": false
+  },
+  "unresolved_sequence_gate_dispatch": "No conditional audio admitted: []",
+  "source_audio_dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [
+      {
+        "consumer_bank": "80D53FB9",
+        "node": 455702693,
+        "source_bank": "80A61000",
+        "equivalent_banks": [
+          "80A61000",
+          "80A61087",
+          "80D498AC",
+          "80D4B59E",
+          "80D4B87A",
+          "80D4BBCD",
+          "80D4BBF3",
+          "80D4BBFB",
+          "80D4BC03",
+          "80D4BC05",
+          "80D4BC15",
+          "80D4BC1C",
+          "80D4BD26",
+          "80D4C22F",
+          "80D4C232",
+          "80D4C244",
+          "80D4C36F",
+          "80D522CE",
+          "80D523B5",
+          "80D53D69",
+          "80D53D6B",
+          "80D53D98",
+          "80D53DAB",
+          "80D53DB2",
+          "80D53DE0",
+          "80D53DE2",
+          "80D53DE4",
+          "80D53DED",
+          "80D53E04",
+          "80D53E58",
+          "80D53EBC",
+          "80D53EDB",
+          "80D53EED",
+          "80D53F1D",
+          "80D53F23",
+          "80D53F29",
+          "80D53F2B",
+          "80D53F2D",
+          "80D53F9B",
+          "80D54832",
+          "80D54834",
+          "80D54839",
+          "80D54841",
+          "80D54868",
+          "80D54BAF",
+          "80D54BB1",
+          "80D54BB7",
+          "80D54BB9",
+          "80D54BBB",
+          "80D54BBF",
+          "80D54BC5",
+          "80D54BC7",
+          "80D54BCB",
+          "80D54BD1",
+          "80D54BD3",
+          "80D54BD5",
+          "80D54BD7",
+          "80D54BDB",
+          "80D54BDD",
+          "80D54BE3",
+          "80D54BE5",
+          "80D54BE7",
+          "80D54BEB",
+          "80D54BED",
+          "80D54BEF",
+          "80D54BF1",
+          "80D54BF6",
+          "80D54BF8",
+          "80D54BFA",
+          "80D54BFC",
+          "80D54BFE",
+          "80D54C00",
+          "80D54C02",
+          "80D54C04",
+          "80D54C06",
+          "80D54C08",
+          "80D54C0A",
+          "80D54C19",
+          "80D54C1B",
+          "80D54C1D",
+          "80D54C1F",
+          "80D54C21",
+          "80D54C23",
+          "80D554B4",
+          "80D554C1",
+          "80D554C6",
+          "80D554C8",
+          "80D554CA",
+          "80D554CC",
+          "80D554CE",
+          "80D554D0",
+          "80D554D5",
+          "80D554D7",
+          "80D554DC",
+          "80D554E1",
+          "80D554E3",
+          "80D554E5",
+          "80D554E7",
+          "80D554E9",
+          "80D554EB",
+          "80D554ED",
+          "80D554EF",
+          "80D554F6",
+          "80D554F8",
+          "80D554FA",
+          "80D554FE",
+          "80D55500",
+          "80D55502",
+          "80D55504",
+          "80D55506",
+          "80D5550D",
+          "80D5550F",
+          "80D55511",
+          "80D55513",
+          "80D55515",
+          "80D55517",
+          "80D55519",
+          "80D5551B",
+          "80D5551D",
+          "80D5551F",
+          "80D55521",
+          "80D55884",
+          "80D55886",
+          "80D55888",
+          "80D5588A",
+          "80D5588C",
+          "80D55890",
+          "80D55892",
+          "80D55897",
+          "80D5589C",
+          "80D5589E",
+          "80D558A7",
+          "80D558A9",
+          "80D558AB",
+          "80D558B0",
+          "80D558B2",
+          "80D558B4",
+          "80D558B6",
+          "80D558B8",
+          "80D558BA",
+          "80D558BC",
+          "80D558BE",
+          "80D558C2",
+          "80D558C4",
+          "80D55918",
+          "80D55923",
+          "80D55925",
+          "80D55927",
+          "80D55932",
+          "80D55934",
+          "80D55936",
+          "80D55938",
+          "80D55B27",
+          "80D7A325",
+          "80D7A377",
+          "80D7A385",
+          "80D7A3D0",
+          "80D7A3DA",
+          "80D7A487",
+          "80D7A50B",
+          "80D7A50D",
+          "80D7BC52",
+          "811E611F",
+          "811E6121",
+          "811E612C",
+          "811E6133",
+          "811E6135",
+          "811E61CE",
+          "811E61D0",
+          "811E6888",
+          "811E6B08",
+          "811E6B0A",
+          "811E6BB4"
+        ],
+        "bank_sha256": "0831315429b55e64bda096022e6e05a971e1d530c51eb97453779a8386f7e52e",
+        "hirc_sha256": "c4689a055bd16cd78acee789f9e88a9172d6a7f2439bae9120ab53200e4bb579"
+      }
+    ],
+    "external_media": [],
+    "lookups": [
+      {
+        "checked": 88494,
+        "package_snapshot_sha256": "2393CC130022D3FC11BE392F750D01A1E0AAA7FEB20A4F9392CE9E0A660B63A3",
+        "requested": [
+          "1B2978A5"
+        ],
+        "strategy": "DESTINY2_LATEST",
+        "package_pattern": ".*",
+        "game_directory": "E:/SteamLibrary/steamapps/common/Destiny 2",
+        "action": "audio-nodes",
+        "lookup_complete": true,
+        "matches": [
+          {
+            "sha256": "0831315429B55E64BDA096022E6E05A971E1D530C51EB97453779A8386F7E52E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_0130_1.pkg",
+            "hash": "80A61000"
+          },
+          {
+            "sha256": "578ABF0259B1189CE3D3DF31555F5BDAAF34D5F0CD2D10E2193046614985A101",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_0130_1.pkg",
+            "hash": "80A61087"
+          },
+          {
+            "sha256": "6376B93851060AE6607AA892911FE64564F0FFCAD2C509F7C966357C207BEA2C",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E611F"
+          },
+          {
+            "sha256": "A8F9005AD711697251B2817051098EDA557ED6DFCCEFEB9F5AA10CCEE47B2E86",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6121"
+          },
+          {
+            "sha256": "B76E538A885115CA59B1F04578DBE6F9C85648F42818655A34410F6101A49C36",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E612C"
+          },
+          {
+            "sha256": "2C2EA3AF7617716D827E208F9FF54111EDF5724726CAC4B0881A3C0D867E7956",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6133"
+          },
+          {
+            "sha256": "0BC7B8710B2F984A454897A8027EDA3F6B3F9F2309506B75220D85AEA179C6E2",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6135"
+          },
+          {
+            "sha256": "9291474A44BB0B639C4126BF9490BC6FC7A69B5C51AFE4463247481FC0C41119",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E61CE"
+          },
+          {
+            "sha256": "6643DEDE4BF1D19F762ADA189041922CF1AB08761D3EDD4AA8EECE36C7C02642",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E61D0"
+          },
+          {
+            "sha256": "C13A227CA34D2AA06A3D72B4768D2B97C8744A777A478AE37E77E2362AA3D4A4",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6888"
+          },
+          {
+            "sha256": "BA68C28D9F49C3AD5BA41AA33D9BB8914E2E5FD67288C75C3D302F5CEF349866",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6B08"
+          },
+          {
+            "sha256": "C074AB57E0AC9592A28E3878AD3542E506FC133DFBB72B67F5C97615B9F61C4C",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6B0A"
+          },
+          {
+            "sha256": "3CCD61C5CD2D12D148EFADFB48A59D6DBE92CDE0BBDC6403B616DE39048D9F0D",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_04f3_1.pkg",
+            "hash": "811E6BB4"
+          },
+          {
+            "sha256": "4CCBFAB1BC5E5B32A15ADE5D79595299D7DB47C5376594B6C84F6FD3C28CA682",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a4_2.pkg",
+            "hash": "80D498AC"
+          },
+          {
+            "sha256": "55B62CA4B15E66D34088A90AD3A6D0617089FF23E94169246194D241CBD7C4C7",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4B59E"
+          },
+          {
+            "sha256": "AFCD7585DF2C9A796922AFD769A312C7784A27278CCBC4C14029B84FC9AF47AB",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4B87A"
+          },
+          {
+            "sha256": "164CEE38F398985D8F938323D3969045063D8A970C5092C72FAB50EBB7C78C1B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BBCD"
+          },
+          {
+            "sha256": "024A2D273E6512327796A1EA31701EBD1812995C0B56C46AD6191F8AAB51FD77",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BBF3"
+          },
+          {
+            "sha256": "1597257E58147ABF3559F10A7A0C7797AD87793BA3D86F9F2A160485EFA232AB",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BBFB"
+          },
+          {
+            "sha256": "C29DE64B2AD6E1D1034D80CA5E7AFF5972A6B1BC1D1EDA6AE05941019091E76E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BC03"
+          },
+          {
+            "sha256": "58CC729F66B060BA1DA613FE0EA1BA2D90C1ECA23D811D2E5CA4AE508216B888",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BC05"
+          },
+          {
+            "sha256": "F1B0D5AC669F096372B4CC877688506F50D39D784162BD6D2CA2F2D7140F5E22",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BC15"
+          },
+          {
+            "sha256": "041042BFB02901330AAA90C7F013AA387DE47AE4488FB19D960FC35F6D6F90C9",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BC1C"
+          },
+          {
+            "sha256": "62755BB67BD057D57B4255CD58285A31FD03672238832E79DE050CB193B02CA7",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a5_1.pkg",
+            "hash": "80D4BD26"
+          },
+          {
+            "sha256": "62D39EC70C830B40359D3B9579105DB67AE330E58B1B3216DC679D5779517D4E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a6_1.pkg",
+            "hash": "80D4C22F"
+          },
+          {
+            "sha256": "08B5E9EDB386288D68847A0B8169C92505AD4133D016F212CF153D2CEAF3F16E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a6_1.pkg",
+            "hash": "80D4C232"
+          },
+          {
+            "sha256": "72D371E9C902225668360EE90336427BBF294CC6CF588C09BE91EEE7AA597412",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a6_1.pkg",
+            "hash": "80D4C244"
+          },
+          {
+            "sha256": "407A334A92258CF7A3ADD2BF2050345E473048D793BACFB6C11AAB32AD256144",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a6_1.pkg",
+            "hash": "80D4C36F"
+          },
+          {
+            "sha256": "280723DAEDC0AE862FE6B293F8FCA5C0ED6FBD4C443A8CE26C644E11AE2EB026",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D522CE"
+          },
+          {
+            "sha256": "0312A95F678F9C54E20560FFF39D472F052EA7E1AC6C520DEBF72510671CFFB3",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D523B5"
+          },
+          {
+            "sha256": "08C31474B7F338287A56081C6E741ACACB181DA9747BCB76F946F5AF183084E9",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53D69"
+          },
+          {
+            "sha256": "BC697A46E071992F0B6C20BEC00AAD3110F8A2B22D9929CB615FBF63546D081A",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53D6B"
+          },
+          {
+            "sha256": "2E271ED03A9141DD0B877450A2D5478337A387109ED1BAFA31ADDAF2DAA1CEFC",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53D98"
+          },
+          {
+            "sha256": "4744F7F09D37FD2BC80251B71C44A4396F9B132F0FF4D9D802BB5DC443380A31",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DAB"
+          },
+          {
+            "sha256": "2C4EE1962D497EC1C8D9EE80A6E46367616C8D607F7680032B56079AAA4D7E61",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DB2"
+          },
+          {
+            "sha256": "E19E36C38CFC313C9A220C153DEEDA485AEC1717CC5D08BB1695ED4FC31097F8",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DE0"
+          },
+          {
+            "sha256": "306E20C589E0FE1C9D94C49EEFD275531B96E66BFCBF3C54172841030538AFFF",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DE2"
+          },
+          {
+            "sha256": "84FA897FD262174EC925BA4F8D4639BF22D969B333A9E647D2E61FD173B96C07",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DE4"
+          },
+          {
+            "sha256": "DA70562944A74508114C14AA52C48877BD663A3FB679D2B36D8A0F19DD0286DA",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53DED"
+          },
+          {
+            "sha256": "B545B537D1C2654B6CD7A8EE5B2AB4B448428BECA0A618B1C901754F33CE39F4",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53E04"
+          },
+          {
+            "sha256": "61CDF00BF1EEE457664CDEA7CAC1DEA0A06503EDB1CF9042AF661BED9BF51A9B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53E58"
+          },
+          {
+            "sha256": "935803837A6673F78B3E302D5FE36A3DBB1C9A57CE4E570A2785728FDA7BE3AE",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53EBC"
+          },
+          {
+            "sha256": "921F9C16883CBA90F44E144452FA0F7FBAA480AD86C5BCD4D028DA2525545BF9",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53EDB"
+          },
+          {
+            "sha256": "A1F1ADD9CC85E58291615A1C366AD6F20F2F93C0B5891D15FD5CFECD4E842A00",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53EED"
+          },
+          {
+            "sha256": "63516772D1B7E6A8913C31B08759D6E1323D1754A2FAC2304FD1E7A60DAF771B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F1D"
+          },
+          {
+            "sha256": "8402760A37FC266A61F3232EE91A28FDDC841862244F2ADB1BCE72266D70BDC3",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F23"
+          },
+          {
+            "sha256": "5395E0DB797A2BF9EA9CD4897FA225B46585812BE13086CC39BB1F1E70F42166",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F29"
+          },
+          {
+            "sha256": "8223CB7C9397B146044981F6D83A395969E1046D7DC2CA330DE034784E6A1883",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F2B"
+          },
+          {
+            "sha256": "328522FBB9791E95689390645E96E1688D85E09640B49905DBC9C07424BE16C1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F2D"
+          },
+          {
+            "sha256": "D0CCA004E77FDDF84964E30F699E032CB0B80601DD494D7E6F961A511B8E888F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02a9_1.pkg",
+            "hash": "80D53F9B"
+          },
+          {
+            "sha256": "DAA4C448D66F02622891CD058B8D8FF6C053280DA61496B5D51469B34E96A603",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54832"
+          },
+          {
+            "sha256": "E79DCA876C770F68487E0C516D47ABB52AEB0C4DA86FB7234DB386D6D9408874",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54834"
+          },
+          {
+            "sha256": "A916CCD76EC5CDDECE94F8D961F8C4B8ABAB861B4BDD14F85676A7ABA756C324",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54839"
+          },
+          {
+            "sha256": "B53D30130C3B3FFC597DD0828A0E5B5640F7BC507AAD621CBDBF98BF96480027",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54841"
+          },
+          {
+            "sha256": "D77B6A760AFDB80571542E2457645207CFA8C549796F96CBE22ED5102B6A7D53",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54868"
+          },
+          {
+            "sha256": "121BD3ADAEDA46407EDE498ECB6D25E19F551C671BD76107912670AFCBA669BA",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BAF"
+          },
+          {
+            "sha256": "1CE69FCBA107B7DD72F8E3A1F26174A1387A369274DE2AD1CB53FAF109083AE1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BB1"
+          },
+          {
+            "sha256": "D086193DCB38F835E3F790CB0450222471E1E0535FB9FF5DF7F5D513981ACE30",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BB7"
+          },
+          {
+            "sha256": "622D7E91B105620B4FBB3F1FC067E3E3779A9AF6723BA78EA3729E73AD786302",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BB9"
+          },
+          {
+            "sha256": "CCF245D7CB65131038D77F27E3968E1AA726D8A9E54082DF037C9271EF638E1D",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BBB"
+          },
+          {
+            "sha256": "C0A83C6997F3A0C5AAA806D4F765CBF5480CBBAF970B1D7DF3D98DD8AF840B11",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BBF"
+          },
+          {
+            "sha256": "37DA7DD2C3F177BD358D8CC2FCCF52F5C2E398E7264DCD73C2DEB47E4FB3724B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BC5"
+          },
+          {
+            "sha256": "DB1CE02644C827596A9AC4BD081596F28E1CF193253CB1DB60DB71CB02112BC6",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BC7"
+          },
+          {
+            "sha256": "FB136384BBCC916A80D53E346091FBAE60A99FF8B28FDEDACA675501E0896A16",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BCB"
+          },
+          {
+            "sha256": "E529314BD8D580885EE7616860A3340C9FF09DC36E68FC60DE8CB47FA0073550",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BD1"
+          },
+          {
+            "sha256": "3F20DA8EADD4EE9A9CE760885CBAD58F4F85C6B209D4847B0317B58AAB258030",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BD3"
+          },
+          {
+            "sha256": "42B8107D20E605AB87C185BC2A0CD04451BEF67C2CA6E0F08ED0CB6416E66992",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BD5"
+          },
+          {
+            "sha256": "35898D0C2EAF3BFD3FA5E6C7BB7769741318FA21AE917F6FC122C9936F07395F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BD7"
+          },
+          {
+            "sha256": "773D14374CBB39666AD03A0060A75E8DAF3CB8566A61D5DDF360E0484D60471B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BDB"
+          },
+          {
+            "sha256": "484AD6D00B4B3B83705904FFE8597D5D05ED07398787074B290F1536231F362F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BDD"
+          },
+          {
+            "sha256": "16B46D98FC287B96EC90CBB3FFFB0CE7F0E10BEF1156C9002680749A9CDD0AC0",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BE3"
+          },
+          {
+            "sha256": "CF8B275FF538B3F3A56CD7DA7ED81538E5309DB1860F80B27C99A8B27FFBA658",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BE5"
+          },
+          {
+            "sha256": "EF0CD742B64597F1ED5929C7F8531C8F10317525B5BC3B3848215A023700550F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BE7"
+          },
+          {
+            "sha256": "74E20FB5D0DCD8B9016EA9BE9E57FE3FB861C59738640D9D8ABC75AB75932278",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BEB"
+          },
+          {
+            "sha256": "8A17122E0A7E02FA0985B32823991278E3ADB8DCA1DDCCB4A5407680A8262F50",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BED"
+          },
+          {
+            "sha256": "97156BCE5B37000FDD2EDD743E0CBBD800F7480FDC2AE0F54DCAD6ECD3738990",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BEF"
+          },
+          {
+            "sha256": "C8B5290B656282555A272043A6085750A5C53266D87A63406A2774AB1C40C530",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BF1"
+          },
+          {
+            "sha256": "D0E8F7916688FD1B0F12E463336A5727F158A8B8ED252FD25B8C683424B267C1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BF6"
+          },
+          {
+            "sha256": "5F516838D90FD25851823BEF033BBA8996D06AEE551CE935E71A98E7DE7C6188",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BF8"
+          },
+          {
+            "sha256": "49994D83BCD097B3B2193FF5E345D9051B67425036E2E5C05C5168D4E7C3BB69",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BFA"
+          },
+          {
+            "sha256": "7A6C06CBBF108CC3A0A0D7C935D0F234E7A9FBC39F283AC2EC08274135E7F3AB",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BFC"
+          },
+          {
+            "sha256": "1A0A12C2A7DEC5906CA25F0C10C9D77AA30DD1DD4608C6044E0C2D3614FE8047",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54BFE"
+          },
+          {
+            "sha256": "0312367678EA7785803A05BD78408CF32F2A75C64255C2065544323ABAE49B42",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C00"
+          },
+          {
+            "sha256": "AC7724EF804175E4EE20AA317E8BD6B98F1AF3395512C3682C14CF7D3A26ED3A",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C02"
+          },
+          {
+            "sha256": "29D574E3683A2B1DC37891F5B2D0A3421F47159CDD40D5D3EF558A86C0E4DB8B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C04"
+          },
+          {
+            "sha256": "B292B562C407E10A63CA1D86684DFD827A646EF60A2FA7FE83DD0EB524FD7852",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C06"
+          },
+          {
+            "sha256": "8FE44C1A8F4456845E9A887DADD871225F015E45B3576929914A17937537BD42",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C08"
+          },
+          {
+            "sha256": "83424840D30ED3BB7EAAC970DD29045FF4A213110289446F265C4C5084B78B58",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C0A"
+          },
+          {
+            "sha256": "FBACA88212F9FF5418D89267C7222A1122D5178A7C764E8F8F8E254ADCC2CA5D",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C19"
+          },
+          {
+            "sha256": "E278656D6E6E9C21AC3C3FFAA145D49AF97F687E7534B53B2C952D2E7E5C9798",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C1B"
+          },
+          {
+            "sha256": "F8FD32F7930EB763E1DAB24D128E80AB21F097901C23C094C9709AE297CD5D8F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C1D"
+          },
+          {
+            "sha256": "9982F2DF790AE37BB9831C3AF643E48671AC7D109BAEDA7F0C374B2CCB477323",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C1F"
+          },
+          {
+            "sha256": "B309AF40EB7B8AE8460D6809449BAD5E110CEFE39D0EE7D6AE303E1B8AA03D97",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C21"
+          },
+          {
+            "sha256": "CA6DDCC656D9438BCE91E61FB6E72F5E1A97F00629DB286EC0C4DBCB46B78CF6",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D54C23"
+          },
+          {
+            "sha256": "148A2704EE9A601BEA0C9B6CF5BAE099BB0684E77A47878D7767478C64A91E29",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554B4"
+          },
+          {
+            "sha256": "B74F2E225812CB399D028ECA8022C643BB2248CBFE5590F9F735F67B1C92BFA0",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554C1"
+          },
+          {
+            "sha256": "654FA439CA56B922609F099DAE3A29297409243A10024E3FD7E11D35EE8D8FB4",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554C6"
+          },
+          {
+            "sha256": "614EC1B738577DD5072F31E168FFE9444F46F656561526946AF6D086AF0608EE",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554C8"
+          },
+          {
+            "sha256": "A167E530B01A4BB6FC78DFBB6241FEB5F2D65331DDA9D1365589AAD559984A37",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554CA"
+          },
+          {
+            "sha256": "4FC26C6F4E6B1A41537938C7984EBAD7D0D1FDCFBF522A2A9BDA610FF9505975",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554CC"
+          },
+          {
+            "sha256": "B9C4A72CE4BE2E9107C49D7A67B8F55DB41B671FB1BC7AD0C91A92FD3CA2DD44",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554CE"
+          },
+          {
+            "sha256": "99BA0495A407C69E47B9DCCD1977D95D4C54EF6EC8FDCAAE431A18D001BBD02C",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554D0"
+          },
+          {
+            "sha256": "353125C1C291983154B2EBC0F74E0D0466B4D567F8601BF9A0D3C1678E18609F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554D5"
+          },
+          {
+            "sha256": "6C3B44805F5597C006BD455DC6D7D9A51114C12E695FFAAE54F5A277C529A5FC",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554D7"
+          },
+          {
+            "sha256": "FEE305702CB89C4CBAC9D3BFB6912CAC2F00B2C39D0EB03FF6188A0F3608A8C1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554DC"
+          },
+          {
+            "sha256": "8B76B3F57B778D510B95D683587191EBB2BFA6FD89EE6334F236CF634792B37F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554E1"
+          },
+          {
+            "sha256": "C17F6D0265E0514E68416FDCB848A718E3A11C09CAF5A7826705FFC9AA008CEE",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554E3"
+          },
+          {
+            "sha256": "3AB4F0F13B13FC024CD8306D23F69CF3DBB8A6F3B1B55A5A072712BBAB0B67CC",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554E5"
+          },
+          {
+            "sha256": "264DFEE8ADBC1EFA94F210BDAECA18C7A9CCA31FA6C4CBF97FFB16AD8AFE25AC",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554E7"
+          },
+          {
+            "sha256": "62E8D67D209C6D5594252FA8EE9DD904ED70EBF1F8A626B6320E398645682236",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554E9"
+          },
+          {
+            "sha256": "A2EF85D0EFBE88CA5DD485EBEC803C7107973F9D441D0FA2307697C996AAF304",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554EB"
+          },
+          {
+            "sha256": "011CDE4AC59BDD61382AB18917E4A3E95DC6F9CC9247932BA7119AA608961C9F",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554ED"
+          },
+          {
+            "sha256": "493AE09D01F4564D174DEB284A0746EE1540FD93EF01605E095EEC8B3FA69A66",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554EF"
+          },
+          {
+            "sha256": "4D375B3929A6195EABAE07CA0254CB4CE0AF16A913E7D6A9091473A80FAFAB19",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554F6"
+          },
+          {
+            "sha256": "CCE49C37795F2A82BFE546C532D18F1B805F847DEE25A285D5EF3FE8ED177193",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554F8"
+          },
+          {
+            "sha256": "D6F069490A13D325ED6D3C9D84698043D43E0313C54994D0866F44C87A17B275",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554FA"
+          },
+          {
+            "sha256": "0FC9B0A18E6C47BD7FA84673E327DEE56E988820FE01DAE240F245999DA56E4A",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D554FE"
+          },
+          {
+            "sha256": "39C13E430542D4E25EEABFC3181340E868FF78BC96619E98933B4B35D2826544",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55500"
+          },
+          {
+            "sha256": "619E12E7A8945CE2944163C23C67983BA88945D3F0BE00BA36C2E2D5789FA7C6",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55502"
+          },
+          {
+            "sha256": "919427064344636D13A42C2090FBAB36808CC5042F3E8FFCECF4598DF3DB6919",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55504"
+          },
+          {
+            "sha256": "3818104A868569E53880A7DEAA7E68A9F34E65605B434C4CDA72D106554219D0",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55506"
+          },
+          {
+            "sha256": "5779122402BDE01EE3E982C0B6AEBDCBEF36D002989E74AEF4D012CBB4F1BC73",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5550D"
+          },
+          {
+            "sha256": "ADF61B2CAD8AF068FC8CA64D3A9A907DC4DAFC67A9355B8E752AFD6847DAB97E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5550F"
+          },
+          {
+            "sha256": "6F16775ECD3D010E445BC6D80480C52BEE3BEC51969E53FADA31C96815CE1596",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55511"
+          },
+          {
+            "sha256": "5FD71F4668FDE013441105F50072D825E3BFB505CF4689A514C0A5871370F7D7",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55513"
+          },
+          {
+            "sha256": "F37D139941A4E913AE98A85031893DAE2573161C38A1EBA8F909610848F69D4E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55515"
+          },
+          {
+            "sha256": "EFA575914B09D76B7A1B790953959AA933AC8628D70035D05906169183BE6B69",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55517"
+          },
+          {
+            "sha256": "5B9D2C30A12463C631872495292C5148DDB91A2D6080085B435F13EA40856C8B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55519"
+          },
+          {
+            "sha256": "97A3D720EF6F20C07F7B327F3AA5C4F398624F3CC2AB5C71AD4253283B1D9181",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5551B"
+          },
+          {
+            "sha256": "038827BEE5017BAF6608DC3D71B3A114B093B65E3B968E6E827A155985289358",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5551D"
+          },
+          {
+            "sha256": "10686ABD2596CBF11E11ABE41B9AFC185CAA258F79CC966EED68592C97DB2471",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5551F"
+          },
+          {
+            "sha256": "B5E9F17817220C80B34DBEA937412DBECD8FDAAF3F94DE7A5DF3C72941EB9D07",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55521"
+          },
+          {
+            "sha256": "83F45B6C264F178122DC262056A6396CDD575F553C93031E0A4DDCB5C0D0E68B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55884"
+          },
+          {
+            "sha256": "64A92EBDFC348E2918634C76B57F04E5B3AC2488FD7CA4614A2B3DFD1F99B5E5",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55886"
+          },
+          {
+            "sha256": "0890D48EAE633A2526D67150D25B56637FCB65B4B707E141E9828E998EE0D803",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55888"
+          },
+          {
+            "sha256": "29D0CB84258CAF0C71835F74D871E57D65D7B197174992158ECD0EDA58C3B23D",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5588A"
+          },
+          {
+            "sha256": "1E9ADA4B8A5D99AC512B46AB209DFA5635AD443834104482D12B1172B1711E7B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5588C"
+          },
+          {
+            "sha256": "B9EFF604CCB9746E525CF51C422CC2E3138D4AF454CE5DC83152DA6C1CC6F3E2",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55890"
+          },
+          {
+            "sha256": "F4CC390520C865D0450E12F359DF62FC60C729D8287EA3AD360C0CB9A1A1B5D1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55892"
+          },
+          {
+            "sha256": "58673C8B3BE606F91AD970363D9EF25911C7CF394489D5F53351DB2C4EC5E99E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55897"
+          },
+          {
+            "sha256": "B38DC7B16471C346E7AA20AD22DE11CE4D39E5EAFCE30E4D7C844F9FAA8FBF28",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5589C"
+          },
+          {
+            "sha256": "EAB2849F3826D86BFD08793C69021BC6DCA7D5A74FCF26CC5A026FCAE558A820",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D5589E"
+          },
+          {
+            "sha256": "034A46C918622A0B0D14DFF9ECDEA9256CEFA724F4C5082814381F06C3CC455B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558A7"
+          },
+          {
+            "sha256": "F9C9991145940BD687AEE8E16ECF702694D90CCE34A6A69786FA54FB86E31BD7",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558A9"
+          },
+          {
+            "sha256": "1FE6B687503385B6E1B5A55380A11737544D5721D5909B621D23F0EBA8697993",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558AB"
+          },
+          {
+            "sha256": "55E7440C7E84C2C00C953F7BAC46F855FB8E08C4A42DD21B5D89936776167161",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558B0"
+          },
+          {
+            "sha256": "07CE3983102C38BF507599FDF2B3850244AB8F949D4C63E87A054802DC111138",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558B2"
+          },
+          {
+            "sha256": "F4DFFE247C525F40F984AF180B5FA817FB1741FD6E2D36C9A45AA4B9117881DB",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558B4"
+          },
+          {
+            "sha256": "3AC289FE2CA0CADCA9505FACF81459AFCA93EF453E2A11B24922EF2B7CF11158",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558B6"
+          },
+          {
+            "sha256": "4C6336444E68FE2A9952849A3E728205CF4FDEA0F1AF561572999036F2A1B0AB",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558B8"
+          },
+          {
+            "sha256": "48FCB504D5D2B455D20272ECF80CBFD6F486D23A7984C9FE71F05901D1F3CB7B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558BA"
+          },
+          {
+            "sha256": "4AEF1E5CF2A7AFB632113D5F98453A05C19A41EAFEC492F2FDAB1B0791FA97A3",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558BC"
+          },
+          {
+            "sha256": "7196FDA5151D92EBC9A5C8B0F6CC58CD2121B390D5E20F9F614BA545F76060A5",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558BE"
+          },
+          {
+            "sha256": "889AF2A7916C05748DF4EAA17AD4DD319915293931F6143A9ED5E7531AAF4442",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558C2"
+          },
+          {
+            "sha256": "47BDC939553E99DBEFB97498BE7531E8374323ED2287C9FEFD2200B17FA85055",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D558C4"
+          },
+          {
+            "sha256": "E58F9A65060BFF8D82CE560A34423B6663CE63A28FB4B85C9331EDE2B129F91E",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55918"
+          },
+          {
+            "sha256": "A065373AD6426879C34C064A57F351913AA1DEFB01B72923BCF181E75D70ACD9",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55923"
+          },
+          {
+            "sha256": "3800519DF8070FC72F89CC3B9B1483F8A32FC3342207740550406DBA3CC36283",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55925"
+          },
+          {
+            "sha256": "BE4D4C3DAA6070275422A729E53FCA8EB86E7FDE519418B23074BBC9865C95F0",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55927"
+          },
+          {
+            "sha256": "95B803E9813EAADA2497647AAD6A704F37B693C2072247414F95FC1AC47602E8",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55932"
+          },
+          {
+            "sha256": "957C9A49A098DD33723335FF7816E0C4B6A352BA0BB5E09925035867CB2BE933",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55934"
+          },
+          {
+            "sha256": "5D0A276E004C8E1BE4ECE3D7C877828B6D3CFDE2C08978E0E1190CCAE671B780",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55936"
+          },
+          {
+            "sha256": "51B58271E582A7E5923D65E9AA9129376BBFC2F059558ACC5DEAF5890793E8AE",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55938"
+          },
+          {
+            "sha256": "3B3DB4317FBA8CDDE0273EA547B01173609D89EB42D6211F25BCFA1EE2F130DF",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02aa_1.pkg",
+            "hash": "80D55B27"
+          },
+          {
+            "sha256": "343EFC9DC4457C4F1CFB820DBC23B99C705814CC08532884F0B998DF4E74127B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A325"
+          },
+          {
+            "sha256": "BC578BC83AFB8F22C6FCA8355EFA49706BCA1BC3D0870BC20D15E8881A718FFD",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A377"
+          },
+          {
+            "sha256": "B47F03ABACCF7A6724FEA404412C76133C77D55ED512FC1AE4F3632AAEDE1135",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A385"
+          },
+          {
+            "sha256": "5D6F5176029AD572A540C5F5FFEA802AB2E94A977BCBFED2A3B47AA87C545AE3",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A3D0"
+          },
+          {
+            "sha256": "AAFCB916AB39EB2D6609C61A34DD40909E5B54C5808E0BDF6841A48E4C8154C1",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A3DA"
+          },
+          {
+            "sha256": "2AAB8054F6BD5A12E795E93B1432ECB8A531A6F27D0B475EAF73CEB3E77BBB28",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A487"
+          },
+          {
+            "sha256": "CFD95075FBB9913B5A22E00062927B31E916613D86E2928B60C6A9B18F32DFF4",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A50B"
+          },
+          {
+            "sha256": "3D8D2D27DEFD708DB4B63B0156CC2A9AF1630FCA716C7CEB1CD0A7D76AEBC35B",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7A50D"
+          },
+          {
+            "sha256": "1ED704885EFCCE3B4D1B75D52F5F302B33110883FDFD0054E3D05F85A732EC69",
+            "ids": [
+              "1B2978A5"
+            ],
+            "package": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2\\packages\\w64_sr_audio_02bd_1.pkg",
+            "hash": "80D7BC52"
+          }
+        ],
+        "receipt_sha256": "35a0566159dafa955d52552339522532da42a156d891b7ae1b6dc10adccfe0e1"
+      }
+    ],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  }
+}

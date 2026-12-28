@@ -1,0 +1,199 @@
+{
+  "schema": "destiny_native_gear_view_v2",
+  "programs": [],
+  "mask": "destiny2_gunpack:textures/gun/uv/weapon_1392919471_view.png",
+  "raw_color": "destiny2_gunpack:textures/gun/uv/weapon_1392919471_shell_raw.png",
+  "emission_programs": [
+    {
+      "family": "common_fixed_emission",
+      "material": "80CFF975",
+      "source_program": "25cf201ff88a12888a454ce47d224444281fae0c84cb7f4115dff66035c21771",
+      "expression": {
+        "op": "multiply",
+        "args": [
+          {
+            "op": "lerp",
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  0.02,
+                  2.0,
+                  1.06148,
+                  0.0
+                ]
+              },
+              {
+                "op": "constant",
+                "value": [
+                  0.025,
+                  2.5,
+                  1.32685,
+                  0.0
+                ]
+              },
+              {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "cubic",
+                    "args": [
+                      {
+                        "op": "swizzle",
+                        "components": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "arg": {
+                          "op": "saturate",
+                          "arg": {
+                            "op": "swizzle",
+                            "components": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "arg": {
+                              "op": "input",
+                              "kind": "object_channel",
+                              "key": "79FD498A",
+                              "name": "parent.fp_iron_sight"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.0,
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "lerp",
+              "args": [
+                {
+                  "op": "constant",
+                  "value": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "constant",
+                  "value": [
+                    1.25,
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "cubic",
+                      "args": [
+                        {
+                          "op": "swizzle",
+                          "components": [
+                            0,
+                            0,
+                            0,
+                            0
+                          ],
+                          "arg": {
+                            "op": "saturate",
+                            "arg": {
+                              "op": "swizzle",
+                              "components": [
+                                0,
+                                0,
+                                0,
+                                0
+                              ],
+                              "arg": {
+                                "op": "input",
+                                "kind": "object_channel",
+                                "key": "79FD498A",
+                                "name": "parent.fp_iron_sight"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "op": "constant",
+                          "value": [
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_cb_slot": 16,
+      "source_multiplier_cb_slot": 17,
+      "source_tfx_sha256": "a33226ca161c2233a84b925828f017147100135fde385d618fcdbe20e0567af5",
+      "providers": [
+        {
+          "channel": "79FD498A",
+          "source": "parent.fp_iron_sight; verified source channel identity",
+          "adapter": "MC rendered ItemStack interpolated ADS fraction"
+        }
+      ],
+      "adapter": {
+        "frame": "MC world seconds, same Frame 1:0/1:1 adapter as native material TFX",
+        "rounds_loaded": "rendered stack magazine plus chamber; snapshot before buffered draw",
+        "no_owner": "retain exported frozen source material"
+      },
+      "raw_color_scale": 1.0,
+      "mask_power": 1,
+      "raw_color_uses_dye": true,
+      "raw_color_source": "factory _dye_base.png; before o0/E encoding"
+    }
+  ],
+  "encoding": "mask G=program, B=weight high; raw A=weight low; source raw linear RGB / program scale stored sRGB"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "destiny_iridescence_lut_v1",
+  "producer": "weapon_pipeline.source_render_globals",
+  "strategy": "DESTINY2_LATEST",
+  "source_version": {
+    "strategy": "DESTINY2_LATEST",
+    "game_directory": "E:\\SteamLibrary\\steamapps\\common\\Destiny 2",
+    "package_count": 2357,
+    "packages_fingerprint": "2f5461707cb67f5b459e227273b7bab0c60342abec8a88b24af4c6944da08f92",
+    "signature_basis": "Sorted package name, byte size and mtime_ns; change invalidates source cache",
+    "steam": {
+      "manifest": "E:\\SteamLibrary\\steamapps\\appmanifest_1085660.acf",
+      "bytes_sha256": "397ea727fe4997beed5dcc44465482d6858a84be19cf5788c6b399aa8999b643",
+      "build_id": "24238629"
+    }
+  },
+  "render_globals": "80C0D766",
+  "global_texture_tag": "80C0CF5D",
+  "source_texture": {
+    "dimension": "D2",
+    "file": "C:\\Users\\Administrator\\AppData\\Local\\DestinyWeaponPipeline\\render_globals\\2f5461707cb67f5b459e227273b7bab0c60342abec8a88b24af4c6944da08f92\\global_textures\\80C0CF5B.png",
+    "tag": "80C0CF5B",
+    "width": 64,
+    "name": "IridescenceLookup",
+    "srgb": false,
+    "format": "R16G16B16A16_FLOAT",
+    "header_sha256": "ED7FD3D3689E7C7EEECADD4478AFA04C4890C5F5C2C41422C83A0170A0BA0B02",
+    "pixels_sha256": "4E334EBBC93D2AC2B249A95C31364E482B00EB6F1D4BE34650909144F58C4A83",
+    "height": 128
+  },
+  "source_consumers": {
+    "deferred_shading": {
+      "material": "80C0D035",
+      "pixel_sha256": "945cbe2532d2d088e013be7e64798369f8fcdc5f7b0a81b1fe9f8d1289d347e4"
+    },
+    "debug_specular_color": {
+      "material": "80C0D058",
+      "pixel_sha256": "8a564637b243780618572a93042289caa8c9fb1a4aca7ccd1cf12821e54a7d06"
+    }
+  },
+  "resource": "destiny2_shared:textures/by_content/4e334ebbc93d2ac2b249a95c31364e482b00eb6f1d4be34650909144f58c4a83.rgba16f",
+  "preview": "destiny2_shared:textures/by_content/0695afbdef713310e84029d14e54f2c67c721a064e5997b22fb7fa103c95a3a4.png",
+  "width": 64,
+  "height": 128,
+  "format": "RGBA16F",
+  "byte_order": "little-endian",
+  "row_order": "source row-major; no vertical flip",
+  "color_space": "linear; do not apply sRGB conversion",
+  "pixel_bytes_sha256": "4e334ebbc93d2ac2b249a95c31364e482b00eb6f1d4be34650909144f58c4a83",
+  "sampling": {
+    "u": "min(1, dot(normalize(N), normalize(V))^2)",
+    "v": "saturate((stored_gbuffer_A * 255 - 127.5) / 128)",
+    "level": 0,
+    "filter": "min/mag linear",
+    "address": "clamp",
+    "after_sample": "sampleRGBA *= sampleRGBA"
+  },
+  "native_alpha": {
+    "dye_active": "gstack.a >= 0.156862751",
+    "dye_value": "(selected.MaterialAdvancedParams.x + 128.5) / 256 if saturate(selected.MaterialParams.w) <= 0.0500000007, else -1",
+    "native_value": "(cb0[2].x + 128.5) / 256 if saturate(gstack.a * 7.96875) <= 0.0500000007, else -1",
+    "final": "dye_active ? dye_value : native_value",
+    "consumer_enabled": "stored_gbuffer_A > 0.5"
+  },
+  "composition": {
+    "tint": "enabled ? baseRGB * lookupA_squared : baseRGB",
+    "F0": "enabled ? lookupRGB_squared : vec3(0.04 * (1-metalness))",
+    "specular_color": "tint * metalness + F0",
+    "diffuse_color": "(1-metalness) * tint"
+  },
+  "limitations": [
+    "Material response only; original scene lighting, exposure and bloom are separate.",
+    "PNG is a preview, never runtime LUT input.",
+    "The original GBuffer 8-bit UNORM storage is a numeric inference; raw and quantized alpha paths were independently tested."
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_3325463374",
+  "local_shot": [
+    "destiny2_gunpack:weapon_3325463374.runtime_shot_local_205137854",
+    "destiny2_gunpack:weapon_3325463374.runtime_shot_local_428169803"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_3325463374.runtime_shot_remote_248399554",
+    "destiny2_gunpack:weapon_3325463374.runtime_shot_remote_476927027",
+    "destiny2_gunpack:weapon_3325463374.runtime_shot_remote_428169803"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_3325463374.runtime_dry_local_460436619"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_3325463374.runtime_dry_remote_251398891"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [],
+      "remote": []
+    },
+    "outside": {
+      "local": [],
+      "remote": []
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54eaf_161755885"
+    },
+    {
+      "time": 0.6333333,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54eb9_962221594"
+    },
+    {
+      "time": 1.4666667,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54ead_554441373"
+    },
+    {
+      "time": 2.0333333,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54ebb_742973908"
+    },
+    {
+      "time": 2.8333333,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54eb4_677860970"
+    },
+    {
+      "time": 3.4,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54eb2_348026044"
+    },
+    {
+      "time": 4.4,
+      "effect": "destiny2_gunpack:weapon_3325463374.runtime_reload_remote_80d54eb6_24448941"
+    }
+  ],
+  "reload_length": 5.966666666666667,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CFACE8",
+      "node": {
+        "offset": 20888,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 1,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "ECE67BB720030000",
+        "sound": "80D55459",
+        "immediate_root": false,
+        "parent_chain": [
+          {
+            "index": 1,
+            "offset": 13632,
+            "schema": "808091E3",
+            "name": "339C159B",
+            "parent": 0,
+            "flags_raw": 0,
+            "start": 0.0,
+            "start_predicate": {
+              "offset": 13736,
+              "schema": "808091FE",
+              "kind": 0,
+              "raw": "00000000b9fcff3fa301004001000000",
+              "minimum": 1.999899983406067,
+              "maximum_exclusive": 2.0000998973846436,
+              "source_channel_index": 1
+            }
+          },
+          {
+            "index": 0,
+            "offset": 13512,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "unresolved_parent_dispatch"
+      },
+      "bank": "80D55458",
+      "sound": "80D55459",
+      "event": "C3AA3C5F",
+      "play": [
+        834501147,
+        428169803
+      ],
+      "stop": [
+        834501147,
+        402849352
+      ],
+      "cross_stops": [
+        {
+          "target": 402849352,
+          "banks": [
+            "80D4CCC2"
+          ],
+          "runtime_status": "retained_source_stop; native object mixer not executed"
+        }
+      ],
+      "source_play_roots": [
+        834501147,
+        428169803
+      ]
+    },
+    "environment": null,
+    "environment_layers": [],
+    "dry_fire": {
+      "component": "80CF10C2",
+      "node": {
+        "offset": 2832,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "4DCAF405448D0000",
+        "sound": "80D4862B",
+        "immediate_root": true,
+        "parent_chain": [
+          {
+            "index": 0,
+            "offset": 2672,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "admitted_immediate_root"
+      },
+      "bank": "80D4862A",
+      "sound": "80D4862B",
+      "event": "9762CAFA",
+      "play": [
+        491145282
+      ],
+      "stop": [],
+      "source_event_names": [
+        "ar_empty"
+      ]
+    },
+    "no_separate_environment": {
+      "scope": "owned immediate shot event, both selected perspectives",
+      "nodes": [
+        {
+          "node": 834501147,
+          "kind": "CAkSwitchCntr",
+          "children": [
+            205137854,
+            189203088
+          ]
+        },
+        {
+          "node": 205137854,
+          "kind": "CAkRanSeqCntr",
+          "children": [
+            420904765,
+            704574517,
+            1027370761
+          ]
+        },
+        {
+          "node": 420904765,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 704574517,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 1027370761,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 189203088,
+          "kind": "CAkLayerCntr",
+          "children": [
+            248399554,
+            476927027
+          ]
+        },
+        {
+          "node": 248399554,
+          "kind": "CAkRanSeqCntr",
+          "children": [
+            470652540,
+            589036843,
+            1040193968
+          ]
+        },
+        {
+          "node": 470652540,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 589036843,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 1040193968,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 476927027,
+          "kind": "CAkRanSeqCntr",
+          "children": [
+            264473724,
+            576078103,
+            725363763
+          ]
+        },
+        {
+          "node": 264473724,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 576078103,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 725363763,
+          "kind": "CAkSound",
+          "children": []
+        },
+        {
+          "node": 428169803,
+          "kind": "CAkSound",
+          "children": []
+        }
+      ],
+      "native_engine_reverb_verified": false
+    }
+  },
+  "remote_reload_complete": true,
+  "unresolved_remote_reload": [],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed",
+  "source_audio_dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [],
+    "external_media": [],
+    "lookups": [],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  }
+}

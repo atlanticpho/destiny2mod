@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_2694044460",
+  "local_shot": [
+    "destiny2_gunpack:weapon_2694044460.runtime_shot_local_864635827",
+    "destiny2_gunpack:weapon_2694044460.runtime_shot_local_1028384080"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_2694044460.runtime_shot_remote_337498881",
+    "destiny2_gunpack:weapon_2694044460.runtime_shot_remote_379615209",
+    "destiny2_gunpack:weapon_2694044460.runtime_shot_remote_1028384080"
+  ],
+  "dry_fire": {
+    "local": [
+      "destiny2_gunpack:weapon_2694044460.runtime_dry_local_767324459"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_2694044460.runtime_dry_remote_1055174412"
+    ]
+  },
+  "environment": {
+    "inside": {
+      "local": [],
+      "remote": []
+    },
+    "outside": {
+      "local": [
+        "destiny2_gunpack:weapon_2694044460.runtime_tail_outside_local_627180734"
+      ],
+      "remote": [
+        "destiny2_gunpack:weapon_2694044460.runtime_tail_outside_remote_627180734"
+      ]
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_2694044460.runtime_reload_remote_80d53289_426357218"
+    },
+    {
+      "time": 0.5,
+      "effect": "destiny2_gunpack:weapon_2694044460.runtime_reload_remote_80d53280_679762596"
+    },
+    {
+      "time": 1.5,
+      "effect": "destiny2_gunpack:weapon_2694044460.runtime_reload_remote_80d53283_740299064"
+    },
+    {
+      "time": 2.0666667,
+      "effect": "destiny2_gunpack:weapon_2694044460.runtime_reload_remote_80d5328e_169818619"
+    },
+    {
+      "time": 2.7666667,
+      "effect": "destiny2_gunpack:weapon_2694044460.runtime_reload_remote_80d53286_1000402665"
+    }
+  ],
+  "reload_length": 3.466666666666667,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CF7720",
+      "node": {
+        "offset": 14488,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "start": 0.0,
+        "hash64": "6A9D62A8C5810000",
+        "sound": "80D53DCC",
+        "immediate_root": true
+      },
+      "bank": "80D53DCB",
+      "sound": "80D53DCC",
+      "event": "198EFD8B",
+      "play": [
+        340250182,
+        1028384080
+      ],
+      "stop": [
+        340250182
+      ],
+      "source_play_roots": [
+        340250182,
+        1028384080
+      ]
+    },
+    "environment": {
+      "component": "80CF7720",
+      "node": {
+        "offset": 14936,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "start": 0.0,
+        "hash64": "28ADC25229C90000",
+        "sound": "80A61115",
+        "immediate_root": true
+      },
+      "bank": "80A61114",
+      "sound": "80A61115",
+      "event": "FE085B34",
+      "play": [
+        563878754
+      ],
+      "stop": []
+    },
+    "environment_layers": [
+      {
+        "component": "80CF7720",
+        "node": {
+          "offset": 14936,
+          "schema": "80806640",
+          "name": "811C9DC5",
+          "parent": 0,
+          "start": 0.0,
+          "hash64": "28ADC25229C90000",
+          "sound": "80A61115",
+          "immediate_root": true
+        },
+        "bank": "80A61114",
+        "sound": "80A61115",
+        "event": "FE085B34",
+        "play": [
+          563878754
+        ],
+        "stop": []
+      }
+    ],
+    "dry_fire": {
+      "component": "80A6DCDB",
+      "node": {
+        "offset": 2912,
+        "schema": "80806640",
+        "name": "811C9DC5",
+        "parent": 0,
+        "start": 0.0,
+        "hash64": "1E2BDE11EE7F0000",
+        "sound": "80D48B31",
+        "immediate_root": true
+      },
+      "bank": "80D48B30",
+      "sound": "80D48B31",
+      "event": "B62A5B60",
+      "play": [
+        1061353579
+      ],
+      "stop": [],
+      "source_event_names": [
+        "pw_empty"
+      ]
+    }
+  },
+  "remote_reload_complete": false,
+  "unresolved_remote_reload": [
+    {
+      "time": 0.9333333,
+      "sound": "80D53278",
+      "bank": "80D53277",
+      "root": 469974267,
+      "reason": "Referenced external reload node is absent from the extracted bank"
+    }
+  ],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed"
+}

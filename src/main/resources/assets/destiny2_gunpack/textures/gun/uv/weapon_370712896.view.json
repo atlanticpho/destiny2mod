@@ -1,0 +1,407 @@
+{
+  "schema": "destiny_native_gear_view_v2",
+  "mask": "destiny2_gunpack:textures/gun/uv/weapon_370712896_view.png",
+  "programs": [
+    {
+      "source_program": "e2426f560a3dd047692a0aa7925778d462d7fe9d9d54c5a71d137f750942a114",
+      "fields": [
+        [
+          3.3333333,
+          -0.6666666,
+          4.0,
+          0.0
+        ],
+        [
+          -3.3333333,
+          1.6666666,
+          2.0,
+          0.0
+        ],
+        [
+          0.031321883,
+          0.049811281,
+          0.080495783,
+          2.0
+        ],
+        [
+          0.06523183,
+          0.1916299,
+          0.30830494,
+          0.0
+        ],
+        [
+          -0.0011827834,
+          -0.019672181,
+          -0.050356682,
+          0.0
+        ],
+        [
+          0.05497173,
+          0.05497173,
+          0.05497173,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "raw_color": "destiny2_gunpack:textures/gun/uv/weapon_370712896_shell_raw.png",
+  "emission_programs": [
+    {
+      "source_program": "4fcbf1f81157658f9f817dc91925393ae404380cec572ff8512429e609dbd8bf",
+      "expression": {
+        "op": "lerp",
+        "args": [
+          {
+            "op": "lerp",
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  45.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "constant",
+                "value": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "mad",
+                    "args": [
+                      {
+                        "op": "cos_rotations",
+                        "arg": {
+                          "op": "input",
+                          "kind": "float",
+                          "extern": 1,
+                          "name": "Frame",
+                          "index": 0
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.5,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.5,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "constant",
+            "value": [
+              0.0,
+              14.279999,
+              15.0,
+              0.0
+            ]
+          },
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "spline4",
+                "constants": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    1000000.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.0,
+                    1e-06,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "arg": {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "input",
+                        "kind": "object_channel",
+                        "key": "32CC5402",
+                        "name": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "source_cb_slot": 15,
+      "source_tfx_sha256": "23e3ee2b5ed7ee19a329c03301557a0c5508f04d1440395d3de2a381581b9184",
+      "providers": [
+        {
+          "component": "80CEDF1F",
+          "sha256": "2bbac1be98cfd17c6597facd88e6cfabf2621446358c0bbdbbb6ef886446ebde",
+          "channel": "32CC5402",
+          "source": "external engine_leaf",
+          "adapter": "MC rendered ItemStack magazine plus chamber"
+        }
+      ],
+      "adapter": {
+        "frame": "MC world seconds, same Frame 1:0/1:1 adapter as native material TFX",
+        "rounds_loaded": "rendered stack magazine plus chamber; snapshot before buffered draw",
+        "no_owner": "retain exported frozen source material"
+      },
+      "raw_color_scale": 1.0,
+      "raw_color_quantization_max_abs_error": 0.004442336479920206,
+      "emission_weight_quantization_max_abs_error": 7.65726096463304e-06
+    },
+    {
+      "source_program": "e2426f560a3dd047692a0aa7925778d462d7fe9d9d54c5a71d137f750942a114",
+      "expression": {
+        "op": "lerp",
+        "args": [
+          {
+            "op": "lerp",
+            "args": [
+              {
+                "op": "constant",
+                "value": [
+                  45.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "constant",
+                "value": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "op": "swizzle",
+                "components": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "arg": {
+                  "op": "saturate",
+                  "arg": {
+                    "op": "mad",
+                    "args": [
+                      {
+                        "op": "cos_rotations",
+                        "arg": {
+                          "op": "input",
+                          "kind": "float",
+                          "extern": 1,
+                          "name": "Frame",
+                          "index": 0
+                        }
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.5,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      },
+                      {
+                        "op": "constant",
+                        "value": [
+                          0.5,
+                          0.0,
+                          0.0,
+                          0.0
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "constant",
+            "value": [
+              0.0,
+              14.279999,
+              15.0,
+              0.0
+            ]
+          },
+          {
+            "op": "swizzle",
+            "components": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "arg": {
+              "op": "saturate",
+              "arg": {
+                "op": "spline4",
+                "constants": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    1000000.0,
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.0,
+                    1e-06,
+                    1.0,
+                    1.0
+                  ]
+                ],
+                "arg": {
+                  "op": "swizzle",
+                  "components": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "arg": {
+                    "op": "saturate",
+                    "arg": {
+                      "op": "swizzle",
+                      "components": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "arg": {
+                        "op": "input",
+                        "kind": "object_channel",
+                        "key": "32CC5402",
+                        "name": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "source_cb_slot": 16,
+      "source_tfx_sha256": "464e35d1f9beb18a6d155b975f006d2bd405dab69b494cbcb1aaac658bc24493",
+      "providers": [
+        {
+          "component": "80CEDF1F",
+          "sha256": "2bbac1be98cfd17c6597facd88e6cfabf2621446358c0bbdbbb6ef886446ebde",
+          "channel": "32CC5402",
+          "source": "external engine_leaf",
+          "adapter": "MC rendered ItemStack magazine plus chamber"
+        }
+      ],
+      "adapter": {
+        "frame": "MC world seconds, same Frame 1:0/1:1 adapter as native material TFX",
+        "rounds_loaded": "rendered stack magazine plus chamber; snapshot before buffered draw",
+        "no_owner": "retain exported frozen source material"
+      },
+      "raw_color_scale": 1.0,
+      "raw_color_quantization_max_abs_error": 0.0028158850268333313,
+      "emission_weight_quantization_max_abs_error": 7.346739685966212e-06
+    }
+  ],
+  "encoding": "mask G=program, B=weight high; raw A=weight low; original raw linear RGB / program scale stored sRGB; uncovered raw texels retain legacy emission"
+}

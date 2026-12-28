@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "gun_id": "destiny2_gunpack:weapon_3260753130",
+  "local_shot": [
+    "destiny2_gunpack:weapon_3260753130.runtime_shot_local_310384935"
+  ],
+  "remote_shot": [
+    "destiny2_gunpack:weapon_3260753130.runtime_shot_remote_835697313"
+  ],
+  "dry_fire": {
+    "local": [],
+    "remote": []
+  },
+  "environment": {
+    "inside": {
+      "local": [],
+      "remote": []
+    },
+    "outside": {
+      "local": [],
+      "remote": []
+    }
+  },
+  "remote_reload": [
+    {
+      "time": 0.0,
+      "effect": "destiny2_gunpack:weapon_3260753130.runtime_reload_remote_80d53596_102880107"
+    },
+    {
+      "time": 0.3333333,
+      "effect": "destiny2_gunpack:weapon_3260753130.runtime_reload_remote_80d5359c_388167482"
+    }
+  ],
+  "reload_length": 0.9333333333333333,
+  "weapon_audio_ready": true,
+  "source_mixer_complete": false,
+  "projectile_audio_ready": false,
+  "source_roles": {
+    "shot": {
+      "component": "80CF9907",
+      "node": {
+        "offset": 16168,
+        "schema": "80806640",
+        "name": "51A8D678",
+        "parent": 9,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "68C0E840B4F90000",
+        "sound": "80D54122",
+        "immediate_root": false,
+        "parent_chain": [
+          {
+            "index": 9,
+            "offset": 7040,
+            "schema": "808091E3",
+            "name": "2EE3206C",
+            "parent": 8,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 8,
+            "offset": 6912,
+            "schema": "808091E3",
+            "name": "BEAFEB45",
+            "parent": 0,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 0,
+            "offset": 6016,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "unresolved_parent_dispatch"
+      },
+      "bank": "80D54121",
+      "sound": "80D54122",
+      "event": "B4C8D6EF",
+      "play": [
+        126913188
+      ],
+      "stop": [],
+      "source_parameters": [
+        "<object name=\"CAkActionSetGameParameter\" index=\"16\">\n\t\t\t\t<field offset=\"3285\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"3286\" type=\"u32\" name=\"dwSectionSize\" value=\"34\" valuefmt=\"0x22\" />\n\t\t\t\t<field offset=\"3290\" type=\"sid\" name=\"ulID\" value=\"201062269\" />\n\t\t\t\t<field offset=\"3294\" type=\"u16\" name=\"ulActionType\" value=\"4867\" valuefmt=\"0x1303 [SetGameParameter_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"3296\" type=\"tid\" name=\"idExt\" value=\"3213503051\" />\n\t\t\t\t\t<field offset=\"3300\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"3301\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"3302\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"3303\" type=\"uni\" name=\"pValue\" value=\"200\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"3307\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"3308\" type=\"u8\" name=\"byBitVector\" value=\"4\" valuefmt=\"0x04\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"4\" valuefmt=\"4 [Linear]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"GameParameterActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"3309\" type=\"u8\" name=\"bBypassTransition\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t\t<field offset=\"3310\" type=\"u8\" name=\"eValueMeaning\" value=\"1\" valuefmt=\"0x01 [Independent]\" />\n\t\t\t\t\t\t\t<object name=\"RANGED_PARAMETER&lt;float&gt;\">\n\t\t\t\t\t\t\t\t<field offset=\"3311\" type=\"f32\" name=\"base\" value=\"1.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3315\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3319\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"3323\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+      ],
+      "sound_event_binding": {
+        "schema": "80809738",
+        "source_sha256": "748c203fda777dc1746377cbb584605faf8a9ed6c6cee1f16a30faca76a4ac7a",
+        "bank": "80D54121",
+        "entry_event": "B4C8D6EF",
+        "companion_event": null,
+        "references": [
+          {
+            "role": "entry",
+            "offset": 8,
+            "event": "B4C8D6EF"
+          }
+        ],
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      }
+    },
+    "aimed_shot": {
+      "component": "80CF9907",
+      "node": {
+        "offset": 16616,
+        "schema": "80806640",
+        "name": "C0942FB7",
+        "parent": 10,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "83E7E8EB2EE60000",
+        "sound": "80D54128",
+        "immediate_root": false,
+        "parent_chain": [
+          {
+            "index": 10,
+            "offset": 7168,
+            "schema": "808091E3",
+            "name": "2DE31EFB",
+            "parent": 8,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 8,
+            "offset": 6912,
+            "schema": "808091E3",
+            "name": "BEAFEB45",
+            "parent": 0,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 0,
+            "offset": 6016,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "unresolved_parent_dispatch"
+      },
+      "bank": "80D54127",
+      "sound": "80D54128",
+      "event": "CDDEC43A",
+      "play": [
+        618478056
+      ],
+      "stop": [],
+      "source_parameters": [
+        "<object name=\"CAkActionSetGameParameter\" index=\"16\">\n\t\t\t\t<field offset=\"3280\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"3281\" type=\"u32\" name=\"dwSectionSize\" value=\"34\" valuefmt=\"0x22\" />\n\t\t\t\t<field offset=\"3285\" type=\"sid\" name=\"ulID\" value=\"43699473\" />\n\t\t\t\t<field offset=\"3289\" type=\"u16\" name=\"ulActionType\" value=\"4867\" valuefmt=\"0x1303 [SetGameParameter_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"3291\" type=\"tid\" name=\"idExt\" value=\"3213503051\" />\n\t\t\t\t\t<field offset=\"3295\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"3296\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"3297\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"3298\" type=\"uni\" name=\"pValue\" value=\"200\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"3302\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"3303\" type=\"u8\" name=\"byBitVector\" value=\"4\" valuefmt=\"0x04\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"4\" valuefmt=\"4 [Linear]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"GameParameterActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"3304\" type=\"u8\" name=\"bBypassTransition\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t\t<field offset=\"3305\" type=\"u8\" name=\"eValueMeaning\" value=\"1\" valuefmt=\"0x01 [Independent]\" />\n\t\t\t\t\t\t\t<object name=\"RANGED_PARAMETER&lt;float&gt;\">\n\t\t\t\t\t\t\t\t<field offset=\"3306\" type=\"f32\" name=\"base\" value=\"1.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3310\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3314\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"3318\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+      ],
+      "sound_event_binding": {
+        "schema": "80809738",
+        "source_sha256": "ca3de068ce869381fe7fb8ef4fa242f48d3a73cbacabe113858cb53090fd0e56",
+        "bank": "80D54127",
+        "entry_event": "CDDEC43A",
+        "companion_event": null,
+        "references": [
+          {
+            "role": "entry",
+            "offset": 8,
+            "event": "CDDEC43A"
+          }
+        ],
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      }
+    },
+    "dry_fire": {
+      "component": "80CF9907",
+      "node": {
+        "offset": 16168,
+        "schema": "80806640",
+        "name": "51A8D678",
+        "parent": 9,
+        "flags_raw": 0,
+        "start": 0.0,
+        "hash64": "68C0E840B4F90000",
+        "sound": "80D54122",
+        "immediate_root": false,
+        "parent_chain": [
+          {
+            "index": 9,
+            "offset": 7040,
+            "schema": "808091E3",
+            "name": "2EE3206C",
+            "parent": 8,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 8,
+            "offset": 6912,
+            "schema": "808091E3",
+            "name": "BEAFEB45",
+            "parent": 0,
+            "flags_raw": 0,
+            "start": 0.0
+          },
+          {
+            "index": 0,
+            "offset": 6016,
+            "schema": "808091E3",
+            "name": "811C9DC5",
+            "parent": -1,
+            "flags_raw": 0,
+            "start": 0.0
+          }
+        ],
+        "dispatch_status": "unresolved_parent_dispatch"
+      },
+      "bank": "80D54121",
+      "sound": "80D54122",
+      "event": "B4C8D6EF",
+      "play": [],
+      "stop": [],
+      "source_parameters": [
+        "<object name=\"CAkActionSetGameParameter\" index=\"16\">\n\t\t\t\t<field offset=\"3285\" type=\"u8\" name=\"eHircType\" value=\"3\" valuefmt=\"0x03 [Action]\" />\n\t\t\t\t<field offset=\"3286\" type=\"u32\" name=\"dwSectionSize\" value=\"34\" valuefmt=\"0x22\" />\n\t\t\t\t<field offset=\"3290\" type=\"sid\" name=\"ulID\" value=\"201062269\" />\n\t\t\t\t<field offset=\"3294\" type=\"u16\" name=\"ulActionType\" value=\"4867\" valuefmt=\"0x1303 [SetGameParameter_O]\" />\n\t\t\t\t<object name=\"ActionInitialValues\">\n\t\t\t\t\t<field offset=\"3296\" type=\"tid\" name=\"idExt\" value=\"3213503051\" />\n\t\t\t\t\t<field offset=\"3300\" type=\"u8\" name=\"idExt_4\" value=\"0\" valuefmt=\"0x00\">\n\t\t\t\t\t\t<field type=\"bit0\" name=\"bIsBus\" value=\"0\" />\n\t\t\t\t\t</field>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;AkPropValue,unsigned char&gt;\">\n\t\t\t\t\t\t<field offset=\"3301\" type=\"u8\" name=\"cProps\" value=\"1\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"1\">\n\t\t\t\t\t\t\t<object name=\"AkPropBundle\" index=\"0\">\n\t\t\t\t\t\t\t\t<field offset=\"3302\" type=\"u8\" name=\"pID\" value=\"58\" valuefmt=\"0x3A [TransitionTime]\" />\n\t\t\t\t\t\t\t\t<field offset=\"3303\" type=\"uni\" name=\"pValue\" value=\"200\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</list>\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"AkPropBundle&lt;RANGED_MODIFIERS&lt;AkPropValue&gt;&gt;\">\n\t\t\t\t\t\t<field offset=\"3307\" type=\"u8\" name=\"cProps\" value=\"0\" />\n\t\t\t\t\t\t<list name=\"pProps\" count=\"0\" />\n\t\t\t\t\t</object>\n\t\t\t\t\t<object name=\"ValueActionParams\">\n\t\t\t\t\t\t<field offset=\"3308\" type=\"u8\" name=\"byBitVector\" value=\"4\" valuefmt=\"0x04\">\n\t\t\t\t\t\t\t<field type=\"bit0\" name=\"eFadeCurve\" value=\"4\" valuefmt=\"4 [Linear]\" />\n\t\t\t\t\t\t</field>\n\t\t\t\t\t\t<object name=\"GameParameterActionSpecificParams\">\n\t\t\t\t\t\t\t<field offset=\"3309\" type=\"u8\" name=\"bBypassTransition\" value=\"0\" valuefmt=\"0x00\" />\n\t\t\t\t\t\t\t<field offset=\"3310\" type=\"u8\" name=\"eValueMeaning\" value=\"1\" valuefmt=\"0x01 [Independent]\" />\n\t\t\t\t\t\t\t<object name=\"RANGED_PARAMETER&lt;float&gt;\">\n\t\t\t\t\t\t\t\t<field offset=\"3311\" type=\"f32\" name=\"base\" value=\"1.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3315\" type=\"f32\" name=\"min\" value=\"0.0\" />\n\t\t\t\t\t\t\t\t<field offset=\"3319\" type=\"f32\" name=\"max\" value=\"0.0\" />\n\t\t\t\t\t\t\t</object>\n\t\t\t\t\t\t</object>\n\t\t\t\t\t\t<object name=\"ExceptParams\">\n\t\t\t\t\t\t\t<field offset=\"3323\" type=\"var\" name=\"ulExceptionListSize\" value=\"0\" />\n\t\t\t\t\t\t\t<list name=\"listElementException\" count=\"0\" />\n\t\t\t\t\t\t</object>\n\t\t\t\t\t</object>\n\t\t\t\t</object>\n\t\t\t</object>\n\t\t\t"
+      ],
+      "sound_event_binding": {
+        "schema": "80809738",
+        "source_sha256": "748c203fda777dc1746377cbb584605faf8a9ed6c6cee1f16a30faca76a4ac7a",
+        "bank": "80D54121",
+        "entry_event": "B4C8D6EF",
+        "companion_event": null,
+        "references": [
+          {
+            "role": "entry",
+            "offset": 8,
+            "event": "B4C8D6EF"
+          }
+        ],
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "reason": "No owned dry-fire audio dispatch recovered; silent rather than borrowed"
+    },
+    "environment": null,
+    "environment_layers": [],
+    "no_separate_environment": null,
+    "dispatch": "MC release invokes the weapon-owned named fire work node; original sequence scheduler and parameter-dependent Wwise mixing remain unimplemented",
+    "unbound": [
+      "charge/relax sequence audio gates",
+      "Wwise SetGameParameter and native DSP"
+    ]
+  },
+  "remote_reload_complete": true,
+  "unresolved_remote_reload": [],
+  "dispatch": "MC confirmed shot and reload; admitted source immediate-root sequence topology",
+  "mixing": "Source parallel voices and switch branches; MC attenuation; native RTPC/DSP not executed",
+  "aimed_shot": {
+    "local": [
+      "destiny2_gunpack:weapon_3260753130.runtime_ads_shot_local_863122548"
+    ],
+    "remote": [
+      "destiny2_gunpack:weapon_3260753130.runtime_ads_shot_remote_822815098"
+    ]
+  },
+  "aimed_shot_adapter": "MC confirmed shot aiming state selects the source-owned named hip fire / ads fire nodes; native sequence scheduler is not executed",
+  "source_audio_dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [],
+    "external_media": [],
+    "lookups": [],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  }
+}

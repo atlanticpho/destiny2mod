@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "routes": [
+    {
+      "entity": "80CFE632",
+      "part": 0,
+      "material": "80CFE61B",
+      "rect": [
+        2056,
+        4,
+        1024,
+        676
+      ],
+      "source_stage": "GenerateGbuffer",
+      "mc_route": "source opaque shader with depth write; native base/emission terms separated; fixed shader does not consume PlayerGear dyes",
+      "omitted_source_effect": false,
+      "native_scene_parity": false
+    },
+    {
+      "entity": "80CFE632",
+      "part": 18,
+      "material": "80CFE61C",
+      "rect": [
+        4,
+        3710,
+        8,
+        8
+      ],
+      "shader_sha256": "86232d5950f8387d840893aa677fd5f38fb2ee7595e1846a95c2c07a531ee421",
+      "source_output_alpha": 0,
+      "mc_route": "native_lens depth-tested mesh with explicit MC scene adapters",
+      "omitted_source_effect": false,
+      "native_scene_parity": false
+    },
+    {
+      "entity": "80CFF995",
+      "part": 0,
+      "material": "80CFF989",
+      "rect": [
+        4,
+        3710,
+        8,
+        8
+      ],
+      "shader_sha256": "29ef78b0a1df05dd0def4e95c74b59e8d8267bd584f4c62c0f4fba4b2982e177",
+      "source_output_alpha": "shader computed",
+      "mc_route": "native_lens depth-tested mesh with explicit MC scene adapters",
+      "omitted_source_effect": false,
+      "native_scene_parity": false
+    },
+    {
+      "entity": "80CFF995",
+      "part": 2,
+      "material": "80CF61B0",
+      "rect": [
+        4,
+        3710,
+        8,
+        8
+      ],
+      "shader_sha256": "837b694ba553ac4adc119849325cf4296f64468a3368db979bfcd9b782b059b4",
+      "source_output_alpha": 0,
+      "mc_route": "excluded from base combat albedo: unsupported source forward pass, not a color plate",
+      "omitted_source_effect": true,
+      "native_scene_parity": false
+    }
+  ],
+  "source_forward_rgb_recovered": false,
+  "source_atlas_preserved": true
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "inventory_hash": 3146657389,
+  "roles": {
+    "overheat": {
+      "sound": "811E603A",
+      "descriptor_sha256": "12ff3581d6938456ff9fc73b5ad395198bc5189acaa1fbb724b8d6f8f7acffcd",
+      "bank": "811E6039",
+      "binding": {
+        "schema": "80809738",
+        "source_sha256": "12ff3581d6938456ff9fc73b5ad395198bc5189acaa1fbb724b8d6f8f7acffcd",
+        "bank": "811E6039",
+        "entry_event": "02C538B0",
+        "companion_event": null,
+        "references": [
+          {
+            "role": "entry",
+            "offset": 8,
+            "event": "02C538B0"
+          }
+        ],
+        "event_selection_verified": true,
+        "sequence_dispatch_verified": false
+      },
+      "owned_nodes": [
+        {
+          "sequence": "81203C2A",
+          "sequence_sha256": "ce227bc07c4bf9c50528485d7d6369475754445614e9bc33e0c4ad994b2eeab5",
+          "node": {
+            "offset": 14640,
+            "schema": "80806640",
+            "name": "811C9DC5",
+            "parent": 7,
+            "flags_raw": 32,
+            "start": 0.0,
+            "hash64": "61B49DAA570D0000",
+            "sound": "811E603A",
+            "immediate_root": false,
+            "parent_chain": [
+              {
+                "index": 7,
+                "offset": 11144,
+                "schema": "808091D9",
+                "name": "E73265DD",
+                "parent": 1,
+                "flags_raw": 48,
+                "start": 0.0
+              },
+              {
+                "index": 1,
+                "offset": 10384,
+                "schema": "808091E3",
+                "name": "3FC40859",
+                "parent": 0,
+                "flags_raw": 32,
+                "start": 0.0
+              },
+              {
+                "index": 0,
+                "offset": 10280,
+                "schema": "808091E3",
+                "name": "811C9DC5",
+                "parent": -1,
+                "flags_raw": 32,
+                "start": 0.0
+              }
+            ],
+            "dispatch_status": "unresolved_parent_dispatch"
+          }
+        }
+      ],
+      "views": {
+        "local": {
+          "entry": [
+            {
+              "event": "destiny2_shared:renegades_exotic.3146657389.overheat.entry.local.471570924",
+              "loop": false,
+              "source_root": 751376488,
+              "source_node": 471570924,
+              "static_parent_path": [
+                471570924,
+                751376488
+              ],
+              "leaves": [
+                {
+                  "media": 826179202,
+                  "path": [
+                    471570924,
+                    966133098
+                  ]
+                }
+              ]
+            }
+          ],
+          "exit": []
+        },
+        "remote": {
+          "entry": [
+            {
+              "event": "destiny2_shared:renegades_exotic.3146657389.overheat.entry.remote.586973510",
+              "loop": false,
+              "source_root": 751376488,
+              "source_node": 586973510,
+              "static_parent_path": [
+                586973510,
+                751376488
+              ],
+              "leaves": [
+                {
+                  "media": 826179202,
+                  "path": [
+                    586973510,
+                    518404141
+                  ]
+                }
+              ]
+            }
+          ],
+          "exit": []
+        }
+      },
+      "delay_seconds": 0.0,
+      "delay_adapter": "MC overheat rising edge schedules this source delay, cancelled by stow/death; native sequence flags are not executed",
+      "source_actions": {
+        "entry": {
+          "play": [
+            751376488
+          ],
+          "stop": [
+            628109205
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "c28a2ee2fa6367ecab0f0a681bc0fa31b8411fcbb59f92e7503f72cfbd0d674c": {
+      "source": "811E7D9A",
+      "source_sha256": "c28a2ee2fa6367ecab0f0a681bc0fa31b8411fcbb59f92e7503f72cfbd0d674c",
+      "sha256": "6b091faa31dc3dbbab58b5fe93b115d634cb5a644bdfdd4edd6a5d4aa58a2764",
+      "duration": 0.848375,
+      "channels": 2
+    },
+    "c28a2ee2fa6367ecab0f0a681bc0fa31b8411fcbb59f92e7503f72cfbd0d674c_mono": {
+      "source": "811E7D9A",
+      "source_sha256": "c28a2ee2fa6367ecab0f0a681bc0fa31b8411fcbb59f92e7503f72cfbd0d674c",
+      "sha256": "ef0a921c851b43d2ffe09d9cb51eb234b0ecd6b5e2b4c0cbf2b68621941371b3",
+      "duration": 0.848375,
+      "channels": 1
+    }
+  },
+  "dependencies": {
+    "schema": 1,
+    "selection": "actual referenced HIRC object IDs and media source IDs",
+    "external_objects": [],
+    "external_media": [],
+    "lookups": [],
+    "source_orphan_references": [],
+    "unloaded_stop_targets": [],
+    "foreign_events_used_for_role_selection": false
+  },
+  "scheduling": "MC actual charge tier, heat, held/throw/catch lifecycle and confirmed firing; original sequence nodes and descriptor entry/companion identities retained",
+  "native_producers_recovered": false,
+  "native_mixer_dsp_executed": false
+}
