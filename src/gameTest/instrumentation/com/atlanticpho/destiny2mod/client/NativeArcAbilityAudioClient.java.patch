@@ -1,0 +1,17 @@
+--- a/com/atlanticpho/destiny2mod/client/NativeArcAbilityAudioClient.java
++++ b/com/atlanticpho/destiny2mod/client/NativeArcAbilityAudioClient.java
+@@ -8,12 +8,13 @@
+ 
+ /** Presentation follows the server's paid lifetime, not action previews. */
+ public final class NativeArcAbilityAudioClient {
++    public static java.util.function.Consumer<NativeArcAbilityAudioPacket> packetProbe;
+     /** Resolve the dispatch target while preparing the matching bank. No game access. */
+     private static final java.util.function.Consumer<NativeArcAbilityAudioPacket> HANDLER=NativeArcAbilityAudioClient::dispatch;
+     public static java.util.function.Consumer<NativeArcAbilityAudioPacket> handler(){return HANDLER;}
+     public static void receive(NativeArcAbilityAudioPacket message){HANDLER.accept(message);}
+     private static void dispatch(NativeArcAbilityAudioPacket packet){
+-
++        if(packetProbe!=null)packetProbe.accept(packet);
+         var mc=Minecraft.getInstance();if(mc.level==null)return;
+         // The paid server lifetime is the producer. This precedes all sound
+         // scheduling and works even when no voice/PCM can be started.

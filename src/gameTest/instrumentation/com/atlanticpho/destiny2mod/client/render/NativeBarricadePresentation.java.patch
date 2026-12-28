@@ -1,0 +1,41 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBarricadePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBarricadePresentation.java
+@@ -34,7 +34,7 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,NavigableMap<Long,Event>> EVENTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     /** MC fault guard only: source tails reach5.05s, beyond the previous4s guard. */
+     private static final double MC_TAIL_WATCHDOG_SECONDS=15;
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=new HashMap<>();
+@@ -51,7 +51,8 @@
+     static final float SOURCE_UNITS_PER_BLOCK=NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;
+     static boolean enabled(){return NativeBarricadeSourceAssetPins.RUNTIME_ADMITTED;}
+     public static void configureMcInputs(McInputs values){configuredInputs=Objects.requireNonNull(values);}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static String diagnosticRetirement(long cast){return RETIRED.entrySet().stream().filter(e->e.getKey().cast()==cast).map(Map.Entry::getValue).findFirst().orElse(null);}
+     static void install(NativeSolarGrenadeFactory.Resources value)throws IOException {
+         resources=value;
+     }
+@@ -77,8 +78,8 @@
+             var row=v.getAsJsonObject();terminalContracts.put(hex(row.get("wrapper").getAsString()),row);}
+     }
+     static void retireSources(){sequences.clear();work2.clear();channelTemplates.clear();conditionalReceivers.clear();terminalContracts.clear();}
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();EVENTS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();EVENTS.clear();TOMBSTONES.clear();level=actual;}
++    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();EVENTS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();EVENTS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}
+         if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     public static void receive(Event e){if(!enabled())return;sync();if(level==null||e.castIdentity()<=0||e.ownerId()<0||e.barrierId()<0||e.kind()<0||e.kind()>2
+         ||!NativeTitanBarricadeSources.supports(e.inventoryHash())||e.birthTick()>e.serverTick()||e.deadline()<e.birthTick()
+@@ -96,7 +97,7 @@
+             if(cast!=null&&cast.terminal==null&&e.kind()==1&&eventKey<=cast.consumed
+                     &&e.serverTick()>=cast.latest.serverTick()&&e.health()<cast.latest.health())cast.latest=e;}
+         if(rows.size()>1024)throw new IllegalStateException("Barricade event history exceeded its bounded MC lifetime");}
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();EVENTS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1200);
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){RETIRED.put(id,reason);while(RETIRED.size()>512)RETIRED.remove(RETIRED.keySet().iterator().next());var c=CASTS.remove(id);if(c!=null)c.close();EVENTS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1200);
+         while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+     static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&EVENTS.isEmpty())return List.of();if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();double now=(level.getGameTime()+partial)/20.0;

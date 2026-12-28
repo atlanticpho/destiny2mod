@@ -1,0 +1,37 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeSolarWarlockMeleeEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeSolarWarlockMeleeEvents.java
+@@ -24,7 +24,7 @@
+         Cast(ServerPlayer p,long hash,long id,long tick,int duration){owner=p;level=p.serverLevel();this.hash=hash;this.id=id;start=tick;this.duration=duration;deadline=tick+duration+140;}
+     }
+     private static final Map<Key,Cast> ACTIVE=new LinkedHashMap<>();
+-
++    private static final Map<Long,List<SolarWarlockMeleeLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
+     private static boolean belongs(ServerPlayer owner,ServerLevel level){
+         var loadout=owner.getData(ModAttachmentTypes.GUARDIAN_LOADOUT.get());
+         return owner.serverLevel()==level&&owner.isAlive()&&!owner.isRemoved()&&!owner.hasDisconnected()
+@@ -32,7 +32,7 @@
+             &&owner.getData(ModAttachmentTypes.GUARDIAN_CLASS.get())==GuardianClass.WARLOCK
+             &&loadout.guardianClass()==GuardianClass.WARLOCK&&loadout.element()==GuardianElement.SOLAR;
+     }
+-
++    public static List<SolarWarlockMeleeLifecyclePacket> diagnosticPackets(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static void accepted(ServerPlayer owner,long hash,long identity,long start,int duration){
+         if(!SolarWarlockMeleeLifecyclePacket.owns(hash)||identity<=0||!belongs(owner,owner.serverLevel()))return;var key=new Key(owner.getUUID(),identity);if(ACTIVE.containsKey(key))return;
+         if(ACTIVE.size()>=256){var first=ACTIVE.entrySet().iterator().next();stop(first.getKey(),first.getValue());}
+@@ -45,7 +45,7 @@
+     public static void castEnded(ServerPlayer owner,long identity,boolean released){var key=new Key(owner.getUUID(),identity);var c=ACTIVE.get(key);if(c==null||c.ended)return;c.ended=true;long now=c.level.getGameTime();publish(c,2,-1,-1,now,c.deadline,owner.getEyePosition(),owner.getLookAngle());if(!released&&!c.released)stop(key,c);}
+     private static long eventKey(int phase,int ordinal){return Integer.toUnsignedLong(phase)<<32|Integer.toUnsignedLong(ordinal);}
+     private static void publish(Cast c,int phase,int ordinal,int entity,long tick,long deadline,Vec3 point,Vec3 direction){long key=eventKey(phase,ordinal);if(c.events.containsKey(key))return;c.lastPoint=point;c.lastDirection=direction;var p=new SolarWarlockMeleeLifecyclePacket(c.owner.getId(),c.hash,c.id,phase,ordinal,entity,tick,Math.max(tick,deadline),point,direction,c.released);c.events.put(key,p);
+-
++        if(Boolean.getBoolean("destiny2mod.solarMeleeFullHarness")){DIAGNOSTIC.computeIfAbsent(c.id,k->new ArrayList<>()).add(p);while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());}
+         com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.debug("[SolarMeleeLifecycle] hash={} cast={} phase={} ordinal={} entity={} tick={}",c.hash,c.id,phase,ordinal,entity,tick);
+         for(var viewer:c.level.players())if(viewer==c.owner||viewer.distanceToSqr(point)<96*96||phase==5&&c.delivery.includes(viewer))c.delivery.publish(viewer,c.events.values(),p,NativeSolarWarlockMeleeEvents::send);}
+     private static void send(ServerPlayer viewer,SolarWarlockMeleeLifecyclePacket p){if(!(viewer instanceof net.neoforged.neoforge.common.util.FakePlayer)&&viewer.connection.hasChannel(SolarWarlockMeleeLifecyclePacket.TYPE))NetworkHandler.sendToClientPlayer(p.publishedAt(viewer.serverLevel().getGameTime()),viewer);}
+@@ -56,6 +56,6 @@
+     public static void clear(ServerPlayer owner){for(var row:List.copyOf(ACTIVE.entrySet()))if(row.getValue().owner==owner)stop(row.getKey(),row.getValue());}
+     @SubscribeEvent public static void tracking(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking e){if(!(e.getEntity()instanceof ServerPlayer viewer))return;for(var c:ACTIVE.values())if(c.level==viewer.serverLevel()&&(e.getTarget()==c.owner||c.projectiles.containsKey(e.getTarget().getId())))c.delivery.catchUp(viewer,c.events.values(),NativeSolarWarlockMeleeEvents::send);}
+     @SubscribeEvent public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e){for(var row:List.copyOf(ACTIVE.entrySet())){var c=row.getValue();if(c.level.getGameTime()>=c.deadline||!belongs(c.owner,c.level))stop(row.getKey(),c);}}
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){ACTIVE.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){ACTIVE.clear();DIAGNOSTIC.clear();}
+     private NativeSolarWarlockMeleeEvents(){}
+ }

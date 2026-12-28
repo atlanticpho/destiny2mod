@@ -1,0 +1,46 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulHeavyRegions.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulHeavyRegions.java
+@@ -41,7 +41,14 @@
+     }
+     private static final Map<ServerPlayer,Active> ACTIVE=new WeakHashMap<>();
+ 
+-
++    private static final Map<Long,List<Attempt>> ATTEMPTS=new LinkedHashMap<>();
++    private static final Map<Long,List<Pulse>> PULSES=new LinkedHashMap<>();
++    private static final Map<Long,List<Recipient>> RECIPIENTS=new LinkedHashMap<>();
++    private static final Map<Long,List<Retirement>> RETIRED=new LinkedHashMap<>();
++    public static List<Attempt> diagnosticAttempts(long parent){return List.copyOf(ATTEMPTS.getOrDefault(parent,List.of()));}
++    public static List<Pulse> diagnostic(long parent){return List.copyOf(PULSES.getOrDefault(parent,List.of()));}
++    public static List<Recipient> diagnosticRecipients(long parent){return List.copyOf(RECIPIENTS.getOrDefault(parent,List.of()));}
++    public static List<Retirement> diagnosticRetirements(long parent){return List.copyOf(RETIRED.getOrDefault(parent,List.of()));}
+     /** Actual185 sourceHit callback only, at original+.2s. The native timeline then owns .2666 wait. */
+     public static void begin(ServerPlayer owner,NativeBurningMaulAttackActions.Attack attack){
+         if(attack.action()!=185)return;
+@@ -106,16 +113,18 @@
+                 recipientCount++;
+                 // The actual native accepted-query recipient drives event5, not hurt()'s boolean.
+                 // C3A65F related child remains unadmitted; no generic world explosion is emitted.
++                if(diagnostic())append(RECIPIENTS,event.cast(),new Recipient(event,sourceAge,target.getId(),target.getUUID(),5,
++                    NativeBurningMaulHeavyRegionSource.EVENT5_RESOURCE,row.sample().point(),accepted));
++            }
++            if(diagnostic())append(ATTEMPTS,event.cast(),new Attempt(event,sourceAge,target.getId(),frame.origin(),frame.axis(),row.sample()==null?null:row.sample().point(),
++                row.sample()==null?null:NativeSkillMetric.sourceUnits(row.sample().radialBlocks()),row.weight(),row.sample()!=null,row.visible(),amount,before,target.getHealth(),accepted,bridge));
++        }
++        if(diagnostic())append(PULSES,event.cast(),new Pulse(event,sourceAge,NativeBurningMaulHeavyRegionSource.WORK,pending.size(),recipientCount,acceptedCount,frame.origin(),frame.axis()));
++    }
++    private static void retire(Active a,String reason){if(ACTIVE.remove(a.owner,a)){a.timeline.stop();if(diagnostic())append(RETIRED,a.attack.parent(),new Retirement(a.attack.parent(),a.attack.identity(),a.level.getGameTime(),a.timeline.age(),reason));}}
+ 
+-            }
+-
+-        }
+-
+-    }
+-    private static void retire(Active a,String reason){if(ACTIVE.remove(a.owner,a)){a.timeline.stop();}}
+-
+-
++    private static boolean diagnostic(){return Boolean.getBoolean("destiny2mod.burningMaulFullHarness");}
+     private static <T> void append(Map<Long,List<T>> map,long cast,T row){map.computeIfAbsent(cast,k->new ArrayList<>()).add(row);while(map.size()>128)map.remove(map.keySet().iterator().next());}
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){ACTIVE.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){ACTIVE.clear();ATTEMPTS.clear();PULSES.clear();RECIPIENTS.clear();RETIRED.clear();}
+     private NativeBurningMaulHeavyRegions(){}
+ }

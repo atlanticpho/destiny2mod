@@ -1,0 +1,18 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifeHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifeHeldSource.java
+@@ -100,11 +100,13 @@
+         }
+         var identityPose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+         int passes;
+-
++        NativeHunterHeldGeometryDiagnostic.begin(held,space,model,targets,transparent);
++        try {
+             passes=meshes.heldSource(model,identityPose,inputs,additions,shared,targets,scene,
+                 transparent,sourceToCommon(held,space),
+                 held.view()==NativeSkillMeshAssets.View.FP);
+-
++        }finally{NativeHunterHeldGeometryDiagnostic.end();}
++        NativeSkillHeldSourceCapture.submitted(held,model,passes,transparent);
+     }
+ 
+     /** The old prop exporter records R(source)=(Y,-Z,-X). Its mesh loader

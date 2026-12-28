@@ -1,0 +1,56 @@
+产物管理（2026-10-19）
+
+此管理器只操作今后显式登记的新产物，不自动接管旧数据。
+当前保留依赖和验证 JAR 在 artifact-policy.json 中保护。旧 10 套固定基线已按用户 2026-10-19 新指令删除。
+同 SHA 的安装包优先复用现有保留副本，不再复制到每个研究目录。
+
+默认上限：
+  frozen-client: 3（冻结构建/打包客户端合用）
+  install-backups: 3 个不同 SHA 的安装回滚
+  resource-backups: 3 轮资源安装回滚
+  releases: 3 轮新的发布候选
+  blockbench-runtime: 2 个程序版本
+  research / workbench: 每流程或武器 5 轮
+  MCP 诊断：3 份，每份 8 MiB；只记载荷哈希、字节数和错误标记。
+
+轮换仅限完成、disposable=true、未 pin、未被已识别进程引用且文件身份、
+大小和修改时间均与登记一致的输出。被修改的客户端、未结束任务、唯一研究
+证据或锁定文件会导致停止生成，不能为了继续执行而扩大上限或取消保护。
+研究/工作台完成后默认 disposable=false，满额后先审查其用途。
+这不是后台定时清理；只在新任务申请空间时检查。正常 Gradle build 保持原行为。
+
+查看登记：python tools/artifact_store.py status
+固定新任务的输入：python tools/artifact_store.py pin TOKEN
+代码在申请新输出前调用 store.depend_on([输入目录或文件])。
+完成新登记任务：python tools/artifact_store.py complete TOKEN
+只有确认是可重建临时产物时，完成命令才加 --disposable。
+受保护的研究证据满额时先停工并列清单，不能自动弃证据。
+
+已验证 JAR 的安装：
+python tools/install_managed_jar.py SOURCE TARGET --expected-current OLD_SHA256 --expected-new NEW_SHA256 --receipt RECEIPT.json
+调用者仍负责先完成对应模型/资源/客户端验证。统一安装器只做哈希核对、
+有界备份、并发变化检查和原子替换，不会将构建成功冒充验收。
+
+归档已验证发布候选：
+python tools/managed_release.py SOURCE --sha256 EXPECTED_SHA256
+输入同 SHA 会返回已有发布/保留副本。不要从旧固定版本脚本复制新入口。
+
+Blockbench 验证通过 shared_blockbench.cjs.prepare(asarPath, bootstrap) 启动。
+实际程序只在 toolchains/managed/blockbench 中按版本共享；各任务保留自己的
+启动脚本和隔离用户配置。硬链接不可用时直接报错，不回退为整套复制。
+
+不可变快照用 ArtifactStore.shared_copy/snapshot_tree。源文件先复制到 SHA256
+对象库，再链接别名；绝不能直接硬链接活动源码。别名更新必须原子替换，
+不允许 write_bytes/copy2 在原 inode 上覆盖。javac 类、存档和配置保持独立。
+
+现有历史安装脚本、旧固定版本打包脚本已加停止执行提示，原代码保留供追溯。
+2026-10-19 用户明确覆盖旧保护清单：历史构建含 10 套基线、发布包、旧验证和旧安装备份已清理。
+研究仅保留脚本、结构说明、报告与结论；原始数据与中间产物已删除。
+美术清理截图、预览缓存和测试 JAR，保留模型、纹理、原始参考及原始 MCP 日志。
+验证只保留 renegades-client-feedback-iris-r9-20261019。
+研究 Python 库及 ILSpy 原地迁到 toolchains；路径解析器保留旧路径映射。
+历史研究报告仍可能引用已删除输入；复跑需重新提取，不得把报告存在当作输入仍然存在。
+冻结/打包工具先检查输入再申请空间；已删除基线不会自动重建。
+精确改动和源码备份：E:/A2/workspace_retention_fix_20261019
+
+本次清理逐文件账本与前后 NTFS 清单：E:/A2/workspace_requested_cleanup_20261019

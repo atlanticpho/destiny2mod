@@ -1,0 +1,38 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulHitActions.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulHitActions.java
+@@ -26,10 +26,10 @@
+     private record Pending(ServerPlayer owner,NativeBurningMaulAttackActions.Attack attack,NativeBurningMaulHitSource.Hit source) {}
+     private record Candidate(LivingEntity target,Vec3 point,Vec3 normal,double distance) {}
+     private static final Map<ServerPlayer,Pending> PENDING=new WeakHashMap<>();
+-
++    private static final Map<Long,List<Contact>> DIAGNOSTIC=new LinkedHashMap<>();
+     // Exact original B2EF50 ray sample constants, not a filled disc or AOE.
+     private static final int[][] RAYS={{0,0},{0,1},{1,0},{0,-1},{-1,0},{1,1},{1,-1},{-1,-1},{-1,1}};
+-
++    public static List<Contact> diagnostic(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static void begin(ServerPlayer owner,NativeBurningMaulAttackActions.Attack attack){
+         var pending=new Pending(owner,attack,NativeBurningMaulHitSource.hit(attack.action()));
+         if(PENDING.putIfAbsent(owner,pending)!=null)throw new IllegalStateException("Overlapping Maul source contact");
+@@ -85,7 +85,13 @@
+         Vec3 normal=hit==null?new Vec3(0,1,0):hit.normal(); // original source fallback normal(0,0,1,0)
+         NativeBurningMaulEvents.actor(owner,attack,com.atlanticpho.destiny2mod.network.BurningMaulActorPacket.FEEDBACK,
+             0x80D9087A,0,point,owner.getLookAngle(),normal);
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){
++            DIAGNOSTIC.computeIfAbsent(attack.parent(),k->new ArrayList<>()).add(new Contact(event,attack.start(),source.delay(),
++                hit==null?-1:hit.target().getId(),point,source.hasTargetQuery(),accepted,
++                source.hasOwnDamageOverride()?"OWN_C2F283_3F70":"UNRESOLVED_NATIVE_38B6_CONTEXT; EXPLICIT_MC_HEALTH_BUDGET_NO_NATIVE_VALUES_SUPPLIED",
++                "MC_CURRENT_OWNER_EYE_LOOK_LOADED_COLLIDERS_SINGLE_BEST; ORIGINAL_FRAME_AND_FULL_SPIN_RANGE_UNRECOVERED"));
++            while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         // Contact-qualified D871AA remains separate; this does not force bit8.
+     }
+     private static Candidate query(ServerPlayer owner,NativeBurningMaulHitSource.Hit source){
+@@ -129,6 +135,6 @@
+         if(!(min<1e-5))return forward.scale(-1);
+         return new Vec3(closest==0?-1:closest==1?1:0,closest==2?-1:closest==3?1:0,closest==4?-1:closest==5?1:0);
+     }
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){PENDING.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){PENDING.clear();DIAGNOSTIC.clear();}
+     private NativeBurningMaulHitActions(){}
+ }

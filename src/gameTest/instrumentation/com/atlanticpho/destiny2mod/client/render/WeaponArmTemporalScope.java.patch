@@ -1,0 +1,25 @@
+--- a/com/atlanticpho/destiny2mod/client/render/WeaponArmTemporalScope.java
++++ b/com/atlanticpho/destiny2mod/client/render/WeaponArmTemporalScope.java
+@@ -25,6 +25,7 @@
+     public interface ArmProbe {
+         void sample(HumanoidArm hand,ModelPart part,PoseStack pose,boolean aligned);
+     }
++    public static ArmProbe drawProbe;
+     private WeaponArmTemporalScope(LocalPlayer player,MultiBufferSource.BufferSource buffers,HumanoidArm mounted){
+         this.mounted=mounted;
+         this.centerX=mounted!=null && player.getSkin().model()==PlayerSkin.Model.SLIM ? .5f : 1f;
+@@ -50,11 +51,12 @@
+         // Both sleeve and arm must use the same transform, including slim skins.
+         float x=part.x,y=part.y,z=part.z,rx=part.xRot,ry=part.yRot,rz=part.zRot;
+         int sign=scope.mounted==HumanoidArm.RIGHT ? -1 : 1;
+-
++        var probe=drawProbe;
++        if(probe!=null)probe.sample(scope.mounted,part,pose,false);
+         try{
+             part.setPos(sign*(6f-scope.centerX*part.xScale),12f-10f*part.yScale,0);
+             part.setRotation(0,0,0);
+-
++            if(probe!=null)probe.sample(scope.mounted,part,pose,true);
+             draw(scope,part,pose,vertices,light,overlay);
+         }finally{
+             part.setPos(x,y,z);

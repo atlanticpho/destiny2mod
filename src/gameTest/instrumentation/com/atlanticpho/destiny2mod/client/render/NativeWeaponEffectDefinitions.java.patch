@@ -1,0 +1,10 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeWeaponEffectDefinitions.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeWeaponEffectDefinitions.java
+@@ -78,6 +78,7 @@
+             // Runtime input maps and uniform outputs remain private per variant.
+             l.uniformPlans=new NativeBeamUniforms[maps.size()];
+             for(int variant=0;variant<maps.size();variant++)l.uniformPlans[variant]=new NativeBeamUniforms(maps.get(variant));
++            l.probeKey=id+":"+l.node;
+         }
+         return p;
+     }

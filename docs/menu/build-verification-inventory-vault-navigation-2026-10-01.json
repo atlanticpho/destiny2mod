@@ -1,0 +1,40 @@
+{
+  "artifact": "build\\releases\\destiny2mod-1.0.0-inventory-vault-navigation.jar",
+  "bytes": 368433105,
+  "sha256": "f256dc484b2f56df95eb0d394aa2425d042a2fd562a29c22219f28a709e471d7",
+  "checks": {
+    "base_inventory_and_vertical_navigation": {
+      "result": "PASS",
+      "log": "build/inventory-empty-vault-smoke.log"
+    },
+    "vault_and_nine_grid": {
+      "result": "PASS",
+      "log": "build/vault-lower-page-smoke.log"
+    },
+    "optional_backpacks": {
+      "result": "PASS",
+      "log": "build/inventory-base-backpack-smoke.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/inventory-vault-production.log"
+    }
+  },
+  "previews": "docs\\menu\\previews\\2026-10-01-inventory-vault",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "No-backpack two-column layout at GUI 2 and 3",
+    "No empty backpack widgets or vault entry button",
+    "S opens lower vault; W returns; V/U rebound actions",
+    "Vault search W remains text and session keeps vault page",
+    "Crafting input returned with exact item count on vault transition",
+    "Character S vault entry, vault pagination, nine-grid equip and original vault transactions",
+    "Both optional mods and shared/rebound shortcuts, real recipes, feeding/XP/tank operations"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Backpack lower-page return opens base inventory after closing native container"
+  ]
+}

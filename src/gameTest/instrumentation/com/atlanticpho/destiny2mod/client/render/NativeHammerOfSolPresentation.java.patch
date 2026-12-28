@@ -1,0 +1,41 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolPresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolPresentation.java
+@@ -29,6 +29,8 @@
+  private static final Map<NativeSolarGrenadeOwner.Identity,Map<Long,HammerOfSolLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+  private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+ 
++ private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
++ private static final Map<NativeSolarGrenadeOwner.Identity,List<HammerOfSolLifecyclePacket>> RETIRED_PACKETS=new LinkedHashMap<>();
+  private static final Map<Integer,NativeThermiteSourceTimeline.Plan> SEQUENCES=new LinkedHashMap<>();
+  private static NativeSolarGrenadeFactory.Resources resources;private static ClientLevel level;
+  public static boolean enabled(){return NativeHammerOfSolCastHeldSourceAssetPins.RUNTIME_ADMITTED;}
+@@ -37,6 +39,9 @@
+   return cast==null?null:cast.sustain;
+  }
+ 
++ static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++ static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
++ static List<HammerOfSolLifecyclePacket> diagnosticPackets(NativeSolarGrenadeOwner.Identity id){var m=PACKETS.get(id);return m==null?RETIRED_PACKETS.getOrDefault(id,List.of()):List.copyOf(m.values());}
+  static void install(NativeSolarGrenadeFactory.Resources r)throws IOException{
+         resources=r;
+     }
+@@ -54,8 +59,8 @@
+   }
+   selectedSequences.forEach((tag,row)->SEQUENCES.put(tag,new NativeThermiteSourceTimeline.Plan(row)));
+  }
+- static void clear(){NativeHammerOfSolFragmentsClient.clear();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();resources=null;level=null;}
+- private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){NativeHammerOfSolFragmentsClient.sync();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
++ static void clear(){NativeHammerOfSolFragmentsClient.clear();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();RETIRED_PACKETS.clear();resources=null;level=null;}
++ private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){NativeHammerOfSolFragmentsClient.sync();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();RETIRED_PACKETS.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+  public static void receive(HammerOfSolLifecyclePacket p){
+   if(!enabled())return;sync();if(level==null||p.ownerId()<0||p.castIdentity()<=0||p.phase()<0||p.phase()>HammerOfSolLifecyclePacket.REGION_COMPLETED||p.deadline()<p.serverTick()||p.serverPublishedTick()<p.serverTick()||!finite(p.position())||!finite(p.direction())||!finite(p.normal()))return;
+   com.atlanticpho.destiny2mod.client.SuperClient.hammerLifecycle(p);
+@@ -79,7 +84,7 @@
+   float ratio=(float)state.remaining()/state.maximum();if(!Float.isFinite(ratio)||ratio<0||ratio>1)throw new IllegalStateException("Actual MC remaining fraction invalid");
+   return Map.of("4474A41E",new float[]{ratio,ratio,ratio,ratio});
+  }
+- private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){NativeHammerOfSolFragmentsClient.retire(id);var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+2000);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++ private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){NativeHammerOfSolFragmentsClient.retire(id);var c=CASTS.remove(id);if(c!=null)c.close();var p=PACKETS.remove(id);if(p!=null)RETIRED_PACKETS.put(id,List.copyOf(p.values()));RETIRED.put(id,reason);while(RETIRED.size()>512)RETIRED.remove(RETIRED.keySet().iterator().next());while(RETIRED_PACKETS.size()>512)RETIRED_PACKETS.remove(RETIRED_PACKETS.keySet().iterator().next());if(level!=null)TOMBSTONES.put(id,level.getGameTime()+2000);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+  static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&PACKETS.isEmpty())return List.of();
+   if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();

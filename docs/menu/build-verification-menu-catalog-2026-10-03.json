@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-03",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-menu-catalog-20261003.jar",
+  "bytes": 350408744,
+  "sha256": "be2c373a7a45222d54fcafffe34dfb9860845f3d1e9b25aa60d810237070b17c",
+  "checks": {
+    "production_build": "PASS",
+    "menu_client_regression": "PASS",
+    "server_recipe_loot_tag_nested_advancement_sources": "PASS",
+    "event_reward_adapters": "PASS",
+    "cycle_zero_weight_condition_guards": "PASS",
+    "read_only_query": "PASS",
+    "source_pagination_and_stale_reply": "PASS",
+    "actual_data_pack_reload": "PASS",
+    "gui_2_3_screenshots": "INSPECTED",
+    "scaled_search_mouse_cursor_input": "PASS",
+    "rebound_back_key": "PASS",
+    "production_excludes_test_fixtures": true
+  },
+  "logs": [
+    {
+      "path": "build\\menu-catalog-final-scaled-client.log",
+      "sha256": "8b933cf653f97d2372ea71a69b985b9f3342cfa4a1fafc9a9d3ad76aba6045d9"
+    },
+    {
+      "path": "build\\menu-catalog-final-production.log",
+      "sha256": "2dccd0a123c8147c4fd4cf33acae5053ad2f5847678e8f4d31256c922cb72e98"
+    }
+  ],
+  "screenshots": [
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-emotes.png",
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-emotes-compact.png",
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-sparrow.png",
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-progress-detail.png",
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-catalog-armor-sources.png",
+    "docs\\menu\\previews\\2026-10-03-menu-catalog\\menu-catalog-armor-sources-compact.png"
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "user_instance_replaced": false,
+  "limitations": [
+    "Known static recipe outputs and standard loot entry forms only; custom dynamic providers, reward functions and arbitrary scripts need explicit adapters",
+    "Table entries are conditional candidates, not computed drop probabilities or guaranteed access",
+    "Current catalog remains scoped to approved Destiny MOD items",
+    "No full user modpack or remote two-client validation in this turn"
+  ],
+  "earlier_attempts": {
+    "menu-catalog-client.log": "Old test required nonempty sources even for genuinely unindexed items; corrected assertion",
+    "menu-catalog-client-final.log": "Client window reduced to 1x1; fixture now restores render dimensions",
+    "menu-catalog-verified-client.log": "Passed; screenshot review found player framing to improve",
+    "menu-catalog-final-client.log": "Passed; screenshot review found search scaling mismatch; fixed and final suite passed"
+  }
+}

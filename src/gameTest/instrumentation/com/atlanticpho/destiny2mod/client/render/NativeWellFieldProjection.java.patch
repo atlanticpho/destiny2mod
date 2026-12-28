@@ -1,0 +1,33 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeWellFieldProjection.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeWellFieldProjection.java
+@@ -30,6 +30,13 @@
+         final float sphereRadius,duration;
+         final double born;
+         boolean destroyed;
++        long actualDrawFrame=-1,actualDrawReceiptSerial=-1;
++        float actualRemainingSeconds;
++        int actualUploadedVertices;
++        boolean actualCameraInside;
++        int actualPassOverride;
++        float actualEc84,actualFactionRelationship,actualOpacity,actualFrameExposure,actualEmissiveScale;
++        float actualNear,actualFar;
+         Stamp(NativeWellPersistentScene owner,long fieldEvent,NativeSolarWork33.Pose pose,float[] local,float[] extent,
+                 float sphereRadius,double born,float duration) {
+             this.owner=owner;this.fieldEvent=fieldEvent;quaternion=NativeSolarSpawnTransform.composeUnnormalized(pose.rotation(),local);
+@@ -121,7 +128,15 @@
+         boolean inside=cameraInside(camera.cameraSource(),stamp,near);int override=passOverride(inside);
+         var draw=new NativeSolarMcParticleRenderer.Draw(MATERIAL,v,p,geometry,output,0x81818181,
+                 override,NativeSolarMcSourcePass.dynamic(output,targets.depthFormat()));
+-        renderer.render(draw);
++        var replay=NativeSolarDrawReplay.begin(owner.ownerUuid(),false,MATERIAL,data,targets,scene);
++        try{renderer.render(draw);}
++        finally{NativeSolarDrawReplay.end(replay);}
++        long serial=NativeSolarFrameReceipt.pendingSerial();
++        if(serial>0){
++            stamp.actualDrawFrame=GuardianPoseSockets.frame();stamp.actualDrawReceiptSerial=serial;stamp.actualRemainingSeconds=actualRemaining[0];stamp.actualUploadedVertices=36;stamp.actualCameraInside=inside;stamp.actualPassOverride=override;
++            stamp.actualEc84=scalars.get("EC8490C7")[0];stamp.actualFactionRelationship=scalars.get("E729F6E8")[0];stamp.actualOpacity=scalars.get("47:0:float")[0];
++            var actualFrame=pixelBuffers.get("C_cb13");stamp.actualFrameExposure=actualFrame[4];stamp.actualEmissiveScale=actualFrame[7];stamp.actualNear=near;stamp.actualFar=far;
++        }
+     }
+     @Override public void close(){device.releaseMcStorage(buffer,null);}
+ }

@@ -1,0 +1,30 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTripmineRecipientSurface.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTripmineRecipientSurface.java
+@@ -15,7 +15,7 @@
+     static boolean wanted(LivingEntity actor){
+         if(actor==null||!(actor instanceof AbstractClientPlayer)||!NativeTripmineGrenadePresentation.enabled())return false;
+         if(NativeTripmineGrenadePresentation.wantsPendingRecipient((AbstractClientPlayer)actor))return true;
+-        for(var cast:NativeBladeBarrageFxPresentation.withDamageRecipients(NativeTripmineGrenadePresentation.activeCasts()))for(var phase:cast.phases)
++        for(var cast:NativeBladeBarrageFxPresentation.withDamageRecipients(NativeTripmineGrenadePresentation.diagnosticCasts()))for(var phase:cast.phases)
+             if(phase.recipient!=null&&phase.materialActive&&phase.recipient.packet().targetId()==actor.getId()
+                 &&phase.recipient.packet().targetUuid().equals(actor.getUUID())&&cast.owner.level()==actor.level()&&!actor.isRemoved()&&actor.isAlive())return true;
+         return false;
+@@ -48,12 +48,17 @@
+         }return List.copyOf(out);
+     }
+     record Draw(long frame,long cast,int target,String material,int submittedPasses,float normalizedMCWindow,float source414,double sourceAgeSeconds,int sourceRandomSeedEntityId,int sourceRandomValueBits,List<Integer> materialD358LaneBits){}
++    private static final Map<Long,ArrayDeque<Draw>> DRAWS=new LinkedHashMap<>();
++    static List<Draw> diagnosticDraws(long cast){var rows=DRAWS.get(cast);return rows==null?List.of():List.copyOf(rows);}
+     static void frame(NativeTripmineGrenadePresentation.Cast cast,NativeSolarMcMeshRenderer meshes,NativeSolarMcSharedBindings.Frame shared,
+             NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene,boolean firstPerson)throws IOException{
+         if(firstPerson&&!Minecraft.getInstance().options.getCameraType().isFirstPerson())return;
+         for(var overlay:overlays(cast,firstPerson)){
+             int actual=meshes.posedSurfaceSource(overlay.target(),cast.space(),overlay.material(),overlay.inputs(),shared,targets,scene,firstPerson);
+-
++            if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")){
++                var row=new Draw(GuardianPoseSockets.frame(),cast.id.cast(),overlay.target().getId(),overlay.material(),actual,overlay.inputs().get("066031AE")[0],overlay.inputs().get("414428AF")[0],cast.simulationTime-overlay.phase().born,overlay.phase().recipient.sourceRandomSeedEntityId(),overlay.phase().recipient.sourceRandomValueBits(),java.util.stream.IntStream.range(0,4).mapToObj(i->Float.floatToRawIntBits(overlay.inputs().get("D3583E54")[i])).toList());
++                var rows=DRAWS.computeIfAbsent(cast.id.cast(),k->new ArrayDeque<>());rows.addLast(row);while(rows.size()>128)rows.removeFirst();while(DRAWS.size()>64)DRAWS.remove(DRAWS.keySet().iterator().next());
++            }
+         }
+     }
+     private NativeTripmineRecipientSurface(){}

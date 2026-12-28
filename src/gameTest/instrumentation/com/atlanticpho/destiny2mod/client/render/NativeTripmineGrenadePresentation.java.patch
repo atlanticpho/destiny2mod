@@ -1,0 +1,119 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTripmineGrenadePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTripmineGrenadePresentation.java
+@@ -28,7 +28,7 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,TripmineGrenadeLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,TripmineRecipientPacket>> RECIPIENTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static NativeSolarGrenadeFactory.Resources resources;
+     private static ClientLevel level;
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=new HashMap<>();
+@@ -39,8 +39,11 @@
+     // Explicit MC player-relative choice. All spatial interfaces share it.
+     static final float SOURCE_UNITS_PER_BLOCK=NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;
+     static boolean enabled(){return NativeTripmineSourceAssetPins.RUNTIME_ADMITTED;}
+-    static List<Cast> activeCasts(){return List.copyOf(CASTS.values());}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static TripmineRecipientPacket diagnosticRecipient(NativeSolarGrenadeOwner.Identity id,int target){
++        return RECIPIENTS.getOrDefault(id,Map.of()).get(target);
++    }
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     static void install(NativeSolarGrenadeFactory.Resources value)throws IOException {
+         resources=value;
+     }
+@@ -73,8 +76,8 @@
+         }
+     }
+     static void retireSources(){sequences.clear();emitters.clear();sourceInitialInputs.clear();}
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();RECIPIENTS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();RECIPIENTS.clear();TOMBSTONES.clear();level=actual;}
++    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();RECIPIENTS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();RECIPIENTS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}
+         if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     public static void receive(TripmineGrenadeLifecyclePacket p) {
+         if(!enabled())return;sync();if(level==null||p.castIdentity()<=0||p.ownerId()<0||p.phase()<0||p.phase()>8
+@@ -115,8 +118,8 @@
+         }
+         return false;
+     }
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);RECIPIENTS.remove(id);
+-        if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);RECIPIENTS.remove(id);RETIRED.put(id,reason);
++        if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());while(RETIRED.size()>1024)RETIRED.remove(RETIRED.keySet().iterator().next());}
+     /** Negative means the authoritative event is still in this source clock's future. */
+     static double recipientAdmissionAge(long serverTick,double actualSimulation){
+         double elapsed=actualSimulation-serverTick/20.;return elapsed< -1e-7?-1:Math.max(0,elapsed);
+@@ -163,7 +166,7 @@
+         final PriorityQueue<TripmineRecipientPacket> recipientEvents=new PriorityQueue<>(Comparator.comparingLong(TripmineRecipientPacket::serverTick).thenComparingInt(TripmineRecipientPacket::targetId));
+         final Set<Integer> receivedRecipients=new HashSet<>();
+         String terminalReason;
+-        TripmineGrenadeLifecyclePacket release,field,armed,trigger,detonation;boolean finished;double simulationTime;int nextActor=1;
++        TripmineGrenadeLifecyclePacket release,field,armed,trigger,detonation;boolean finished;double simulationTime;int nextActor=1;long diagnosticWarningTick=Long.MIN_VALUE;
+         Cast(NativeSolarGrenadeOwner.Identity id,Entity owner,TripmineGrenadeLifecyclePacket accepted){
+             this(id,owner,accepted,accepted.position(),accepted.serverTick()/20.);
+         }
+@@ -219,7 +222,7 @@
+             head.recipient.initializeElapsed(elapsed);head.previousAge=elapsed;
+             if(elapsed>=NativeTripmineRecipientInputs.MC_RESPONSE_SECONDS){head.stopped=true;head.recipientStopReason="MC_response_expired_before_receipt";}
+             else head.timeline.start((float)elapsed);
+-
++            if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineGuardianRecipientAdmission] cast={} target={} tick={} sourceSimulation={} actualElapsed={} stopped={} stopReason={} selected=C31066_G6_C3BA81_C3106B selectedHEAD=C3109E_W0_W1_W2 blockedHEAD=C3109E_W3_FF04497C_unknown",id,damage.targetId(),tick,simulationTime,elapsed,phase.stopped,phase.recipientStopReason);
+         }
+         private static int phasePriority(int phase){return switch(phase){
+             case 0->0;case 1->1;case 2->2;case 7->3;case 6->4;case 8->5;case 3->6;case 5->7;case 4->8;
+@@ -228,7 +231,9 @@
+             while(!sourceEvents.isEmpty()&&sourceEvents.peek().serverTick()/20.0<=simulationTime+1e-7){
+                 var packet=sourceEvents.remove();if(scheduled.get(packet.phase())!=packet)continue;
+                 scheduled.remove(packet.phase());if(!applied.add(packet.phase()))continue;
+-
++                if(Boolean.getBoolean("destiny2mod.tripmineSignalProbe"))
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineSourceEventAdmissionDiagnostic] cast={} phase={} serverTick={} sourceSimulation={} sourceLateness={} futureEventsPending={}",
++                        id,packet.phase(),packet.serverTick(),simulationTime,simulationTime-packet.serverTick()/20.0,sourceEvents.size());
+                 switch(packet.phase()){
+                     case 0->{if(!finished){add(0x80C38F64,0,packet.serverTick()/20.0);add(0x80C38F69,0,packet.serverTick()/20.0);}}
+                     case 1->{release=packet;stop(0);add(0x80C38F6C,1,packet.serverTick()/20.0);}
+@@ -260,8 +265,15 @@
+         void advance(double now){int limit=1200;while(terminalReason==null&&simulationTime+1.0/60<=now&&limit-->0){
+                 simulationTime+=1.0/60;admitSourceEvents();admitRecipients();if(terminalReason!=null)break;for(int phaseIndex=0,phaseCount=phases.size();phaseIndex<phaseCount;phaseIndex++){var p=phases.get(phaseIndex);p.advance();}}
+             if(field==null&&release!=null&&simulationTime>release.deadline()/20.0)finish();
+-            batch.expireStoppedTails(sourceNow());}
+-
++            batch.expireStoppedTails(sourceNow());diagnoseWarningInputs();}
++        private void diagnoseWarningInputs(){
++            if(!Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")||trigger==null)return;
++            long tick=level.getGameTime();if(diagnosticWarningTick==tick||tick-trigger.serverTick()>20)return;diagnosticWarningTick=tick;
++            var warning=phases.stream().filter(p->p.scope==4).findFirst().orElse(null);if(warning==null)return;
++            var actual=batch.collect(0).stream().filter(f->f.source().requireSlot(0).equals("80C44B6E")).toList();
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineWarningInputDiagnostic] cast={} actualTick={} triggerTick={} detonationTick={} simulationTime={} sourceNow={} C417={} key3178={} warningStopped={} liveC44B6E={} sourceHeadCount={} headTailPolicy=original_CPU128",
++                id,tick,trigger.serverTick(),detonation==null?-1:detonation.serverTick(),simulationTime,sourceNow(),warning.scalar(0xC4173DA8),warning.scalar(0x31786B3A),warning.stopped,actual.size(),actual.stream().filter(f->(f.effect().flagsAC&1)!=0).count());
++        }
+         float relationship(){var viewer=Minecraft.getInstance().player;return viewer==null?2:viewer==owner||viewer.isAlliedTo(owner)?1:0;}
+         float damageOwnerIsLocalPlayer(){
+             var viewer=Minecraft.getInstance().player;
+@@ -313,7 +325,7 @@
+             },resources.math());
+             timeline=new NativeThermiteSourceTimeline(Objects.requireNonNull(sequences.get(sequence)),actorId,this);}
+         void advance(){audio.frame(1f/60);if(stopped)return;if(recipient!=null){var target=level.getEntity(recipient.packet().targetId());if((target==null&&lastRecipientPose!=null)||target!=null&&(!target.getUUID().equals(recipient.packet().targetUuid())||!target.isAlive()||target.isRemoved()||target.level()!=level)){recipientStopReason="actual_target_removed_or_level_lost";stop();return;}}double age=Math.max(0,cast.simulationTime-born);if(age<=previousAge)return;previousAge=age;if(recipient!=null){if(age+1e-7>=NativeTripmineRecipientInputs.MC_RESPONSE_SECONDS){recipientStopReason="MC_single_response_window_elapsed";stop();return;}recipient.advance(NativeSolarGrenadePhaseClock.toSourceTicks(1f/60));if(recipientGraph!=null)recipientGraph.advanceOriginalRetainedImport();}timeline.advance(NativeSolarGrenadePhaseClock.toSourceTicks(1f/60));if(!timeline.active())stopped=true;}
+-        void stop(){if(stopped)return;stopped=true;timeline.stopAll();}
++        void stop(){if(stopped)return;stopped=true;timeline.stopAll();if(recipient!=null&&Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineGuardianRecipientHeadStop] cast={} target={} sourceAge={} reason={} tailPolicy=existing_original_CPU128",cast.id,recipient.packet().targetId(),cast.simulationTime-born,recipientStopReason==null?"MC_cast_scope_stopped":recipientStopReason);}
+         List<NativeSolarWork33.Pose> poses(int selector){if(scope==6)return NativeTripmineHeadBinding.poses(this,selector);var mc=mcPose();if(mc.isEmpty()||routes==null)return mc;ownerPose=mc.getFirst();revision++;
+             return routes.refreshed(selector,0,25).stream().filter(r->(r.flags0()&1)!=0).map(r->Objects.requireNonNull(r.pose())).toList();}
+         List<NativeSolarWork33.Pose> mcPose(){
+@@ -386,10 +398,13 @@
+                 var def=cast.batch.sourceDefinition(sequence,w.index());
+                 cb=cast.batch.createWork(def,clock,scene).callbacks();if(scope==0)cb=auxiliary.awaitActualPose(cb);else if(scope==5)cb=auxiliary.awaitActualPose(cb,1);else if(scope==6)cb=auxiliary.awaitActualPose(cb,0);callbacks.put(w.index(),cb);}cb.start08(w.index(),clock,elapsed);}
+             else if(w.kind()==23||w.kind()==33||w.kind()==39){var cb=callbacks.computeIfAbsent(w.index(),k->auxiliary.create(w,clock));if(cb.hasStart08())cb.start08(w.index(),clock,elapsed);}
+-            else if(w.kind()==5){if(sequence==0x80C3106B&&NativeTripmineRequiredInputs.rejectMaterial(this))return;materialActive=true;materialClock=clock;}
++            else if(w.kind()==5){if(sequence==0x80C3106B&&NativeTripmineRequiredInputs.rejectMaterial(this)){
++                NativeTripmineRequiredInputs.unavailable(this,w.index(),cast.resource().assets().tripmineMaterial);
++                return;
++            }materialActive=true;materialClock=clock;}
+             else if(w.kind()==29)clock.remainingTicks=0; //MC combat owns target queues.
+             //Work13/75 retain their clocks; their original host creation remains separate.
+-            }
++            if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineDiagnostic] cast={} seq={} work={} kind={} sourceAge={}",cast.id,Integer.toHexString(sequence),w.index(),w.kind(),cast.simulationTime-born);}
+         @Override public void end(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasEnd10())cb.end10(w.index(),s);if(w.kind()==4)cast.batch.stopMcWork(this,w.index());if(w.kind()==5)materialActive=false;}
+         @Override public void stop(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasStop18())cb.stop18(w.index(),s);if(w.kind()==4)cast.batch.stopMcWork(this,w.index());if(w.kind()==5)materialActive=false;}
+         @Override public void update(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s,float dt){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasTick30())cb.tick30(w.index(),s,dt);}

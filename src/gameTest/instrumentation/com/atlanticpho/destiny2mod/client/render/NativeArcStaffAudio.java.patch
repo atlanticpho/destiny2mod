@@ -1,0 +1,19 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcStaffAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcStaffAudio.java
+@@ -42,6 +42,7 @@
+     private static final Map<Integer,Voice> VOICES=new HashMap<>();
+     public record SourceEvent(Entity owner,long identity,long inventory,int sequence,int work,String phase){}
+     /** Actual dispatch evidence; this is not a listening acceptance result. */
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     public static boolean supports(long inventory){return inventory==STAFF;}
+     private static int hex(JsonObject row,String name){return Integer.parseUnsignedInt(row.get(name).getAsString(),16);}
+     private static NativeSolarWork6.Definition prepare(ResourceManager manager)throws IOException {
+@@ -123,7 +124,7 @@
+             event("start");
+         }
+         void close(String phase){audio.close();event(phase);}
+-        void event(String phase){}
++        void event(String phase){if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,identity,STAFF,0x80C3A3B9,3,phase));}
+     }
+     @SubscribeEvent public static void tick(ClientTickEvent.Pre event){advance();}
+     @SubscribeEvent public static void render(RenderFrameEvent.Pre event){advance();}

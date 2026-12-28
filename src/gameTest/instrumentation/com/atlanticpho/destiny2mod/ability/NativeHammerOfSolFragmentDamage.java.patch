@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeHammerOfSolFragmentDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeHammerOfSolFragmentDamage.java
+@@ -18,16 +18,20 @@
+  public record Attempt(long cast,int parentOrdinal,int parent,int ordinal,int child,int selectedWork,int target,
+         NativeHammerOfSolDamage.Event event,Vec3 actualSegmentFrom,Vec3 actualContactPoint,float MCBaseHealth,Float healthBefore,Float healthAfter,boolean accepted){}
+  private static final Set<NativeHammerOfSolFragmentEntity> CONTACTED=Collections.newSetFromMap(new WeakHashMap<>());
+-
+- static void clear(){CONTACTED.clear();}
++ private static final Map<Long,List<Attempt>> DIAGNOSTIC=new LinkedHashMap<>();
++ public static List<Attempt> diagnosticAttempts(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
++ static void clear(){CONTACTED.clear();DIAGNOSTIC.clear();}
+  public static void impact(NativeHammerOfSolFragmentEntity child,ServerPlayer owner,Entity direct,Vec3 from,Vec3 point){
+   if(child.level().isClientSide||owner.level()!=child.level()||!owner.isAlive()||owner.isRemoved()||owner.hasDisconnected()
+        ||child.ownerId()!=owner.getId()||!NativeHammerOfSolFragmentEvents.active(owner,child.castIdentity())||!CONTACTED.add(child))return;
++  var event=event(child);Float before=null,after=null;boolean accepted=false;
+   if(direct instanceof LivingEntity target&&MeleeCombat.enemy(owner,target)){
+-   SkillElementCombat.hurt(owner,target,ArmorStat.SUPER,GuardianElement.SOLAR,FRAGMENT_DIRECT_HEALTH_MAX,child,event(child));
++   before=target.getHealth();accepted=SkillElementCombat.hurt(owner,target,ArmorStat.SUPER,GuardianElement.SOLAR,FRAGMENT_DIRECT_HEALTH_MAX,child,event);after=target.getHealth();
+   }else if(direct instanceof BarricadeEntity wall&&wall.isAlive()){
+-   wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(child,owner),ArmorStat.SUPER,true,event(child)),FRAGMENT_DIRECT_HEALTH_MAX);
++   before=wall.health();accepted=wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(child,owner),ArmorStat.SUPER,true,event),FRAGMENT_DIRECT_HEALTH_MAX);after=wall.health();
+   }
++  if(Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness"))DIAGNOSTIC.computeIfAbsent(child.castIdentity(),k->new ArrayList<>()).add(new Attempt(child.castIdentity(),child.parentOrdinal(),child.parentProjectile(),child.fragmentOrdinal(),child.getId(),child.selectedWork(),direct==null?-1:direct.getId(),event,from,point,FRAGMENT_DIRECT_HEALTH_MAX,before,after,accepted));
++  while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
+  }
+  private static NativeHammerOfSolDamage.Event event(NativeHammerOfSolFragmentEntity child){
+   return new NativeHammerOfSolDamage.Event(NativeHammerOfSolDamage.Kind.FRAGMENT_DIRECT,child.castIdentity(),child.level().getGameTime(),child.getId());

@@ -1,0 +1,44 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-processing.jar",
+  "bytes": 368436070,
+  "sha256": "977ea3c042de4d766d96f0245c723881e0c772d5e1e006b330685f3ab3b26b0d",
+  "checks": {
+    "six_native_processing_upgrades": {
+      "result": "PASS",
+      "log": "build/backpack-processing-smoke.log"
+    },
+    "existing_backpack_controls": {
+      "result": "PASS",
+      "log": "build/backpack-processing-regression.log"
+    },
+    "without_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-processing-no-optional.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-processing-production.log"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "sophisticatedcore": "1.5.2.2343",
+    "travelersbackpack": "10.1.39"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-processing",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Six real recipes, native processing/fuel progress and exact consumed/produced quantities",
+    "Craft quick-move destination; SB refill enabled and disabled with exact material conservation",
+    "TB processing with real Curios back-slot equipment, native backend tick",
+    "GUI scales 2 and 3; existing feeding, XP, fluid, creative and rebound-key regression",
+    "No optional backpack mods: base inventory, crafting return, S/W vault and remapped navigation"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "TB carried-only backpack processing remains disabled by its native rules; UI displays wear requirement",
+    "SB automatic cooking filters, advanced filters, liquid pump and other special upgrades remain pending"
+  ]
+}

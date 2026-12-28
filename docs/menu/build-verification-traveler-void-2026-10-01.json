@@ -1,0 +1,63 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-traveler-void.jar",
+  "bytes": 368481485,
+  "sha256": "c024d3361b6fa41448ba87b3b2b49ad8391c52e23257d1df1f16ffa4615c507f",
+  "checks": {
+    "traveler_void_native_and_manual": {
+      "result": "PASS",
+      "log": "build/traveler-void-regression.log",
+      "marker": "[TravelerVoidSmoke] PASS"
+    },
+    "both_backpack_regression": {
+      "result": "PASS",
+      "log": "build/traveler-void-regression.log",
+      "marker": "[BackpackSmoke] PASS"
+    },
+    "no_optional_mods": {
+      "result": "PASS",
+      "log": "build/traveler-void-no-optional.log",
+      "marker": "[MenuSmoke] PASS"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/traveler-void-production.log",
+      "marker": "BUILD SUCCESSFUL"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "travelersbackpack": "10.1.39"
+  },
+  "previews": "docs/menu/previews/2026-10-01-traveler-void",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_or_api_bundled": false,
+  "verified": [
+    "Original empty allow-list and enable defaults preserved; no automatic clearing of existing inventory",
+    "Actual native input/output void behavior with allow/block/content, creator MOD, components and tags",
+    "Tag selection, add/remove, content-mode exclusion and reopen persistence; samples do not consume source stacks",
+    "Simulation does not mutate; disabled upgrade stores incoming items; full-bag stacked helper returns inputs when no slot can be attempted; direct slot I/O retains native void-before-capacity behavior",
+    "Manual GUI quick transfer retains native direct-storage path",
+    "Manual click/drag selection, red highlight, right-click deselection and cancel preserve unselected items",
+    "Native trash packet deletes exactly selected player/storage stacks and drains selected left tank; right tank and other stacks retained",
+    "Changing a selected item and draining a selected tank invalidate both selections after client sync",
+    "Closing and reopening resets selection without executing cleanup",
+    "Existing both-backpack baseline passed: crafting, feeding, XP, tanks, creative, keybinds, persistence",
+    "Without optional backpack mods or JEI: startup, inventory/crafting, vault and rebound keys passed",
+    "GUI scales 2 and 3 screenshots inspected"
+  ],
+  "test_fixture_notes": [
+    "Isolated integrated-server world with worn Traveler backpack, void upgrade and tanks upgrade",
+    "Native full-inventory stacked-helper expectation corrected after source review; adapter does not alter original behavior",
+    "Test waits for enabled tank-selection widgets to refresh after entering selection; final suite includes drag and changed-fluid cases"
+  ],
+  "limits": [
+    "Full user modpack and remote multiplayer not tested",
+    "Selection snapshots validate current client-synchronized state; execution retains native packets and is not a new cross-network atomic transaction",
+    "Placed-backpack screen and remaining upgrade types are outside this increment",
+    "No changes to unresolved armor or economic balancing",
+    "JEI-specific suite not rerun for this change; absent-JEI startup verified"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleScene.java
+@@ -139,7 +139,10 @@
+                 var effect=new NativeSolarWork4.Effect(identity,request.resolvedParticle(),runtime,NativeSolarWork4.Weak.invalid(),
+                     request.sourceActor(),handle,handle,flags,raw.getInt(0x44),owner.nowTicks.getAsLong(),tail,request.effectDuration());
+                 var entry=new Entry(owner,request,effect,source,cpu,locations);entry.published=true;entries.put(handle,entry);
+-
++                if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] cast={} wrapper={} particle={} cpu={} parentToken={} handle={} flags={} tick={}",
++                            mcCast,String.format("%08X",owner.owner.actor().wrapperTag()),tag,source.requireSlot(0),
++                            request.originalParent13F5AF0(),handle,Integer.toHexString(flags),owner.owner.carrier().level().getGameTime());
+                 return new NativeSolarWork4.SpawnResult(true,identity,effect);
+             } catch(IOException error){throw new UncheckedIOException("Complete grenade source assets are required",error);}
+         }

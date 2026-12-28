@@ -1,0 +1,33 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarGrenadeFactory.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarGrenadeFactory.java
+@@ -34,6 +34,7 @@
+  * admission are installed together; the packet receiver alone never draws an
+  * effect. Source graphs/Works are not substituted by fixed particle loops. */
+ final class NativeSolarGrenadeFactory implements AutoCloseable {
++    private static final boolean TRACE_TOUCH=Boolean.getBoolean("destiny2mod.solarTouchTrace");
+     record Resources(NativeSolarSourceAssets assets,NativeSolarFloatMath math,
+                      NativeSolarOriginalMath originalMath,NativeSolarMcFlareRenderer flares,
+                      NativeSolarMcAuxScenes.Batch auxiliaries) {
+@@ -323,7 +324,12 @@
+         @Override public void initializeOriginalComponents(NativeSolarChildActors.Node node,NativeSolarChildActors.Prepared request) {
+             var assembly=Objects.requireNonNull(assemblies.get(node.actor().sourceId()));
+             childScene.children().initializeOriginalGraph(node.actor().sourceId());
+-
++            if(TRACE_TOUCH && snapshot.cast().touchOfFlame()){
++                int wrapper=node.actor().wrapperTag();
++                if(wrapper==0x80A5AD9E || wrapper==0x80C304C9)
++                    Destiny2Mod.LOGGER.info("[SolarTouchGraph] wrapper={} id={} gate={}",Integer.toHexString(wrapper),
++                        node.actor().sourceId(),wrapper==0x80A5AD9E?x(node.graphOwner().graph(),0x42771EB3):"child");
++            }
+             NativeSolarGrenadeOwner.attachOriginalAssembly(identity,publishingRoot?publishingScope:NativeSolarGrenadeOwner.Scope.RELATED,
+                     assembly,childScene.children());
+             var tags=registry.tags977A(node.originalEntity2C());
+@@ -349,7 +355,7 @@
+                         //only their MC-owned deadline is adapted here.
+                         lifetime.remainingA0=NativeSolarMcClock.sourceTicks(Math.max(0,snapshot.field().deadline()-level.getGameTime()));
+                         lifetime.nonpositiveInitialization=lifetime.remainingA0==0;
+-
++                        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)Destiny2Mod.LOGGER.info("[SolarDiagnostic] MC field visual lifetime original={}s actualRemaining={}s serverEnd={}",NativeSolarWorkClock.ticksToSeconds(original),NativeSolarWorkClock.ticksToSeconds(lifetime.remainingA0),snapshot.field().deadline());
+                 }
+                 if(lifetime.initialAction()!=NativeSolarAd9eScreen.LifetimeAction.NONE)pendingRetire.add(node.actor().sourceId());
+             }

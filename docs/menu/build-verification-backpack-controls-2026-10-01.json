@@ -1,0 +1,50 @@
+{
+  "artifact": "build\\releases\\destiny2mod-1.0.0-inline-backpacks.jar",
+  "bytes": 329824347,
+  "sha256": "a9227b8ab52293eaad9178d3d64f24b7d504f13eca99027897589836be06198f",
+  "checks": {
+    "unified_backpack_smoke": {
+      "result": "PASS",
+      "log": "build/backpack-inline-visual-final.log"
+    },
+    "menu_without_optional_backpacks": {
+      "result": "PASS",
+      "log": "build/backpack-inline-no-mods.log"
+    },
+    "native_backpack_regression": {
+      "result": "PASS",
+      "log": "build/backpack-controls-native-regression.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-inline-production.log"
+    }
+  },
+  "optional_mods_bundled": false,
+  "gametest_bundled": false,
+  "user_instance_replaced": false,
+  "user_rider_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "previews": "docs\\menu\\previews\\2026-10-01-inline",
+  "verified": [
+    "2x2 direct crafting in both backpack server menus",
+    "native 3x3 crafting and exact ingredient use",
+    "2x2/3x3 switch after crafting upgrade installation/removal",
+    "input return on close",
+    "inline upgrade controls retain inventory, storage and crafting",
+    "feeding settings reach server",
+    "XP pump stores and returns 30 player levels",
+    "both native tanks accept 1000 mB water",
+    "GUI scales 2 and 3",
+    "E inventory vs Ghost interaction routing",
+    "creative catalog item reaches real hotbar",
+    "creative search A/D input",
+    "creative destroy slot reaches server",
+    "optional mods absent menu regression"
+  ],
+  "limits": [
+    "Remote multiplayer not tested",
+    "Not every third-party upgrade or version adapted",
+    "Sophisticated tag matching advanced controls not redrawn; native mod entry remains available",
+    "Native backpack regression predates the presentation-only inline revision; server container bridges unchanged"
+  ]
+}

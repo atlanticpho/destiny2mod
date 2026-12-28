@@ -1,0 +1,189 @@
+--- a/com/atlanticpho/destiny2mod/client/render/SourceOpaquePbrAtlas.java
++++ b/com/atlanticpho/destiny2mod/client/render/SourceOpaquePbrAtlas.java
+@@ -44,6 +44,7 @@
+     private static Set<String> retainedIds;
+     private static long atlasGeneration=Long.MIN_VALUE;
+     private record OwnerKey(Object item,ResourceLocation gunId,String instanceId,ResourceLocation source,ResourceLocation geometry,ItemDisplayContext context,long generation){}
++    private static final Map<String,Stats> STATS=new LinkedHashMap<>();
+     private static Uniforms uniforms;
+     // Linked layout of destiny2_lens_core.glsl. No string lookups during draw.
+     private static final class Uniforms {
+@@ -103,6 +104,15 @@
+         }
+     }
+     private static Object level;
++    private static long createdOwners,replacementReuses,releasedOwners;
++    private static long copiedColors,copiedColorBytes,copiedCompanionBytes,geometryAllocations,geometryVertexUpdates,geometryIndexUpdates,preparedMeshes;
++    private static final Map<String,Long> CREATED_BY_INSTANCE=new LinkedHashMap<>();
++    private static final class Stats {
++        long updates,skipped,uploads,cpuNs,gpuNs,gpuSamples,hotUpdates,hotCpuNs,hotGpuNs,hotGpuSamples,hotUploads;
++        int maxPerFrame;String constants;int[] ids;
++    }
++    private record Query(int id,Stats stats,boolean hot){}
++    private static final ArrayDeque<Query> QUERIES=new ArrayDeque<>();
+     private static final class Mesh {
+         int vao,vbo,ebo,count,vertexFloats=-1,indexElements=-1;float[] vertices,data;int[] indices;boolean dynamic;
+         void close(){if(vao!=0)GL30.glDeleteVertexArrays(vao);if(vbo!=0)GL15.glDeleteBuffers(vbo);if(ebo!=0)GL15.glDeleteBuffers(ebo);}
+@@ -118,6 +128,7 @@
+         final Map<String,Mesh> meshes=new HashMap<>();
+         final Map<DrawKey,Long> frames=new HashMap<>();
+         final Map<String,Long> clearedFrames=new HashMap<>();
++        final Map<String,long[]> updateCounts=new HashMap<>(); // last successful frame, count in that frame, total owner updates
+         void close(){if(fbo!=0){GL30.glDeleteFramebuffers(fbo);fbo=0;}meshes.values().forEach(Mesh::close);meshes.clear();ClientSkinManager.discard(material);}
+         boolean sameOwner(ItemStack stack){
+             if(instanceId.isEmpty())return owner.get()==stack;
+@@ -133,6 +144,25 @@
+     static boolean hasThermal(NativeLensRenderer.Profile profile){return profile!=null&&profile.thermal;}
+     private static String key(NativeLensRenderer.Layer layer){return layer.gear_variant==87?layer.material+"/"+String.join(",",layer.bones):layer.material;}
+     static boolean selected(ItemStack stack){var e=ENTRIES.get(stack);return e!=null&&level==Minecraft.getInstance().level&&atlasGeneration==ClientSkinManager.generation()&&ClientSkinManager.forColor(e.material.color())==e.material&&PreparedTextureUploads.ready(e);}
++    public static Map<String,Object> snapshotForTest(){
++        if(RenderSystem.isOnRenderThread())drainQueries();var rows=new LinkedHashMap<String,Object>();
++        STATS.forEach((key,s)->{
++            var row=new LinkedHashMap<String,Object>();row.put("updates",s.updates);row.put("duplicate_skips",s.skipped);
++            row.put("geometry_uploads",s.uploads);row.put("maximum_updates_per_frame",s.maxPerFrame);
++            row.put("update_counter_scope","owner/view/material/frame");row.put("cpu_ns",s.cpuNs);row.put("gpu_ns",s.gpuNs);row.put("gpu_samples",s.gpuSamples);
++            row.put("hot_updates",s.hotUpdates);row.put("hot_geometry_uploads",s.hotUploads);row.put("hot_cpu_ns",s.hotCpuNs);
++            row.put("hot_cpu_mean_ns",s.hotUpdates==0?0:s.hotCpuNs/(double)s.hotUpdates);
++            row.put("hot_gpu_samples",s.hotGpuSamples);row.put("hot_gpu_ns",s.hotGpuNs);row.put("hot_gpu_mean_ns",s.hotGpuSamples==0?0:s.hotGpuNs/(double)s.hotGpuSamples);
++            row.put("last_constants_sha256",String.valueOf(s.constants));row.put("companion_ids",s.ids==null?new int[0]:s.ids.clone());rows.put(key,row);
++        });
++        var snapshot=new LinkedHashMap<String,Object>(Map.of("failed",failed,"materials",rows,"scene_geometry_draws",0,"owners",OWNED.size(),
++            "created_owners",createdOwners,"reused_replacement_stacks",replacementReuses,"released_owners",releasedOwners,
++            "created_by_weapon_instance",new LinkedHashMap<>(CREATED_BY_INSTANCE),
++            "gpu_copied_colors",copiedColors,"gpu_copied_color_bytes",copiedColorBytes));
++        snapshot.put("geometry_storage_allocations",geometryAllocations);snapshot.put("geometry_vertex_updates",geometryVertexUpdates);
++        snapshot.put("gpu_copied_companion_bytes",copiedCompanionBytes);
++        snapshot.put("geometry_index_updates",geometryIndexUpdates);snapshot.put("prepared_chart_meshes",preparedMeshes);return snapshot;
++    }
+     private static OwnerKey ownerKey(ItemStack stack,ResourceLocation source,ResourceLocation geometry,ItemDisplayContext context){
+         var gun=IGun.getIGunOrNull(stack);String uuid=ShotContext.weaponId(stack);
+         return uuid.isEmpty()?null:new OwnerKey(stack.getItem(),gun.getGunId(stack),uuid,source,geometry,context,ClientSkinManager.generation());
+@@ -166,6 +196,7 @@
+         if(entry.viewer==null||entry.viewer.get()!=actualOwner)entry.viewer=new ViewOwner(actualOwner,entry);
+     }
+     private static void attach(Entry entry,ItemStack stack,Object actualOwner){
++        if(entry.owner.get()!=stack)replacementReuses++;
+         if(entry.owner==null||entry.owner.get()!=stack)entry.owner=new WeakReference<>(stack);
+         if(ENTRIES.get(stack)!=entry)ENTRIES.put(stack,entry);
+         attachView(entry,actualOwner);
+@@ -208,7 +239,7 @@
+     private static void retire(Entry entry){
+         if(!OWNED.remove(entry))return;
+         if(entry.key!=null)BY_OWNER.remove(entry.key,entry);
+-        ENTRIES.values().removeIf(value->value==entry);entry.close();
++        ENTRIES.values().removeIf(value->value==entry);entry.close();releasedOwners++;
+     }
+     static boolean canPrepare(SourceOpaqueFallback.Identity identity){
+         if(!identity.atlasRequested()||!eligible(identity.original(),identity.source(),identity.profile()))return false;
+@@ -347,6 +378,7 @@
+                 // retires only after every new channel/copy has completed.
+                 batch.after(()->retireSuperseded(entry));batch.texture(entry,()->retire(entry));
+             }
++            createdOwners++;CREATED_BY_INSTANCE.merge(entry.instanceId.isEmpty()?"unidentified-preview":entry.instanceId,1L,Long::sum);
+             return entry.material.color();
+         }
+         @Override public void close(){
+@@ -427,13 +459,14 @@
+                 if(inputs==null)throw new IllegalStateException("Source PBR inputs must be resident before private atlas commit "+identity.source());
+                 var copy=new SourceAtlasTexture(inputs.normal(),e.width,e.height);n=copy;uploaded.put(normal,n);
+                 var specCopy=new SourceAtlasTexture(inputs.specular(),e.width,e.height);spec=specCopy;uploaded.put(specular,spec);
++                copiedCompanionBytes+=4L*((long)copy.width()*copy.height()+(long)specCopy.width()*specCopy.height());
+             }else{
+                 var normalPixels=prepared.normalImage.take();
+                 try{n=new PreparedDynamicTexture(normalPixels);}catch(RuntimeException|Error failure){normalPixels.close();throw failure;}uploaded.put(normal,n);
+                 var specularPixels=prepared.specularImage.take();
+                 try{spec=new PreparedDynamicTexture(specularPixels);}catch(RuntimeException|Error failure){specularPixels.close();throw failure;}uploaded.put(specular,spec);
+             }
+-            var copy=IrisDynamicPbrBridge.copyColor(factory,n,spec);AbstractTexture c=copy;e.width=copy.width();e.height=copy.height();
++            var copy=IrisDynamicPbrBridge.copyColor(factory,n,spec);AbstractTexture c=copy;e.width=copy.width();e.height=copy.height();copiedColors++;copiedColorBytes+=4L*e.width*e.height;
+             uploaded.put(color,c);uploaded.forEach(tm::register);
+             Runnable published=()->{
+                 uploaded.values().forEach(t->t.setFilter(true,false));IrisDynamicPbrBridge.published(c);
+@@ -449,7 +482,7 @@
+                 for(var row:prepared.geometry)for(var layer:identity.profile().byBone.getOrDefault(row.bone(),java.util.List.of()))if(supports(layer)){
+                     var mesh=e.meshes.computeIfAbsent(row.bone(),name->new Mesh());
+                     mesh.dynamic|=layer.vertex_deformation!=null||layer.gear_variant==87;
+-                    if(mesh.vertices==null){upload(mesh,row.vertices(),row.indices(),layer.tangents==null?null:layer.tangents.get(row.bone()),layer.tangent);}
++                    if(mesh.vertices==null){upload(mesh,row.vertices(),row.indices(),layer.tangents==null?null:layer.tangents.get(row.bone()),layer.tangent);preparedMeshes++;}
+                 }
+             }
+             e.material=new ClientSkinManager.MaterialSet(key,color,normal,specular,
+@@ -466,10 +499,11 @@
+                           Matrix4f pose,Matrix3f normal,Matrix4f projection,double seconds,float aim,int rounds,
+                           Map<String,float[]> objects){
+         var e=ENTRIES.get(stack);if(e==null||!supports(l)||ClientSkinManager.forColor(e.material.color())!=e.material||!PreparedTextureUploads.ready(e))return false;
+-        String chart=l.atlasChart;long frame=ClientEvent.frameSeq();
++        String chart=l.atlasChart;var stats=STATS.computeIfAbsent(chart,key->new Stats());long frame=ClientEvent.frameSeq();
+         var drawKey=new DrawKey(chart,bone);
+-        if(frame>0&&e.frames.getOrDefault(drawKey,Long.MIN_VALUE)==frame)return true;
+-        boolean success=false;
++        if(frame>0&&e.frames.getOrDefault(drawKey,Long.MIN_VALUE)==frame){stats.skipped++;return true;}
++        long start=System.nanoTime();var count=e.updateCounts.computeIfAbsent(chart,key->new long[]{Long.MIN_VALUE,0,0});
++        boolean hot=count[2]>0,success=false;
+         var input=e.input;
+         var tm=Minecraft.getInstance().getTextureManager();
+         int base=tm.getTexture(e.source,null).getId();
+@@ -492,7 +526,7 @@
+             }else fields[12]=ZERO;
+         }
+         try(var state=new NativeDynamicDyePbr.State(UNITS)){
+-            if(uniforms==null)throw new IllegalStateException("Source opaque program was not prepared by shader registration");
++            drainQueries();if(uniforms==null)throw new IllegalStateException("Source opaque program was not prepared by shader registration");
+             GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,e.fbo);
+             state.prepare(e.width,e.height);GL20.glUseProgram(uniforms.program);
+             for(int i=0;i<12;i++){for(int out:e.ids)if(input[i]==out)throw new IOException("Source opaque attachment feedback");
+@@ -520,9 +554,11 @@
+                 vec(uniforms.patternLod[i],l.pattern_lods[i]);
+             }
+             var mesh=e.meshes.computeIfAbsent(bone,key->new Mesh());
+-            if(mesh.dynamic||mesh.vertices!=vertices||mesh.indices!=indices){upload(mesh,vertices,indices,tangents,l.tangent);}
++            if(mesh.dynamic||mesh.vertices!=vertices||mesh.indices!=indices){upload(mesh,vertices,indices,tangents,l.tangent);stats.uploads++;if(hot)stats.hotUploads++;}
+             GL30.glBindVertexArray(mesh.vao);
+             var rect=e.rects.get(chart);GL11.glEnable(GL11.GL_SCISSOR_TEST);GL11.glScissor(rect[0],rect[1],rect[2],rect[3]);
++            int query=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&QUERIES.size()<64?GL15.glGenQueries():0;
++            if(query!=0)GL15.glBeginQuery(GL33.GL_TIME_ELAPSED,query);
+             // Clear just this chart so a moving native discard leaves no stale pixels.
+             if(e.clearedFrames.getOrDefault(chart,Long.MIN_VALUE)!=frame){
+                 GL30.glClearBufferfv(GL11.GL_COLOR,0,ZERO);
+@@ -531,9 +567,12 @@
+                 e.clearedFrames.put(chart,frame);
+             }
+             GL11.glDrawElements(GL11.GL_TRIANGLES,mesh.count,GL11.GL_UNSIGNED_INT,0L);
+-            e.frames.put(drawKey,frame);
+-            success=true;
+-        }catch(Exception error){Destiny2Mod.LOGGER.error("Source opaque PBR producer failed; retaining last valid atlas",error);}
++            if(query!=0){GL15.glEndQuery(GL33.GL_TIME_ELAPSED);QUERIES.add(new Query(query,stats,hot));}
++            e.frames.put(drawKey,frame);stats.updates++;stats.ids=e.ids.clone();stats.constants=ClientSkinManager.hash(Arrays.deepToString(fields));
++            if(count[0]!=frame){count[0]=frame;count[1]=0;}count[1]++;count[2]++;
++            stats.maxPerFrame=Math.max(stats.maxPerFrame,(int)count[1]);success=true;
++        }catch(Exception error){failed=true;Destiny2Mod.LOGGER.error("Source opaque PBR producer failed; retaining last valid atlas",error);}
++        finally{if(success){long elapsed=System.nanoTime()-start;stats.cpuNs+=elapsed;if(hot){stats.hotCpuNs+=elapsed;stats.hotUpdates++;}}}
+         return success;
+     }
+     static float[][] constants(NativeLensRenderer.Layer l,double seconds,float aim,int rounds,Map<String,float[]> objects){
+@@ -573,12 +612,13 @@
+         GL30.glBindVertexArray(mesh.vao);GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER,mesh.vbo);
+         int length=vertices.length/8*12;if(mesh.data==null||mesh.data.length!=length)mesh.data=new float[length];
+         var data=mesh.data;for(int v=0;v<vertices.length/8;v++){System.arraycopy(vertices,v*8,data,v*12,8);System.arraycopy(tangents==null?fallback:tangents[v],0,data,v*12+8,4);}
+-        if(mesh.vertexFloats!=data.length){GL15.glBufferData(GL15.GL_ARRAY_BUFFER,data,GL15.GL_STATIC_DRAW);mesh.vertexFloats=data.length;}
+-        else{GL15.glBufferSubData(GL15.GL_ARRAY_BUFFER,0L,data);}
++        if(mesh.vertexFloats!=data.length){GL15.glBufferData(GL15.GL_ARRAY_BUFFER,data,GL15.GL_STATIC_DRAW);mesh.vertexFloats=data.length;geometryAllocations++;}
++        else{GL15.glBufferSubData(GL15.GL_ARRAY_BUFFER,0L,data);geometryVertexUpdates++;}
+         GL15.glBindBuffer(GL15.GL_ELEMENT_ARRAY_BUFFER,mesh.ebo);
+         if(mesh.indices!=indices){
+-            if(mesh.indexElements!=indices.length){GL15.glBufferData(GL15.GL_ELEMENT_ARRAY_BUFFER,indices,GL15.GL_STATIC_DRAW);mesh.indexElements=indices.length;}
++            if(mesh.indexElements!=indices.length){GL15.glBufferData(GL15.GL_ELEMENT_ARRAY_BUFFER,indices,GL15.GL_STATIC_DRAW);mesh.indexElements=indices.length;geometryAllocations++;}
+             else GL15.glBufferSubData(GL15.GL_ELEMENT_ARRAY_BUFFER,0L,indices);
++            geometryIndexUpdates++;
+         }
+         if(initial)for(int i=0;i<4;i++){GL20.glEnableVertexAttribArray(i);GL20.glVertexAttribPointer(i,ATTRIBUTE_SIZES[i],GL11.GL_FLOAT,false,48,ATTRIBUTE_OFFSETS[i]*4L);}
+         mesh.vertices=vertices;mesh.indices=indices;mesh.count=indices.length;
+@@ -627,5 +667,7 @@
+         stack.remove(key);
+         return out.append(source,start,source.length()).toString();
+     }
+-    public static void clear(){RenderSystem.assertOnRenderThreadOrInit();OWNED.forEach(Entry::close);OWNED.clear();BY_OWNER.clear();ENTRIES.clear();retainedIds=null;atlasGeneration=Long.MIN_VALUE;level=null;while(RELEASED_VIEWS.poll()!=null){}}
++    private static void drainQueries(){while(!QUERIES.isEmpty()&&GL15.glGetQueryObjecti(QUERIES.peek().id,GL15.GL_QUERY_RESULT_AVAILABLE)!=0){var q=QUERIES.remove();long ns=GL33.glGetQueryObjectui64(q.id,GL15.GL_QUERY_RESULT);q.stats.gpuNs+=ns;q.stats.gpuSamples++;if(q.hot){q.stats.hotGpuNs+=ns;q.stats.hotGpuSamples++;}GL15.glDeleteQueries(q.id);}}
++    private static boolean failed;
++    public static void clear(){RenderSystem.assertOnRenderThreadOrInit();failed=false;OWNED.forEach(Entry::close);OWNED.clear();BY_OWNER.clear();ENTRIES.clear();retainedIds=null;atlasGeneration=Long.MIN_VALUE;STATS.clear();CREATED_BY_INSTANCE.clear();createdOwners=replacementReuses=releasedOwners=copiedColors=copiedColorBytes=copiedCompanionBytes=geometryAllocations=geometryVertexUpdates=geometryIndexUpdates=preparedMeshes=0;level=null;while(RELEASED_VIEWS.poll()!=null){}while(!QUERIES.isEmpty())GL15.glDeleteQueries(QUERIES.remove().id);}
+ }

@@ -1,0 +1,29 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeThrowingHammerEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeThrowingHammerEvents.java
+@@ -23,7 +23,8 @@
+         Cast(ServerPlayer p,long id,long deadline){owner=p;level=p.serverLevel();identity=id;this.deadline=deadline;}
+     }
+     private static final Map<Key,Cast> ACTIVE=new LinkedHashMap<>();
+-
++    private static final Map<Long,Map<Integer,ThrowingHammerLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static ThrowingHammerLifecyclePacket diagnosticPacket(long cast,int phase){return DIAGNOSTIC.getOrDefault(cast,Map.of()).get(phase);}
+     public static void accepted(ServerPlayer owner,long identity,long start,int duration){
+         var profile=NativeMeleeGameplay.profile(ThrowingHammerLifecyclePacket.INVENTORY_HASH);
+         if(profile==null||identity<=0)return;var key=new Key(owner.getUUID(),identity);if(ACTIVE.containsKey(key))return;
+@@ -53,7 +54,7 @@
+         publish(c,phase,now,now,last.position(),last.direction(),last.normal());ACTIVE.remove(key,c);}
+     private static void publish(Cast c,int phase,long now,long deadline,Vec3 position,Vec3 direction,Vec3 normal){
+         var p=new ThrowingHammerLifecyclePacket(c.owner.getId(),c.identity,phase,now,deadline,c.projectile,position,direction,normal,c.released,c.entityContact);c.phases.put(phase,p);
+-
++        if(Boolean.getBoolean("destiny2mod.throwingHammerFullHarness")){DIAGNOSTIC.computeIfAbsent(c.identity,k->new LinkedHashMap<>()).put(phase,p);while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());}
+         for(var viewer:c.level.players())if(viewer==c.owner||viewer.distanceToSqr(position)<96*96){
+             if(phase!=ThrowingHammerLifecyclePacket.CAST)for(var q:c.phases.values())if(q.phase()!=phase)send(viewer,q);
+             send(viewer,p);
+@@ -103,6 +104,6 @@
+             publish(c,phase,selectedTick,c.deadline,point,direction,carrier==null?hit.normal():carrier.surfaceNormal());
+         }
+     }
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){ACTIVE.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){ACTIVE.clear();DIAGNOSTIC.clear();}
+     private NativeThrowingHammerEvents(){}
+ }

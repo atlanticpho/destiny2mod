@@ -1,0 +1,28 @@
+--- a/com/atlanticpho/destiny2mod/entity/shooter/LivingEntityShoot.java
++++ b/com/atlanticpho/destiny2mod/entity/shooter/LivingEntityShoot.java
+@@ -67,7 +67,7 @@
+             this.data.reloadStateType = gun.tickReload(this.data, gunItemStack, player).getStateType();
+         }
+         long coolDown = cooldownAt(receivedAt, index, iGun.getFireMode(gunItemStack));
+-
++        if (TRACE) com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ShotCooldown] arrival={} remainingMs={}",receivedAt,coolDown);
+         if (coolDown == -1) {
+             return ShootResult.UNKNOWN_FAIL;
+         }
+@@ -136,7 +136,7 @@
+         NetworkHandler.sendToTrackingEntity(announcement,this.shooter);
+         this.data.lastShootTimestamp = this.data.shootTimestamp;
+         this.data.shootTimestamp = System.currentTimeMillis() - this.data.baseTimestamp;
+-
++        if (TRACE) com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ShotCadence] arrival={} intervalMs={}",receivedAt,acceptedInterval);
+         if (acceptedMode == FireMode.BURST) {
+             var burst = index.getGunData().getBurstData();
+             this.shotClock.acceptAt(this.burstCadence.afterAcceptedAt(
+@@ -156,6 +156,7 @@
+     }
+ 
+     public long getShootCoolDown() {return cooldownAt(System.nanoTime());}
++    private static final boolean TRACE=Boolean.getBoolean("destiny2mod.collectionBatchSmoke");
+     private long cooldownAt(long receivedAt) {
+         if (this.data.currentGunItem == null) return 0L;
+         ItemStack stack = this.data.currentGunItem.get();

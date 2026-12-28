@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcScreenRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcScreenRenderer.java
+@@ -135,7 +135,8 @@
+             pass.draw("80C0D497",frame,targets,radial.framebuffer(),values,resources,PASS,0);
+             var output=full(targets,"screen_radial_scene");
+             targets.compose(NativeSolarMcFrameTargets.Composition.TRANSMISSION,current,radial,null,output);current=output;
+-
++            if(effect.sourceTag()==0x80D8DA21&&NativeArcGrenadePhases.pulseViewProbe!=null)
++                NativeArcGrenadePhases.pulseViewProbe.composed(effect.selectedActor(),effect.radialStrength());
+         }
+         history.afterRead(true,frame.environment().seconds(),frame.camera().sourceClipFromWorld());
+         return customPhase(first,second,false,frame,targets,current);

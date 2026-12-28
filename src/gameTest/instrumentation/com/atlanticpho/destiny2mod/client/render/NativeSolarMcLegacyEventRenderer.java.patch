@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcLegacyEventRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcLegacyEventRenderer.java
+@@ -29,7 +29,7 @@
+         RenderSystem.assertOnRenderThread();ensureGeometry();
+         int sceneDepth=live.stream().anyMatch(draw->draw.material().requires_scene_depth)
+                 ?NativeSolarLayerRuntime.captureSharedLegacyDepth(event):-1;
+-
++        NativeSolarFrameReceipt.domain("legacy_event_source_records");
+         // These four capabilities are outside the complete source scope's
+         // retained raster-state list; restore them here after this adapter.
+         int[] extraCaps={GL30.GL_RASTERIZER_DISCARD,GL11.GL_COLOR_LOGIC_OP,
+@@ -86,7 +86,7 @@
+         targets.composeLegacyEventDistortion(scene,offset,display,adapter.mc_viewport_height_scale);
+         targets.copy(display,scene);
+         NativeSolarLayerRuntime.sharedLegacySubmitted(draw);
+-        NativeSolarLayerRuntime.sharedLegacyMrtSubmitted();
++        NativeSolarLayerRuntime.sharedLegacyMrtSubmitted(draw,offset.view().texture());
+     }
+ 
+     private static void raster(NativeSolarMaterialGl.Framebuffer output,int colors){

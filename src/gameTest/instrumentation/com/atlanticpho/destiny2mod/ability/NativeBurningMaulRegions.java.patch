@@ -1,0 +1,50 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulRegions.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulRegions.java
+@@ -37,7 +37,12 @@
+     private static final Map<ServerPlayer,Active> ACTIVE=new WeakHashMap<>();
+     private static final Map<LivingEntity,LastOwn> LAST_OWN=new WeakHashMap<>();
+     static LastOwn previous(LivingEntity target){return LAST_OWN.get(target);}
+-
++    private static final Map<Long,List<Attempt>> ATTEMPTS=new LinkedHashMap<>();
++    private static final Map<Long,List<Pulse>> PULSES=new LinkedHashMap<>();
++    private static final Map<Long,List<Retirement>> RETIRED=new LinkedHashMap<>();
++    public static List<Attempt> diagnosticAttempts(long parent){return List.copyOf(ATTEMPTS.getOrDefault(parent,List.of()));}
++    public static List<Pulse> diagnostic(long parent){return List.copyOf(PULSES.getOrDefault(parent,List.of()));}
++    public static List<Retirement> diagnosticRetirements(long parent){return List.copyOf(RETIRED.getOrDefault(parent,List.of()));}
+     /** Called from the actual sourceHitActions callback, not input/button reception. */
+     public static void begin(ServerPlayer owner,NativeBurningMaulAttackActions.Attack attack){
+         if(!NativeBurningMaulRegionSource.supports(attack.action()))return;
+@@ -68,7 +73,7 @@
+     }
+     private static void retire(Active a,String reason){
+         if(ACTIVE.get(a.owner)!=a)return;ACTIVE.remove(a.owner);a.timeline.stop();
+-
++        if(diagnostic())append(RETIRED,a.attack.parent(),new Retirement(a.attack.parent(),a.attack.identity(),a.level.getGameTime(),a.timeline.age(),reason));
+     }
+     /** Exact intersection for the explicit vertical MC cylinder vs an actual living AABB.
+      * Axial caps are finite; the closest radial point may be inside while bbox centre is out. */
+@@ -111,9 +116,11 @@
+                 finally{if(bridge)target.invulnerableTime=Math.max(old,target.invulnerableTime);}
+                 if(accepted)acceptedCount++;
+             }
+-
++            if(diagnostic())append(ATTEMPTS,event.cast(),new Attempt(event,ordinal,sourceAge,target.getId(),origin,row.sample()==null?null:row.sample().point(),
++                row.sample()==null?null:row.sample().radialDistanceSource(),row.weight(),row.sample()!=null,row.visible(),amount,before,target.getHealth(),accepted,bridge));
+         }
+-
++        if(diagnostic())append(PULSES,event.cast(),new Pulse(event.cast(),event.attack(),event.action(),now,ordinal,sourceAge,r.sequence(),r.work(),
++            r.sourceActionOffset(),r.sourceQueryOffset(),origin,pending.size(),acceptedCount));
+     }
+     /** Observe actual final damage, including the existing Maul direct contact. Never retain a
+      * prior Maul exemption across another owner's/environmental successful damage. */
+@@ -124,8 +131,8 @@
+             LAST_OWN.put(target,new LastOwn(owner.getUUID(),source.burningMaulEvent));
+         else LAST_OWN.remove(target);
+     }
+-
++    private static boolean diagnostic(){return Boolean.getBoolean("destiny2mod.burningMaulFullHarness");}
+     private static <T> void append(Map<Long,List<T>> rows,long cast,T value){rows.computeIfAbsent(cast,k->new ArrayList<>()).add(value);while(rows.size()>128)rows.remove(rows.keySet().iterator().next());}
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){ACTIVE.clear();LAST_OWN.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){ACTIVE.clear();LAST_OWN.clear();ATTEMPTS.clear();PULSES.clear();RETIRED.clear();}
+     private NativeBurningMaulRegions(){}
+ }

@@ -1,0 +1,77 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTripmineParticleScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTripmineParticleScene.java
+@@ -23,6 +23,7 @@
+             int viewClass,viewMask;
+             final double allocationSourceSeconds;
+             final float initializedBurst;
++            float diagnosticCollectedDelta;
+             Entry(NativeTripmineParticleScene owner,int work,NativeSolarWork4.Effect effect,
+                   NativeTripmineGrenadePresentation.Emitter emitter,NativeSolarParticleLocations.Bound locations) {
+                 this.owner=owner;this.work=work;this.effect=effect;this.emitter=emitter;this.source=emitter.source();this.cpuSource=emitter.cpu();this.locations=locations;this.poses=locations.birthInputs();
+@@ -44,10 +45,21 @@
+         @Override public boolean initialBirthPending(NativeSolarWork4.Effect effect){return require(effect).initialBirthPending;}
+         @Override public void consumeInitialBirth(NativeSolarWork4.Effect effect){
+             var e=require(effect);
+-
++            if(e.initialBirthPending&&burstProbe(e)) {
++                var phase=e.owner.phase;var cast=phase.cast;
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineBurstHandoffDiagnostic] cast={} particle={} CPU={} scope={} work={} allocationSource={} phaseBorn={} firstConsumeSource={} actualAllocationElapsed={} collectedDelta={} emitterNormalizedAge={} initializedBurst={} headActive={} workEffectDuration={} tailSeconds={} sourceNow={} stopDeadline={} triggerTick={} detonationTick={} birthPoses={} actualInputLocationArrays={}",
++                    mcCast,e.source.tag(),e.source.requireSlot(0),phase.scope,e.work,e.allocationSourceSeconds,phase.born,
++                    cast.simulationTime,cast.simulationTime-e.allocationSourceSeconds,e.diagnosticCollectedDelta,
++                    effect.CPU.sourceState().descriptor(2),e.initializedBurst,(effect.flagsAC&1)!=0,effect.effectDuration88,
++                    e.cpuSource.sourceView().getFloat(0x128),
++                    cast.sourceNow(),effect.restartClock80,cast.trigger==null?-1:cast.trigger.serverTick(),cast.detonation==null?-1:cast.detonation.serverTick(),
++                    e.poses.stream().map(p->Arrays.toString(p.positionScale())).toList(),
++                    e.locations.inputLocations().stream().map(ps->ps.stream().map(p->"q="+Arrays.toString(p.rotation())+" p="+Arrays.toString(p.positionScale())).toList()).toList());
++            }
+             e.initialBirthPending=false;
+         }
+-
++        private static boolean burstProbe(Entry e){return Boolean.getBoolean("destiny2mod.tripmineSignalProbe")
++            &&e.owner.phase.sequence==0x80C44B68&&Set.of("80C44B5C","80C44B5E","80C44B63").contains(e.source.tag());}
+         void refreshPlacements(){for(var e:entries.values())e.owner.originalPlacement77Bc10(e.effect);}
+         /** Original Work4 stops the head and publishes child tail deadlines.
+          * This MC batch renders each child independently, so its emission gate
+@@ -55,7 +67,8 @@
+          * do not repeat a child's initial birth until its next real Work start. */
+         void stopMcWork(NativeTripmineGrenadePresentation.Phase phase,int work) {
+             for(var e:entries.values())if(e.owner.phase==phase&&e.work==work){
+-
++                if(burstProbe(e))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineBurstHeadStopDiagnostic] cast={} particle={} scope={} work={} sourceAge={} initialBirthPending={} sourceNow={} tailDeadline={}",
++                    mcCast,e.source.tag(),phase.scope,work,phase.cast.simulationTime-phase.born,e.initialBirthPending,phase.cast.sourceNow(),e.effect.restartClock80);
+                 e.effect.flagsAC&=~1;
+             }
+         }
+@@ -88,8 +101,10 @@
+         private NativeSolarWork4.SpawnResult allocate(NativeTripmineParticleScene owner,NativeSolarWork4.SpawnRequest request) {
+             var emitter=owner.phase.cast.emitter(request);
+             var cpu=emitter.cpu();var tag=emitter.source().tag();
+-            if(emitter.needsImport()&&owner.phase.recipientGraph==null)
++            if(emitter.needsImport()&&owner.phase.recipientGraph==null){
++            NativeTripmineRequiredInputs.unavailable(owner.phase,request.workIndex(),tag);
+                 return NativeSolarWork4.SpawnResult.NOT_CREATED;
++        }
+             var locations=owner.locations(emitter);
+             List<NativeSolarWork33.Pose> poses=locations.birthInputs();
+                 if(poses.isEmpty())return NativeSolarWork4.SpawnResult.NOT_CREATED;
+@@ -123,7 +138,10 @@
+                     request.sourceActor(),handle,handle,flags,emitter.flags(),owner.phase.cast.sourceNow(),tail,request.effectDuration());
+                 var entry=new Entry(owner,request.workIndex(),effect,emitter,locations);entry.published=true;
+                 entry.viewClass=owner.phase.cast.inputs.ownerViewClass();entry.viewMask=owner.phase.cast.inputs.ownerViewMask();entries.put(handle,entry);
+-
++                if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] cast={} wrapper={} particle={} cpu={} parentToken={} handle={} flags={} tick={}",
++                            mcCast,String.format("%08X",owner.phase.sequence),tag,emitter.source().requireSlot(0),
++                            request.originalParent13F5AF0(),handle,Integer.toHexString(flags),net.minecraft.client.Minecraft.getInstance().level.getGameTime());
+                 return new NativeSolarWork4.SpawnResult(true,identity,effect);
+         }
+         private Entry require(NativeSolarWork4.Effect effect) {
+@@ -141,7 +159,7 @@
+             if(!Float.isFinite(deltaSeconds)||deltaSeconds<0)throw new IllegalArgumentException("Actual MC frame delta required");
+             List<NativeSolarMcParticleScene.Collected> result=new ArrayList<>();
+             for(Entry entry:entries.values())if(entry.published) {
+-
++                if(entry.initialBirthPending&&burstProbe(entry))entry.diagnosticCollectedDelta=deltaSeconds;
+                 var channels=entry.owner.phase.channels();
+                 result.add(new NativeSolarMcParticleScene.Collected(entry.effect,entry.source,entry.cpuSource,entry.poses,channels,
+                     entry.owner.phase.cast.inputs.cpuInputs(entry.cpuSource,channels,deltaSeconds),

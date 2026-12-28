@@ -1,0 +1,67 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterGoldenHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterGoldenHeldSource.java
+@@ -53,6 +53,7 @@
+     private static final Map<Integer,Long> CLEAR_CASTS=new HashMap<>();
+     private static final it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<Captured> CAPTURED=new it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap<>();
+     private static long captureKey(int owner,NativeSkillMeshAssets.View view){return ((long)owner<<32)|view.ordinal();}
++    private static final ArrayDeque<GoldenDraw> DRAWS=new ArrayDeque<>();
+     private static final Map<Integer,Set<String>> MISSING=new LinkedHashMap<>();
+     private static Map<String,State> states=Map.of();
+     private static Map<String,List<State>> phases=Map.of();
+@@ -60,6 +61,7 @@
+     private static NativeHunterGoldenCreation creation;
+     private static NativeHunterGoldenFpCamera firstPersonCamera;
+     private static NativeHunterGoldenOpaqueGeometry opaqueGeometry;
++    private static FirstPersonCameraApplied firstPersonCameraApplied;
+     private static Object level;
+     private static Prepared currentPrepared;
+     static Prepared prepare(ResourceProvider manager,NativeSolarSourceAssets assets)throws IOException {
+@@ -117,7 +119,7 @@
+     public static boolean ready(){return resources!=null&&states.size()==11;}
+     public static boolean supports(long hash){return hash==375052468L||hash==375052469L;}
+     public static boolean ownsAction(int action){return ready()&&(action==186||action==187||action==188);}
+-    private static void ensureLevel(){var current=Minecraft.getInstance().level;if(level!=current){SESSIONS.clear();CLEAR_CASTS.clear();CAPTURED.clear();MISSING.clear();level=current;}}
++    private static void ensureLevel(){var current=Minecraft.getInstance().level;if(level!=current){SESSIONS.clear();CLEAR_CASTS.clear();CAPTURED.clear();DRAWS.clear();MISSING.clear();level=current;}}
+     private static boolean actualOwner(AbstractClientPlayer player){
+         var mc=Minecraft.getInstance();return mc.level!=null&&player.level()==mc.level
+             &&mc.level.getEntity(player.getId())==player&&player.isAlive()&&!player.isRemoved();
+@@ -368,9 +370,18 @@
+                 ||mc.player!=player||!mc.options.getCameraType().isFirstPerson()||!Float.isFinite(partial))return;
+         boolean aiming=com.atlanticpho.destiny2mod.client.NativeHunterGoldenAim.aiming(player);
+         var local=firstPersonCamera.view(aiming);
++        var before=new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).mul(pose.last().pose());
+         pose.mulPose(local);
+-    }
+-
++        var after=new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).mul(pose.last().pose());
++        firstPersonCameraApplied=new FirstPersonCameraApplied(GuardianPoseSockets.frame(),player.getId(),frame.castId(),frame.phase(),aiming,
++            aiming?1:0,firstPersonCamera.sourceEye(),firstPersonCamera.targetEye(),new Matrix4f(local),before,after);
++    }
++    /** Read only the actual last application; this never selects or samples a pose. */
++    public static FirstPersonCameraApplied firstPersonCameraApplied(){
++        var value=firstPersonCameraApplied;var mc=Minecraft.getInstance();
++        return value!=null&&level==mc.level&&mc.player!=null&&value.owner()==mc.player.getId()
++            &&value.frame()==GuardianPoseSockets.frame()&&mc.options.getCameraType().isFirstPerson()?value:null;
++    }
+     /** Original same-frame FP weapon-root translation/rotation, in the existing
+      * MC38 camera-space convention. No camera/FOV or source palette is changed. */
+     public static boolean firstPersonProp(PoseStack pose,AbstractClientPlayer player,NativeGuardianFPAssets.Clip clip,float sourceTime,float partial){
+@@ -457,10 +468,15 @@
+         // frame/global inputs and can submit without invented object values.
+         if(!missing.isEmpty())MISSING.put(held.ownerId(),Set.copyOf(missing));else MISSING.remove(held.ownerId());
+         var identity=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+-        int parts;
++        boolean observing=NativeHunterGoldenGpuObserver.sampleProbe!=null;
++        if(observing)NativeHunterGoldenGpuObserver.begin(held,session.inventory,s.source(),f.phase(),f.sourceTime(),space);
++        int parts;try {
+             parts=meshes.heldGoldenSource(s.palette()::heldRows,f.sourceTime(),identity,inputs,shared,targets,scene,transparent,NativeHunterGoldenFpUnits.sourceModelToSourceWorld(held,space),held.view()==NativeSkillMeshAssets.View.FP);
+-    }
++        }finally{if(observing)NativeHunterGoldenGpuObserver.end();}
++        if(parts>0){NativeSkillHeldSourceCapture.submitted(held,"80C3342C",parts,transparent);DRAWS.addLast(new GoldenDraw(held.ownerId(),held.cast(),held.view()==NativeSkillMeshAssets.View.FP,f.phase(),s.source(),f.sourceTime(),parts,held.frame()));while(DRAWS.size()>1024)DRAWS.removeFirst();}
++    }
++    public static List<GoldenDraw> diagnosticDraws(){return List.copyOf(DRAWS);}
+     public static Map<Integer,Set<String>> diagnosticMissingInputs(){return Map.copyOf(MISSING);}
+-    static void clear(){resources=null;SESSIONS.clear();CLEAR_CASTS.clear();CAPTURED.clear();MISSING.clear();level=null;}
++    static void clear(){resources=null;firstPersonCameraApplied=null;SESSIONS.clear();CLEAR_CASTS.clear();CAPTURED.clear();DRAWS.clear();MISSING.clear();level=null;}
+     private NativeHunterGoldenHeldSource(){}
+ }

@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeFireboltGrenadeEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeFireboltGrenadeEvents.java
+@@ -100,8 +100,10 @@
+         var p=new FireboltGrenadeLifecyclePacket(owner.getId(),c.identity,FireboltGrenadeLifecyclePacket.launchPhase(ordinal),c.level.getGameTime(),
+             bolt.birthGameTime()+bolt.payload().lifetimeTicks(),bolt.getId(),c.field,bolt.position(),bolt.launchDirection(),Vec3.ZERO,0,true,
+             target.getId(),target.getBoundingBox().getCenter());
+-
+         if(c.phases.putIfAbsent(FireboltGrenadeLifecyclePacket.launchPhase(ordinal),p)!=null)return;
++        if(Boolean.getBoolean("destiny2mod.fireboltGrenadeFullHarness"))
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[FireboltChildCreatedDiagnostic] cast={} tick={} ordinal={} projectile={} target={} targetPoint={} origin={} deadline={}",
++                c.identity,p.serverTick(),ordinal,bolt.getId(),p.targetId(),p.targetPoint(),p.position(),p.deadline());
+         for(var viewer:c.level.players())if(viewer==owner||viewer.distanceToSqr(bolt)<96*96)c.delivery.publish(viewer,c.phases.values(),p,NativeFireboltGrenadeEvents::send);
+     }
+     public static void boltRemoved(GuardianSkillProjectileEntity bolt) {

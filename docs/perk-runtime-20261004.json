@@ -1,0 +1,699 @@
+{
+  "as_of_local_date": "2026-10-04",
+  "timezone": "America/Vancouver",
+  "scope": "Previously listed missing/current-MC-tuned perks, consolidated by effect. Research only; not runtime configuration.",
+  "implementation_approved": true,
+  "native_decoded": false,
+  "clarity_commit": "bd738e3b3646209d0f4f46deeb2f28639c059a29",
+  "clarity_commit_utc": "2026-09-27T14:41:55Z",
+  "clarity_sha256": "5782fcb71debebdb9289e815b2a7468773ffdb6453b1ceadae2d698e4dd83d6a",
+  "absolute_damage_note": "D2 research reference values, not Minecraft HP. Do not apply community reference damage through the native-base rarity policy without an explicit mapping decision.",
+  "perks": [
+    {
+      "source_hash": 1820235745,
+      "name_zh": "维持生计",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "magazine_refill_fraction": 0.1,
+        "auto_rifle_smg_fraction": 0.17,
+        "rounding": "ceil",
+        "ammo_source": "reserves"
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-11-16T21:51:56.910000+00:00"
+    },
+    {
+      "source_hash": 247725512,
+      "name_zh": "快速命中",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "max_stacks": 5,
+        "duration_seconds": 2,
+        "stability_by_stack": [
+          2,
+          12,
+          14,
+          18,
+          25
+        ],
+        "reload_stat_by_stack": [
+          5,
+          30,
+          35,
+          42,
+          60
+        ],
+        "reload_duration_scalar_by_stack": [
+          0.99,
+          0.96,
+          0.95,
+          0.945,
+          0.92
+        ]
+      },
+      "unresolved": [
+        "Compendium marks intermediate stability bonuses with question marks; Clarity supplies exact values."
+      ],
+      "notes": [
+        "Triggers on yellow-number hits, including debuffed-target body hits."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-08-12T16:38:48.683000+00:00"
+    },
+    {
+      "source_hash": 957782887,
+      "name_zh": "速射瞄准",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "ads_duration_scalar_primary": 0.5,
+        "ads_duration_scalar_special": 0.8
+      },
+      "unresolved": [
+        "Power-ammo coverage not confirmed."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-04-12T00:53:22.187000+00:00"
+    },
+    {
+      "source_hash": 4071163871,
+      "name_zh": "威胁探测",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "radius_m": 15,
+        "enemy_count_thresholds": [
+          1,
+          2
+        ],
+        "stability": [
+          15,
+          40
+        ],
+        "reload_stat": [
+          18,
+          60
+        ],
+        "handling_stat": [
+          25,
+          100
+        ],
+        "handling_duration_scalar": [
+          0.9,
+          0.81
+        ]
+      },
+      "unresolved": [
+        "Compendium marks stability figures uncertain."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-08-12T16:38:48.683000+00:00"
+    },
+    {
+      "source_hash": 3643424744,
+      "name_zh": "丰盈满溢",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "total_magazine_capacity_scalar": 2,
+        "works_stowed": true,
+        "pickup_types": [
+          "special",
+          "heavy"
+        ],
+        "ammo_source": "reserves"
+      },
+      "unresolved": [
+        "Normal-version rounding is not explicitly specified."
+      ],
+      "notes": [
+        "100% extra capacity means 200% total, not 100% total."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-02-29T23:16:01.849000+00:00"
+    },
+    {
+      "source_hash": 3523296417,
+      "name_zh": "爆破专家",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "grenade_energy_fraction": 0.1,
+        "sniper_shotgun_glaive_fusion_fraction": 0.2,
+        "grenade_cast_refill_cooldown_seconds": 3
+      },
+      "unresolved": [
+        "Final energy depends on ability chunk energy scalar and applicable current ability-stat system."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-12-24T02:59:35.023000+00:00"
+    },
+    {
+      "source_hash": 2458213969,
+      "name_zh": "多杀弹匣",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "kill_interval_seconds": 3.5,
+        "kill_to_reload_finish_seconds": 3.6,
+        "damage_bonus_by_kills": [
+          0.17,
+          0.33,
+          0.5
+        ],
+        "duration_seconds": 5,
+        "removed_on_stow": true
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-08-12T16:38:48.683000+00:00"
+    },
+    {
+      "source_hash": 588594999,
+      "name_zh": "移动目标",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "ads_aim_assist_stat": 10,
+        "ads_movement_penalty_reduction_fraction": 0.1
+      },
+      "unresolved": [],
+      "notes": [
+        "Movement penalty reduction is not a flat 10% movement speed buff."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2025-02-04T16:40:42.983000+00:00"
+    },
+    {
+      "source_hash": 3038247973,
+      "name_zh": "高爆载荷",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "body_damage_fraction_to_explosion": 0.5,
+        "pve_explosion_scalar": 1.3,
+        "pvp_hand_cannon_explosion_scalar": 0.93,
+        "radius_m_compendium": 3
+      },
+      "unresolved": [
+        "Detailed radius falloff curve."
+      ],
+      "notes": [
+        "Impact crit multiplier must be recalculated; 15% of base body damage is not a universal 15% precision bonus."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2025-02-04T16:40:42.983000+00:00"
+    },
+    {
+      "source_hash": 1431678320,
+      "name_zh": "合金弹匣",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "magazine_threshold_fraction": 0.5,
+        "duration_scalar_at_threshold": 0.9,
+        "duration_scalar_empty": 0.8,
+        "interpolation": "linear"
+      },
+      "unresolved": [
+        "Enhanced hash 550838496: Compendium gives .85 to .75 while Clarity repeats normal .9 to .8."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-10-16T09:59:47.613000+00:00"
+    },
+    {
+      "source_hash": 1458010786,
+      "name_zh": "轻质框架",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "mobility_stat": 20,
+        "forward_movement_bonus_fraction": 0.0625
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278"
+      ],
+      "record_last_upload_utc": null
+    },
+    {
+      "source_hash": 1019291327,
+      "name_zh": "高冲击力框架",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "max_movement_m_per_s": 2.8,
+        "requires_ads": true,
+        "accuracy_cone_scalar": 0.8,
+        "accuracy_cone_growth_scalar": 0.83
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278"
+      ],
+      "record_last_upload_utc": "2023-02-07T19:29:37.540000+00:00"
+    },
+    {
+      "source_hash": 1636108362,
+      "name_zh": "精密框架",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "horizontal_recoil_scalar": 0.8,
+        "fusion_rifle_horizontal_recoil_scalar": 0.9
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278"
+      ],
+      "record_last_upload_utc": null
+    },
+    {
+      "source_hash": 3758615625,
+      "name_zh": "微型导弹框架_特殊榴弹",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "mobility_stat": 20,
+        "forward_movement_bonus_fraction": 0.0625,
+        "self_damage_scalar": 0.5
+      },
+      "unresolved": [],
+      "notes": [
+        "Do not apply these values to sidearm or pulse-rifle frames sharing the English name."
+      ],
+      "sources": [
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278"
+      ],
+      "record_last_upload_utc": null
+    },
+    {
+      "source_hash": 1968497646,
+      "name_zh": "穿甲弹",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "elemental_and_barrier_shield_damage_scalar": 1.05,
+        "enemy_overpenetrations": 1
+      },
+      "unresolved": [
+        "Penetration damage attenuation not quantified."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-11-16T21:51:56.910000+00:00"
+    },
+    {
+      "source_hash": 1885400500,
+      "name_zh": "弹跳型弹药",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "guaranteed_surface_ricochet": true,
+        "range_stat": 5,
+        "stability_stat": 10
+      },
+      "unresolved": [
+        "Maximum bounces, angle limits, post-bounce attenuation not quantified by selected primary research."
+      ],
+      "notes": [],
+      "sources": [
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278"
+      ],
+      "record_last_upload_utc": null
+    },
+    {
+      "source_hash": 1561002382,
+      "name_zh": "大口径弹药",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "pvp_flinch_bonus_range": [
+          0.05,
+          0.1
+        ]
+      },
+      "unresolved": [
+        "Per-archetype flinch mapping and PvE stagger thresholds."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-07-13T22:56:58.643000+00:00"
+    },
+    {
+      "source_hash": 1047830412,
+      "name_zh": "高密度收束器",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "ads_pellet_spread_scalar": 0.95,
+        "precision_multiplier_from": 1.1078,
+        "precision_multiplier_to": 1.0294
+      },
+      "unresolved": [],
+      "notes": [
+        "Official 9.7.0 patch overrides stale Compendium 3.25% spread figure with 5%."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json",
+        "https://www.bungie.net/7/en-us/News/Article/destiny_update_9_7_0"
+      ],
+      "record_last_upload_utc": "2026-07-07T17:50:31.691000+00:00"
+    },
+    {
+      "source_hash": 1716000303,
+      "name_zh": "震荡榴弹",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {},
+      "unresolved": [
+        "Current concussion-specific effect duration/radius/strength unresolved; do not substitute Disorienting Grenades data."
+      ],
+      "notes": [
+        "Removed from new breech-GL magazine rolls in 6.2.0; 9.5.0 fixed disorient application to bosses."
+      ],
+      "sources": [
+        "https://www.bungie.net/7/en/News/Article/destiny_update_9_5_0"
+      ],
+      "record_last_upload_utc": null
+    },
+    {
+      "source_hash": 3425386926,
+      "name_zh": "狂暴",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "damage_bonus_by_stack": [
+          0.1,
+          0.21,
+          0.331
+        ],
+        "max_stacks": 3,
+        "decay_interval_seconds": 4.5,
+        "decay_stacks_per_interval": 1
+      },
+      "unresolved": [],
+      "notes": [
+        "Weapon kills refresh timer. Does not automatically boost separate perk-generated explosions."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2025-12-27T20:36:59.246000+00:00"
+    },
+    {
+      "source_hash": 1168162263,
+      "name_zh": "不法之徒",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "reload_stat": 70,
+        "reload_duration_scalar": 0.9,
+        "duration_seconds": 6,
+        "requires_precision_kill": true,
+        "removed_on_stow": true
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-07-07T17:50:31.691000+00:00"
+    },
+    {
+      "source_hash": 1015611457,
+      "name_zh": "杀戮弹匣",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "damage_bonus": 0.25,
+        "kill_to_reload_finish_seconds": 3.6,
+        "duration_seconds": 5,
+        "removed_on_stow": true
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-01-17T01:42:00.914000+00:00"
+    },
+    {
+      "source_hash": 3824105627,
+      "name_zh": "萤火虫_普通特性",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "pve_reference_damage": 104,
+        "pvp_damage": 80,
+        "reload_stat": 50,
+        "reload_buff_seconds": 6
+      },
+      "unresolved": [
+        "Radius conflict: Clarity 4 m, Compendium 7.5 m.",
+        "PvE damage normalization varies by weapon and combatant rank."
+      ],
+      "notes": [
+        "Do not use Ace of Spades Firefly hash 1561789734 as normal-trait tuning."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-01-06T16:10:13.450000+00:00"
+    },
+    {
+      "source_hash": 4045839491,
+      "name_zh": "烈日灼烧",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "highlight_seconds": 1,
+        "pve_explosive_to_impact_body_damage_ratio": 1.14,
+        "pvp_explosive_to_impact_body_damage_ratio": 1
+      },
+      "unresolved": [
+        "Compendium displayed PvE damage 71/83 implies a slightly different ratio; normalization not reconciled."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-01-17T21:13:56.352000+00:00"
+    },
+    {
+      "source_hash": 4115637021,
+      "name_zh": "烈日爆炸",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "pve_reference_damage": 432,
+        "pvp_damage": 160,
+        "radius_m": 6,
+        "edge_damage_fraction": 0.4,
+        "scorch_stacks": 10,
+        "scorch_with_ember_of_ashes": 15,
+        "chains_on_explosion_kill": true
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-07-17T23:42:46.324000+00:00"
+    },
+    {
+      "source_hash": 3755070117,
+      "name_zh": "发薪日",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "ammo_pickup_refills_magazine": true,
+        "fully_spun_hip_accuracy_cone_scalar": 0.85
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-07-17T23:42:46.324000+00:00"
+    },
+    {
+      "source_hash": 1853177948,
+      "name_zh": "营业时间",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "spinup_seconds": 1.38,
+        "explosive_round_interval_shots": 18,
+        "fully_spun_interval_shots": 8,
+        "explosive_reference_pve_damage": 56,
+        "explosive_pvp_damage": 21
+      },
+      "unresolved": [
+        "Range bonus unknown.",
+        "Clarity says rate +60%; Compendium says fire recovery delay x.4. These are not equivalent; do not encode +60% blindly."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2026-07-17T23:42:46.324000+00:00"
+    },
+    {
+      "source_hash": 3301904089,
+      "name_zh": "尖刺榴弹",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "special_impact_damage_scalar": 1.1212,
+        "heavy_impact_damage_scalar": 1.125
+      },
+      "unresolved": [],
+      "notes": [
+        "Applies to impact only; total damage depends on blast-radius-dependent impact/explosion split."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-11-16T21:51:56.910000+00:00"
+    },
+    {
+      "source_hash": 2846385770,
+      "name_zh": "测距仪",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "ads_range_stat": 10,
+        "ads_effective_zoom_scalar": 1.1,
+        "ads_projectile_velocity_scalar": 1.05
+      },
+      "unresolved": [],
+      "notes": [
+        "Range stat is not a flat +10% damage-falloff-distance multiplier."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2025-12-27T20:36:59.246000+00:00"
+    },
+    {
+      "source_hash": 3373736292,
+      "name_zh": "粘性榴弹",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "explosion_damage_scalar": 1.3,
+        "impact_damage_scalar": 0.15,
+        "lifetime_seconds_compendium": 10
+      },
+      "unresolved": [
+        "Trigger proximity radius unknown.",
+        "Clarity leaves lifetime unknown; Compendium gives 10 seconds."
+      ],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2025-02-04T16:40:42.983000+00:00"
+    },
+    {
+      "source_hash": 1428297954,
+      "name_zh": "永动",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "min_movement_m_per_s": 2,
+        "first_stack_seconds": 2,
+        "second_stack_seconds": 10,
+        "max_stacks": 2,
+        "stability_per_stack": 10,
+        "handling_per_stack": 10,
+        "reload_stat_per_stack": 10,
+        "stop_grace_seconds": 0.5,
+        "works_stowed": true
+      },
+      "unresolved": [],
+      "notes": [],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json"
+      ],
+      "record_last_upload_utc": "2024-10-19T21:21:44.933000+00:00"
+    },
+    {
+      "source_hash": 515704826,
+      "name_zh": "打带跑",
+      "evidence_type": "community_research_not_native_decode",
+      "variant": "normal_unless_explicit",
+      "parameters": {
+        "kill_buff_seconds": 10,
+        "max_stacks": 3,
+        "sprint_activation_seconds": 0.75,
+        "refill_interval_seconds": 0.85,
+        "magazine_refill_fraction": 0.25,
+        "stacks_consumed_per_refill": 1,
+        "bow_draw_time_scalar": 0.85
+      },
+      "unresolved": [
+        "Bow buff duration unknown.",
+        "Legacy local ID must be bound to verified original hash before application."
+      ],
+      "notes": [
+        "2026 rework. Expired stack count is restored by next kill according to research; refilling refreshes duration per Compendium."
+      ],
+      "sources": [
+        "https://github.com/Database-Clarity/Live-Clarity-Database/blob/bd738e3b3646209d0f4f46deeb2f28639c059a29/descriptions/clarity.json",
+        "https://docs.google.com/spreadsheets/d/1WaxvbLx7UoSZaBqdFr1u32F2uWVLo-CJunJB4nlGUE4/edit?gid=1662574278",
+        "https://www.bungie.net/7/en-us/News/Article/destiny_update_9_7_0"
+      ],
+      "record_last_upload_utc": "2026-07-08T19:04:21.494000+00:00"
+    }
+  ],
+  "approval": "User: integrate confirmed values; resolve conflicts in favor of players; Business Time range +20%.",
+  "decisions": {
+    "business_time_range": 0.2,
+    "business_time_full_spin_interval": 0.4,
+    "firefly_radius": 7.5,
+    "full_choke_spread": 0.95,
+    "high_caliber_pvp_flinch": 1.1,
+    "enhanced_alloy_empty": 0.75,
+    "ricochet_mc_adapter": "one terrain bounce, no extra attenuation",
+    "absolute_perk_damage": "published PvE/PvP perk-only reference damage multiplied once by the existing user rarity unit policy; community data, not original decode",
+    "unknown_parameters": "not invented; preserve existing explicitly MC-adapted behavior or report missing"
+  }
+}

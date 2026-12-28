@@ -1,0 +1,13 @@
+--- a/com/atlanticpho/destiny2mod/entity/MountaintopGrenade.java
++++ b/com/atlanticpho/destiny2mod/entity/MountaintopGrenade.java
+@@ -156,7 +156,9 @@
+             new AABB(sight.origin(),target).inflate(.2),entity::canHitEntity,.1f);
+         if(aimEntity!=null)target=aimEntity.getLocation();
+         entity.setPos(muzzle);
+-
++        if(Boolean.getBoolean("destiny2mod.mountaintopClientSmoke"))
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[MountaintopSmoke] muzzle accepted={} view={} eye={} spawn={}",
++                com.atlanticpho.destiny2mod.combat.ProjectileMuzzle.valid(operator.getDataHolder().shotMuzzleViewOffset),operator.getDataHolder().shotMuzzleViewOffset,eye,muzzle);
+         float speed=Math.clamp(GunDataAccess.bulletSpeed(stack)*com.atlanticpho.destiny2mod.perk.RollEffects.projectileSpeed(stack)*WeaponStats.multiplier(stack,"velocity")
+             *(aiming?WeaponStats.multiplier(stack,"aim_velocity"):1),.1f,3.8f); // vanilla spawn packet velocity range
+         Vec3 direction=com.atlanticpho.destiny2mod.combat.ProjectileMuzzle.direction(muzzle,target,sight.direction()).yRot((float)Math.toRadians(yawOffset));

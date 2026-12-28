@@ -1,0 +1,68 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarLayerRuntime.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarLayerRuntime.java
+@@ -88,13 +88,17 @@
+         @Override public float[] shaderInputs(){return shaderInputs.clone();}
+     }
+     /** Observation after the real shared-device submission; never a draw entry. */
++    public static java.util.function.Consumer<EventRecordDraw> eventRecordDrawProbe;
+     public record Draw(int owner,long event,String particle,String material,float ageSeconds) {}
++    public static java.util.function.Consumer<Draw> drawProbe;
+     public record MrtDraw(int owner,long event,String particle,String material,float ageSeconds,
+         boolean composed,String reason,int submittedVertices,int encodedOffsetTexture,int metadataTexture) {}
++    public static java.util.function.Consumer<MrtDraw> mrtDrawProbe;
+     /** Existing Draw remains the real field event with current particle age.
+      * This optional observer also exposes the separate field clock/cycle. */
+     public record MeshDraw(int owner,long event,String particle,String material,float fieldAgeSeconds,float particleAgeSeconds,
+         long cycle,float lifetimeSeconds,int vertexCount,int submittedIndices) {}
++    public static java.util.function.Consumer<MeshDraw> meshDrawProbe;
+     private static final Map<Key,Long> SEEN=new LinkedHashMap<>();
+     private static final List<Birth> BIRTHS=new ArrayList<>();
+     private static int samplerCount;
+@@ -387,6 +391,11 @@
+     }
+     static void sharedEventSubmitted(SharedEventRecord record,float[] shaderInputs) {
+         submitted++;
++        var existing=drawProbe;if(existing!=null)existing.accept(new Draw(record.owner(),record.event(),
++                record.particle(),record.material(),record.elapsed()));
++        var probe=eventRecordDrawProbe;if(probe!=null)probe.accept(new EventRecordDraw(record.owner(),record.event(),
++                record.inventory(),record.phase(),record.particle(),record.program(),record.material(),record.elapsed(),
++                record.lifetime(),record.seed(),NativeSolarFrameReceipt.pendingSerial(),shaderInputs));
+     }
+     private static boolean sharedLegacy(Birth birth) {
+         if(birth.eventRecord!=null)return false;
+@@ -434,9 +443,14 @@
+     }
+     static void sharedLegacySubmitted(SharedLegacyEvent draw) {
+         submitted++;
+-    }
+-    static void sharedLegacyMrtSubmitted() {
++        var probe=drawProbe;if(probe!=null)probe.accept(new Draw(draw.owner(),draw.event(),draw.particle(),
++                draw.material().tag,draw.ageSeconds()));
++    }
++    static void sharedLegacyMrtSubmitted(SharedLegacyEvent draw,int offsetTexture) {
+         mrtSubmitted++;mrtVertices+=6;
++        var probe=mrtDrawProbe;if(probe!=null)probe.accept(new MrtDraw(draw.owner(),draw.event(),
++                draw.particle(),draw.material().tag,draw.ageSeconds(),true,
++                "composed_offset_only",6,offsetTexture,0));
+     }
+     private static float[] inputs(Variant variant,float age,Material material) {
+         int a=0;while(a+1<variant.samples.length&&variant.samples[a+1].age_seconds<=age)a++;
+@@ -646,12 +660,18 @@
+                     if(distortion(material)) {
+                         var result=DISTORTION.drawPrepared(mc.getMainRenderTarget(),event.getProjectionMatrix(),material.preparedAdapter,
+                             targets->drawQuad(shader));
++                        var mrtProbe=mrtDrawProbe;if(mrtProbe!=null)mrtProbe.accept(new MrtDraw(birth.key.owner,birth.key.event,
++                            birth.binding.particle,material.tag,age,result.composed(),result.reason(),result.submittedVertices(),
++                            result.encodedOffsetTexture(),result.metadataTexture()));
+                         if(!result.composed())throw new IllegalStateException("Original MRT compositor rejected: "+result.reason());
+                         mrtSubmitted++;mrtVertices+=result.submittedVertices();
+                     }else if(material.mesh!=null) {
+                         int count=material.mesh.draw(shader);meshSubmitted++;meshIndices+=count;
++                        var meshProbe=meshDrawProbe;if(meshProbe!=null)meshProbe.accept(new MeshDraw(birth.key.owner,birth.key.event,birth.binding.particle,material.tag,
++                            (float)fieldSeconds,age,cycle,birth.variant.lifetime_seconds,material.mesh.sourceVertexCount,count));
+                     }else drawQuad(shader);
+                     submitted++;
++                    var probe=drawProbe;if(probe!=null)probe.accept(new Draw(birth.key.owner,birth.key.event,birth.binding.particle,material.tag,age));
+                 }catch(IllegalArgumentException|IllegalStateException error){rejected++;if(distortion(material))mrtRejected++;BIRTHS.remove(birth);Destiny2Mod.LOGGER.error("Original Solar layer rejected; no substitute",error);}
+             }
+         }finally {

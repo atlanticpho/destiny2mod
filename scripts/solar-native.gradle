@@ -1,0 +1,179 @@
+// A build task only: configuration never loads or runs the retained math.
+def solarNativeSource = layout.projectDirectory.dir('src/main/cpp/solar_math')
+def solarNativeBuild = layout.buildDirectory.dir('solar-native/windows-x86_64')
+def solarNativeResources = layout.buildDirectory.dir('generated/solar-native-resources')
+def solarJava = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+def solarCmake = providers.gradleProperty('solarCmake').orElse('cmake')
+def solarClang = providers.gradleProperty('solarClang').orElse(providers.provider {
+    def localCompiler = workspaceFile('toolchains/solar-native/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe')
+    localCompiler.isFile() ? localCompiler.absolutePath : null
+})
+def solarWindows = System.getProperty('os.name').toLowerCase(Locale.ROOT).startsWith('windows')
+
+tasks.register('configureSolarNative', Exec) {
+    onlyIf { solarWindows && !solarClang.isPresent() }
+    inputs.files(fileTree(solarNativeSource) { include '*.cpp', 'CMakeLists.txt' })
+    outputs.file(solarNativeBuild.map { it.file('CMakeCache.txt') })
+    doFirst {
+        environment 'JAVA_HOME', solarJava.get().metadata.installationPath.asFile.absolutePath
+        commandLine solarCmake.get(), '-S', solarNativeSource.asFile.absolutePath,
+                '-B', solarNativeBuild.get().asFile.absolutePath, '-A', 'x64'
+    }
+}
+tasks.register('buildSolarNative', Exec) {
+    onlyIf { solarWindows }
+    dependsOn 'configureSolarNative'
+    inputs.files(fileTree(solarNativeSource) { include '*.cpp', 'CMakeLists.txt' })
+    outputs.file(solarNativeBuild.map { it.file('Release/destiny2_solar_math.dll') })
+    doFirst {
+        if (solarClang.isPresent()) {
+            def destination = solarNativeBuild.get().dir('Release').asFile
+            destination.mkdirs()
+            def jdk = solarJava.get().metadata.installationPath.asFile
+            commandLine solarClang.get(), '--target=x86_64-w64-windows-gnu', '-std=c++17', '-O2',
+                    '-shared', '-static', '-static-libstdc++', '-static-libgcc', '-fno-fast-math', '-ffp-contract=off',
+                    '-I' + new File(jdk, 'include').absolutePath,
+                    '-I' + new File(jdk, 'include/win32').absolutePath,
+                    solarNativeSource.file('solar_math.cpp').asFile.absolutePath,
+                    '-o', new File(destination, 'destiny2_solar_math.dll').absolutePath
+        } else {
+            commandLine solarCmake.get(), '--build', solarNativeBuild.get().asFile.absolutePath,
+                    '--config', 'Release', '--target', 'destiny2_solar_math'
+        }
+    }
+}
+tasks.register('stageSolarNative') {
+    onlyIf { solarWindows }
+    dependsOn 'buildSolarNative'
+    def library = solarNativeBuild.map { it.file('Release/destiny2_solar_math.dll') }
+    inputs.file library
+    outputs.dir solarNativeResources
+    doLast {
+        def destination = solarNativeResources.get().dir('assets/destiny2mod/native_skills/solar_math/windows-x86_64').asFile
+        destination.mkdirs()
+        def bytes = library.get().asFile.bytes
+        new File(destination, 'destiny2_solar_math.dll').bytes = bytes
+        new File(destination, 'destiny2_solar_math.sha256').setText(
+                java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance('SHA-256').digest(bytes)) + '\n', 'US-ASCII')
+    }
+}
+sourceSets.main.resources.srcDir(solarNativeResources)
+tasks.named('processResources').configure { dependsOn 'stageSolarNative' }
+
+// Research snapshots stay on disk; only the catalog pinned by the runtime and
+// its payload directory belong in the installed mod. Jar filtering also keeps
+// stale processResources output from older snapshots out of an incremental jar.
+def currentCatalog = { String pinClass ->
+    def pins = file("src/main/java/com/atlanticpho/destiny2mod/client/render/${pinClass}.java").getText('UTF-8')
+    (pins =~ /CATALOG\s*=\s*"destiny2mod:([^"]+)"/)[0][1]
+}
+def skillSourceFilters = []
+['Solar','Thermite','Fusion','Incendiary','Healing','Tripmine','Swarm'].each { skill ->
+    def catalog = currentCatalog("Native${skill}SourceAssetPins")
+    def active = 'assets/destiny2mod/' + catalog.substring(0, catalog.lastIndexOf('/'))
+    def prefix = active.substring(0, active.lastIndexOf('/') + 1)
+    def retired = { entry -> entry.path.startsWith(prefix) && entry.path != active && !entry.path.startsWith(active + '/') }
+    skillSourceFilters.add(retired)
+    tasks.named('processResources').configure { exclude retired }
+    tasks.named('jar').configure { exclude retired }
+}
+
+// A first-run QuickPlay world requires level metadata before the client opens.
+// Never replace a world that Minecraft or the user has already modified.
+tasks.register('prepareSolarGrenadeFullWorld', Copy) {
+    from(layout.projectDirectory.dir('src/gameTest/resources/solar_grenade_full_fixture')) {
+        include 'level.dat', 'level.json'
+    }
+    into(layout.buildDirectory.dir('solar-grenade-full-client/caster/saves/solar-grenade-full'))
+    onlyIf { !layout.buildDirectory.file('solar-grenade-full-client/caster/saves/solar-grenade-full/level.dat').get().asFile.exists() }
+}
+tasks.matching { it.name == 'runNativeSolarGrenadeFullClient' }.configureEach {
+    dependsOn 'prepareSolarGrenadeFullWorld'
+}
+
+// An incremental extension can deliberately keep payloads in an
+// earlier source_run (Hammer2 does this). Follow the pinned catalog's resource
+// references rather than keeping a whole snapshot or dropping its dependencies.
+['hunter_default_held_factory':'NativeHunterDefaultHeldFactorySourceAssetPins',
+ 'burning_maul_held':'NativeBurningMaulHeldSourceAssetPins',
+ 'burning_maul_cast':'NativeBurningMaulSourceAssetPins',
+ 'burning_maul_contact':'NativeBurningMaulContactSourceAssetPins',
+ 'burning_maul_windup':'NativeBurningMaulWindupSourceAssetPins',
+ 'burning_maul_attack_fx':'NativeBurningMaulAttackFxSourceAssetPins',
+ 'burning_maul_terminal':'NativeBurningMaulTerminalSourceAssetPins',
+ 'firebolt_full':'NativeFireboltSourceAssetPins',
+ 'throwing_hammer_full':'NativeThrowingHammerSourceAssetPins',
+ 'barricade_full':'NativeBarricadeSourceAssetPins',
+ 'solar_warlock_melee_full':'NativeSolarWarlockMeleeSourceAssetPins',
+ 'hammer_strike_full':'NativeHammerStrikeSourceAssetPins',
+ 'proximity_knife_full':'NativeProximityKnifeSourceAssetPins',
+ 'hunter_solar_knives_full':'NativeHunterSolarKnifeSourceAssetPins',
+ 'hammer_of_sol_cast_held':'NativeHammerOfSolCastHeldSourceAssetPins',
+ 'hammer_of_sol_attack':'NativeHammerOfSolAttackSourceAssetPins'].each { family, pinClass ->
+    def prefix = "assets/destiny2mod/native_skills/${family}/"
+    def required = new LinkedHashSet<String>()
+    def pending = new ArrayDeque<String>()
+    pending.add('assets/destiny2mod/' + currentCatalog(pinClass))
+    def inspect
+    inspect = { value ->
+        if (value instanceof Map) {
+            def ref = value.resource
+            if (ref instanceof String && ref.startsWith("destiny2mod:native_skills/${family}/"))
+                pending.add('assets/destiny2mod/' + ref.substring('destiny2mod:'.length()))
+            value.values().each { inspect(it) }
+        } else if (value instanceof Collection) value.each { inspect(it) }
+    }
+    while (!pending.isEmpty()) {
+        def path = pending.removeFirst()
+        if (!required.add(path)) continue
+        def source = file('src/main/resources/' + path)
+        if (path.endsWith('.json')) inspect(new groovy.json.JsonSlurper().parse(source, 'UTF-8'))
+    }
+    def retired = { entry -> entry.path.startsWith(prefix) &&
+        !required.contains(entry.path) && !required.any { it.startsWith(entry.path + '/') } }
+    skillSourceFilters.add(retired)
+    tasks.named('processResources').configure { exclude retired }
+    tasks.named('jar').configure { exclude retired }
+}
+
+
+// Use the same active source roots as the loose catalogs. Authoring leftovers
+// must never be reintroduced by the numeric/shader bundle.
+def inputRoot = 'assets/destiny2mod/native_skills/'
+// Named parameter tables are also read directly by audio and action listeners.
+// Pack only the native numeric parameter records consumed by the skill catalog.
+def inputsToPack = ['shader/*.glsl','particle/*.bin','cpu/*.bin','cpu/*.json','parameter/8???????.json']
+    .collect { inputRoot + '**/' + it }
+def sourceRoot = file('src/main/resources')
+def activeInputs = fileTree(sourceRoot) {
+    include inputsToPack
+    skillSourceFilters.each { rule -> exclude(rule) }
+}
+def tool = tasks.register('compileSkillInputTool', JavaCompile) {
+    source = files('tools/PackSkillInputs.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('skillInputs/tool')
+    options.release.set(21)
+}
+def generated = layout.buildDirectory.dir('generated/skillInputsV2')
+def index = layout.buildDirectory.file('skillInputs/paths.txt').get().asFile
+def packedFile = generated.get().file('assets/destiny2mod/skill_inputs/v2.bin').asFile
+def assembleInputs = tasks.register('packSkillInputs', JavaExec) {
+    dependsOn tool
+    inputs.files(activeInputs).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(packedFile)
+    mainClass = 'PackSkillInputs'
+    classpath = files(tool.flatMap { it.destinationDirectory })
+    args new File(sourceRoot,inputRoot),index,packedFile
+    doFirst {
+        index.parentFile.mkdirs()
+        def dir = new File(sourceRoot,inputRoot).toPath()
+        index.setText(activeInputs.files.collect { dir.relativize(it.toPath()).toString().replace(File.separator,'/') }.sort().join('\n'),'UTF-8')
+    }
+}
+sourceSets.main.resources.srcDir(generated)
+tasks.named('processResources').configure {
+    dependsOn assembleInputs
+    exclude inputsToPack
+}
+tasks.named('jar').configure { exclude inputsToPack; exclude 'assets/destiny2mod/skill_inputs/v1.bin' }

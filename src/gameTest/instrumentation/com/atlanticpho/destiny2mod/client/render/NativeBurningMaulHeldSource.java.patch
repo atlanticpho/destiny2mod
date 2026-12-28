@@ -1,0 +1,16 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBurningMaulHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBurningMaulHeldSource.java
+@@ -51,9 +51,11 @@
+         if(!supports(held.inventoryHash())||held.view()!=NativeSkillMeshAssets.View.TP||!ready(held.ownerId(),held.cast()))return;
+         var mc=Minecraft.getInstance();if(held.frame()!=GuardianPoseSockets.frame()||held.level()!=mc.level)throw new IllegalStateException("Actual current Maul held capture required");
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+-
++        NativeBurningMaulStreakDiagnostic.heldBegin(held);
++        try{
+             int submitted=meshes.heldSourceSelectedMaterials("80C3B392",pose,Map.of(),ADMITTED,shared,targets,scene,transparent,sourceModelToWorld(held,space));
+-
++            NativeSkillHeldSourceCapture.submitted(held,"80C3B392",submitted,transparent);
++        }finally{NativeBurningMaulStreakDiagnostic.heldEnd();}
+     }
+     private static float[] sourceModelToWorld(NativeSkillHeldSourceCapture.Held held,NativeSolarMcSpace space){
+         Matrix4f actual=held.heldLocalBlocksToWorldRelative();Vec3 camera=held.cameraOrigin();

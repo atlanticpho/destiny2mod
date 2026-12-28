@@ -1,0 +1,34 @@
+--- a/com/atlanticpho/destiny2mod/world/quarry/QuarryStructure.java
++++ b/com/atlanticpho/destiny2mod/world/quarry/QuarryStructure.java
+@@ -37,6 +37,7 @@
+     static final Supplier<StructureType<CabalSiteStructure>> SITE=TYPES.register("cabal_site",()->()->CabalSiteStructure.CODEC);
+     static final Supplier<StructureType<CabalSiteStructure>> PATROL=TYPES.register("patrol_site",()->()->CabalSiteStructure.PATROL_CODEC);
+     static final Supplier<StructurePieceType> SITE_PIECE=PIECES.register("cabal_site",()->CabalSitePiece::new);
++    static final boolean PROFILE=Boolean.getBoolean("d2.quarryProfile");
+     static MineData mine;
+     static QuarryData data;
+     static BlockState[][] palette;
+@@ -51,7 +52,9 @@
+     private static void setup(FMLCommonSetupEvent event) {
+         event.enqueueWork(()->{
+             try {
++                long start=System.nanoTime();
+                 mine=new MineData();
++                if(PROFILE) com.mojang.logging.LogUtils.getLogger().info("[MinePerf] prepare {}",System.nanoTime()-start);
+                 data=new QuarryData();
+                 palette=new BlockState[4][data.palette.length];
+                 for(int i=0;i<data.palette.length;i++) {
+@@ -89,11 +92,13 @@
+             return Optional.empty();
+         var cp=c.chunkPos();
+         int rx=Math.floorDiv(cp.x,QuarryPlan.REGION), rz=Math.floorDiv(cp.z,QuarryPlan.REGION);
++        long start=System.nanoTime();
+         var samples=new QuarryHeights.Samples(gen.generatorSettings().value(),c.randomState());
+         var plan=MinePlan.choose(c.seed(),rx,rz,samples,(x,z,h)->{
+             var b=c.biomeSource().getNoiseBiome(x>>2,h>>2,z>>2,c.randomState().sampler());
+             return b.is(EXCLUDED)?-1:b.is(PREFERRED)?1:0;
+         },mine,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight(),new MineConflicts(c)::intersects);
++        if(PROFILE) com.mojang.logging.LogUtils.getLogger().info("[MinePerf] plan {} {} {} {}",rx,rz,System.nanoTime()-start,plan);
+         if(plan.isEmpty()) return Optional.empty();
+         var p=plan.get();
+         int dx=cp.x-(p.x()>>4), dz=cp.z-(p.z()>>4);

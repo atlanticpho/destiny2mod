@@ -1,0 +1,107 @@
+package com.atlanticpho.destiny2mod.client.render;
+
+import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.nio.*;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+
+/** Source Work23/33 with MC phase routes and local allocation identities.
+ * No actor pool, native handle or native scene scheduler is reproduced. */
+final class NativeFusionAuxiliary implements NativeSolarLightView.Routes {
+    private static NativeSolarSourceAssets catalog;
+    static void retireResources(){catalog=null;LIGHTS.clear();SCREENS.clear();}
+    private static Map<Long,NativeSolarWork33.Definition> LIGHTS=new LinkedHashMap<>();
+    private static Map<Long,NativeSolarWork23.Definition> SCREENS=new LinkedHashMap<>();
+    private static int nextHandle=1;
+    private static long key(int seq,int work){return Integer.toUnsignedLong(seq)<<32|Integer.toUnsignedLong(work);}
+    private static void ensure(NativeSolarSourceAssets assets)throws IOException {
+        if(catalog==assets)return;
+        var nextLights=new LinkedHashMap<Long,NativeSolarWork33.Definition>();
+        var nextScreens=new LinkedHashMap<Long,NativeSolarWork23.Definition>();
+        if(NativeFusionGrenadePresentation.enabled())
+        for(var item:assets.parameter("fusion_auxiliary").getAsJsonArray("works")) {
+            var row=item.getAsJsonObject();int seq=hex(row.get("sequence").getAsString()),index=row.get("work").getAsInt(),offset=row.get("offset").getAsInt(),tag=hex(row.get("tag").getAsString());
+            switch(row.get("kind").getAsInt()) {
+                case 33->nextLights.put(key(seq,index),new NativeSolarWork33.Definition(seq,index,offset,tag,HexFormat.of().parseHex(row.get("original_work").getAsString()),HexFormat.of().parseHex(row.get("original_resource").getAsString())));
+                case 23->nextScreens.put(key(seq,index),NativeSolarWork23.Definition.read(seq,index,offset,tag,row));
+                case 39->{if(row.get("selected_resource_element_count").getAsInt()!=0)throw new IOException("Selected flare gained actual elements");}
+                default->throw new IOException("Unrecognized Fusion auxiliary source");
+            }
+        }
+        LIGHTS=nextLights;SCREENS=nextScreens;nextHandle=1;catalog=assets;
+    }
+    static java.util.Collection<NativeSolarWork33.Definition> lightDefinitions(NativeSolarSourceAssets assets)throws IOException {
+        ensure(assets);return LIGHTS.values();
+    }
+    static java.util.Collection<NativeSolarWork23.Definition> screenDefinitions(NativeSolarSourceAssets assets)throws IOException {
+        ensure(assets);return SCREENS.values();
+    }
+    private static int handle(){if(nextHandle==Integer.MAX_VALUE)throw new IllegalStateException("MC auxiliary identities exhausted");return nextHandle++;}
+    private static final class Light {
+        final int handle=handle();final NativeSolarWork33.Definition source;NativeSolarWork33 state;boolean allocated,visible;
+        Light(NativeSolarWork33.Definition source){this.source=source;}
+    }
+    private static final class Screen {
+        final int handle=handle();final NativeSolarWork23.Definition source;final NativeSolarWorkClock.State clock;
+        NativeSolarWork23 state;boolean allocated;
+        Screen(NativeSolarWork23.Definition source,NativeSolarWorkClock.State clock){this.source=source;this.clock=clock;}
+    }
+    private final NativeFusionGrenadePresentation.Phase phase;
+    private final Map<Integer,Light> lights=new LinkedHashMap<>();
+    private final Map<Integer,Screen> screens=new LinkedHashMap<>();
+    private final NativeSolarWork23.OwnerReferences references=new NativeSolarWork23.OwnerReferences(0,()->false,()->{},()->{});
+    NativeFusionAuxiliary(NativeFusionGrenadePresentation.Phase phase){this.phase=phase;}
+    private NativeSolarWork33.Pose pose(){return phase.poses(0).getFirst();}
+    @Override public NativeSolarLightView.RoutedPose resolve(int selector,int mode){var p=phase.poses(selector);return p.isEmpty()?new NativeSolarLightView.RoutedPose(0,0,null):new NativeSolarLightView.RoutedPose(1,0,p.getFirst());}
+    NativeSolarSequenceOwner.Callbacks create(NativeThermiteSourceTimeline.Work work,NativeSolarWorkClock.State clock) {
+        if(work.kind()==33) {
+            var source=Objects.requireNonNull(LIGHTS.get(key(phase.sequence,work.index())),"Actual Fusion light definition missing");
+            var entry=new Light(source);lights.put(work.index(),entry);
+            var scene=new NativeSolarWork33.Scene() {
+                @Override public NativeSolarWork33.Pose route(int selector){return phase.poses(selector).getFirst();}
+                @Override public boolean resourceReload(){return false;}
+                @Override public boolean selectedActorPresent(){return true;}
+                @Override public boolean actor644930(){return false;}
+                @Override public int createLightResource(NativeSolarWork33.Definition d,NativeSolarWork33 state){entry.allocated=true;return entry.handle;}
+                @Override public void reloadLightResource(int h,NativeSolarWork33.Definition d,NativeSolarWork33 state){throw new IllegalStateException("MC phases recreate on resource reload");}
+                @Override public int createVisibility(int h){entry.visible=true;return entry.handle;}
+                @Override public void reloadVisibility(int v,int h){throw new IllegalStateException("MC phases recreate on resource reload");}
+                @Override public void bindToSequence(int v){}
+                @Override public void removeVisibility(int v){entry.visible=false;}
+                @Override public void release(int h,int v){entry.allocated=false;entry.visible=false;}
+                @Override public void setOwnerViewFlags(int v,int value,int mask){}
+            };
+            entry.state=new NativeSolarWork33(source,scene,phase.cast.resource().math());return awaitActualPose(entry.state.callbacks());
+        }
+        if(work.kind()==23) {
+            var source=Objects.requireNonNull(SCREENS.get(key(phase.sequence,work.index())),"Actual Fusion screen definition missing");
+            var entry=new Screen(source,clock);screens.put(work.index(),entry);
+            var scene=new NativeSolarWork23.Scene() {
+                @Override public boolean originalScreenType(int tag){return tag==source.sourceScreen();}
+                @Override public float[] cameraPoint(){var p=phase.cast.space.positionFromMc(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());return new float[]{(float)p.x,(float)p.y,(float)p.z,1};}
+                @Override public float[] routePoint(int selector){return phase.poses(selector).getFirst().positionScale();}
+                @Override public int allocate(NativeSolarWork23.Definition d,float duration,int owner,int work){entry.allocated=true;return entry.handle;}
+                @Override public void release(int h){entry.allocated=false;}
+                @Override public int sequenceOwner(){return phase.actorId;}
+            };
+            entry.state=new NativeSolarWork23(source,scene,references,phase.cast.resource().originalMath());return awaitActualPose(entry.state.callbacks());
+        }
+        throw new IllegalArgumentException("No visible auxiliary callback for this kind");
+    }
+    /**MC draw ordering can publish the first wrist after the phase arrives.
+     * Wait within that actual Work lifetime, preserving its clock and never
+     * supplying a stand-in pose. A missing view also suspends pose refresh. */
+    NativeSolarSequenceOwner.Callbacks awaitActualPose(NativeSolarSequenceOwner.Callbacks source) {
+        return NativeSolarSequenceOwner.awaitPose(source, route -> !phase.poses(route).isEmpty(),0);
+    }
+    void lights(List<NativeSolarMcLightFrame.Input> result) {
+        if(phase.poses(0).isEmpty())return;
+        for(var e:lights.values())if(e.allocated&&e.visible)result.add(new NativeSolarMcLightFrame.Input(e.handle,e.source,e.state,true,phase.actorId,phase.channels(),this));
+    }
+    void screens(List<NativeSolarMcScreenFrame.Input> result) {
+        if(phase.poses(0).isEmpty())return;
+        for(var e:screens.values())if(e.allocated)result.add(new NativeSolarMcScreenFrame.Input(e.handle,e.source,e.clock.selectedDuration,e.state,e.clock,phase.channels(),phase.actorId,this));
+    }
+    private static int hex(String s){return Integer.parseUnsignedInt(s,16);}
+}

@@ -1,0 +1,50 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-filters.jar",
+  "bytes": 368442786,
+  "sha256": "5abe02bd355b346964317eadf39191e043286048dde034d312a0af80a332b5bc",
+  "checks": {
+    "native_automatic_processing_and_filters": {
+      "log": "build/backpack-filter-smoke.log",
+      "result": "PASS"
+    },
+    "existing_backpack_controls": {
+      "log": "build/backpack-filter-regression.log",
+      "result": "PASS"
+    },
+    "without_optional_mods": {
+      "log": "build/backpack-filter-no-optional.log",
+      "result": "PASS"
+    },
+    "production_build": {
+      "log": "build/backpack-filter-production.log",
+      "result": "PASS"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "travelersbackpack": "10.1.39"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-filters",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Three automatic cooking recipes: two inputs to two outputs automatically returned to bag",
+    "Rejected alternate ingredient and charcoal untouched; exactly one coal consumed per scenario",
+    "Independent native input/fuel filters; ghost samples preserve real stack counts",
+    "Advanced durability/component setting packets; blacklist and MOD matching",
+    "Advanced feeding native tag any/all rules, add/remove and reopen persistence",
+    "Only matching food consumed with real hunger restoration",
+    "Native progress and GUI scales 2 and 3",
+    "Regression: feeding, XP, fluid tanks, crafting, creative and rebound shortcuts",
+    "No optional mods: base menu and S/W vault navigation"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Advanced filter controls cover automatic cooking input and advanced feeding; other upgrades remain pending",
+    "Automatic cooking fuel exposes native sample slots only, no new advanced fuel settings",
+    "Default native filter counts tested; larger configured counts use existing wrapping",
+    "Sleeping bag/tools and recipe-viewer filling remain pending"
+  ]
+}

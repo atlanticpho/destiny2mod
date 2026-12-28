@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "jar": "E:\\A1\\fallen\\minecraft_integration\\destiny2mod-1.0.0-fallen-native-combat-20260927-r2.jar",
+  "sha256": "78104fb559ddab2962df8f7edaf3083750c048a139e5e8223db67a9705a8cf20",
+  "bytes": 194890522,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.233",
+  "geckolib": "4.9.2",
+  "java": 21,
+  "variants": 22,
+  "melee_variants": 7,
+  "ranged_variants": 15,
+  "server_tests": 5,
+  "regression_tests": 53,
+  "client": {
+    "attacks": 22,
+    "flinches": 22,
+    "gaits": 17,
+    "grip_transition_cases": 3
+  },
+  "resources": {
+    "data/destiny2mod/fallen/captain.json.gz": "24c37b3878f3a2d45807b16af7bd20042ade6d02c2b79b3d2e898ecd61908caa",
+    "data/destiny2mod/fallen/dreg.json.gz": "69e9e0a02d80d6a90c8eba54b7431b4531cf0cda76e2161564d0071b10d8133b",
+    "data/destiny2mod/fallen/marauder.json.gz": "d782e2f789b94403dd119dfa9d13edf3530c7e7fc3caa3c37d77a8fcd85aa86c",
+    "data/destiny2mod/fallen/vandal.json.gz": "67562417c8f8bebf876672558160f10c2d56d9fba0e33e40dd8c544dcad9fa79",
+    "data/destiny2mod/fallen/variants.json": "9a94045610e163137ef286400ec8a176fbc6a085ee6030692adc8a5bb06e05e9",
+    "data/destiny2mod/fallen/wretch.json.gz": "532401209ced43ce295ceefe98698b30e247a65616e43ed60dd9b9df8c40472d"
+  },
+  "classes": {
+    "com/atlanticpho/destiny2mod/enemy/fallen/FallenInfantryEntity.class": "c408b3491555bdcfa1264922a4bc327a585b357da4bc4a4133609d244ae723df",
+    "com/atlanticpho/destiny2mod/enemy/fallen/FallenAssets.class": "fedea6b58228ba17ae911da647d1fca3cad8df84c789df5fc2f3c24f52272351",
+    "com/atlanticpho/destiny2mod/enemy/fallen/FallenPoseMixer.class": "bd0de9a3361635c07ae8be78a154936d279b4c90fad8139aa87866ac4c67eae5",
+    "com/atlanticpho/destiny2mod/client/render/enemy/FallenInfantryModel.class": "d3ef2738a3c4c279b152c1bace81b3785691fd14893d4b17a8fe5b136821fde8"
+  },
+  "complete_d2_animation_fidelity": false,
+  "limitations": [
+    "Neutral dynamic aim/external IK inputs",
+    "Stop-to-fire and stop-to-flinch policy; no moving additive runtime layer",
+    "Minecraft layout adapter is validated separately; full D2 retarget-resource dispatch is not reconstructed",
+    "Minecraft event timing and custom knife-to-source-blade mapping",
+    "Multiplayer, performance and shader compatibility untested"
+  ]
+}

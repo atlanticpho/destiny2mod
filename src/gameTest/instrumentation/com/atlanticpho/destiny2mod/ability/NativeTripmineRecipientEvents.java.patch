@@ -1,0 +1,29 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeTripmineRecipientEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeTripmineRecipientEvents.java
+@@ -17,7 +17,8 @@
+ public final class NativeTripmineRecipientEvents {
+     private record Before(DamageSource source,ServerPlayer owner,long cast,long tick,GuardianDamageTransaction damage) {}
+     private static final java.util.ArrayList<Before> PENDING=new java.util.ArrayList<>();
+-
++    private static final Map<Long,List<TripmineRecipientPacket>> RECENT=new LinkedHashMap<>();
++    public static List<TripmineRecipientPacket> diagnosticPackets(long cast){return List.copyOf(RECENT.getOrDefault(cast,List.of()));}
+     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST) public static void before(LivingDamageEvent.Pre e){
+         if(!(e.getSource().getEntity() instanceof ServerPlayer owner)
+             ||e.getEntity()==owner||!(e.getSource() instanceof ArmorEffects.AbilityDamageSource source)||source.grenadeEvent==null)return;
+@@ -39,11 +40,14 @@
+         var hit=before.damage().finish();if(hit==null)return;
+         var p=new TripmineRecipientPacket(before.owner().getId(),before.cast(),hit.targetId(),hit.targetUuid(),before.tick(),
+             hit.healthBefore(),hit.healthAfter(),hit.maximumHealth(),hit.shieldBefore(),hit.shieldAfter(),hit.overshieldBefore(),hit.overshieldAfter(),hit.guardianClass());
+-
++        if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")){
++            RECENT.computeIfAbsent(before.cast(),k->new ArrayList<>()).add(p);while(RECENT.size()>256)RECENT.remove(RECENT.keySet().iterator().next());
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineGuardianRecipient] cast={} target={} uuid={} tick={} before={} after={} max={} class={} shieldBefore={} shieldAfter={} overshieldBefore={} overshieldAfter={} sourceComponent=C2E137 policy=MC_ACTUAL_DAMAGE_POOL_FRACTIONS_TO_WINDOW_001",p.castIdentity(),p.targetId(),p.targetUuid(),p.serverTick(),p.healthBefore(),p.healthAfter(),p.maximumHealth(),p.guardianClass(),p.shieldBefore(),p.shieldAfter(),p.overshieldBefore(),p.overshieldAfter());
++        }
+         for(var viewer:target.serverLevel().players())if(viewer==before.owner()||viewer==target||viewer.distanceToSqr(target)<96*96)
+             if(!(viewer instanceof net.neoforged.neoforge.common.util.FakePlayer)&&viewer.connection.hasChannel(TripmineRecipientPacket.TYPE))NetworkHandler.sendToClientPlayer(p,viewer);
+     }
+     @SubscribeEvent public static void tick(ServerTickEvent.Post e){PENDING.removeIf(x->x.damage().target().isRemoved()||x.damage().target().level().getGameTime()>x.tick());}
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){PENDING.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){PENDING.clear();RECENT.clear();}
+     private NativeTripmineRecipientEvents(){}
+ }

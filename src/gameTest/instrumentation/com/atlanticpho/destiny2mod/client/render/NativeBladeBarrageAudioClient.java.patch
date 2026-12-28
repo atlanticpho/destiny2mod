@@ -1,0 +1,19 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBladeBarrageAudioClient.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBladeBarrageAudioClient.java
+@@ -24,6 +24,7 @@
+ public final class NativeBladeBarrageAudioClient {
+     /** Read-only witness after successful source-event dispatch, not audible acceptance. */
+     public record SourceEvent(AbstractClientPlayer owner,long parent,long actionIdentity,String phase) {}
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+ 
+     private static final long INVENTORY=375052471L;
+     private static final ResourceLocation PROFILE=ResourceLocation.parse("destiny2mod:native_skills/hunter/blade_barrage/audio.json");
+@@ -95,7 +96,7 @@
+                 }catch(RuntimeException error){
+                     cast.close();it.remove();Destiny2Mod.LOGGER.error("Blade Barrage source audio failed for accepted cast {}",cast.identity,error);continue;
+                 }
+-
++                if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner,cast.identity,cast.identity,"blade_source"));
+             }
+             if(cast.playback!=null){
+                 double delta=Math.max(0,now-cast.last);cast.playback.frame((float)(delta/20));

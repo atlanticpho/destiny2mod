@@ -1,0 +1,46 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSkillHeldSourceCapture.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSkillHeldSourceCapture.java
+@@ -32,7 +32,26 @@
+     private static final Map<Key,Held> CURRENT=new LinkedHashMap<>();
+     private static long currentFrame;
+     private static Object currentLevel;
+-    static void clear(){CURRENT.clear();currentLevel=null;}
++    record Draw(Held held,String model,int submittedPasses,boolean transparent){}
++    private static final ArrayDeque<Draw> DRAWS=new ArrayDeque<>();
++    private static final Map<String,Integer> DIAGNOSTIC=new LinkedHashMap<>();
++    static void clear(){CURRENT.clear();currentLevel=null;DRAWS.clear();DIAGNOSTIC.clear();}
++    static void submitted(Held held,String model,int submittedPasses,boolean transparent){
++        if(submittedPasses<=0)return;
++        DRAWS.removeIf(d->d.held().frame()<held.frame()-1||d.held().level()!=held.level());
++        DRAWS.addLast(new Draw(held,model,submittedPasses,transparent));
++    }
++    static List<Draw> diagnosticDraws(){return List.copyOf(DRAWS);}
++    static void diagnose(AbstractClientPlayer owner,boolean firstPerson,String stage){
++        if(!Boolean.getBoolean("destiny2mod.throwingHammerFullHarness")||GuardianActionClient.actionKind(owner)!=63)return;
++        long cast=GuardianActionClient.actionInstance(owner);String key=owner.getId()+"/"+cast+"/"+stage;
++        int count=DIAGNOSTIC.getOrDefault(key,0);if(count>=12)return;DIAGNOSTIC.put(key,count+1);
++        com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[NativeHeldCaptureDiagnostic] owner={} cast={} frame={} FP={} stage={} actionTime={} ready={} releaseReceived={} bindings={} captured={} submitted={}",
++            owner.getId(),cast,GuardianPoseSockets.frame(),firstPerson,stage,GuardianActionClient.actionTime(owner,Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)),
++            NativeThrowingHammerHeldSource.ready(owner.getId(),cast),com.atlanticpho.destiny2mod.client.NativeSkillReleaseClient.released(owner,852252789L),
++            NativeSkillMeshAssets.bindings().stream().filter(b->b.inventoryHash()==852252789L).map(b->b.view()+"/"+b.action()+"/"+b.bodyClip()).toList(),
++            CURRENT.values().stream().filter(h->h.cast()==cast).map(h->h.view()+"/"+h.frame()).toList(),DRAWS.stream().filter(d->d.held().cast()==cast).map(d->d.held().view()+"/"+d.held().frame()+"/"+d.transparent()+"/"+d.submittedPasses()).toList());
++    }
+     static boolean supports(long hash){
+         return hash==NativeTwilightHeldSource.INVENTORY||NativeThrowingHammerHeldSource.supports(hash)||NativeHunterSolarKnifeHeldSource.supports(hash)||NativeHammerOfSolHeldSource.supports(hash)||NativeBurningMaulHeldSource.supports(hash)||NativeHunterGoldenHeldSource.supports(hash)||NativeBladeBarrageHeldSource.supports(hash)||NativeDaybreakHeldSource.supports(hash)||NativeArcStaffHeldSource.supports(hash);
+     }
+@@ -56,6 +75,7 @@
+     private static boolean capture(AbstractClientPlayer owner,NativeSkillMeshAssets.Binding binding,
+             PoseStack pose,boolean firstPerson,float sourceTime,boolean rest) {
+         if(!NativeSolarMcRenderer.hasSession()||!supports(binding.inventoryHash()))return false;
++        diagnose(owner,firstPerson,"capture_enter");
+         var state=com.atlanticpho.destiny2mod.client.NativeRoamingSuperClient.state(owner);
+         boolean roaming=(NativeHammerOfSolHeldSource.supports(binding.inventoryHash())||NativeBurningMaulHeldSource.supports(binding.inventoryHash())||NativeDaybreakHeldSource.supports(binding.inventoryHash()))&&state!=null&&state.inventoryHash()==binding.inventoryHash();
+         boolean isGolden=NativeHunterGoldenHeldSource.supports(binding.inventoryHash());
+@@ -84,6 +104,7 @@
+         if(!captured)return false;
+         if(staff&&ArcAspectView.staff(owner)!=0)NativeArcGrenadeParticles.modelPosePublished(owner);
+         if(golden!=null)NativeHunterGoldenHeldSource.captured(owner.getId(),view,golden);
++        diagnose(owner,firstPerson,"capture_saved");
+         return true;
+     }
+     static void markedDodge(AbstractClientPlayer owner,GuardianActionClient.MotionFrame frame,PoseStack pose){

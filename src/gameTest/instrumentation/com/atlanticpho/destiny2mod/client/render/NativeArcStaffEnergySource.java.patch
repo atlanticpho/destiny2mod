@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcStaffEnergySource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcStaffEnergySource.java
+@@ -113,6 +113,20 @@
+         float scale=draw.heldLocalBlocksToWorldRelative().getScale(new Vector3f()).x*localScale;
+         return new NativeSolarWork33.Pose(new float[]{q.x,q.y,q.z,q.w},new float[]{(float)nativePoint.x,(float)nativePoint.y,(float)nativePoint.z,scale});
+     }
+-
++    public static Map<String,Object> snapshot(AbstractClientPlayer owner){
++        long paid=paidCast(owner);var d=paid==0?null:current(owner,paid);
++        int passes=0;if(d!=null)for(var submission:NativeSkillHeldSourceCapture.diagnosticDraws())
++            if(submission.held()==d&&submission.model().equals("80C33608"))passes+=submission.submittedPasses();
++        var out=new LinkedHashMap<String,Object>();out.put("actual_main_TP_capture",d!=null);
++        out.put("actual_main_TP_draw",passes>0);out.put("native_mesh_submitted_passes",passes);out.put("original_mesh_retained",true);
++        out.put("source_socket_component","80C38123");out.put("source_socket_rows",List.of(1008,1056));out.put("source_resource_version","245114");
++        out.put("source_reader_version","245048");out.put("current245114_reader_verified",false);
++        out.put("MC_owner","ArcClassAbilities paid Staff lifetime");
++        out.put("accepted_action",GuardianActionClient.actionKind(owner));out.put("accepted_identity",GuardianActionClient.actionInstance(owner));
++        out.put("accepted_parent_cast",GuardianActionIdentity.cast(GuardianActionClient.actionInstance(owner)));
++        out.put("budget_active",SuperClient.active(owner));out.put("budget_selection",SuperClient.selection(owner));
++        if(d!=null){out.put("paid_cast",d.cast());out.put("frame",d.frame());}
++        return out;
++    }
+     private NativeArcStaffEnergySource(){}
+ }

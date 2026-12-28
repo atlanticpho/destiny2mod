@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarSourceAssets.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarSourceAssets.java
+@@ -435,7 +435,7 @@
+     private static Catalog buildCatalog(ResourceProvider provider)throws IOException {
+         var result=new CatalogBuilder(parse(readInput(provider,ResourceLocation.parse(NativeSolarSourceAssetPins.CATALOG))));
+         // Merge active catalogs in dependency order. Frozen audit copies are not runtime inputs.
+-        if(NativeThermiteSourceAssetPins.RUNTIME_ADMITTED) result.append(catalogInput(provider,NativeThermiteSourceAssetPins.CATALOG));
++        if(NativeThermiteSourceAssetPins.RUNTIME_ADMITTED||NativeThermiteSourceAssetPins.developmentEnabled()) result.append(catalogInput(provider,NativeThermiteSourceAssetPins.CATALOG));
+         if(NativeFusionSourceAssetPins.RUNTIME_ADMITTED) result.append(catalogInput(provider,NativeFusionSourceAssetPins.CATALOG));
+         if(NativeIncendiarySourceAssetPins.RUNTIME_ADMITTED) result.append(catalogInput(provider,NativeIncendiarySourceAssetPins.CATALOG));
+         if(NativeFireboltSourceAssetPins.RUNTIME_ADMITTED) result.append(catalogInput(provider,NativeFireboltSourceAssetPins.CATALOG));

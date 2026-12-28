@@ -1,0 +1,16 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFocusProjection.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFocusProjection.java
+@@ -62,7 +62,12 @@
+         double focus=reference!=null?camera.sourceFocusMetres(-point.z):camera.focusMetres(-point.z,phase);
+         double ratio=camera.dollyTangentRatio(phase,focus);
+         lastFocusMetres=focus;lastRatio=ratio;
+-
++        if(focus<=0&&Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){
++            invalidFocusDetail="reference="+java.util.Arrays.deepToString(binding.reference)+" point="+point+" pose="+pose.last().pose();
++            var path=new java.util.ArrayDeque<BedrockPart>();
++            for(var p=part;p!=null;p=p.getParent())path.addFirst(p);
++            for(var p:path)invalidFocusDetail+=" bone="+p.name+" pivot="+p.x+","+p.y+","+p.z+" offset="+p.offsetX+","+p.offsetY+","+p.offsetZ+" rotation="+p.additionalQuaternion;
++        }
+         // A point behind the hand camera cannot define a drawable perspective.
+         // Keep the uncorrected projection and expose the diagnostic, rather than
+         // silently reuse a stale focus from a different weapon/frame.

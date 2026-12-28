@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/bedrock/tacz/BedrockPolyMesh.java
++++ b/com/atlanticpho/destiny2mod/client/bedrock/tacz/BedrockPolyMesh.java
+@@ -5,6 +5,7 @@
+ import com.atlanticpho.destiny2mod.client.render.SourceSwordMeshRender;
+ import com.atlanticpho.destiny2mod.client.render.SourceMeshDrawAttributes;
+ import com.atlanticpho.destiny2mod.client.render.IrisEntityVertexContext;
++
+ 
+ import com.atlanticpho.destiny2mod.client.bedrock.pojo.BonesItem;
+ import com.atlanticpho.destiny2mod.client.bedrock.pojo.PolyMeshItem;
+@@ -129,7 +130,8 @@
+             if(!resident||!sample.queue(meshType,light,overlay,red,green,blue,alpha,false))
+                 sample.emit(target,light,overlay,red,green,blue,alpha);
+             if(alternate){
+-
++                var probe=com.atlanticpho.destiny2mod.client.render.WeaponArt.submitted;
++                if(probe!=null)probe.accept(boneName);
+                 return;
+             }
+             boolean integratedDynamicEmission=surface!=null

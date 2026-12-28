@@ -1,0 +1,65 @@
+"""Source-only Solar Grenade dispatch banks and original conditional consumers. No native/GL/MC execution."""
+
+# Resolve external workspace paths while preserving temporary test roots.
+import sys as _workspace_sys
+_workspace_sys.path.insert(0, 'E:/destiny2mod-template-1.21.10/tools')
+from workspace_paths import resolve_project_path as _project_path
+import argparse,hashlib,json,sqlite3,struct,sys
+from pathlib import Path
+ROOT=_project_path(Path(__file__)).resolve().parents[3]
+sys.dont_write_bytecode=True
+sys.path[:0]=[str(_project_path(ROOT/'build/weapon-tools/python')),str(_project_path(ROOT/'tools/weapon_pipeline')),str(_project_path(Path(__file__)).parent)]
+from divinity_current_native_index import BASE,CurrentNativeIndex,registrations
+from current_native_schema_index import CurrentSchemaIndex
+from probe_current_native_schemas import declared_fields
+from source_named_fields import decode_interface_accessor
+from trace_player import resource,array
+SK=_project_path(ROOT/'art/abilities/d2_skills_245048_20261010')
+SOURCES={'main':_project_path(Path('E:/A2/solar_element_owners_20261013_run1/raw/80C3474B.bin')),'effect_component':_project_path(Path('E:/A2/solar_grenade_field_owner_20261013_run1/raw/80A5A754.bin')),'projectile_component':_project_path(Path('E:/A2/solar_grenade_field_owner_20261013_run1/raw/80C356F5.bin')),'nested_accessor':_project_path(Path('E:/A2/solar_grenade_phase_dispatch_20261013_run4/direct_raw/80C36AC1.bin'))}
+def pin(p):
+ b=p.read_bytes();return dict(path=str(p.resolve()),bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+def save(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+def need(v,m):
+ if not v:raise ValueError(m)
+def main():
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();out=a.out.resolve();need(not out.exists(),'Fresh source-only output required')
+ lock=json.loads((SK/'source_lock_extended.json').read_text(encoding='utf-8-sig'));need(pin(_project_path(Path(lock['game_path']))/'destiny2.exe')['sha256']==lock['exe_sha256'],'Current EXE changed')
+ n=CurrentNativeIndex();s=CurrentSchemaIndex(n);b=SOURCES['main'].read_bytes();own=resource(b,16);definition=resource(b,24)
+ need(own==(0x80803648,192) and definition==(0x80803647,7472),'Actual Solar owner differs')
+ nested=192+0x9A0;nd=7472+0x650;need(struct.unpack_from('<IIQ',b,nested)==(0x80C3474B,0x8080381D,nd) and struct.unpack_from('<IIQ',b,nd)==(0x80C3474B,0x8080364D,nested),'Actual Solar nested reciprocal differs')
+ need(struct.unpack_from('<H',b,nd+0x10)[0]==28,'Actual Solar dispatch kind differs')
+ regs=registrations(n,0x6D30BC,0x6D82B9)+registrations(n,0xFA4421,0xFA6168)
+ def reg(tag):
+  descs={x['descriptor']for x in s.schema(tag)['native_identities']};matches=[r for r in regs if r['descriptor']in descs];need(len(matches)==1,'Unique original registry missing '+tag);return matches[0]
+ nr=reg('8080364D');mr=reg('80803648');br=reg('80802E05');er=reg('80802DCC');ac=decode_interface_accessor(SOURCES['nested_accessor'].read_bytes())
+ need(ac['entries'][23]['selector']==6 and ac['entries'][24]['selector']==7,'Actual nested accessor differs')
+ need(nr['methods'][6]['callback']=='0x140662b70' and nr['methods'][7]['callback']=='0x140660290','Original getters differ')
+ method_ref=struct.unpack_from('<IIIIQ',b,nested+0x98);need(method_ref==(0x80803648,20,0x80C3474B,0x80803648,192),'Actual Solar override differs')
+ need(mr['methods'][20]['callback']=='0x140668f90' and br['methods'][75]['callback']=='0x140aff340','Source inherited method join differs')
+ need(s.schema('80803648')['header_type']=='80802E05','Concrete inherited base differs')
+ rows=array(b,7472+0x130,24);need(len(rows)==9,'Source config controller count differs')
+ configs=[dict(ordinal=i,row_offset=r,target_schema=f'{resource(b,r+16)[0]:08X}',target_offset=resource(b,r+16)[1])for i,r in enumerate(rows)]
+ controller=configs[4];need((controller['target_schema'],controller['target_offset'])==('80803360',0x2CA8),'Extra two patterns are not exact3360 controller')
+ db=sqlite3.connect((SK/'package_index.sqlite3').as_uri()+'?mode=ro',uri=True)
+ banks=[]
+ for name,at,expected,role in [('pending_primary',nd+0x68,'80A5A77F','381D+68 consumed by364D getter6 subject to override/modifier selection'),('secondary_definition_fallback',nd+0x80,'80C372C1','381D+80 fallback of364D getter7; actual Solar+98 override takes precedence if resolved'),('controller_begin',0x2CA8+0x18,'80C36AC8','3360+18 consumed when scalar2D4 transitions from zero under original AFF340 gates'),('controller_end',0x2CA8+0x30,'80C3A58E','3360+30 consumed byAFC660/679400 under their original owner/state gates')]:
+  h,f,h64=struct.unpack_from('<IIQ',b,at);targets=db.execute('select hash32,class,package,record_offset from hash64 where hash64=?',(f'{h64:016X}',)).fetchall();need({(t[0],t[1])for t in targets}=={(int(expected,16),0x80809AD8)},'Exact source pattern changed')
+  banks.append(dict(name=name,source_offset=at,raw16_hex=b[at:at+16].hex(),hash64=f'{h64:016X}',target=expected,physical_hash64_records=[dict(hash32=f'{t[0]:08X}',schema=f'{t[1]:08X}',package=t[2],record_offset=t[3])for t in targets],conditional_consumer=role,native_phase_name_verified=False))
+ checks=[]
+ expected={0x668F90:'mov eax, dword ptr [rcx + 0xe70]',0x668F96:'mov dword ptr [rdx], eax',0x668F98:'mov al, 1',0x6602A0:'add rcx, 0x98',0x6602B6:'call 0x1406d2e30',0x6602BD:'jne 0x140660310',0x660307:'mov edx, dword ptr [rcx + rax + 0x80]',0x662CF5:'mov eax, dword ptr [rbp + 0x68]',0xAFF392:'movss xmm0, dword ptr [rbx + 0x2d4]',0xAFF3C9:'ucomiss xmm0, xmm7',0xAFF442:'movss dword ptr [rbx + 0x2d4], xmm6',0xAFF470:'mov edi, dword ptr [rax + 0x18]',0xAFF478:'mov r10, qword ptr [rax + 0x20]',0xAFF540:'call 0x140635870',0xAFC729:'mov r8d, dword ptr [rcx + 0x30]',0xAFC731:'mov rdx, qword ptr [rcx + 0x38]',0xAFC773:'call 0x140635870',0xB0261E:'mov byte ptr [rdi + 0x966], bl',0xB02631:'call 0x140afc660',0x635927:'call 0x140cd2dc0',0x63595A:'call 0x140636f30',0xBE6700:'mov eax, dword ptr [rbx + 0x240]',0xBE6706:'mov rdx, qword ptr [rbx + 0x248]',0xBE6747:'imul rcx, rax, 0x360',0xBE676E:'call 0x140bda0e0',0xBE6773:'movzx eax, byte ptr [rdi + 0x220]'}
+ expected.update({0x668E7F:'lea rbx, [rdi + 0xd20]',0x668EB3:'add rax, 0x650',0x668EBC:'mov r8, rbx',0x668EBF:'add rcx, rax',0x668EC2:'call 0x14180a360',0x180A3BF:'mov eax, dword ptr [rbx + 0x80]',0x180A3C5:'mov dword ptr [r8 + 0x150], eax',0x17BC5A3:'mov byte ptr [r15 + 0x278], 1',0xBFE219:'movsx ecx, byte ptr [rsi + 0x278]',0xBFE30D:'mov rcx, qword ptr [rsi + 0x290]',0xBFE314:'cmp qword ptr [rsi + 0x288], rcx',0xBFE31B:'jb 0x140bfe328',0xBFE323:'call 0x1417bf360',0x17BF3A2:'call 0x140941710',0x17BF518:'call 0x140cd2dc0',0x17BF7F9:'call 0x140641d60',0x17BFC84:'mov byte ptr [r14 + 0x278], 2',0xBFE2A8:'mov rcx, qword ptr [rsi + 0x298]',0xBFE2AF:'cmp qword ptr [rsi + 0x288], rcx',0xBFE2B6:'jb 0x140bfe328',0xBFE2BB:'call 0x1417bfec0',0x17BFF59:'call 0x1409416e0',0x17C0004:'call 0x140941680',0x660535:'mov dword ptr [rcx + 0x27c], esi',0x66053B:'mov byte ptr [rcx + 0x260], 1',0x660544:'mov dword ptr [rcx + 0x264], eax',0xED7BF6:'mov rbx, rcx',0xED7C05:'cmp byte ptr [rbx + 0x950], 0',0xED7C5D:'call 0x140ed2220',0xED7C65:'call 0x140ed1a00',0xED6337:'movss xmm0, dword ptr [r14 + 0x954]',0xED634D:'subss xmm0, dword ptr [r12 + 8]',0xED6385:'movss xmm0, dword ptr [r14 + 0x958]',0xED6397:'subss xmm0, dword ptr [r12 + 8]',0xED6401:'call 0x140ecfdf0',0xED6413:'call 0x140637680',0xED8444:'mov eax, dword ptr [r13 + 0x208]',0xED844B:'mov dword ptr [r15 + 0x470], eax',0xED0020:'movss xmm1, dword ptr [rax + 0x470]',0xED00FF:'mulss xmm8, xmm1',0xED271F:'mov dword ptr [rbx + 0x958], ecx',0xED7A0C:'mov dword ptr [rbx + 0x958], ecx',0xED4223:'mov dword ptr [rbx + 0x954], eax'})
+ for at,text in expected.items():
+  ins=next(n.md.disasm(n.image[at:at+15],BASE+at,count=1));need(ins.mnemonic+' '+ins.op_str==text,'Original instruction differs '+hex(at));checks.append(dict(rva=hex(at),instruction=text,bytes=ins.bytes.hex()))
+ out.mkdir();artifacts=[]
+ for role,p in SOURCES.items():
+  dest=out/'source'/p.name;dest.parent.mkdir(exist_ok=True);dest.write_bytes(p.read_bytes());need(pin(dest)['sha256']==pin(p)['sha256'],'Source copy differs');artifacts.append(pin(dest))
+ for at in [0x662B70,0x660290,0xAFF340,0xAFC660,0xB02570,0xB06FC0,0x635870,0xBE6690,0xBDA0E0,0xBE4500,0x668E60,0x180A360,0xBFDE30,0x17BC050,0x17BF360,0x17BF410,0x17BFEC0,0x660510,0xED7BF0,0xED5330,0xED2550,0xED7990,0xED4190,0xED81A0,0xECFDF0]:
+  dest=out/'asm'/f'{at:08x}.asm';n.dump(at,dest);artifacts.append(pin(dest))
+ v=SOURCES['effect_component'].read_bytes();ed=resource(v,24)[1];need(ed==0xCF0 and struct.unpack_from('<Q',v,ed+0x248)[0]==0xCB1E4056BACA0000,'A754 owned effect differs')
+ report=dict(schema=1,tool=pin(_project_path(Path(__file__))),source_version=lock['exe_version'],image=pin(n.path),source_pins={k:pin(v)for k,v in SOURCES.items()},exact_owner=dict(inventory_hash=2216698406,source='80C3474B',instance=192,definition=7472,nested_instance=nested,nested_definition=nd,source_kind=28,inherited_instance_base='80802E05'),pattern_banks=banks,config_controllers=configs,source_secondary_override=dict(source_method_ref_offset=nested+0x98,raw24_hex=b[nested+0x98:nested+0x98+24].hex(),method=mr['methods'][20],source_initial_word_at_main_plus_E70=f'{struct.unpack_from("<I",b,192+0xE70)[0]:08X}',source_success_return=True,definition80_not_used_when_override_dispatch_succeeds=True,live_mutable_word_not_inferred_from_initial_sentinel=True),inherited_scalar_method=dict(registry_descriptor=br['descriptor'],method=br['methods'][75],float_2D4_physical_units_unverified=True),A7BD_effect=dict(source_component='80A5A754',definition_schema='80802AA1',instance_schema='80802DCC',definition_offset=ed,definition_ref_offset='0x240',hash64_offset='0x248',hash64='CB1E4056BACA0000',target='80A5A7BD',registered_method=er['methods'][54],original_suffix_loops_current_target_records_with_stride_0x360=True,protected_entry_rva='0xBE6690',protected_target_rva='0x8F08478',suffix_is_not_alone_a_reachability_or_collision_proof=True),checks=checks,artifacts=artifacts,native_phase_verified=False,original_lifecycle_schedule_complete=False,native_code_executed=False,MC_run=False,GPU_run=False,individual_effect_test_run=False,production_modified=False)
+ report['source_secondary_initialization']=dict(original_ctor_method=mr['methods'][0],receiver='80803648 main instance',definition='80803647 main definition +650 = source8080381D',constructor='668E60 ->180A360',destination='main+D20',copy_instruction='180A3BF source_definition+80 DWORD ->180A3C5 destination+150 DWORD',exact_destination_formula='D20+150=E70',source_pattern=banks[1],actual_original_source_handle_materialization_verified=False,unrelated_AE6FC0_12F8_byte_copy_excluded=True)
+ report['original_kind28_state_order']=dict(bootstrap_phase278=1,branch_scope='state274==0',secondary=dict(phase278=1,time_gate='state288>=state290',interface_guard='233140 must return false',caller='BFDE30 ->17BF360 ->941710 ->source AC1 ordinal24 ->364D getter7 ->Solar348 method20 /668F90',pattern='372C1 source-backed constructor override',spawn_path='17BF410 ->CD2DC0 ->641D60 conditional on pattern resolution, actor admission and context',next_phase='17BF410 ordinary end branch writesphase278=2'),primary=dict(phase278=2,time_gate='state288>=state298',interface_guard='233140 must return false',caller='BFDE30 ->17BFEC0 ->9416E0 ->AC1 ordinal23 ->364D getter6; then941680 ->AC1 ordinal0 ->660510',arms='pending260=1, pending264=queried primary word, pending268=context and reset27C',source_pattern='A77F source381D+68 conditional getter fallback'),actual_Solar_selected_clip_or_marker_times_verified=False,held_flight_collision_field_phase_names_assigned=False)
+ report['projectile_lifecycle_readable_conditions']=dict(source='80C356F5 /80803FFC reciprocal80804020',ordinal8='ED81A0 setup copies definition208 to runtime470 and initializes runtime handles/marker state',ordinal9='ED7BF0 linked runtime cleanup: +950 gate ->ED2220 andED1A00; flag494 bit20 ->7D5180',ordinal12='ED5330 countdown954/958 decrements by caller delta8 and clamps zero; crossing958 threshold gates entity bitset and494 bits beforeECFDF0 or637680',timer958_setters='ED2550/ED7990 read global5EA770 config+8',timer954_setter='ED4190 reads global5EA770 config0/4 under original source rule predicate',definition208_float=struct.unpack_from('<f',SOURCES['projectile_component'].read_bytes(),3096+0x208)[0],definition208_is_not_named_fuse='runtime470 is consumed byECFDF0 scalar damage multiplication; do not label10.0 as10seconds',full_collision_expiry_or_held_field_semantics_verified=False)
+ save(out/'phase_dispatch_contract.json',report);print(json.dumps(dict(contract=pin(out/'phase_dispatch_contract.json'),instruction_checks=len(checks),pattern_banks=4,all_native_phase_names_verified=False,native_code_executed=False)))
+if __name__=='__main__':main()
+

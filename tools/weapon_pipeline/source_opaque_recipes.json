@@ -1,0 +1,220 @@
+{
+  "cdce9c11215e3fc64d3bac03888fd3484501788f94d523b8f8d3b71062ed8062": {
+    "dye_selection": "vertex",
+    "factory_snapshot": {"cb_x": {"3": 0, "4": 0}, "minimum_colour_z": 0},
+    "evidence": {
+      "material": "80CF6845",
+      "source_hlsl": "E:/destiny2mod-workspace/research/runs/weapon-texture-batch-20261024/extra-materials/source/materials/80CF6845_Pixel.hlsl",
+      "scope": "80CF5EB9 common dye/material equations, normal decode cb0[16]; exported vertex-colour clip threshold and dither gain are zero",
+      "source_vertex_colour_z": [0.14117648, 0.8901961],
+      "live_clip_tfx": "Original cb0[3]/cb0[4] expressions retained in the factory snapshot; not executed by the static atlas"
+    }
+  },
+  "474b3300d1b1ff7af7e429b98f337a44b723b9289d5f984329220f1c80c88cf7": {
+    "dye_selection": "vertex",
+    "emission": {"kind": "dye", "cb_index": 16, "dynamic": false, "mask_power": 1},
+    "factory_snapshot": {"cb_x": {"3": 0, "4": 0}, "minimum_colour_z": 0},
+    "evidence": {
+      "materials": ["80CF6DD4", "80CF6DDE"],
+      "source_hlsl": "E:/destiny2mod-workspace/research/runs/weapon-texture-batch-20261024/extra-materials/source/materials/80CF6DD4_Pixel.hlsl",
+      "scope": "80CF730E common dye/material and emission equations; exported vertex-colour clip threshold and dither gain are zero",
+      "source_vertex_colour_z": [0.101960786, 0.8901961],
+      "live_clip_tfx": "Original cb0[3]/cb0[4] expressions retained in the factory snapshot; not executed by the static atlas"
+    }
+  },
+  "a978546840c6c5f29a7301cd25b56180af8fffb1213edf92a28e148535901af0": {
+    "dye_selection": "vertex",
+    "base_metallic_constant_cb_index": 2,
+    "emission": {"kind": "dye", "cb_index": 16, "dynamic": false, "mask_power": 1},
+    "static_cutout": {"gstack_channel": 2, "threshold_cb_index": 4, "dither_cb_index": 5},
+    "factory_snapshot": {"cb_x": {"5": 0}},
+    "evidence": {
+      "material": "80CF6C01",
+      "source_hlsl": "E:/destiny2mod-workspace/research/runs/weapon-texture-batch-20261024/extra-materials/source/materials/80CF6C01_Pixel.hlsl",
+      "scope": "80CF730E dye/material equations with undyed metal fixed by cb0[2].x and source gstack.B cutout threshold cb0[4].x; exported dither cb0[5].x is zero",
+      "live_clip_tfx": "Original dynamic expressions retained; screen-space dither is not executed by the static atlas"
+    }
+  },
+  "f7b5febc5a7541f7aebdc17b8924304f7973f0293185842a2447777788809ae3": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 26,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "materials": ["80CF6B83", "80CF6B84"],
+      "source_hlsl": "E:/destiny2mod-workspace/research/runs/weapon-texture-batch-20261024/extra-materials/source/materials/80CF6B83_Pixel.hlsl",
+      "scope": "Same complete PlayerGear MRT equations as 80CF5EBB, with source cb0 fields 2 and above shifted by 12; added TEXCOORD8 is unused",
+      "source_terms": "Original dye emission gain cb0[26].x, base normal decode cb0[27].xy, material index cb0[14].x; common vertex dye, wear, smoothness and metal branches unchanged"
+    }
+  },
+  "13dfd99f169fd832bf67956ea216d8af4ff7f6a00105b7a1066a56af1d338583": {
+    "dye_selection": "vertex",
+    "evidence": {
+      "material": "80CF5EB9",
+      "source_hlsl": "E:/A1/weapons/workbench/1393021134/runs/c8016397e02b/source/materials/80CF5EB9_Pixel.hlsl",
+      "scope": "Common PlayerGear dye, wear, roughness, metalness and tangent normal; no source material emission term",
+      "source_terms": "vertex dye slot v2.w; cb7 stride 9; t2.xyw is AO/smoothness/dye-metal coverage; base normal t1.xy uses cb0[14].xy; o0.xyz writes the common dyed albedo unchanged",
+      "scene_terms": "The separate cb0[3:13] distance/atmosphere contribution to o2.y remains engine lighting, as in the other common recipes"
+    }
+  },
+  "7fcdb763b78734afbdaffe2f43bf2000fab5e1be78eaa2c0dbc929083af76ea6": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 15,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80D049FD",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\1594120904\\runs\\latest_20261006_1594120904\\source\\materials\\80D049FD_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "8fc21c7b3fa2d0d230d85c73b7cbf4c01dd1eb740421688d16da95d8200c6abd": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 15,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80D04A00",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\1594120904\\runs\\latest_20261006_1594120904\\source\\materials\\80D04A00_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "0b1202edff524e3fd525c5804e63eede76cccf2d03d4221a9f38f9be89ef6c6d": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 14,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CF5EBB",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\1594120904\\runs\\latest_20261006_1594120904\\source\\materials\\80CF5EBB_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "91086eead25b53583321b6d4b77ad398ddd9c6648b1991be42dededf6cd57487": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 17,
+      "dynamic": true,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80D096CC",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\370712896\\runs\\latest_20261006_370712896\\source\\materials\\80D096CC_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "66074d5b46439e364c10f449da58304c08cbb91b8397f92817df7c3d8763323a": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 14,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CFC775",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\4248569242\\runs\\latest_20261006_4248569242\\source\\materials\\80CFC775_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "deec54c10c9c766644da9c95463acf525864b8cb58182ee877376dabb25599c3": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 16,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CF730E",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\4248569242\\runs\\latest_20261006_4248569242\\source\\materials\\80CF730E_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "d796ce8906ec30d7fc83668b2f79d802b89a80fce82bbf1bb86a68ea70e2a75d": {
+    "dye_selection": "texture",
+    "emission": {
+      "kind": "dye",
+      "cb_index": 14,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CF5F7B",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\1392919471\\runs\\latest_20261006_1392919471\\source\\materials\\80CF5F7B_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "25cf201ff88a12888a454ce47d224444281fae0c84cb7f4115dff66035c21771": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 16,
+      "dynamic": true,
+      "multiplier_cb_index": 17,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CFF975",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\1392919471\\runs\\latest_20261006_1392919471\\source\\materials\\80CFF975_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "74882492ea5c8b78e3ae3a7404c08b2cc8a1e6e906e07ac6d94ee91ea68b4ee9": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 16,
+      "dynamic": false,
+      "multiplier_cb_index": 15,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80D0AD46",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\4230965989\\runs\\latest_20261006_4230965989\\source\\materials\\80D0AD46_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "b2172ddc9a4a027db7b352c1c84d78993c5ae21d1760245dac1feb912ad991c7": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 16,
+      "dynamic": true,
+      "multiplier_cb_index": 17,
+      "mask_power": 2
+    },
+    "evidence": {
+      "material": "80CFE620",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\4230965989\\runs\\latest_20261006_4230965989\\source\\materials\\80CFE620_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  },
+  "eea241145f7a0d121ff9517d7021e522d5879de346c736d97aef5598edaa0919": {
+    "dye_selection": "vertex",
+    "emission": {
+      "kind": "fixed",
+      "cb_index": 15,
+      "dynamic": false,
+      "mask_power": 1
+    },
+    "evidence": {
+      "material": "80CF9320",
+      "source_hlsl": "E:\\A1\\weapons\\workbench\\4230965989\\runs\\latest_20261006_4230965989\\source\\materials\\80CF9320_Pixel.hlsl",
+      "scope": "native pre-lighting PlayerGear colour and emissive output; engine lighting is separate"
+    }
+  }
+}

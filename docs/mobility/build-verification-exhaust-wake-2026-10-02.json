@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-sparrow-exhaust-wake-20261002.jar",
+  "bytes": 349373380,
+  "sha256": "a72a1b618e35f95e4cbef29f5ba60848cfbe285f560c013fcb400bdb99afe9da",
+  "verified": [
+    "Wake symmetry and opposing-motion direction",
+    "Fixed nozzle and progressive tip curvature",
+    "Extreme-input clamp and monotonic recovery",
+    "30/60/144 FPS wake response",
+    "Normal and Iris + ComplementaryUnbound_r5.7.1 complete driving/remount flows with strafe/turn input",
+    "Normal and shader turn screenshots inspected",
+    "Original mesh/UV/texture asset bytes unchanged relative to previous release",
+    "Protected BB and rider pose unchanged",
+    "Production JAR includes Wake class and excludes gametest fixtures"
+  ],
+  "logs": [
+    {
+      "path": "build\\sparrow-wake-verified-client.log",
+      "sha256": "a7f43de7555354534f43419211e8c77dab0dc5ccf3d3ab1ccf86a52cf8288dad"
+    },
+    {
+      "path": "build\\sparrow-wake-final-release.log",
+      "sha256": "cda8132873e2220bdc7bdc7164dd769a85cc00de69c056d68d1b58aef6ddf34c"
+    }
+  ],
+  "screenshots": [
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\sparrow-exhaust-strafe-wake-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\sparrow-exhaust-turn-wake-20261002.png"
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "test_repair": "Initial shader flow left the 30-block platform during the added maneuvers and failed parked remount; widened/lengthened the fixture to 80 blocks, then both full flows passed. Gradle exit alone is not considered test success.",
+  "limits": [
+    "MC motion-driven deformation, not native D2 emitter simulation",
+    "No dedicated multiplayer visual session or all-shader-pack claim"
+  ]
+}

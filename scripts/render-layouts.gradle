@@ -1,0 +1,287 @@
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.tasks.*
+import org.objectweb.asm.*
+import org.objectweb.asm.signature.*
+
+buildscript {
+    // The wrapper already ships ASM for reading the same JVM classfile format.
+    dependencies { classpath fileTree(new File(gradle.gradleHomeDir, 'lib')) { include 'asm-*.jar' } }
+}
+
+class LayoutMethodVisitor extends MethodVisitor {
+    private final String prefix
+    private final String modulePrefix
+    private final String owningClass
+    private final Set<String> used
+    private final Map entries
+    private boolean frameEntry
+    final Set<String> calls = new LinkedHashSet<>()
+    final Set<String> allocations = new LinkedHashSet<>()
+
+    LayoutMethodVisitor(String prefix, String owningClass, Set<String> used, Map entries) {
+        super(Opcodes.ASM9)
+        this.prefix = prefix
+        this.modulePrefix = prefix.substring(0,prefix.indexOf("client/render/"))
+        this.owningClass = owningClass
+        this.used = used
+        this.entries = entries
+    }
+    @Override AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
+        if (descriptor == 'L' + prefix + 'NativeRenderLayout$FrameEntry;') {
+            frameEntry = true
+            entries.computeIfAbsent(owningClass) { [] }.add(used)
+        }
+        return null
+    }
+    @Override void visitTypeInsn(int opcode, String type) {
+        if (type.startsWith(modulePrefix)) allocations.add(type)
+        if ((frameEntry || opcode == Opcodes.NEW || opcode == Opcodes.ANEWARRAY) && type.startsWith(modulePrefix)) used.add(type)
+    }
+    @Override void visitMethodInsn(int opcode, String owner, String target, String descriptor, boolean itf) {
+        if (owner.startsWith(modulePrefix) && opcode == Opcodes.INVOKESTATIC) allocations.add(owner)
+        if (owner.startsWith(modulePrefix)) calls.add(owner + '#' + target + descriptor)
+        if (owner.startsWith(prefix) || (frameEntry && owner.startsWith(modulePrefix))) used.add(owner)
+        if (frameEntry) {
+            for (def parameter : org.objectweb.asm.Type.getArgumentTypes(descriptor)) recordType(parameter)
+            recordType(org.objectweb.asm.Type.getReturnType(descriptor))
+        }
+    }
+    // Field reads and lambda captures are also concrete dependencies of
+    // the installed callback, even if it never invokes a method on them.
+    @Override void visitFieldInsn(int opcode, String owner, String field, String descriptor) {
+        if (opcode == Opcodes.GETSTATIC && owner.startsWith(modulePrefix)) allocations.add(owner)
+        if (!frameEntry) return
+        if (owner.startsWith(modulePrefix)) used.add(owner)
+        recordType(org.objectweb.asm.Type.getType(descriptor))
+    }
+    @Override void visitInvokeDynamicInsn(String name, String descriptor, Handle bootstrap, Object... arguments) {
+        for (def arg : arguments) {
+            if (arg instanceof Handle && arg.owner.startsWith(modulePrefix))
+                calls.add(arg.owner + '#' + arg.name + arg.desc)
+        }
+        if (!frameEntry) return
+        for (def parameter : org.objectweb.asm.Type.getArgumentTypes(descriptor)) recordType(parameter)
+        recordType(org.objectweb.asm.Type.getReturnType(descriptor))
+        for (def arg : arguments) {
+            if (arg instanceof Handle && arg.owner.startsWith(modulePrefix)) used.add(arg.owner)
+            if (arg instanceof org.objectweb.asm.Type && arg.sort == org.objectweb.asm.Type.METHOD) {
+                for (def parameter : arg.argumentTypes) recordType(parameter)
+                recordType(arg.returnType)
+            }
+        }
+    }
+    private void recordType(org.objectweb.asm.Type type) {
+        def element = type.sort == org.objectweb.asm.Type.ARRAY ? type.elementType : type
+        if (element.sort == org.objectweb.asm.Type.OBJECT && element.internalName.startsWith(modulePrefix)) used.add(element.internalName)
+    }
+}
+
+/** Compile the storage-type closure of an installed renderer. Static fields
+ * and arbitrary method calls do not describe runtime-owned instances. */
+@CacheableTask
+abstract class CompileRenderLayouts extends DefaultTask {
+    @InputDirectory @PathSensitive(PathSensitivity.RELATIVE) abstract DirectoryProperty getClassesDirectory()
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSourceCatalogs()
+    @OutputDirectory abstract DirectoryProperty getOutputDirectory()
+
+    @TaskAction void compileLayouts() {
+        def layouts = [:]
+        def interfaces = [:]
+        def methodUses = [:]
+        def bodies = [:]
+        def entryMethods = new IdentityHashMap()
+        def roots = [] as Set
+        def rootCatalogs = [:]
+        def runtimeRoots = new HashSet<String>()
+        def instanceMethods = [:]
+        def entries = [:]
+        String prefix = 'com/atlanticpho/destiny2mod/client/render/'
+        new File(classesDirectory.get().asFile, prefix).eachFileMatch(~/.*\.class/) { file ->
+            def reader = new ClassReader(file.bytes)
+            String name = reader.className
+            def storage = new LinkedHashSet<String>()
+            layouts[name] = storage
+            interfaces[name] = reader.interfaces as List
+            def methods = [:]
+            methodUses[name] = methods
+            def instances = new HashSet<String>()
+            instanceMethods[name] = instances
+            reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override AnnotationVisitor visitAnnotation(String desc, boolean visible) {
+                    if (desc == 'L' + prefix + 'NativeRenderLayout$Root;') {
+                        roots.add(name)
+                        return new AnnotationVisitor(Opcodes.ASM9) {
+                            @Override void visit(String key, Object value) {
+                                if (key == 'catalog' && value) rootCatalogs[name] = value.toString()
+                                if (key == 'instanceMethods' && value) runtimeRoots.add(name)
+                            }
+                        }
+                    }
+                    return null
+                }
+                @Override FieldVisitor visitField(int access, String field, String desc, String signature, Object value) {
+                    if ((access & Opcodes.ACC_STATIC) == 0) {
+                        def visitTypes = new SignatureVisitor(Opcodes.ASM9) {
+                            @Override void visitClassType(String type) {
+                                if (type.startsWith(prefix)) storage.add(type)
+                            }
+                        }
+                        new SignatureReader(desc).acceptType(visitTypes)
+                        if (signature != null) new SignatureReader(signature).acceptType(visitTypes)
+                    }
+                    return null
+                }
+                @Override MethodVisitor visitMethod(int access, String method, String desc, String signature, String[] exceptions) {
+                    def used = new LinkedHashSet<String>()
+                    methods[method + desc] = used
+                    if ((access & Opcodes.ACC_STATIC) == 0) instances.add(method + desc)
+                    def body = new LayoutMethodVisitor(prefix, name, used, entries)
+                    bodies[name + '#' + method + desc] = body
+                    entryMethods.put(used,body)
+                    return body
+                }
+            }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+        }
+        // Some actor constructors and action helpers live next to common
+        // gameplay code. Read only directly referenced classes from our module.
+        def scanned = new HashSet(layouts.keySet())
+        def inspect = { String owner ->
+            if (!scanned.add(owner)) return
+            def file = new File(classesDirectory.get().asFile, owner + '.class')
+            if (!file.isFile()) return
+            new ClassReader(file.bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override MethodVisitor visitMethod(int access,String method,String desc,String signature,String[] exceptions) {
+                    def body = new LayoutMethodVisitor(prefix,owner,new LinkedHashSet<String>(),[:])
+                    bodies[owner+'#'+method+desc]=body
+                    return body
+                }
+            },ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+        }
+        def dest = new File(outputDirectory.get().asFile, 'META-INF/destiny2mod/render-layouts')
+        dest.mkdirs()
+        def emitted = new HashSet<String>()
+        def catalogFiles = [:]
+        sourceCatalogs.files.each { file ->
+            String relative = file.path.replace('\\', '/').split('/assets/', 2)[1]
+            int slash = relative.indexOf('/')
+            catalogFiles[relative.substring(0, slash) + ':' + relative.substring(slash + 1)] = file
+        }
+        def equipped = []
+        for (String root : roots + entries.keySet()) {
+            def visited = new TreeSet<String>()
+            def pending = new ArrayDeque<String>()
+            if (roots.contains(root)) pending.add(root)
+            while (!pending.isEmpty()) {
+                String type = pending.removeFirst()
+                if (visited.add(type)) pending.addAll(layouts[type] ?: [])
+            }
+            // Bind only direct code references of constructors and installed interface
+            // callbacks. These terminal references do not pull in a second call graph.
+            def code = new TreeSet<String>()
+            for (String type : visited) {
+                def contracts = new HashSet<String>()
+                def ancestors = new ArrayDeque<String>(interfaces[type] ?: [])
+                def inspected = new HashSet<String>()
+                while (!ancestors.isEmpty()) {
+                    String iface = ancestors.removeFirst()
+                    if (!inspected.add(iface)) continue
+                    contracts.addAll((methodUses[iface] ?: [:]).keySet())
+                    ancestors.addAll(interfaces[iface] ?: [])
+                }
+                (methodUses[type] ?: [:]).each { method, used ->
+                    // A selected runtime executes its instance methods and local
+                    // lambda bodies as well as constructors. Code references stay
+                    // terminal: do not recursively traverse global installers.
+                    if (rootCatalogs.containsKey(root) || method.startsWith('<init>(') || contracts.contains(method)
+                            || (runtimeRoots.contains(root) && instanceMethods[type]?.contains(method))) {
+                        code.addAll(used.findAll { layouts.containsKey(it) ||
+                                (runtimeRoots.contains(root) && new File(classesDirectory.get().asFile,it+'.class').isFile()) })
+                    }
+                }
+            }
+            visited.addAll(code)
+            // Follow actual call sites, including method references and synthetic
+            // lambdas. Resolve types allocated by the callback and its drawing
+            // helpers only. Do not walk arbitrary methods of referenced classes,
+            // static initializers, or resource installation graphs.
+            // The owner can be called through a service interface (spawn,
+            // hit, completion). Its concrete implementation is known here.
+            def callbacks = new ArrayList(entries[root] ?: [])
+            if (runtimeRoots.contains(root)) {
+                for (String method : instanceMethods[root]) {
+                    def used = methodUses[root][method]
+                    if (!callbacks.any { it.is(used) }) callbacks.add(used)
+                }
+            }
+            def seen = new HashSet<String>()
+            def wave = new LinkedHashSet<String>()
+            callbacks.each { used ->
+                visited.addAll(used.findAll { layouts.containsKey(it) || new File(classesDirectory.get().asFile,it+'.class').isFile() })
+                wave.addAll(entryMethods.get(used).calls)
+            }
+            for (int depth=0; depth<3 && !wave.isEmpty(); depth++) {
+                def next = new LinkedHashSet<String>()
+                for (String methodId : wave) {
+                    if (!seen.add(methodId)) continue
+                    if (!bodies.containsKey(methodId)) inspect(methodId.substring(0,methodId.indexOf('#')))
+                    def body=bodies[methodId]
+                    if (body==null) continue
+                    visited.add(methodId.substring(0,methodId.indexOf('#')))
+                    visited.addAll(body.allocations.findAll { layouts.containsKey(it) || new File(classesDirectory.get().asFile,it+'.class').isFile() })
+                    next.addAll(body.calls)
+                }
+                wave=next
+            }
+            // Some runtime objects directly allocate mod-owned arrays or
+            // helpers outside client/render. Include only constructor allocations
+            // of those terminal types, never their unrelated method graph.
+            if (runtimeRoots.contains(root)) {
+                def allocationTypes = new TreeSet<String>()
+                for (String terminal : visited) {
+                    if (terminal.startsWith(prefix)) continue
+                    def reader = new ClassReader(new File(classesDirectory.get().asFile,terminal+'.class').bytes)
+                    reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                        @Override MethodVisitor visitMethod(int access,String method,String desc,String signature,String[] exceptions) {
+                            return method == '<init>' ? new LayoutMethodVisitor(prefix,terminal,allocationTypes,[:]) : null
+                        }
+                    }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES)
+                }
+                visited.addAll(allocationTypes.findAll { new File(classesDirectory.get().asFile,it+'.class').isFile() })
+            }
+            // A concrete service may construct a target, particle or sound
+            // handler through an interface. Resolve that handler's constructor
+            // and direct callback allocations, without walking static installers.
+            if (runtimeRoots.contains(root)) {
+                def terminal = new TreeSet<String>()
+                for (String type : visited) {
+                    for (String method : (instanceMethods[type] ?: [])) {
+                        def body=bodies[type+'#'+method]
+                        if (body==null) continue
+                        terminal.addAll(body.allocations)
+                    }
+                }
+                visited.addAll(terminal.findAll { layouts.containsKey(it) || new File(classesDirectory.get().asFile,it+'.class').isFile() })
+            }
+            String fileName = root.substring(prefix.length()) + '.txt'
+            new File(dest, fileName).setText(visited.collect { it.replace('/', '.') }.join('\n') + '\n', 'UTF-8')
+            emitted.add(fileName)
+            if (rootCatalogs.containsKey(root)) {
+                def file = catalogFiles[rootCatalogs[root]]
+                def catalog = new groovy.json.JsonSlurper().parse(file)
+                equipped.add(catalog.item.toString() + '\t' + root.substring(prefix.length()))
+            }
+        }
+        new File(dest, 'equipped.tsv').setText(equipped.sort().join('\n') + '\n', 'UTF-8')
+        emitted.add('equipped.tsv')
+        dest.listFiles()?.findAll { !emitted.contains(it.name) }?.each { it.delete() }
+    }
+}
+
+def renderLayouts = tasks.register('compileRenderLayouts', CompileRenderLayouts) {
+    classesDirectory.set(tasks.named('compileJava', JavaCompile).flatMap { it.destinationDirectory })
+    sourceCatalogs.from(fileTree('src/main/resources/assets') { include '**/catalog.json' })
+    outputDirectory.set(layout.buildDirectory.dir('generated/render-layouts'))
+}
+sourceSets.main.resources.srcDir(renderLayouts)

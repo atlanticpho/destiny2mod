@@ -1,0 +1,17 @@
+--- a/com/atlanticpho/destiny2mod/client/render/SourceOpaqueFallback.java
++++ b/com/atlanticpho/destiny2mod/client/render/SourceOpaqueFallback.java
+@@ -115,7 +115,13 @@
+         return new Display(texture,material);
+     }
+     static ResourceLocation selectTexture(ItemStack stack,Identity identity){
+-        if(!java.util.Objects.equals(identity.selected(),identity.original()))selectedDraws++;
++        if(!java.util.Objects.equals(identity.selected(),identity.original())){selectedDraws++;
++            if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){
++                var gun=IGun.getIGunOrNull(stack);String weapon=gun==null?stack.getItem().toString():gun.getGunId(stack).toString();
++                if(LOGGED.add(weapon+"/"+identity.context()+"/"+identity.selected()))
++                    Destiny2Mod.LOGGER.info("[SourceOpaqueFallback] weapon={} context={} texture={}",weapon,identity.context(),identity.selected());
++            }
++        }
+         return identity.atlasRequested()?SourceOpaquePbrAtlas.select(stack,identity.original(),identity.source(),
+                 identity.geometry(),identity.profile(),identity.context()):identity.source();
+     }

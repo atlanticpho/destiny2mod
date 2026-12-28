@@ -1,0 +1,10 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolHeldSource.java
+@@ -99,6 +99,6 @@
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+         int submitted=meshes.heldSource("80C34226",pose,inputs,Map.of(),shared,targets,scene,transparent,sourceModelToSourceWorld(held,space),false);
+-
++        NativeSkillHeldSourceCapture.submitted(held,"80C34226",submitted,transparent);
+     }
+     /** Original converted prop frame R*source/U -> its actual final MC draw
+      * -> source world. This bridge changes no MC skeleton or source model size. */

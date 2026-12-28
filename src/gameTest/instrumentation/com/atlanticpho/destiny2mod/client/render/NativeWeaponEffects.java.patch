@@ -1,0 +1,115 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeWeaponEffects.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeWeaponEffects.java
+@@ -77,7 +77,16 @@
+     public static float effectTimeSeconds(){return (float)(clock%28800);}
+     /** Persistent producer clocks must not inherit the shader time wrap. */
+     public static double effectElapsedSeconds(){return clock;}
++    public static boolean localBillboardPixelVerified(int node){return PIXEL_PROBED.contains("local-source-billboard-"+node);}
+     private static long lastNanos;private static double clock;private static int serial;
++    private static final Set<String> PIXEL_PROBED=new HashSet<>();
++    public record TraceMuzzleMetrics(int node,int mode,long draws,long visibleDraws,long changedPixels,long depthSamples,double maxOriginError,double maxScaleError,double maxSocketAge) {}
++    private static final class TraceStats { int node,mode;long draws,visible,pixels,depth;double origin,scale,age; }
++    private static final Map<String,TraceStats> TRACE_STATS=new HashMap<>();
++    private static String traceKey(ResourceLocation gun,boolean first,int node){return gun+":"+(first?"first":"third")+":"+node;}
++    public static void resetTraceMuzzleMetrics(ResourceLocation gun,boolean first){String prefix=gun+":"+(first?"first":"third")+":";TRACE_STATS.keySet().removeIf(k->k.startsWith(prefix));PIXEL_PROBED.removeIf(k->k.startsWith("trace-"+gun.getPath()+"-"+(first?"first":"third")+"-"));}
++    public static java.util.List<TraceMuzzleMetrics> traceMuzzleMetrics(ResourceLocation gun,boolean first){var result=new ArrayList<TraceMuzzleMetrics>();for(var entry:TRACE_STATS.entrySet())if(entry.getKey().startsWith(gun+":"+(first?"first":"third")+":")){var s=entry.getValue();result.add(new TraceMuzzleMetrics(s.node,s.mode,s.draws,s.visible,s.pixels,s.depth,s.origin,s.scale,s.age));}result.sort(Comparator.comparingInt(TraceMuzzleMetrics::node));return result;}
++    public static int[] traceMuzzleNodes(ResourceLocation gun,boolean first){var p=NativeMuzzleFlash.profile(gun);if(p==null)return new int[0];return Arrays.stream(p.layers).filter(l->l.trace_flash_mode!=0&&first=="first".equals(l.view)).mapToInt(l->l.node).sorted().toArray();}
+     private static net.minecraft.client.renderer.ShaderInstance worldShader;
+     private static final Map<String,RenderType> TYPES=new HashMap<>();
+     private static final net.minecraft.client.renderer.RenderStateShard.TransparencyStateShard TRACE_BLEND=new net.minecraft.client.renderer.RenderStateShard.TransparencyStateShard("source_trace_muzzle_add",()->{
+@@ -115,6 +124,20 @@
+                 .setWriteMaskState(mesh?net.minecraft.client.renderer.RenderStateShard.COLOR_DEPTH_WRITE:net.minecraft.client.renderer.RenderStateShard.COLOR_WRITE)
+                 .createCompositeState(false)));
+     }
++    public static long smokeRendered,casingsRendered,remoteFlashRendered,shotsStarted,shotsQueued,missingSockets;
++    public static long smokeDepthSamples,casingDepthSamples,remoteDepthSamples;
++    public static long remoteSmokeRendered,remoteSmokeDepthSamples;
++    public static long axialRendered,axialDepthSamples;
++    public static long localFlashDepthSamples;
++    public static long localThermalRendered,localThermalDepthSamples;
++    public static boolean thermalPixelVerified(int node){return PIXEL_PROBED.contains("local-thermal-"+node);}
++    public static boolean remoteThermalPixelVerified(int node){return PIXEL_PROBED.contains("remote-thermal-"+node);}
++    public static boolean remoteBillboardPixelVerified(int node){return PIXEL_PROBED.contains("remote-source-billboard-"+node);}
++    public static final Set<Integer> thermalAngularRejected=new HashSet<>();
++    public static boolean localSmokePixelVerified;
++    public static long brakeRendered,brakeDepthSamples;
++    private static int depthQuery(){if(!Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))return 0;int query=org.lwjgl.opengl.GL15.glGenQueries();org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,query);return query;}
++    private static int depthResult(int query){if(query==0)return 0;org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);int count=org.lwjgl.opengl.GL15.glGetQueryObjecti(query,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);org.lwjgl.opengl.GL15.glDeleteQueries(query);return count;}
+     private static ResourceLocation gun(ItemStack stack){var item=IGun.getIGunOrNull(stack);return item==null?null:item.getGunId(stack);}
+     private static void definitionsChanged(){
+         long generation=NativeWeaponEffectDefinitions.generation();
+@@ -170,7 +193,7 @@
+             s.lifetime=Math.max(s.lifetime,layer.delay+layer.aim_steps[s.aim][s.variant].lifetime);
+         if(flash!=null)for(var layer:flash.layers)if(s.first=="first".equals(layer.view)&&(!s.first||layer.axial||layer.source_billboard))
+             s.lifetime=Math.max(s.lifetime,layer.delay+layer.aim_steps[s.aim][s.variant].lifetime);
+-        if(SHOTS.size()>=64)SHOTS.remove(0).close();SHOTS.add(s);
++        if(SHOTS.size()>=64)SHOTS.remove(0).close();SHOTS.add(s);shotsQueued++;
+     }
+     public static void capture(PoseStack pose,BedrockGunModel model,ItemStack stack,boolean first){
+         var mc=Minecraft.getInstance();var held=HeldWeaponRenderContext.current();
+@@ -238,8 +261,8 @@
+             var s=iterator.next();
+             if(s.owner.isRemoved()||s.owner.level()!=mc.level){s.close();iterator.remove();continue;}
+             if(s.started<0){var socket=SOCKETS.get(s.owner.getId());
+-                if(socket==null||!socket.gun.equals(s.gun)||socket.first!=s.first){if(clock-s.requested>.25){s.close();iterator.remove();}continue;}
+-                s.sockets=socket;s.started=clock;
++                if(socket==null||!socket.gun.equals(s.gun)||socket.first!=s.first){if(clock-s.requested>.25){missingSockets++;s.close();iterator.remove();}continue;}
++                s.sockets=socket;s.started=clock;shotsStarted++;
+                 if(socket.ejection!=null&&s.profile!=null){s.casingPosition=socket.ejection.point;
+                     var physics=s.profile.physics;s.lifetime=Math.max(s.lifetime,physics.casing_lifetime);s.casingVelocity=socket.ejection.z.normalize().scale(-physics.casing_speed).add(0,physics.casing_up_speed,0);}
+             }
+@@ -381,6 +404,7 @@
+                     if(side.lengthSqr()<1e-12||view.lengthSqr()<1e-12)continue;
+                     side=side.normalize();double a=Math.cos(Math.toRadians(b.layer.angle_start)),z=Math.cos(Math.toRadians(b.layer.angle_start+b.layer.angle_span));
+                     float angular=b.layer.view_stretched?1:Math.clamp((float)((Math.abs(view.normalize().dot(axis))-a)/(z-a)),0,1);
++                    if(s.first&&b.layer.thermal&&angular==0&&Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))thermalAngularRejected.add(b.layer.node);
+                     opacity*=angular;
+                 }
+                 if(b.layer.elliptic){
+@@ -419,6 +443,12 @@
+                     }else vertex.addVertex(local.last().pose(),c[0]*radius*(b.layer.moving_mask?b.sample[22]:1),c[1]*radius*(b.layer.moving_mask?b.sample[23]:1),0);
+                     vertex.setColor(b.layer.additive?opacity:1f,b.layer.additive?opacity:1f,b.layer.additive?opacity:1f,opacity).setUv(c[2],c[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(local.last(),0,0,1);
+                 }
++                String label=b.layer.trace_flash_mode!=0?"trace-"+s.gun.getPath()+"-"+(s.first?"first":"third")+"-"+b.layer.node:b.layer.thermal?(s.first?"local-thermal-":"remote-thermal-")+b.layer.node:b.layer.source_billboard?(s.first?"local-source-billboard-":"remote-source-billboard-")+b.layer.node:b.layer.smoke?(s.first?"smoke":"remote-smoke"):(b.layer.brake?"local-brake":b.layer.axial?"remote-axial":"remote-flash");
++                boolean worldProbe=!s.first && Boolean.getBoolean("destiny2mod.collectionProjectilePixels") && label.equals("remote-flash");
++                if(worldProbe)label="world-"+s.gun.getPath()+"-third-"+b.layer.node;
++                boolean pixelProbe=(worldProbe||Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))&&radius>(worldProbe||b.layer.brake||b.layer.thermal||b.layer.source_billboard?0:.08)&&!PIXEL_PROBED.contains(label);
++                if(pixelProbe&&b.layer.thermal&&clock==s.started)Destiny2Mod.LOGGER.info("[ThermalGeometry] node={} distance={} scale={} visibility={} radius={} axis={}",b.layer.node,position.distanceTo(cameraPosition),scale,opacity,radius,axis);
++                var before=pixelProbe?net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget()):null;
+                 worldShader.safeGetUniform("DitherLowAlpha").set(b.layer.smoke?1f:0f);
+                 worldShader.safeGetUniform("SourceMovingMask").set(b.layer.moving_mask?1f:0f);
+                 worldShader.safeGetUniform("SourceTraceMode").set((float)b.layer.trace_flash_mode);
+@@ -446,7 +476,23 @@
+                     worldShader.safeGetUniform("SourceColorUV").set(b.sample[11],b.sample[12],b.sample[13],b.sample[14]);
+                     worldShader.safeGetUniform("SourceNoiseUV").set(b.sample[15],b.sample[16],b.sample[17],b.sample[18]);
+                 }
+-                buffers.endBatch(type);
++                int query=depthQuery();buffers.endBatch(type);int passed=depthResult(query);
++                TraceStats traceStats=null;
++                if(b.layer.trace_flash_mode!=0&&Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){
++                    traceStats=TRACE_STATS.computeIfAbsent(traceKey(s.gun,s.first,b.layer.node),ignored->new TraceStats());traceStats.node=b.layer.node;traceStats.mode=b.layer.trace_flash_mode;traceStats.draws++;if(opacity*b.sample[12]>0.000001)traceStats.visible++;traceStats.depth+=passed;traceStats.scale=Math.max(traceStats.scale,Math.abs(scale-1));traceStats.age=Math.max(traceStats.age,traceSocketAge);
++                    var offset=anchor.x.normalize().scale(b.sample[18]).add(anchor.y.normalize().scale(-b.sample[19])).add(anchor.z.normalize().scale(-b.sample[17]));traceStats.origin=Math.max(traceStats.origin,position.subtract(offset).distanceTo(anchor.point));
++                }
++                if(before!=null){try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++                    int changed=0;for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++)if(before.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y))changed++;
++                    if(changed>0){var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);before.writeToFile(dir.resolve("world-"+label+"-before.png"));after.writeToFile(dir.resolve("world-"+label+"-after.png"));PIXEL_PROBED.add(label);}
++                    if(changed>0&&label.equals("smoke"))localSmokePixelVerified=true;
++                    if(traceStats!=null)traceStats.pixels+=changed;
++                    Destiny2Mod.LOGGER.info("[WorldEffectPixelAcceptance] {} changed={} depth={}",label,changed,passed);
++                }catch(java.io.IOException error){throw new IllegalStateException(error);}}
++                if(b.layer.smoke){smokeRendered++;smokeDepthSamples+=passed;if(!s.first){remoteSmokeRendered++;remoteSmokeDepthSamples+=passed;}}else if(!s.first){remoteFlashRendered++;remoteDepthSamples+=passed;}
++                if(s.first&&!b.layer.smoke)localFlashDepthSamples+=passed;
++                if(b.layer.brake){brakeRendered++;brakeDepthSamples+=passed;}else if(b.layer.axial){axialRendered++;axialDepthSamples+=passed;}
++                if(s.first&&b.layer.thermal){localThermalRendered++;localThermalDepthSamples+=passed;}
+             }
+             var spin=new Quaternionf();var rotated=new Vector3f();var normal=new Vector3f();
+             for(var s:SHOTS){if(s.started<0||s.profile==null||s.casingPosition==null)continue;
+@@ -464,7 +510,7 @@
+                         var offset=s.sockets.ejection.direction(rotated.x,rotated.y,rotated.z);var at=s.casingPosition.add(offset);
+                         normal.set(n[1],-n[2],-n[0]).rotate(spin);var wn=s.sockets.ejection.direction(normal.x,normal.y,normal.z).normalize();
+                         vertices.addVertex(pose.last().pose(),(float)at.x,(float)at.y,(float)at.z).setColor(0xffffffff).setUv(part.uv[i][0],1-part.uv[i][1]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(),(float)wn.x,(float)wn.y,(float)wn.z);
+-                    }buffers.endBatch(type);
++                    }int query=depthQuery();buffers.endBatch(type);casingDepthSamples+=depthResult(query);casingsRendered++;
+                 }
+             }
+         }finally{worldShader.safeGetUniform("SourceMovingMask").set(0f);modelView.popMatrix();RenderSystem.applyModelViewMatrix();RenderSystem.setProjectionMatrix(savedProjection,sorting);}

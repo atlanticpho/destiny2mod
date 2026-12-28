@@ -1,0 +1,19 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarRiftFieldScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarRiftFieldScene.java
+@@ -115,6 +115,7 @@
+         // does not turn it into the player's actor0 (A5B72C selector15).
+         float local=cast.viewerActor()==1?1:0;
+         var snapshot=NativeSolarObjectChannels.writeOriginal(List.of(row(0x0E2D352E,remaining),row(0xE729F6E8,relation),row(0xDC44E70B,local)));
++        long serial=NativeSolarFrameReceipt.pendingSerial();if(serial>0){actualNamedSnapshot=snapshot;actualNamedFrame=GuardianPoseSockets.frame();actualNamedReceiptSerial=serial;}
+         return snapshot;
+     }
+ 
+@@ -176,7 +177,7 @@
+                     return auxiliary.create(work,clock);
+                 }
+                 if(work.kind()!=4||!PARTICLES.get(sequence).contains(index))throw new IllegalArgumentException("Unselected Rift Work kind");
+-
++                
+                 var original=cast.batch.createWork(cast.batch.sourceDefinition(sequence,index),clock,scene);
+                 particleWorks.put(index,original);return original.callbacks();
+             });

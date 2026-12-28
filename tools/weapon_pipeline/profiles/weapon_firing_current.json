@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "decoded_current_native_predicate",
+  "source_channel": "59E4FF8D",
+  "source_accessor": "80CEA563",
+  "owner_schema": "80802A9B",
+  "selector": 9,
+  "getter_rva": "006EB710",
+  "writer_rva": "006EE6C0",
+  "native_image_sha256": "351483e739e9261ce95a2526c7ceac0a841884fe5efaf94eccaadb735dc96031",
+  "steam_build_id": "25753312",
+  "packages_fingerprint": "38ac909dd2b1cf75c4dae79aa134aade89af150111d4348bed81f8b0f09a0f7c",
+  "barrel_component_sha256": "f483d9362a61e84bb5b4f3614e6fce9ac4f8ffac10259a208ac7b23d681c2041",
+  "accessor_sha256": "8cff0f9e361866d496a30b93129bdd0537752f5e2410687e3aee93046d433eec",
+  "predicate": "eventFlags & 3 != 0 OR (phase == 1 AND (remaining != 0 OR phaseShotCount != 0))",
+  "valid": "runtime+1228 bit5",
+  "timer": "006EE150 subtracts current original dt; 006EA890 -> 006E5470 -> 006EFF30 refills reciprocal original fire rate",
+  "actual_instruction_cases": 864,
+  "actual_instruction_scope": "Writer predicate after authority/handle checks and before notification; getter scalar/valid-bit excluding stack cookie and return. No predicate/getter stub. Timer and gate scheduling are static instruction checks, not a full initialized game execution.",
+  "synthetic_hold_duration": false,
+  "initialized_game": false
+}

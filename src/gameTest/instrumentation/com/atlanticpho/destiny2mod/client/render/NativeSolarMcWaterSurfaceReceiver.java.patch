@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcWaterSurfaceReceiver.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcWaterSurfaceReceiver.java
+@@ -57,9 +57,9 @@
+         GL13.glActiveTexture(GL13.GL_TEXTURE0); GL11.glBindTexture(GL11.GL_TEXTURE_2D, water.slope().view().texture());
+         GL33.glBindSampler(0, sampler); GL20.glUniform1i(uniform("Slope"), 0);
+         int count = data.remaining() / 24;
+-
++        NativeSolarFrameReceipt.domain("MC_water_surface_native_slope_normal");
+         GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, count);
+-
++        NativeSolarFrameReceipt.draw("MC_water_surface_normal_from_native68", 2, count, 1);
+         GL42.glMemoryBarrier(GL42.GL_FRAMEBUFFER_BARRIER_BIT | GL42.GL_TEXTURE_FETCH_BARRIER_BIT);
+         GL20.glUseProgram(0);
+         drawn=count;normal=targets.normals().view().texture();rough=targets.roughWorldNormals().view().texture();

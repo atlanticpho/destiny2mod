@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFistsMcFeedback.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFistsMcFeedback.java
+@@ -133,7 +133,8 @@
+                 q[0]=-q[0];q[1]=-q[1];q[2]=-q[2];
+                 float[] axis=NativeSolarSpawnTransform.rotate(q,request.recipient().sourceDirection());
+                 var pulse=new Pulse(request,row,now(),axis,loop);prepare(pulse);pulses.add(pulse);
+-
++                if(NativeArcGrenadePhases.surgeProbe!=null)NativeArcGrenadePhases.surgeProbe.sample(
++                        request.source().sequence(),request.source().work(),request.source().feedback(),row.offset());
+ 
+             }
+         }

@@ -1,0 +1,63 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-traveler-collection.jar",
+  "bytes": 368475951,
+  "sha256": "e44281044010eeca370224134228bad59ff4569a16a3f5ef65c0c6a414703e66",
+  "checks": {
+    "native_traveler_upgrades": {
+      "result": "PASS",
+      "log": "build/traveler-collection-smoke.log",
+      "marker": "[TravelerCollectionSmoke] PASS"
+    },
+    "both_backpack_regression": {
+      "result": "PASS",
+      "log": "build/traveler-collection-regression.log",
+      "marker": "[BackpackSmoke] PASS"
+    },
+    "no_optional_mods": {
+      "result": "PASS",
+      "log": "build/traveler-collection-no-optional.log",
+      "marker": "[MenuSmoke] PASS"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/traveler-collection-production.log",
+      "marker": "BUILD SUCCESSFUL"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "travelersbackpack": "10.1.39"
+  },
+  "previews": "docs/menu/previews/2026-10-01-traveler-collection",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_or_api_bundled": false,
+  "verified": [
+    "Traveler pickup and magnet allow/block, creator MOD, components and tag matching verified on server",
+    "Pickup dynamic storage-content mode hides samples; tag-mode cycling excludes storage-content mode",
+    "Tag candidates, add/remove and actual matching, mode/tag/sample persistence after reopen",
+    "Native sample clear-and-replace interaction does not consume actual items; item slots restored after leaving tags",
+    "Disabled pickup falls through to player inventory; enabled pickup event deposits only matching item in backpack",
+    "World magnet tick moves allowed drops to player for normal pickup, rejects filtered drops and PreventRemoteMovement items",
+    "Worn refill tick fills exactly 56 apples from 60 stored into player stack of 8; excludes unsampled carrots",
+    "Disabled refill keeps counts and persists after reopening; full inventory does not consume supply; freeing a slot receives available 60",
+    "Both-backpack baseline including feeding, XP, tanks, crafting, creative, reopen, keybinds and navigation passed",
+    "No optional backpack mods or JEI: startup, inventory/crafting, vault navigation and rebound keys passed",
+    "GUI scales 2 and 3 screenshots inspected"
+  ],
+  "test_fixture_notes": [
+    "Isolated integrated-server smoke world, Curios worn standard Traveler backpack and exact installed versions",
+    "Real native events and ticks tested; controlled world drops and inventory quantities provide conservation assertions",
+    "Test harness adjusted to scroll after native slot-list reconstruction and clear old Traveler fake samples before replacing; final suite fully passed"
+  ],
+  "limits": [
+    "Full user modpack and remote multiplayer not tested",
+    "Placed-backpack screen and behavior outside worn-player test cases not verified here",
+    "Remaining upgrade types and JEI ghost-filter drag are not completed by this increment",
+    "JEI-specific suite was not rerun; absent-JEI startup checked",
+    "Magnet retains Traveler item teleport behavior, no XP absorption added",
+    "Refill quantities/component rules remain original Traveler implementation; no new refill algorithm"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

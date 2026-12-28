@@ -1,0 +1,61 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeThermiteGrenadePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeThermiteGrenadePresentation.java
+@@ -22,14 +22,15 @@
+ public final class NativeThermiteGrenadePresentation {
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,ThermiteGrenadeLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static NativeSolarGrenadeFactory.Resources resources;
+     private static ClientLevel level;
+     private static Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=Map.of();
+     private static Map<Long,EmitterRow[]> emitters=Map.of();
+-    static boolean enabled(){return NativeThermiteSourceAssetPins.RUNTIME_ADMITTED;}
+-
++    static boolean enabled(){return NativeThermiteSourceAssetPins.RUNTIME_ADMITTED||NativeThermiteSourceAssetPins.developmentEnabled();}
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     record Prepared(Map<Integer,NativeThermiteSourceTimeline.Plan> timelines,Map<Long,EmitterRow[]> particles){}
+     static void install(NativeSolarGrenadeFactory.Resources value){
+         clear();
+@@ -54,10 +55,10 @@
+         }
+         return new Prepared(Map.copyOf(s),Map.copyOf(e));
+     }
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=null;resources=null;sequences=Map.of();emitters=Map.of();}
++    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=null;resources=null;sequences=Map.of();emitters=Map.of();}
+     private static void sync() {
+         var actual=Minecraft.getInstance().level;
+-        if(level!=actual){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}
++        if(level!=actual){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}
+         if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());
+     }
+     public static void receive(ThermiteGrenadeLifecyclePacket p) {
+@@ -79,7 +80,7 @@
+     }
+     private static void retire(NativeSolarGrenadeOwner.Identity id,String reason) {
+         var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);
+-
++        RETIRED.put(id,reason);if(RETIRED.size()>1024)RETIRED.remove(RETIRED.keySet().iterator().next());
+         if(level!=null){TOMBSTONES.put(id,level.getGameTime()+1240);if(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+     }
+     static List<Cast> liveCasts(float partial) {
+@@ -169,7 +170,7 @@
+         }
+         void stop(int scope){for(int phaseIndex=0,phaseCount=phases.size();phaseIndex<phaseCount;phaseIndex++){var p=phases.get(phaseIndex);if(p.scope==scope)p.stop();}}
+         void finish(){if(finished)return;finished=true;finishTime=simulationTime;for(int phaseIndex=0,phaseCount=phases.size();phaseIndex<phaseCount;phaseIndex++){var p=phases.get(phaseIndex);p.stop();}
+-            }
++            if(NativeThermiteSourceAssetPins.developmentEnabled())com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ThermiteDiagnostic] finish cast={} stillEmitting={} retainedEffects={}",id,batch.collect(0).stream().filter(e->(e.effect().flagsAC&1)!=0).map(e->e.source().tag()).toList(),batch.collect(0).size());}
+         void close(){for(int phaseIndex=0,phaseCount=phases.size();phaseIndex<phaseCount;phaseIndex++){var p=phases.get(phaseIndex);p.stop();p.audio.close();}batch.clearMcWorld();phases.clear();projections.clear();}
+         void advance(double now) {
+             //Fixed MC presentation substeps keep source ordering independent of
+@@ -349,7 +350,7 @@
+                 cast.projections.add(NativeThermiteGroundProjection.spawn(this,work.index()));cast.projectionBirths++;
+             }
+             else if(work.kind()==29)clock.remainingTicks=0; //MC combat has no native target queues.
+-
++            if(NativeThermiteSourceAssetPins.developmentEnabled()||Boolean.getBoolean("destiny2mod.thermiteGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ThermiteDiagnostic] cast={} sequence={} work={} kind={} age={} scope={}",cast.id,Integer.toHexString(sequence),work.index(),work.kind(),cast.simulationTime-born,scope);
+         }
+         @Override public void end(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=particles.get(w.index());if(cb!=null&&cb.hasEnd10())cb.end10(w.index(),s);}
+         @Override public void stop(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=particles.get(w.index());if(cb!=null&&cb.hasStop18())cb.stop18(w.index(),s);}

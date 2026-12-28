@@ -1,0 +1,82 @@
+--- src\main\java\com\atlanticpho\destiny2mod\ability\NativeSolarSuperMovement.java
++++ src\main\java\com\atlanticpho\destiny2mod\ability\NativeSolarSuperMovement.java
+@@ -25,6 +25,9 @@
+     record Profile(long inventoryHash,int action,Parameters airborne,Parameters contact) {}
+     public record Capture(Vec3 initialVelocity,Vec3 horizontalDirection,float horizontalTarget,float verticalTarget) {}
+     /** A bounded actual-consumer witness; querying it does not run the command. */
++    public record Status(long inventoryHash,long castIdentity,boolean powered,boolean active,int appliedTicks,
++                         float remaining,float horizontalTarget,float verticalTarget,Vec3 initialVelocity,
++                         Vec3 horizontalDirection,Vec3 lastInput,Vec3 lastOutput,String stopReason) {}
+     private static final class State {
+         final ServerLevel level;final long inventory,identity,visualEnd;final int action;
+         final boolean powered;final Command command;int lastTick;
+@@ -34,21 +37,25 @@
+         }
+     }
+     private static final Map<ServerPlayer,State> ACTIVE=new WeakHashMap<>();
++    private static final Map<ServerPlayer,Status> LAST=new WeakHashMap<>();
+ 
+     /** Shared arithmetic for the authoritative server and local prediction. */
+     public static final class Command {
+         private final Parameters parameters;private final Capture capture;
+-        private float remaining;private int ticks;
++        private float remaining;private int ticks;private Vec3 lastInput,lastOutput;
+         public Command(long inventory,boolean powered,Capture capture){
+             this(parameters(inventory,powered),capture);
+         }
+         private Command(Parameters parameters,Capture capture){
+             this.parameters=parameters;this.capture=capture;remaining=parameters.duration();
++            lastInput=lastOutput=capture.initialVelocity();
+         }
+         public boolean active(){return remaining>0;}
+         public float remaining(){return remaining;}
+         public int appliedTicks(){return ticks;}
+         public Capture capture(){return capture;}
++        public Vec3 lastInput(){return lastInput;}
++        public Vec3 lastOutput(){return lastOutput;}
+         public void skipElapsedSteps(int elapsed){
+             while(ticks<elapsed&&active()){ticks++;remaining-=HOST_DELTA;}
+         }
+@@ -63,8 +70,8 @@
+             horizontal=approach(horizontal,capture.horizontalTarget(),parameters.horizontalRate()*scale);
+             vertical=approach(vertical,capture.verticalTarget(),parameters.verticalRate()*scale);
+             double h=NativeSkillMetric.blocks(horizontal)/20.0,y=NativeSkillMetric.blocks(vertical)/20.0;
+-            ticks++;remaining-=HOST_DELTA;
+-            return new Vec3(capture.horizontalDirection().x*h,y,capture.horizontalDirection().z*h);
++            ticks++;remaining-=HOST_DELTA;lastInput=actualVelocity;
++            return lastOutput=new Vec3(capture.horizontalDirection().x*h,y,capture.horizontalDirection().z*h);
+         }
+     }
+     private static float approach(float value,float target,float step){
+@@ -102,9 +109,10 @@
+         var parameters=powered?profile.airborne():profile.contact();
+         var capture=capture(parameters,owner.getDeltaMovement());
+         var command=new Command(parameters,capture);
++        var state=new State(owner,inventory,packet,powered,command);
+         if(command.active()){
+-            ACTIVE.put(owner,new State(owner,inventory,packet,powered,command));write(owner,capture.initialVelocity());
+-        }
++            ACTIVE.put(owner,state);write(owner,capture.initialVelocity());
++        }else LAST.put(owner,status(state,false,"source_zero_duration_contact_branch"));
+         NetworkHandler.sendToClientPlayer(new GuardianSolarSuperMotionPacket(owner.getId(),owner.getUUID(),owner.level().dimension().location().toString(),inventory,
+             packet.instance(),true,powered,packet.duration(),packet.start(),owner.level().getGameTime(),capture.initialVelocity(),
+             capture.horizontalDirection(),capture.horizontalTarget(),capture.verticalTarget()),owner);
+@@ -142,12 +150,16 @@
+         owner.setDeltaMovement(velocity);owner.hurtMarked=true;
+         owner.connection.send(new ClientboundSetEntityMotionPacket(owner));
+     }
++    public static Status status(ServerPlayer owner){var s=ACTIVE.get(owner);return s==null?LAST.get(owner):status(s,true,"");}
++    private static Status status(State s,boolean active,String reason){return new Status(s.inventory,s.identity,s.powered,active,
++        s.command.appliedTicks(),s.command.remaining(),s.command.capture().horizontalTarget(),s.command.capture().verticalTarget(),
++        s.command.capture().initialVelocity(),s.command.capture().horizontalDirection(),s.command.lastInput(),s.command.lastOutput(),reason);}
+     static void clear(ServerPlayer owner,String reason){
+-        var s=ACTIVE.remove(owner);if(s==null)return;
++        var s=ACTIVE.remove(owner);if(s==null)return;LAST.put(owner,status(s,false,reason));
+         if(!owner.hasDisconnected())NetworkHandler.sendToClientPlayer(GuardianSolarSuperMotionPacket.stop(owner.getId(),owner.getUUID(),
+             s.level.dimension().location().toString(),s.inventory,s.identity,s.level.getGameTime()),owner);
+     }
+-    static void stopped(){ACTIVE.clear();}
++    static void stopped(){ACTIVE.clear();LAST.clear();}
+ 
+     static void loadDefinitions(it.unimi.dsi.fastutil.longs.Long2ObjectMap<GuardianSkillDefinitions.Components> components){
+         try(var stream=NativeSolarSuperMovement.class.getResourceAsStream("/data/destiny2mod/native_solar_super_movement.json")){

@@ -1,0 +1,26 @@
+--- a/com/atlanticpho/destiny2mod/combat/RenegadesExotics.java
++++ b/com/atlanticpho/destiny2mod/combat/RenegadesExotics.java
+@@ -146,8 +146,11 @@
+         state.putInt("renegades_healing",state.getInt("renegades_healing")-25);
+         int rapid=state.getLong("renegades_heal_window")>=now?state.getInt("renegades_rapid_heals")+1:1;
+         state.putLong("renegades_heal_window",now+120);state.putInt("renegades_rapid_heals",rapid);
++        float healthBefore=target.getHealth();
+         SourceHealing.heal(player,target,target.getMaxHealth()*.3f);
+-
++        if(Boolean.getBoolean("destiny2mod.renegadesClientValidation"))
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("RENEGADES_HEAL target={} before={} after={} max={} rapid={} charge={}",
++                target.getId(),healthBefore,target.getHealth(),target.getMaxHealth(),rapid,state.getInt("renegades_healing"));
+         var gun=IGun.getIGunOrNull(stack);
+         int need=Math.max(0,GunDataAccess.magazineSize(stack)-gun.getCurrentAmmoCount(stack));
+         gun.setCurrentAmmoCount(stack,gun.getCurrentAmmoCount(stack)+AmmoEconomy.consume(stack,need));
+@@ -185,6 +188,10 @@
+         if(THREADLINGS.stream().filter(t->t.owner==owner).count()<24)THREADLINGS.add(new Threadling(owner,shot,position));
+     }
+     private static boolean valid(ServerPlayer owner,ServerLevel level){return owner.isAlive()&&!owner.hasDisconnected()&&owner.level()==level;}
++    public record Effects(int nests,int threadlings){}
++    /** Read-only live diagnostics also used by real-client integration checks. */
++    public static Effects effects(ServerPlayer owner){return new Effects((int)NESTS.stream().filter(n->n.owner==owner).count(),
++        (int)THREADLINGS.stream().filter(t->t.owner==owner).count());}
+     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+         var nests=NESTS.iterator();while(nests.hasNext()){
+             var n=nests.next();if(n.level.getServer()!=event.getServer())continue;

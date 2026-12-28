@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTwilightHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTwilightHeldSource.java
+@@ -108,7 +108,10 @@
+                 submitted+=meshes.heldSurface(tag,pose,inputs,layer.source.material(),shared,targets,scene,transform);
+             }
+         }
+-
++        NativeSkillHeldSourceCapture.submitted(held,tag,submitted,transparent);
++        if(NativeSolarMcRenderer.layerProbe!=null&&submitted>0)
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[VoidAxe] cast={} time={} release={} pass={} count={}",
++                    held.cast(),held.sourceTime(),owner instanceof AbstractClientPlayer player?NativeSkillReleaseClient.releaseServerTick(player,INVENTORY):-1,transparent,submitted);
+     }
+ 
+     static NativeSolarMcFrameTargets.Target distortion(NativeSolarMcSpace space,NativeSolarMcMeshRenderer meshes,

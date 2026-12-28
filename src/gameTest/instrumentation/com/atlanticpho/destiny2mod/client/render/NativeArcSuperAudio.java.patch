@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcSuperAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcSuperAudio.java
+@@ -42,6 +42,7 @@
+     private record Ledger(Entity owner,long cast){}
+     public record SourceEvent(Entity owner,long identity,long inventory,int sequence,int work,String phase){}
+     /** Dispatch evidence only; audible quality still requires listening. */
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     public static boolean supports(long inventory){return sources.containsKey(inventory);}
+ 
+     private static int hex(JsonObject row,String name){return Integer.parseUnsignedInt(row.get(name).getAsString(),16);}
+@@ -142,7 +143,8 @@
+             event("start");
+         }
+         void close(String phase){audio.close();event(phase);}
+-        void event(String phase){}
++        void event(String phase){if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,identity,inventory,
++            source.sequence(),source.workIndex(),phase));}
+     }
+     @SubscribeEvent public static void tick(ClientTickEvent.Pre event){advance();}
+     @SubscribeEvent public static void render(RenderFrameEvent.Pre event){advance();}

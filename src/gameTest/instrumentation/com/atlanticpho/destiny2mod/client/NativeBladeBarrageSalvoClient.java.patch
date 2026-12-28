@@ -1,0 +1,54 @@
+--- a/com/atlanticpho/destiny2mod/client/NativeBladeBarrageSalvoClient.java
++++ b/com/atlanticpho/destiny2mod/client/NativeBladeBarrageSalvoClient.java
+@@ -33,9 +33,42 @@
+         Salvos(AbstractClientPlayer owner,long now){if(owner!=null)this.owner=new WeakReference<>(owner);received=now;}
+     }
+     public record Phase(long identity,int highestSalvo,long firstTick,long finalTick,boolean held) {}
++    /** Legacy vertices and actual native pass returns are distinct witnesses.
++     * Neither alone proves screenshot visibility. Native rows retain the exact
++     * final held affine and the common-source affine actually passed to the GPU. */
++    public record MeshDraw(int owner,long identity,int action,String bodyClip,String hand,float sourceTime,
++                           int submittedVertices,int highestSalvo,long frame,String sourceModel,int nativeSubmittedPasses,
++                           boolean transparent,float[] actualHeldAffine,float[] sourceModelToCommon,double[] cameraOrigin,
++                           long mcSourceOwnerHandle,float[] suppliedD3583E54,String sourceInputPolicy) {
++        public MeshDraw {actualHeldAffine=actualHeldAffine==null?null:actualHeldAffine.clone();sourceModelToCommon=sourceModelToCommon==null?null:sourceModelToCommon.clone();cameraOrigin=cameraOrigin==null?null:cameraOrigin.clone();suppliedD3583E54=suppliedD3583E54==null?null:suppliedD3583E54.clone();}
++        @Override public float[] actualHeldAffine(){return actualHeldAffine==null?null:actualHeldAffine.clone();}
++        @Override public float[] sourceModelToCommon(){return sourceModelToCommon==null?null:sourceModelToCommon.clone();}
++        @Override public double[] cameraOrigin(){return cameraOrigin==null?null:cameraOrigin.clone();}
++        @Override public float[] suppliedD3583E54(){return suppliedD3583E54==null?null:suppliedD3583E54.clone();}
++    }
+     private static final Map<Key,Salvos> STATES=new HashMap<>();
++    private static final ArrayDeque<MeshDraw> DRAWS=new ArrayDeque<>();
+     private static ClientLevel world;
+-    private static void updateWorld(ClientLevel level){if(world!=level){STATES.clear();world=level;}}
++    private static void updateWorld(ClientLevel level){if(world!=level){STATES.clear();DRAWS.clear();world=level;}}
++    public static List<MeshDraw> diagnosticDraws(){return List.copyOf(DRAWS);}
++    public static void meshDrawn(AbstractClientPlayer player,String bodyClip,String hand,float sourceTime,int submittedVertices,long frame){
++        if(submittedVertices<=0)return;
++        var state=current(player);
++        DRAWS.addLast(new MeshDraw(player.getId(),GuardianActionClient.actionInstance(player),GuardianActionClient.actionKind(player),
++            bodyClip,hand,sourceTime,submittedVertices,state==null?-1:state.highest,frame,null,0,false,null,null,null,0,null,null));
++        while(DRAWS.size()>256)DRAWS.removeFirst();
++    }
++    /** Called only after the existing heldSource returned actual successful passes. */
++    public static void nativeDrawn(AbstractClientPlayer player,long identity,String bodyClip,String hand,float sourceTime,
++            String sourceModel,int passes,boolean transparent,long frame,float[] actualHeldAffine,float[] sourceModelToCommon,double[] cameraOrigin,
++            long mcSourceOwnerHandle,float[] suppliedD3583E54,String sourceInputPolicy){
++        if(passes<=0||!"80CEEFD7".equals(sourceModel)||!"RIGHT".equals(hand)||GuardianActionClient.actionKind(player)!=141
++            ||GuardianActionClient.actionInstance(player)!=identity)return;
++        var state=current(player);
++        DRAWS.addLast(new MeshDraw(player.getId(),identity,141,bodyClip,hand,sourceTime,0,state==null?-1:state.highest,
++            frame,sourceModel,passes,transparent,actualHeldAffine,sourceModelToCommon,cameraOrigin,mcSourceOwnerHandle,suppliedD3583E54,sourceInputPolicy));
++        while(DRAWS.size()>256)DRAWS.removeFirst();
++    }
+     public static void receive(BladeBarrageSalvoPacket packet){
+         var mc=Minecraft.getInstance();updateWorld(mc.level);
+         if(mc.level==null||packet.ownerId()<0||!GuardianActionIdentity.valid(packet.castIdentity())
+@@ -92,6 +125,6 @@
+             return state.bound||now-state.received< -2||now-state.received>=260;
+         });
+     }
+-    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event){STATES.clear();world=null;}
++    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event){STATES.clear();DRAWS.clear();world=null;}
+     private NativeBladeBarrageSalvoClient(){}
+ }

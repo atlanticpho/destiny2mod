@@ -1,0 +1,16 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTripmineRequiredInputs.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTripmineRequiredInputs.java
+@@ -32,6 +32,13 @@
+     static boolean rejectMaterial(NativeTripmineGrenadePresentation.Phase phase){
+         return bodyRequiresImport&&phase.recipientGraph==null;
+     }
++    static void unavailable(NativeTripmineGrenadePresentation.Phase phase,int work,String consumer){
++        String name="9EAFCBCF";
++            String identity=String.format("%08X/W%d/%s/%s",phase.sequence,work,consumer,name);
++            String reason="REQUIRED_INPUT_UNAVAILABLE:"+name+":ORIGINAL_PROVIDER_UNRECOVERED_NO_GUESSED_VALUE";
++            if(phase.requiredInputUnavailable.putIfAbsent(identity,reason)==null&&Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness"))
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineRequiredInputUnavailable] cast={} scope={} sequence={} work={} consumer={} key={} reason={} sourceAge={}",phase.cast.id,phase.scope,Integer.toHexString(phase.sequence),work,consumer,name,reason,phase.cast.simulationTime-phase.born);
++    }
+     static Set<String> objectKeys(JsonElement value){
+         var out=new TreeSet<String>();
+         collectKeys(value,out);

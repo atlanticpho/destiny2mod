@@ -1,0 +1,42 @@
+--- a/com/atlanticpho/destiny2mod/client/gameplay/SourceRocketShotPresentation.java
++++ b/com/atlanticpho/destiny2mod/client/gameplay/SourceRocketShotPresentation.java
+@@ -16,6 +16,18 @@
+ /** One accepted server bolt owns one shot presentation for owner and observers.
+  * This does not schedule projectiles, spend ammunition, or advance source clocks. */
+ public final class SourceRocketShotPresentation {
++    private static final boolean OBSERVE=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
++    public record ConsumerEvent(String consumer,int entityId,long clientTick,long nanos,String instance,long counter,
++                                java.util.Map<String,Object> animation){}
++    private static final java.util.List<ConsumerEvent> EVENTS=new java.util.ArrayList<>();
++    public static boolean observing(){return OBSERVE;}
++    public static java.util.List<ConsumerEvent> eventsForTest(){return java.util.List.copyOf(EVENTS);}
++    public static void observe(String consumer,LivingEntity owner,ItemStack stack,long counter,
++                               java.util.Map<String,Object> animation){
++        if(!OBSERVE||SourceRocketTrackingProfile.of(stack)==null)return;
++        EVENTS.add(new ConsumerEvent(consumer,owner.getId(),owner.level().getGameTime(),System.nanoTime(),
++            com.atlanticpho.destiny2mod.combat.ShotContext.weaponId(stack),counter,animation));
++    }
+     public static void acceptedLaunch(LivingEntity owner,ItemStack stack){
+         if(SourceRocketTrackingProfile.of(stack)==null)throw new IllegalArgumentException("Not a source rocket volley");
+         var data=GunDataAccess.gunData(stack).orElseThrow();
+@@ -23,15 +35,20 @@
+         if(volley==null)throw new IllegalStateException("Authoritative rocket presentation has no owned cadence");
+         var display=TimelessAPI.getGunDisplay(stack).orElseThrow();
+         var mc=Minecraft.getInstance();
++        observe("server_bolt",owner,stack,0,java.util.Map.of());
+         if(owner==mc.player){
+             LocalPlayerRecoil.beforeShot(mc.player);
+             LocalPlayerShoot.presentLocalShot(mc.player,stack,data,display,Math.round(volley.intervalMillis));
+         }else if(!NeoForge.EVENT_BUS.post(new GunFireEvent(owner,stack,LogicalSide.CLIENT)).isCanceled()){
++            observe("fire_event",owner,stack,0,java.util.Map.of());
+             // The first-person event listener only emits the local muzzle.
+             NativeWeaponEffects.onShot(owner,stack);
++            observe("muzzle",owner,stack,NativeWeaponEffects.shotsQueued,java.util.Map.of());
+             GunSurfaceProfiles.fired(stack);
+             SoundPlayManager.playShootSound(owner,display,stack);
++            observe("audio",owner,stack,com.atlanticpho.destiny2mod.client.sound.NativeWeaponAudio.shotAnnouncements,java.util.Map.of());
+         }
++        observe("complete",owner,stack,0,java.util.Map.of());
+     }
+     private SourceRocketShotPresentation(){}
+ }

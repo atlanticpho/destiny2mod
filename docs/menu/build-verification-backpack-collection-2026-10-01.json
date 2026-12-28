@@ -1,0 +1,56 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-collection.jar",
+  "bytes": 368443948,
+  "sha256": "c3d31e9a020a9a446b8f2ad346b24f599115016dba1a362b14ea25bb93211e06",
+  "checks": {
+    "native_pickup_magnet_and_filters": {
+      "log": "build/backpack-collection-smoke.log",
+      "result": "PASS"
+    },
+    "existing_backpack_controls": {
+      "log": "build/backpack-collection-regression.log",
+      "result": "PASS"
+    },
+    "without_optional_mods": {
+      "log": "build/backpack-collection-no-optional.log",
+      "result": "PASS"
+    },
+    "production_build": {
+      "log": "build/backpack-collection-production.log",
+      "result": "PASS"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "travelersbackpack": "10.1.39",
+    "sophisticatedbackpacks": "3.26.6.2174"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-collection",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Basic and advanced pickup and magnet controls with original installed native jars",
+    "Allow/block filters and STORAGE matching actual inventory changes",
+    "Non-consuming ghost samples; sample slots hide in STORAGE and restore after reopen and mode change",
+    "Advanced durability/component packets and native TAGS/STORAGE mutual exclusion",
+    "Real ItemEntity.playerTouch pickup event sends allowed items to bag and rejected items to player inventory",
+    "Real magnet world ticks collect only matching item drops",
+    "Independent item/XP toggles; exact native liquid-XP conversion from a real experience orb into native tank",
+    "Basic upgrades do not expose advanced-only controls; GUI scales 2 and 3 inspected",
+    "Regression of both backpacks: feeding, XP pump, fluid tanks, crafting, creative and rebound shortcuts",
+    "No optional jars: base inventory and S/W vault navigation"
+  ],
+  "test_fixture_notes": [
+    "XP scenario temporarily extends ordinary player XP pickup cooldown to isolate magnet collection; native magnet ticks are not invoked manually",
+    "Mode-change test waits for the next rendered UI before clicking newly created controls",
+    "Removing optional mods from the shared isolated test world logs expected removed-recipe warnings"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Default native filter slot counts tested; custom larger counts use existing wrapping",
+    "New collection smoke checks advanced flags and tag/storage exclusion; detailed tag add/remove any/all behavior was covered by previous BackpackFilterSmoke",
+    "Voiding shared item/fluid filters, remaining special upgrades, sleeping bag/tools and recipe-viewer filling remain pending"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

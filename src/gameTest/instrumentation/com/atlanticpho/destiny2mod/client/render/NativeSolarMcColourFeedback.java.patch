@@ -1,0 +1,13 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcColourFeedback.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcColourFeedback.java
+@@ -85,7 +85,9 @@
+         if(input.width()!=frame.camera().width()||input.height()!=frame.camera().height())
+             throw new IllegalArgumentException("Colour input and MC camera must share a viewport");
+         Parameters parameters=collect(screens,frame.camera(),settings,scalarMath);
+-
++        if(NativeSolarMcRenderer.capturingParticleLayers()) {
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] feedback matrix={} colourActive={} sourceRow5={} sourceRow7={}",java.util.Arrays.toString(parameters.colourMatrix()),parameters.colourActive(),java.util.Arrays.toString(parameters.sourceRow5()),java.util.Arrays.toString(parameters.sourceRow7()));
++        }
+         int w=targets.width(),h=targets.height();
+         var multiplier=targets.createTarget("solar_feedback_multiplier",w,h,GL30.GL_RGBA16F);
+         var additive=targets.createTarget("solar_feedback_additive",w,h,GL30.GL_RGBA16F);

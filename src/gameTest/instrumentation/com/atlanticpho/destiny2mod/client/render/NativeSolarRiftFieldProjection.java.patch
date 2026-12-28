@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarRiftFieldProjection.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarRiftFieldProjection.java
+@@ -34,6 +34,10 @@
+         final float sphereRadius,duration;
+         final double born;
+         boolean destroyed;
++        long actualDrawFrame=-1,actualDrawReceiptSerial=-1;
++        float actualRemainingSeconds,actualOpacity,actualFactionRelationship;
++        int actualUploadedVertices,actualPassOverride;
++        boolean actualCameraInside;
+         Stamp(NativeSolarRiftFieldScene owner,Definition source,NativeSolarWork33.Pose pose,float[] local,float[] extent,float radius,double born,float duration){
+             this.owner=owner;sequence=source.sequence();work=source.work();resource=source.resource();material=source.material();fieldEvent=owner.cast.event.fieldEvent();
+             quaternion=NativeSolarSpawnTransform.composeUnnormalized(pose.rotation(),local);position=Arrays.copyOf(pose.positionScale(),3);this.extent=extent;sphereRadius=radius;this.born=born;this.duration=duration;
+@@ -109,7 +113,9 @@
+         // cube faces. MC ordinary surfaces omit native stencil bit5 while
+         // retaining the corresponding14/15 read-only depth/cull policy.
+         var draw=new NativeSolarMcParticleRenderer.Draw(stamp.material,v,p,geometry,output,0x81818181,override,NativeSolarMcSourcePass.dynamic(output,targets.depthFormat()));
+-        renderer.render(draw);
++        var replay=NativeSolarDrawReplay.begin(cast.event.owner(),false,stamp.material,data,targets,scene);
++        try{renderer.render(draw);}finally{NativeSolarDrawReplay.end(replay);}
++        long serial=NativeSolarFrameReceipt.pendingSerial();if(serial>0){stamp.actualDrawFrame=GuardianPoseSockets.frame();stamp.actualDrawReceiptSerial=serial;stamp.actualRemainingSeconds=actualRemaining[0];stamp.actualUploadedVertices=36;stamp.actualCameraInside=inside;stamp.actualPassOverride=override;stamp.actualOpacity=1;stamp.actualFactionRelationship=scalars.get("E729F6E8")[0];}
+     }
+     private static int hex(String value){return Integer.parseUnsignedInt(value,16);}
+     @Override public void close(){device.releaseMcStorage(buffer,null);}

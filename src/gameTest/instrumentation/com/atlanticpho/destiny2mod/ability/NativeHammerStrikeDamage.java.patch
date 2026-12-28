@@ -1,0 +1,21 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeHammerStrikeDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeHammerStrikeDamage.java
+@@ -19,7 +19,8 @@
+         public int component(){return 0x80C3750D;}
+     }
+     public record Seen(int target,Event event,float before,float after,boolean accepted) {}
+-
++    private static final Map<Long,List<Seen>> HISTORY=new LinkedHashMap<>();
++    public static List<Seen> diagnosticEvents(long cast){return List.copyOf(HISTORY.getOrDefault(cast,List.of()));}
+     public static boolean contact(ServerPlayer owner,long cast,LivingEntity primary,Vec3 from,Vec3 direction){
+         var p=Objects.requireNonNull(NativeMeleeGameplay.profile(INVENTORY_HASH));
+         if(cast<=0||!MeleeCombat.enemy(owner,primary))return false;
+@@ -40,7 +41,7 @@
+     }
+     private static boolean hit(ServerPlayer owner,LivingEntity target,Event event,float amount){
+         float before=target.getHealth();boolean accepted=SkillElementCombat.hurt(owner,target,ArmorStat.MELEE,GuardianElement.SOLAR,amount,owner,event);
+-
++        if(Boolean.getBoolean("destiny2mod.hammerStrikeFullHarness")){HISTORY.computeIfAbsent(event.cast(),k->new ArrayList<>()).add(new Seen(target.getId(),event,before,target.getHealth(),accepted));while(HISTORY.size()>256)HISTORY.remove(HISTORY.keySet().iterator().next());}
+         return accepted;
+     }
+     private NativeHammerStrikeDamage(){}

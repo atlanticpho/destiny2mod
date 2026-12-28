@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-luxurious-toast-scale32-forward-20261002.jar",
+  "sha256": "32796f3909cb9b126ee9f470b066e429d98be7217d85445b8ede6a2890c2e42d",
+  "bytes": 350380140,
+  "prop_scale_ratio": 2,
+  "seat_forward_offset_source": [
+    0.24,
+    0,
+    0
+  ],
+  "verified": [
+    "Normal and Iris + Complementary with Player Animation Library: enter, repeated idle, exit, movement cleanup",
+    "156 source direction samples and 13 connected animation clips in both client runs",
+    "Chair and cup framebuffer pixel checks; both screenshots inspected",
+    "Production build and packaged animation resources verified; no test or optional library bundled"
+  ],
+  "logs": [
+    {
+      "path": "build\\toast-scale32-forward-client.log",
+      "sha256": "f10e8cbafdf22dadd85d83a48aa4ba3eede428dc1da33a6f4869609af103db6c"
+    },
+    {
+      "path": "build\\toast-scale32-forward-release.log",
+      "sha256": "2dccd0a123c8147c4fd4cf33acae5053ad2f5847678e8f4d31256c922cb72e98"
+    }
+  ],
+  "screenshots": [
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\luxurious-toast-scale32-forward-normal-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\luxurious-toast-scale32-forward-shader-20261002.png"
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "limitations": [
+    "MC emitter visibility, seat/grip and shader exposure adaptation; not native D2 IK/particle VM",
+    "Extra source sparkle particles not simulated",
+    "No dedicated multiplayer visual session or all-shader-pack claim"
+  ]
+}

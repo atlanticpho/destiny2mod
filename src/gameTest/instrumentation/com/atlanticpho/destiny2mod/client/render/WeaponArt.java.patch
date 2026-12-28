@@ -1,0 +1,10 @@
+--- a/com/atlanticpho/destiny2mod/client/render/WeaponArt.java
++++ b/com/atlanticpho/destiny2mod/client/render/WeaponArt.java
+@@ -29,6 +29,7 @@
+     public record Profile(boolean bow,Branch base,Branch ordinary,Map<ResourceLocation,Branch> choices,Set<ResourceLocation> textures){}
+     private static Map<ResourceLocation,Profile> profiles=Map.of();
+     private static Branch active;
++    public static java.util.function.Consumer<String> submitted;
+     public static final Part HIDDEN=new Part("",null,false,0);
+     public static Part part(String name){
+         if(active==null||name==null)return null;

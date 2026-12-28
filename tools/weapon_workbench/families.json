@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "note": "API subtype is a candidate classifier only. Actual rig, actions and material compatibility require source validation.",
+  "families": [
+    {"id":"magazine_firearm","subtypes":[6,8,13,14,17,24],"name":"弹匣式枪械","requirements":["rigid_mesh","magazine_reload","trigger_modes","source_motion_layers"]},
+    {"id":"hand_cannon","subtypes":[9],"name":"手炮机构","requirements":["rigid_mesh","reload_mechanism_detection","source_motion_layers"]},
+    {"id":"shotgun","subtypes":[7],"name":"霰弹枪","requirements":["shell_or_magazine_reload","interruptible_reload","pellet_or_slug","source_motion_layers"]},
+    {"id":"sniper","subtypes":[12],"name":"狙击步枪","requirements":["scope_material","optic_alignment","bolt_policy","source_motion_layers"]},
+    {"id":"charge_firearm","subtypes":[11,22],"name":"蓄力枪械","requirements":["charge_hold_release_cancel","layered_audio","charge_projectiles","source_motion_layers"]},
+    {"id":"trace","subtypes":[25],"name":"持续射线","requirements":["continuous_fire","loop_audio_start_stop","continuous_ammo","beam_renderer"]},
+    {"id":"grenade_launcher","subtypes":[23],"name":"榴弹发射器","requirements":["single_or_drum_reload","projectile_policy","detonation_policy","source_motion_layers"]},
+    {"id":"rocket_launcher","subtypes":[10],"name":"火箭发射器","requirements":["launcher_reload","projectile_policy","tracking_policy","source_motion_layers"]},
+    {"id":"bow","subtypes":[31],"name":"弓","requirements":["draw_hold_release_cancel","string_skinning_detection","arrow_projectile"]},
+    {"id":"melee_hybrid","subtypes":[18,33],"name":"刀剑与偃月","requirements":["combo_states","guard","energy_policy","melee_and_projectile"]}
+  ]
+}

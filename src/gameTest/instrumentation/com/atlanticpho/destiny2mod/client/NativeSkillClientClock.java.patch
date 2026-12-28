@@ -1,0 +1,74 @@
+--- a/com/atlanticpho/destiny2mod/client/NativeSkillClientClock.java
++++ b/com/atlanticpho/destiny2mod/client/NativeSkillClientClock.java
+@@ -16,19 +16,22 @@
+ @EventBusSubscriber(modid="destiny2mod",value=Dist.CLIENT)
+ public final class NativeSkillClientClock {
+     public record FrameTime(long frame,long simulationOrdinal,double elapsedTicks,double serverSeconds,float deltaSeconds) {}
++    public record Correction(long frame,long simulationOrdinal,long previousWorldTick,long packetWorldTick,long monotonicNanos) {}
+     private record Key(int owner,long cast) {}
+     private static final class Entry {
+-        final NativeSkillCastClock clock;
++        final NativeSkillCastClock clock;final long receivedWorldTick,receivedNanos;
+         final Map<Class<?>,java.util.function.BooleanSupplier> owners=new IdentityHashMap<>();
+         long latestPublication,pendingPublication=-1;
++        final ArrayDeque<Map<String,Object>> publications=new ArrayDeque<>();
+         double lastFrameSeconds=Double.NaN;FrameTime frame;
+-        Entry(long start,long publication,double ordinal){clock=new NativeSkillCastClock(start,publication,ordinal);latestPublication=publication;}
++        Entry(long start,long publication,double ordinal){clock=new NativeSkillCastClock(start,publication,ordinal);latestPublication=publication;receivedWorldTick=level.getGameTime();receivedNanos=System.nanoTime();}
+     }
+     private static final Set<Entry> PENDING=new LinkedHashSet<>();
+     private static final Map<Key,Entry> CASTS=new LinkedHashMap<>();
++    private static final ArrayDeque<Correction> CORRECTIONS=new ArrayDeque<>();
+     private static ClientLevel level;private static long ordinal,renderFrame;
+     private static double hostTime,renderTime;private static boolean inFrame;
+-    private static void sync(ClientLevel actual){if(actual!=level){CASTS.clear();PENDING.clear();level=actual;ordinal=renderFrame=0;hostTime=renderTime=0;inFrame=false;}}
++    private static void sync(ClientLevel actual){if(actual!=level){CASTS.clear();PENDING.clear();CORRECTIONS.clear();level=actual;ordinal=renderFrame=0;hostTime=renderTime=0;inFrame=false;}}
+     private static double localTime(float partial){
+         sync(Minecraft.getInstance().level);if(level==null)throw new IllegalStateException("An actual client world is required");
+         if(inFrame)return renderTime;
+@@ -43,6 +46,15 @@
+             PENDING.remove(e);
+             return true;
+         });
++    }
++    /** Observation only. Called immediately before the vanilla packet's setter. */
++    public static void worldTimePacket(long packetTick){
++        var mc=Minecraft.getInstance();sync(mc.level);if(level==null)return;
++        if(Boolean.getBoolean("destiny2mod.solarMeleeFullHarness")
++                ||Boolean.getBoolean("destiny2mod.hunterDefaultClockProbe")
++                &&(Boolean.getBoolean("destiny2mod.hunterSolarKnifeFullHarness")||Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness"))){
++            CORRECTIONS.add(new Correction(renderFrame,ordinal,level.getGameTime(),packetTick,System.nanoTime()));while(CORRECTIONS.size()>64)CORRECTIONS.removeFirst();
++        }
+     }
+     // Only release15 opts in: charge14 and release15 share a cast but have distinct starts.
+     // Binding charge14 here would cause the existing exact-start cast contract to reject release15.
+@@ -78,6 +90,8 @@
+         if(publication<=e.latestPublication)return;
+         e.clock.observePublication(publication,now);
+         e.latestPublication=publication;
++        e.publications.add(Map.of("server_publication_tick",publication,"receipt_ordinal",now,"publication_age_ticks",publication-e.clock.serverStart()));
++        while(e.publications.size()>64)e.publications.removeFirst();
+     }
+     private static Entry require(int owner,long identity){sync(Minecraft.getInstance().level);var value=CASTS.get(new Key(owner,GuardianActionIdentity.cast(identity)));if(value==null)throw new IllegalStateException("A source-published MC cast clock is required");return value;}
+     /** Motion retains its own measured clock when its old world is disposed;
+@@ -100,7 +114,19 @@
+         float delta=Double.isNaN(e.lastFrameSeconds)?0:(float)Math.max(0,seconds-e.lastFrameSeconds);
+         e.lastFrameSeconds=seconds;return e.frame=new FrameTime(renderFrame,ordinal,time,seconds,delta);
+     }
+-
++    /** Bounded opt-in diagnostic: prove an actual setter moved raw time backwards
++     * after this accepted cast, rather than inferring it from marker arrival. */
++    public static boolean observedBackwardCorrectionSinceReceipt(int owner,long identity,long atLeastTicks){
++        var e=require(owner,identity);return CORRECTIONS.stream().anyMatch(c->c.monotonicNanos()>=e.receivedNanos&&c.previousWorldTick()-c.packetWorldTick()>=atLeastTicks);
++    }
++    public static Map<String,Object> diagnostic(int owner,long identity,float partial){
++        var e=require(owner,identity);var row=new LinkedHashMap<String,Object>();row.put("policy","MC_SERVER_PUBLICATION_AGE_PLUS_CONTINUOUS_RECEIPT_ORDINAL");
++        row.put("server_start_tick",e.clock.serverStart());row.put("initial_server_publication_tick",e.clock.serverPublication());row.put("publication_age_ticks",e.clock.publicationAgeTicks());
++        row.put("receipt_ordinal",e.clock.receivedOrdinal());row.put("receipt_world_tick",e.receivedWorldTick);row.put("receipt_monotonic_nanos",e.receivedNanos);
++        row.put("simulation_tick_ordinal",ordinal);row.put("elapsed_ticks",e.clock.elapsedTicks(localTime(partial)));row.put("raw_world_tick",level.getGameTime());row.put("corrections",List.copyOf(CORRECTIONS));
++        row.put("actual_later_publication_floors",List.copyOf(e.publications));
++        row.put("one_way_network_latency_recovered",false);return row;
++    }
+     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void beginFrame(RenderFrameEvent.Pre event){
+         sync(Minecraft.getInstance().level);if(level==null)return;renderFrame++;inFrame=false;
+         double publicationTime=localTime(event.getPartialTick().getGameTimeDeltaPartialTick(false));

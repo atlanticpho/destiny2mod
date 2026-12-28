@@ -1,0 +1,21 @@
+// Independent before-only probe run definitions. Keeps the current41 build.gradle receipt unchanged.
+allprojects {
+    afterEvaluate { p ->
+        if (p == p.rootProject) {
+            p.extensions.getByName('neoForge').runs {
+                guardianGlideOverlayHostProbe {
+                    client()
+                    gameDirectory = p.file('E:/destiny2mod-workspace/validation/runs/guardian-glide-overlay-host')
+                    systemProperty 'destiny2mod.guardianGlideOverlayClientProbe', 'host'
+                    programArguments.addAll '--username', 'OverlayHost', '--quickPlaySingleplayer', 'ghost-preview', '--width', '960', '--height', '540'
+                }
+                guardianGlideOverlayObserverProbe {
+                    client()
+                    gameDirectory = p.file('E:/destiny2mod-workspace/validation/runs/guardian-glide-overlay-observer')
+                    systemProperty 'destiny2mod.guardianGlideOverlayClientProbe', 'observer'
+                    programArguments.addAll '--username', 'OverlayViewer', '--quickPlayMultiplayer', '127.0.0.1:25585', '--width', '960', '--height', '540'
+                }
+            }
+        }
+    }
+}

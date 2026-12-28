@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/AbilityClient.java
++++ b/com/atlanticpho/destiny2mod/client/AbilityClient.java
+@@ -304,7 +304,7 @@
+     }
+     private static void guardSlot(net.minecraft.client.gui.GuiGraphics g,Minecraft mc){
+         boolean effigy=mc.player.getMainHandItem().getItem() instanceof com.atlanticpho.destiny2mod.item.SourceEffigyOrbItem;
+-
++        if(effigy&&Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))effigyGuardHudFrames++;
+         float fraction=effigy?com.atlanticpho.destiny2mod.combat.SourceEffigyOrbCombat.energyFraction(mc.player.getMainHandItem())
+             :com.atlanticpho.destiny2mod.client.input.SourceSwordInput.energyFraction(mc.player,mc.player.getMainHandItem());
+         g.fill(53,-1,77,23,fraction>0?0xffa5dceb:0xff87919a);g.fill(54,0,76,22,0xb92d4653);

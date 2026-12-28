@@ -1,0 +1,40 @@
+{
+  "artifact": "build\\releases\\destiny2mod-1.0.0-backpack-layout-keys.jar",
+  "bytes": 368431480,
+  "sha256": "dafa3b44ad966b45f715b18ce0e1982543cbdefe433fcdaaba0f391bff835ba3",
+  "checks": {
+    "unified_backpacks": {
+      "result": "PASS",
+      "log": "build/backpack-layout-keybindings-smoke.log"
+    },
+    "without_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-layout-no-mods.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-layout-production.log"
+    }
+  },
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "user_instance_replaced": false,
+  "user_rider_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "previews": "docs/menu/previews/2026-10-01-layout-keys",
+  "verified": [
+    "Actual Sophisticated 3.26.6.2174, Core 1.5.2.2343, Traveler 10.1.39 jars",
+    "Automatic 2x2/3x3 after crafting upgrade install/remove, exact ingredients and input return",
+    "Fixed inventory/crafting/storage regions and 23 percent inline upgrade controls at GUI 2/3",
+    "Native feeding settings, 30 levels XP store/return and 1000 mB water in each backpack",
+    "Native backpack keyboard bindings J/K, shared B, and mouse binding open unified inventory",
+    "Rebound page/back/close/quick-move actions and live labels; mouse-bound page action",
+    "Creative catalog/search/player inventory/destroy server transactions",
+    "No optional backpack mods client regression",
+    "Updated interactive preview auto craft, dynamic labels, no JS errors and no 380px overflow"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Not every native upgrade or version adapted; advanced filtering options remain incomplete",
+    "Interactive preview uses fixture capabilities and bindings; actual game reads native menus and KeyMapping"
+  ]
+}

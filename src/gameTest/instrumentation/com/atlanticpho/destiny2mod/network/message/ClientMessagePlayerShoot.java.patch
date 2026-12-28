@@ -1,0 +1,21 @@
+--- a/com/atlanticpho/destiny2mod/network/message/ClientMessagePlayerShoot.java
++++ b/com/atlanticpho/destiny2mod/network/message/ClientMessagePlayerShoot.java
+@@ -52,7 +52,9 @@
+         data.shotMuzzleThirdPerson=thirdPerson;
+         try{
+             var result=operator.shootReceived(entity::getXRot,entity::getYRot,receivedAt);
+-
++            if(TRACE)com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info(
++                "[ShotIngress] gun={} instance={} request={} arrival={} process={} result={}",
++                gunId,weaponInstance,timestamp,receivedAt,processing,result);
+             if(result!=com.atlanticpho.destiny2mod.api.entity.ShootResult.SUCCESS)
+                 com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.debug("Shot {} refused for {}: {}",timestamp,gunId,result);
+             reply(entity,result==com.atlanticpho.destiny2mod.api.entity.ShootResult.SUCCESS);
+@@ -62,6 +64,7 @@
+     private void reply(ServerPlayer player,boolean accepted){
+         com.atlanticpho.destiny2mod.network.NetworkHandler.sendToClientPlayer(new ShotReceipt(timestamp,accepted),player);
+     }
++    private static final boolean TRACE=Boolean.getBoolean("destiny2mod.collectionBatchSmoke");
+     public static void handle(ClientMessagePlayerShoot message, IPayloadContext context) {
+         // Never decode an authoritative time from a client packet.
+         long receivedAt=System.nanoTime();

@@ -1,0 +1,46 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeHammerOfSolDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeHammerOfSolDamage.java
+@@ -37,7 +37,8 @@
+             boolean visible,float amount,float before,float after,boolean accepted){}
+     private record Pending(Entity target,Kind kind,double distanceSource,float weight,boolean visible,float amount){}
+     private static final Set<GuardianSkillProjectileEntity> CONTACTED=Collections.newSetFromMap(new WeakHashMap<>());
+-
++    private static final Map<Long,List<Attempt>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static List<Attempt> diagnosticAttempts(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static float weight(double normalizedDistance){
+         if(!Double.isFinite(normalizedDistance))throw new IllegalArgumentException("Finite source radial input required");
+         return NativeHammerOfSolDamageCurves.sample((float)normalizedDistance,0).x();
+@@ -81,23 +82,25 @@
+         long tick=owner.level().getGameTime();
+         for(var row:pending){
+             var event=new Event(row.kind,projectile.castIdentity(),tick,projectile.getId());
+-            float amount=row.amount*row.weight;boolean accepted=false;
++            float amount=row.amount*row.weight;boolean accepted=false;float before,after;
+             if(row.target instanceof LivingEntity target){
+-
++                before=target.getHealth();
+                 if(row.visible&&row.weight>0&&Float.isFinite(amount)&&amount>0){
+                     accepted=SkillElementCombat.hurt(owner,target,ArmorStat.SUPER,GuardianElement.SOLAR,amount,projectile,event);
+                     if(accepted)SkillElementCombat.apply(owner,target,projectile.payload(),point);
+                 }
+-
++                after=target.getHealth();
+             }else if(row.target instanceof BarricadeEntity wall){
+-
++                before=wall.health();
+                 if(row.visible&&row.weight>0&&Float.isFinite(amount)&&amount>0)
+-                    wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(projectile,owner),ArmorStat.SUPER,true,event),amount);
+-
++                    accepted=wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(projectile,owner),ArmorStat.SUPER,true,event),amount);
++                after=wall.health();
+             }else throw new IllegalStateException("Unbound Hammer of Sol MC recipient");
+-
++            if(Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness"))
++                DIAGNOSTIC.computeIfAbsent(projectile.castIdentity(),k->new ArrayList<>()).add(new Attempt(
++                    row.target.getId(),direct==null?-1:direct.getId(),event,row.distanceSource,row.weight,row.visible,amount,before,after,accepted));
+         }
+-
++        while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
+     }
+     private static boolean finite(Vec3 p){return p!=null&&Double.isFinite(p.x)&&Double.isFinite(p.y)&&Double.isFinite(p.z);}
+     private static Vec3 closestPoint(BarricadeEntity wall,Vec3 point){

@@ -1,0 +1,34 @@
+--- a/com/atlanticpho/destiny2mod/client/render/armor/NativeGuardianFirstPersonRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/armor/NativeGuardianFirstPersonRenderer.java
+@@ -33,6 +33,7 @@
+         String actualDrawTexture,NativeGuardianFPAssets.Pose targetPose,Float targetPixelsPerSourceUnit,
+         float sourceToTargetScale,String unitPolicy) {}
+     /** Optional actual-hand-pass witness. Disabled in ordinary rendering. */
++    public static java.util.function.Consumer<ArmCameraSample> armCameraProbe;
+     private static final MultiBufferSource.BufferSource BUFFERS=MultiBufferSource.immediate(new ByteBufferBuilder(65536));
+     private record SkinShape(ModelPart model) {}
+     private static final Map<Integer,SkinShape> SKIN=new HashMap<>();
+@@ -105,8 +106,21 @@
+             for(boolean left:new boolean[]{true,false}){
+                 if(!left&&golden==null&&held!=com.atlanticpho.destiny2mod.network.VoidGrenadeHand.Stage.END)continue;
+                 var target=golden==null?clip.sample(left,time):com.atlanticpho.destiny2mod.client.render.NativeHunterGoldenHeldSource.firstPersonArm(left,golden);
+-                draw(event,player,target,left,art);
+-
++                var drawTexture=draw(event,player,target,left,art);
++                if(armCameraProbe!=null){
++                    var arm=golden==null?target:clip.sample(left,time);
++                    var copy=new NativeGuardianFPAssets.Pose(new Vector3f(arm.shoulder()),new Quaternionf(arm.upper()),
++                        new Quaternionf(arm.elbow()),arm.upperLength(),arm.lowerLength(),new Quaternionf(arm.wrist()));
++                    var actualTarget=new NativeGuardianFPAssets.Pose(new Vector3f(target.shoulder()),new Quaternionf(target.upper()),
++                        new Quaternionf(target.elbow()),target.upperLength(),target.lowerLength(),new Quaternionf(target.wrist()));
++                    armCameraProbe.accept(new ArmCameraSample(action,clip.sourceClip(),time,left,copy,
++                        art==null?"skin_"+player.getSkin().model():art.texture().toString(),
++                        new org.joml.Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).mul(pose.last().pose()),
++                        new org.joml.Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix()),drawTexture.toString(),actualTarget,
++                        golden==null?null:com.atlanticpho.destiny2mod.client.render.NativeHunterGoldenFpUnits.TARGET_PIXELS_PER_SOURCE_UNIT,
++                        golden==null?1f:com.atlanticpho.destiny2mod.client.render.NativeHunterGoldenFpUnits.SOURCE_TO_TARGET,
++                        golden==null?"ordinary_FP_units_unchanged":com.atlanticpho.destiny2mod.client.render.NativeHunterGoldenFpUnits.POLICY));
++                }
+             }
+             if(golden!=null||held==com.atlanticpho.destiny2mod.network.VoidGrenadeHand.Stage.END)com.atlanticpho.destiny2mod.client.render.NativeSkillMeshRenderer.firstPerson(pose,BUFFERS,event.getPackedLight(),player,clip,time,event.getPartialTick());
+             BUFFERS.endBatch();

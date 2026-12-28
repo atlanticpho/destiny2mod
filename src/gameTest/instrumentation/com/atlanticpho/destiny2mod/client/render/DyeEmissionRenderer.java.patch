@@ -1,0 +1,56 @@
+--- a/com/atlanticpho/destiny2mod/client/render/DyeEmissionRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/DyeEmissionRenderer.java
+@@ -28,11 +28,19 @@
+     private static MultiBufferSource.BufferSource emissionBuffers;
+     private static final Map<ResourceLocation,RenderType> TYPES=new HashMap<>();
+     private static final Set<ResourceLocation> QUEUED=new HashSet<>();
++    private static long draws,samples,pixels;
++    private static float[][] evaluated=new float[6][4];
++    private static String probe;
+     private DyeEmissionRenderer(){}
+     @SubscribeEvent public static void register(RegisterShadersEvent event)throws IOException{
+         event.registerShader(new ShaderInstance(event.getResourceProvider(),ResourceLocation.withDefaultNamespace("d2_dye_emission"),DefaultVertexFormat.NEW_ENTITY),value->{shader=value;TYPES.clear();});
+     }
+-    public static void clear(){TYPES.clear();QUEUED.clear();}
++    public static void clear(){TYPES.clear();QUEUED.clear();probe=null;}
++    public static long renderedDraws(){return draws;}
++    public static long depthPassedSamples(){return samples;}
++    public static long changedPixels(){return pixels;}
++    public static float[][] lastColors(){return Arrays.stream(evaluated).map(float[]::clone).toArray(float[][]::new);}
++    public static void requestPixelProbe(String label){probe=label.replaceAll("[^a-zA-Z0-9_.-]","_");}
+     public static RenderType renderType(ResourceLocation color){
+         var set=ClientSkinManager.forColor(color);
+         if(shader==null||set==null||set.dynamicEmission()==null)return null;
+@@ -55,12 +63,30 @@
+     public static void queued(ResourceLocation color){QUEUED.add(color);}
+     private static ShaderInstance configured(DynamicDyeEmission.Binding binding){
+         com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(1,binding.rawColor());
+-        DynamicDyeEmission.configure(shader,binding);
++        evaluated=DynamicDyeEmission.configure(shader,binding);
+         return shader;
+     }
++    /** Flush before another stack changes the source program; diagnostics surround only this pass. */
+     public static void flush(MultiBufferSource.BufferSource buffers,ResourceLocation color){
+         if(!QUEUED.remove(color))return;
+         var type=renderType(color);if(type==null)return;
+-        emissionBuffers.endBatch(type);
++        String label=probe;probe=null;var mc=Minecraft.getInstance();
++        var before=label==null?null:Screenshot.takeScreenshot(mc.getMainRenderTarget());
++        int query=label==null?0:GL15.glGenQueries();
++        try{
++            if(query!=0)GL15.glBeginQuery(GL15.GL_SAMPLES_PASSED,query);
++            try{emissionBuffers.endBatch(type);draws++;}finally{if(query!=0)GL15.glEndQuery(GL15.GL_SAMPLES_PASSED);}
++            if(query!=0)samples+=Integer.toUnsignedLong(GL15.glGetQueryObjecti(query,GL15.GL_QUERY_RESULT));
++            if(before!=null)try(var after=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++                long changed=0;
++                for(int y=0;y<before.getHeight();y++)for(int x=0;x<before.getWidth();x++)
++                    if((before.getPixelRGBA(x,y)&0xffffff)!=(after.getPixelRGBA(x,y)&0xffffff))changed++;
++                pixels+=changed;
++                var directory=mc.gameDirectory.toPath().resolve("source-dye-smoke");Files.createDirectories(directory);
++                before.writeToFile(directory.resolve("dye-"+label+"-before.png"));after.writeToFile(directory.resolve("dye-"+label+"-after.png"));
++                Destiny2Mod.LOGGER.info("[DyePixelAcceptance] {} changed={} cumulative_depth_samples={} colors={}",label,changed,samples,Arrays.deepToString(evaluated));
++            }
++        }catch(IOException error){Destiny2Mod.LOGGER.warn("Cannot save dye emission probe",error);}
++        finally{if(query!=0)GL15.glDeleteQueries(query);if(before!=null)before.close();}
+     }
+ }

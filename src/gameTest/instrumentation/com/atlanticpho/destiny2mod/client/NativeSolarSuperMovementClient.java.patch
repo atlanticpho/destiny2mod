@@ -1,0 +1,84 @@
+--- src\main\java\com\atlanticpho\destiny2mod\client\NativeSolarSuperMovementClient.java
++++ src\main\java\com\atlanticpho\destiny2mod\client\NativeSolarSuperMovementClient.java
+@@ -14,7 +14,7 @@
+     private static GuardianSolarSuperMotionPacket packet;
+     private static NativeSolarSuperMovement.Command command;
+     private static long latestCast,retiredCast,lastTick=-1;
+-    private static boolean initialized;
++    private static boolean initialized;private static String stopReason="";
+     private static void sync(){var mc=Minecraft.getInstance();if(world!=mc.level||owner!=mc.player){reset();world=mc.level;owner=mc.player;}}
+     public static void receive(GuardianSolarSuperMotionPacket p){
+         sync();if(world==null||owner==null||p.ownerId()!=owner.getId()||!p.owner().equals(owner.getUUID())
+@@ -22,7 +22,7 @@
+         long cast=GuardianActionIdentity.cast(p.castIdentity());
+         if(!p.start()){
+             retiredCast=Math.max(retiredCast,cast);
+-            if(packet!=null&&GuardianActionIdentity.cast(packet.castIdentity())<=cast)end();
++            if(packet!=null&&GuardianActionIdentity.cast(packet.castIdentity())<=cast)end("server_stop");
+             return;
+         }
+         if(cast<=latestCast||cast<=retiredCast)return;
+@@ -30,21 +30,21 @@
+         latestCast=cast;packet=p;
+         command=new NativeSolarSuperMovement.Command(p.inventoryHash(),p.powered(),new NativeSolarSuperMovement.Capture(
+             p.initialVelocity(),p.horizontalDirection(),p.horizontalTarget(),p.verticalTarget()));
+-        lastTick=-1;initialized=false;
+-        if(!command.active())end();
++        lastTick=-1;initialized=false;stopReason="";
++        if(!command.active())end("source_zero_duration_contact_branch");
+     }
+     /** Existing ClientTick.Post caller, after normal local lift and vanilla
+      * integration. Render frames never advance this physical command. */
+     public static void tick(){
+         sync();var mc=Minecraft.getInstance();if(command==null||owner==null||world==null||mc.isPaused())return;
+-        if(owner.onGround()&&owner.verticalCollisionBelow){end();return;}
++        if(owner.onGround()&&owner.verticalCollisionBelow){end("host_ground_contact");return;}
+         if(!owner.isAlive()||owner.isRemoved()||owner.isSpectator()||owner.isPassenger()||owner.getAbilities().flying
+             ||owner.isFallFlying()||owner.isInWaterOrBubble()||owner.isInLava()||owner.onClimbable()||owner.isSleeping()){
+-            end();return;
++            end("local_owner_ineligible");return;
+         }
+         long age=(long)Math.floor(NativeSkillClientClock.elapsedTicks(owner.getId(),packet.castIdentity(),0));
+         if(age<0||age>Math.ceil(NativeSolarSuperMovement.parameters(packet.inventoryHash(),packet.powered()).duration()/NativeSolarSuperMovement.HOST_DELTA)){
+-            end();return;
++            end("source_clock_complete");return;
+         }
+         long action=GuardianActionClient.actionInstance(owner);
+         if(action!=packet.castIdentity()||GuardianActionClient.actionKind(owner)!=NativeSolarSuperMovement.action(packet.inventoryHash())){
+@@ -57,8 +57,8 @@
+             // real identity. Natural visual completion may restore the already
+             // accepted older Flight while the source duration owns its tail.
+             if(!naturalTail){
+-                if(action>0&&GuardianActionIdentity.cast(action)>GuardianActionIdentity.cast(packet.castIdentity()))end();
+-                else if(initialized)end();
++                if(action>0&&GuardianActionIdentity.cast(action)>GuardianActionIdentity.cast(packet.castIdentity()))end("action_replaced");
++                else if(initialized)end("action_ended_before_natural_deadline");
+                 return;
+             }
+         }
+@@ -73,12 +73,21 @@
+         if(age<=command.appliedTicks())return;
+         command.skipElapsedSteps((int)age-1);
+         owner.setDeltaMovement(command.step(owner.getDeltaMovement()));
+-        if(!command.active())end();
++        if(!command.active())end("source_duration_complete");
+     }
+-    private static void end(){
++    public static NativeSolarSuperMovement.Status status(){
++        if(packet==null||command==null)return lastStatus;
++        return new NativeSolarSuperMovement.Status(packet.inventoryHash(),packet.castIdentity(),packet.powered(),command.active()&&stopReason.isEmpty(),
++            command.appliedTicks(),command.remaining(),packet.horizontalTarget(),packet.verticalTarget(),packet.initialVelocity(),packet.horizontalDirection(),
++            command.lastInput(),command.lastOutput(),stopReason);
++    }
++    private static void end(String reason){
+         if(packet!=null)retiredCast=Math.max(retiredCast,GuardianActionIdentity.cast(packet.castIdentity()));
+-        command=null;packet=null;initialized=false;
++        stopReason=reason;
++        // Keep only the bounded scalar witness; tick must not revive it.
++        lastStatus=status();command=null;packet=null;initialized=false;
+     }
+-    public static void reset(){world=null;owner=null;packet=null;command=null;latestCast=retiredCast=0;lastTick=-1;initialized=false;}
++    private static NativeSolarSuperMovement.Status lastStatus;
++    public static void reset(){world=null;owner=null;packet=null;command=null;latestCast=retiredCast=0;lastTick=-1;initialized=false;stopReason="";lastStatus=null;}
+     private NativeSolarSuperMovementClient(){}
+ }

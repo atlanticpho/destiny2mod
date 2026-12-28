@@ -1,0 +1,29 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBladeRootMotionServer.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBladeRootMotionServer.java
+@@ -3,6 +3,8 @@
+ import com.atlanticpho.destiny2mod.combat.SourcePerkBridge;
+ import com.atlanticpho.destiny2mod.network.GuardianActionPacket;
+ import com.atlanticpho.destiny2mod.network.GuardianActionIdentity;
++import java.util.LinkedHashMap;
++import java.util.Map;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.MoverType;
+@@ -100,6 +102,17 @@
+         var velocity=p.getDeltaMovement();p.setDeltaMovement(velocity.x,s.suspendedY,velocity.z);p.fallDistance=0;
+         p.connection.resetPosition();
+     }
++    public static Map<String,Object> snapshot(ServerPlayer p){
++        var s=STATES.get(p);if(s==null)return Map.of();var out=new LinkedHashMap<String,Object>();var step=s.cursor.last();
++        out.put("identity",s.action.instance());out.put("start",s.action.start());out.put("anchor_y",s.cursor.anchorY);
++        out.put("actual_consumed_source_height",s.cursor.sourceHeight());
++        out.put("active",s.active);out.put("end",s.end);out.put("suspended_vertical_momentum",s.suspendedY);
++        out.put("no_gravity_flag_modified",false);out.put("original_dispatch_recovered",false);
++        out.put("ordinary_server_vertical_travel_suspended",s.travelMoved);
++        if(step!=null){out.put("actual_tick",step.actualTick());out.put("elapsed",step.elapsed());out.put("source_frame",step.sourceFrame());
++            out.put("wanted_dy",step.wantedDy());out.put("applied_dy",s.applied);out.put("before_y",s.beforeY);out.put("after_y",s.afterY);out.put("collision",s.collision);}
++        return Map.copyOf(out);
++    }
+     @SubscribeEvent public static void death(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p)stop(p,"death");}
+     @SubscribeEvent public static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p){stop(p,"logout");STATES.remove(p);}}
+     @SubscribeEvent public static void dimension(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p){stop(p,"dimension");STATES.remove(p);}}

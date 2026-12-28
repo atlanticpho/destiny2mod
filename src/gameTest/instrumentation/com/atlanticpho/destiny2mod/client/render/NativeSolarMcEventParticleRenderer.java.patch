@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcEventParticleRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcEventParticleRenderer.java
+@@ -137,7 +137,7 @@
+             offset+=record.rows()*16L;
+         }
+         data.flip();device.uploadMcStorage(records,0,data);
+-
++        NativeSolarFrameReceipt.domain("warlock_event_source_records");
+         //Incoming MC live-list order is the explicit host ordering policy;
+         //this is not a reconstruction of native global particle sorting.
+         for(int first=0;first<live.size();) {

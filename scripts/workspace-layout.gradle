@@ -1,0 +1,6 @@
+// Authoring, research and test environments are outside the MOD build tree.
+def externalWorkspace = providers.gradleProperty('destinyWorkspace')
+        .orElse(providers.environmentVariable('DESTINY2_WORKSPACE'))
+        .getOrElse(new File(rootDir.parentFile, 'destiny2mod-workspace').absolutePath)
+ext.destinyWorkspaceRoot = file(externalWorkspace)
+ext.workspaceFile = { String relativePath -> new File(project.ext.destinyWorkspaceRoot, relativePath) }

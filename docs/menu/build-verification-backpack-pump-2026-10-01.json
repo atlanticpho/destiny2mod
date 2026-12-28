@@ -1,0 +1,50 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-pump.jar",
+  "bytes": 368440502,
+  "sha256": "a1372a2ecbcf05d58d2b5ae7ca751614d21351ca5e6a6dd39dbfce37b199a32d",
+  "checks": {
+    "native_pump": {
+      "result": "PASS",
+      "log": "build/backpack-pump-smoke.log"
+    },
+    "existing_backpack_controls": {
+      "result": "PASS",
+      "log": "build/backpack-pump-regression.log"
+    },
+    "without_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-pump-no-optional.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-pump-production.log"
+    }
+  },
+  "optional_versions": {
+    "travelersbackpack": "10.1.39",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "sophisticatedcore": "1.5.2.2343"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-pump",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Basic and advanced native settings packets and visibility",
+    "Fluid sample set/clear/invalid-item rejection without consuming buckets or stone",
+    "Water whitelist rejects held lava bucket",
+    "Native hand input/output exactly 1000mB",
+    "Disabled upgrade stops transfers, re-enable resumes",
+    "World water source removed and tank gains exactly 1000mB",
+    "Basic pump adjacent real backpack tank input/output exactly 1000mB",
+    "Settings and fluid filter survive menu reopen; GUI scales 2 and 3",
+    "Feeding, XP, fluid tank, crafting, creative inventory and key remapping regression",
+    "Without optional jars: inventory, crafting return, S/W vault and rebindings"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Adjacent fluid handler verified with a real SB backpack tank, not every third-party pipe implementation",
+    "Default four filter slots verified; configured filter counts use the native count and wrapping",
+    "Automatic cooking filters, advanced item tag filters, sleeping bag/tools and recipe-viewer filling remain pending"
+  ]
+}

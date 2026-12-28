@@ -1,0 +1,79 @@
+--- a/com/atlanticpho/destiny2mod/client/event/FirstPersonRenderGunEvent.java
++++ b/com/atlanticpho/destiny2mod/client/event/FirstPersonRenderGunEvent.java
+@@ -66,6 +66,7 @@
+  */
+ public class FirstPersonRenderGunEvent {
+     /** Optional acceptance probe: posed model, before per-frame cleanup. */
++    public static java.util.function.Consumer<BedrockGunModel> posedModelProbe;
+     private static final SecondOrderDynamics AIMING_DYNAMICS = new SecondOrderDynamics(1.2f, 1.2f, 0.5f, 0);
+     private static SecondOrderDynamics SWITCH_VIEW_DYNAMICS;
+     private static final SecondOrderDynamics REFIT_OPENING_DYNAMICS = new SecondOrderDynamics(1.0f, 1.2f, 0.5f, 0);
+@@ -474,6 +475,51 @@
+     }
+ 
+     /** Opt-in diagnostics; ordinary weapon rendering must not format/log every animation track. */
++    private static final boolean TRACK_DEBUG = Boolean.getBoolean("destiny2mod.debugAnimationTracks");
++    private static long trackDebugLastLog = 0L;
++
++    /**
++     * 打印当前所有在跑的轨道（名称 / 运行状态 / 进度）以及关键骨骼的 offset。
++     * 用于判断某个动画通道是否被后更新的轨道覆盖、或是否卡在 transition 中。
++     */
++    private static void debugLogTracks(BedrockGunModel gunModel, Object animationController) {
++        if (!TRACK_DEBUG || !(animationController instanceof com.atlanticpho.destiny2mod.client.animation.AnimationController controller)) {
++            return;
++        }
++        long now = System.currentTimeMillis();
++        if (now - trackDebugLastLog < 150L) {
++            return;
++        }
++        trackDebugLastLog = now;
++        StringBuilder sb = new StringBuilder("[TrackDebug] ");
++        for (int track = 0; track < 40; ++track) {
++            var runner = controller.getAnimation(track);
++            if (runner == null) {
++                continue;
++            }
++            var anim = runner.getAnimation();
++            String state = runner.isRunning() ? "run" : runner.isHolding() ? "hold" : runner.isStopped() ? "stop" : runner.isPausing() ? "pause" : "idle";
++            sb.append(String.format("t%d=%s[%s p=%.3f/%.3f", track, anim.name, state,
++                runner.getProgressNs() / 1.0E9, anim.getMaxEndTimeS()));
++            if (runner.isTransitioning()) {
++                sb.append(" TRANS");
++                var to = runner.getTransitionTo();
++                if (to != null) {
++                    sb.append(String.format("->%s p=%.3f", to.getAnimation().name, to.getProgressNs() / 1.0E9));
++                }
++            }
++            sb.append("] ");
++        }
++        sb.append("| ");
++        for (String node : new String[]{"root", "righthand", "lefthand", "righthand_pos", "grip", "constraint"}) {
++            var part = gunModel.getNode(node);
++            if (part == null) {
++                continue;
++            }
++            sb.append(String.format("%s=(%.3f,%.3f,%.3f) ", node, part.offsetX, part.offsetY, part.offsetZ));
++        }
++        Destiny2Mod.LOGGER.info(sb.toString());
++    }
+ 
+     /**
+      * 判定开镜定位是否真的把 iron_view 摆到了摄像机原点：
+@@ -815,6 +861,7 @@
+                 });
+                 stateMachine.update();
+             }
++            debugLogTracks(gunModel, stateMachine == null ? null : stateMachine.getAnimationController());
+             PoseStack poseStack = event.getPoseStack();
+             boolean renderHand = gunModel.getRenderHand();
+             poseStack.pushPose();
+@@ -923,7 +970,7 @@
+                 gunModel.setRenderHand(renderHand);
+                 poseStack.popPose();
+             }
+-
++            if (posedModelProbe != null) posedModelProbe.accept(gunModel);
+         } finally {
+             try {
+                 gunModel.cleanAnimationTransform();

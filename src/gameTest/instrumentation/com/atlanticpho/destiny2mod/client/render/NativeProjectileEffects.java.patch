@@ -1,0 +1,87 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeProjectileEffects.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeProjectileEffects.java
+@@ -202,6 +202,7 @@
+     public static long renderedBillboards,renderedRibbonSegments,acceptedEntityPaths,acceptedTracerPaths;
+     /** Actual submitted geometry, including each subdivided ribbon quad. Legacy
+      * renderedRibbonSegments above continues to count source birth/layer draws. */
++    public static long bodyDrawSubmissions,hdrDrawSubmissions,bodyQuads,hdrQuads;
+     /** Mode13 keeps one budgeted source birth and its actual expanded quads
+      * distinct. These are CPU submissions, not pixel/visual acceptance. */
+     public static long stretchedBirthSubmissions,stretchedQuadSubmissions;
+@@ -213,15 +214,26 @@
+     private static final RenderStateShard.TransparencyStateShard PREMULTIPLIED=new RenderStateShard.TransparencyStateShard("source_projectile_premultiplied",()->{
+         RenderSystem.enableBlend();RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE,GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,GlStateManager.SourceFactor.ONE,GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+     },()->{RenderSystem.disableBlend();RenderSystem.defaultBlendFunc();});
++    private static final Set<Integer> PIXEL_PROBED=new HashSet<>();
++    private static final Map<Integer,Integer> PROBE_ATTEMPTS=new HashMap<>();
++    private static final Map<Integer,Integer> PIXEL_COUNTS=new HashMap<>();
++    public static int pixelChanges(int mode){return PIXEL_COUNTS.getOrDefault(mode,0);}
++    public static boolean pixelsVerified(int mode){return PIXEL_PROBED.contains(mode);}
++    /** Full-screen synchronous pixel acceptance belongs to the projectile smoke checks. */
++    public static boolean pixelProbeEnabled(){
++        return Boolean.getBoolean("destiny2mod.collectionProjectilePixels")||Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")
++            &&!"rocket_lock".equals(System.getProperty("destiny2mod.sourceSmokeScope",""));
++    }
++    public static void resetPixelProbe(){PIXEL_PROBED.clear();PROBE_ATTEMPTS.clear();PIXEL_COUNTS.clear();}
+     private NativeProjectileEffects(){}
+     static void shutdown(){BATCH.close();}
+     static void register(RegisterShadersEvent event)throws IOException {
+-        PATHS.clear();TYPES.clear();shader=null;BATCH.reset();
++        PATHS.clear();TYPES.clear();PIXEL_PROBED.clear();PROBE_ATTEMPTS.clear();shader=null;BATCH.reset();
+         event.registerShader(new ShaderInstance(event.getResourceProvider(),ResourceLocation.withDefaultNamespace("d2_projectile_batch"),DefaultVertexFormat.NEW_ENTITY),s->shader=s);
+         NativeProjectileHdr.register(event);
+     }
+     private static void changed(){
+-        var mc=Minecraft.getInstance();if(world!=mc.level){world=mc.level;PATHS.clear();}
++        var mc=Minecraft.getInstance();if(world!=mc.level){world=mc.level;PATHS.clear();PIXEL_PROBED.clear();PROBE_ATTEMPTS.clear();}
+     }
+     public static Profile profile(ResourceLocation gun){return gun==null?null:current.definitions.profiles.get(gun);}
+     static long generation(){return current.generation;}
+@@ -281,7 +293,7 @@
+     }
+     static void publish(Definitions definitions){
+         current=new Published(definitions,current.generation+1);
+-        PATHS.clear();TYPES.clear();
++        PATHS.clear();TYPES.clear();PIXEL_PROBED.clear();PROBE_ATTEMPTS.clear();
+         Destiny2Mod.LOGGER.info("[NativeProjectileEffects] profiles={}, rejected_optional={}",definitions.profiles.size(),definitions.rejected.size());
+     }
+     static Profile readProfile(Reader reader,ResourceManager manager)throws IOException{
+@@ -628,7 +640,7 @@
+                         (float)(projection.m32()-ratio*projection.m33()));
+                     depthPrepared=true;
+                 }
+-                if(draw(draw))NativeProjectileHdr.addBatch(()->draw(draw),draw.particles,draw.quads,draw.left(),draw.bottom(),draw.right(),draw.top());
++                if(draw(draw,true))NativeProjectileHdr.addBatch(()->draw(draw,false),draw.particles,draw.quads,draw.left(),draw.bottom(),draw.right(),draw.top());
+             }
+             NativeProjectileHdr.finish();
+         } finally {BATCH.endFrame();FRAME_EXPRESSIONS.clear();mv.popMatrix();RenderSystem.applyModelViewMatrix();RenderSystem.setProjectionMatrix(saved,sorting);}
+@@ -640,7 +652,7 @@
+         }
+         var a=frames[hi-1];var b=frames[hi];float f=Math.clamp((age-a[0])/(b[0]-a[0]),0,1);for(int i=0;i<out.length;i++)out[i]=a[i]+(b[i]-a[i])*f;return out;}
+     private static boolean readsFlightDepth(int mode){return mode==29||mode==32||mode==33;}
+-    private static boolean draw(NativeProjectileBatch.Draw draw){
++    private static boolean draw(NativeProjectileBatch.Draw draw,boolean probeMain){
+         var layer=draw.layer;
+         var mc=Minecraft.getInstance();var locations=layer.samplerLocations;
+         AbstractTexture base=NativeMuzzleFlash.residentTexture(locations[0]),
+@@ -675,7 +687,20 @@
+         shader.safeGetUniform("Mode").set((float)layer.mode);shader.safeGetUniform("MaskExponent").set(layer.mask_exponent);
+         shader.safeGetUniform("SourceLinearHeadFade").set(layer.source_linear_head_fade?1:0);
+         shader.safeGetUniform("SourceViewportWidth").set((float)Math.max(1,mc.getMainRenderTarget().width));
++        boolean probe=probeMain&&pixelProbeEnabled()&&!PIXEL_PROBED.contains(layer.mode);
++        var before=probe?net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget()):null;
++        int query=0;if(probe){query=org.lwjgl.opengl.GL15.glGenQueries();org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,query);}
+         draw.render(type,shader,BATCH.texture());
++        if(probeMain){bodyDrawSubmissions++;bodyQuads+=draw.quads;}
++        else {hdrDrawSubmissions++;hdrQuads+=draw.quads;}
++        int passed=0;if(probe){org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);passed=org.lwjgl.opengl.GL15.glGetQueryObjecti(query,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);org.lwjgl.opengl.GL15.glDeleteQueries(query);}
++        if(before!=null)try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++            int changed=0;for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++)if(before.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y))changed++;
++            int attempt=PROBE_ATTEMPTS.merge(layer.mode,1,Integer::sum);
++            if(attempt<=3||attempt%100==0)Destiny2Mod.LOGGER.info("[SourceProjectile] DRAW mode={} attempt={} changed={} depth={} quads={} particles={} error={}",layer.mode,attempt,changed,passed,draw.quads,draw.particles,org.lwjgl.opengl.GL11.glGetError());
++            if(attempt==3){var dir=mc.gameDirectory.toPath().resolve("screenshots/source-projectile");java.nio.file.Files.createDirectories(dir);after.writeToFile(dir.resolve("mode-"+layer.mode+"-diagnostic.png"));}
++            if(changed>0){PIXEL_PROBED.add(layer.mode);PIXEL_COUNTS.put(layer.mode,changed);var dir=mc.gameDirectory.toPath().resolve("screenshots/source-projectile");java.nio.file.Files.createDirectories(dir);before.writeToFile(dir.resolve("mode-"+layer.mode+"-before.png"));after.writeToFile(dir.resolve("mode-"+layer.mode+"-after.png"));Destiny2Mod.LOGGER.info("[SourceProjectile] PIXELS mode={} changed={}",layer.mode,changed);}
++        }catch(IOException e){throw new IllegalStateException(e);}
+         return true;
+     }
+ }

@@ -1,0 +1,105 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeProjectileHdr.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeProjectileHdr.java
+@@ -22,17 +22,25 @@
+     private static ShaderInstance blur,composite;
+     private static boolean unbounded,hasBounds;
+     private static float minX,minY,maxX,maxY;
++    private static long logicalDraws,quads;
+     private static ProjectileHdrRegion.Rect previous=ProjectileHdrRegion.EMPTY;
++    public static int verifiedBloomPixels;
+ 
+     /** CPU timings describe submission work, not GPU completion. Pixel counts
+      * describe actual scissored workloads; asynchronous GPU profiling is owned
+      * by the render benchmark, not a glFinish/readback in normal rendering. */
++    public record Stats(int submissions,long logicalDraws,long quads,boolean bounded,
++        boolean borrowedDepth,int depthCopies,long clearPixels,long blurPixels,
++        long compositePixels,long radianceCpuNanos,long postCpuNanos,long totalCpuNanos) {}
++    private static final Stats EMPTY=new Stats(0,0,0,false,false,0,0,0,0,0,0,0);
++    private static Stats lastStats=EMPTY;
+     private NativeProjectileHdr(){}
++    public static Stats stats(){return lastStats;}
+ 
+     static void register(RegisterShadersEvent event)throws IOException{
+         event.registerShader(new ShaderInstance(event.getResourceProvider(),ResourceLocation.withDefaultNamespace("d2_projectile_blur"),DefaultVertexFormat.POSITION_TEX),s->blur=s);
+         event.registerShader(new ShaderInstance(event.getResourceProvider(),ResourceLocation.withDefaultNamespace("d2_projectile_bloom"),DefaultVertexFormat.POSITION_TEX),s->composite=s);
+-        release();
++        release();verifiedBloomPixels=0;
+     }
+     static void release(){
+         BLOOM.close();
+@@ -40,7 +48,7 @@
+         begin();
+     }
+     static void begin(){
+-        DRAWS.clear();unbounded=hasBounds=false;
++        DRAWS.clear();unbounded=hasBounds=false;logicalDraws=quads=0;lastStats=EMPTY;
+     }
+     /** Compatibility path: an unknown footprint always receives the original
+      * full-screen HDR work, so callers cannot accidentally truncate light. */
+@@ -52,7 +60,7 @@
+     static void addBatch(Runnable draw,int sourceDraws,long sourceQuads,
+         float left,float bottom,float right,float top){
+         if(blur==null||composite==null)return;
+-        DRAWS.add(draw);
++        DRAWS.add(draw);logicalDraws+=Math.max(1,sourceDraws);quads+=Math.max(0,sourceQuads);
+         if(!Float.isFinite(left)||!Float.isFinite(bottom)||!Float.isFinite(right)
+             ||!Float.isFinite(top)||left>right||bottom>top){unbounded=true;return;}
+         if(!hasBounds){minX=left;minY=bottom;maxX=right;maxY=top;hasBounds=true;}
+@@ -61,14 +69,17 @@
+ 
+     static void finish(){
+         if(DRAWS.isEmpty())return;
++        long start=System.nanoTime();
+         var mc=Minecraft.getInstance();var main=mc.getMainRenderTarget();
+         var region=unbounded||!hasBounds?ProjectileHdrRegion.full(main.width,main.height)
+             :ProjectileHdrRegion.fromNdc(main.width,main.height,minX,minY,maxX,maxY);
+         if(region.empty()){
++            lastStats=new Stats(DRAWS.size(),logicalDraws,quads,true,false,0,0,0,0,0,0,System.nanoTime()-start);
+             DRAWS.clear();return;
+         }
+         var state=new PostProcess.State();
+-        boolean borrowed=false;
++        boolean borrowed=false;long radianceNanos=0,postNanos=0,clearPixels=0,blurPixels=0;
++        int submissions=DRAWS.size();
+         try{
+             RenderSystem.disableScissor();
+             if(!BLOOM.matches(main)){
+@@ -83,24 +94,38 @@
+             // Both blur intermediates are cleared before their inputs can be
+             // sampled; pixels outside their current support remain exact zero.
+             PostProcess.clear(BLOOM.hdr(),clearRegion);PostProcess.clear(a,halfClear);PostProcess.clear(b,halfClear);
++            clearPixels=clearRegion.pixels()+2*halfClear.pixels();
+             borrowed=BLOOM.bindReadOnlyDepth(main);
+             BLOOM.hdr().bindWrite(true);PostProcess.scissor(region);
+             RenderSystem.enableDepthTest();RenderSystem.depthFunc(GL11.GL_LEQUAL);RenderSystem.depthMask(false);
+             // A packed depth/stencil source is borrowed for its depth aspect
+             // only. Never allow a caller's stencil operations to mutate it.
+             GL11.glDisable(GL11.GL_STENCIL_TEST);
++            long drawStart=System.nanoTime();
+             for(var draw:DRAWS)draw.run();
++            radianceNanos=System.nanoTime()-drawStart;
++            long postStart=System.nanoTime();
+             BLOOM.blur(blur,halfRegion);
++            blurPixels=2*halfRegion.pixels();
+             main.bindWrite(true);PostProcess.scissor(region);RenderSystem.enableBlend();
+             RenderSystem.blendEquation(GL14.GL_FUNC_ADD);
+             RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE,GlStateManager.DestFactor.ONE,GlStateManager.SourceFactor.ZERO,GlStateManager.DestFactor.ONE);
+             RenderSystem.setShaderTexture(0,b.getColorTextureId());
++            boolean probe=NativeProjectileEffects.pixelProbeEnabled()&&verifiedBloomPixels==0;
++            var before=probe?net.minecraft.client.Screenshot.takeScreenshot(main):null;
+             PostProcess.quad(composite);
++            if(before!=null)try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(main)){
++                int changed=0;for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++)if(before.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y))changed++;
++                if(changed>0){verifiedBloomPixels=changed;var dir=mc.gameDirectory.toPath().resolve("screenshots/source-projectile");java.nio.file.Files.createDirectories(dir);before.writeToFile(dir.resolve("bloom-before.png"));after.writeToFile(dir.resolve("bloom-after.png"));com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SourceProjectile] HDR_BLOOM_PASS pixels={}",changed);}
++            }catch(IOException e){throw new IllegalStateException(e);}
++            postNanos=System.nanoTime()-postStart;
+             previous=region;
+         }finally{
+             if(borrowed)BLOOM.detachDepth();
+             DRAWS.clear();main.bindWrite(true);
+             state.close();
++            lastStats=new Stats(submissions,logicalDraws,quads,!unbounded&&hasBounds,borrowed,borrowed?0:1,
++                clearPixels,blurPixels,region.pixels(),radianceNanos,postNanos,System.nanoTime()-start);
+         }
+     }
+ }

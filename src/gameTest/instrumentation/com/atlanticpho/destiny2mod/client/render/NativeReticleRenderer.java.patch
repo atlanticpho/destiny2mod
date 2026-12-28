@@ -1,0 +1,26 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeReticleRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeReticleRenderer.java
+@@ -27,6 +27,7 @@
+ public final class NativeReticleRenderer {
+     private static final String[] FLOW_ROWS={"FlowCb7","FlowCb8","FlowCb9","FlowCb10","FlowCb11","FlowCb12","FlowCb13","FlowCb14","FlowCb15","FlowCb16"};
+     /** Observation only; unset in normal play. Runs after the actual GL draw. */
++    public static java.util.function.BiConsumer<ShaderInstance,float[][]> drawnMeshProbe;
+     private static ShaderInstance shader;
+     private static final Matrix4f worldProjection=new Matrix4f();
+     private static boolean projectionReady;
+@@ -138,7 +139,14 @@
+                 for(var triangle:layer.sourceMesh.triangles)for(int v:triangle)
+                     mesh.addVertex(pose,points[2*v],points[2*v+1],0).setUv(layer.sourceMesh.uv[v][0],layer.sourceMesh.uv[v][1]);
+                 BufferUploader.drawWithShader(mesh.buildOrThrow());
+-
++                if(drawnMeshProbe!=null){
++                    var sampled=new float[layer.sourceMesh.uv.length][2];
++                    for(int v=0;v<sampled.length;v++){
++                        sampled[v][0]=points[2*v];
++                        sampled[v][1]=points[2*v+1];
++                    }
++                    drawnMeshProbe.accept(shader,sampled);
++                }
+             } else {
+             float x=(graphics.guiWidth()-layer.size[0])/2f+layer.offset[0],y=(graphics.guiHeight()-layer.size[1])/2f+layer.offset[1];
+             float u0=(float)layer.uv[0]/layer.textureSize[0],v0=(float)layer.uv[1]/layer.textureSize[1];

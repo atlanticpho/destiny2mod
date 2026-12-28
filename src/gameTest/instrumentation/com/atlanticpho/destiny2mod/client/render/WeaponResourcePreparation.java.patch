@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/WeaponResourcePreparation.java
++++ b/com/atlanticpho/destiny2mod/client/render/WeaponResourcePreparation.java
+@@ -313,7 +313,7 @@
+                 }
+                 NativePerkParticles.mipReads(key.gun(),samplers::add);NativeBeamEffects.mipReads(key.gun(),samplers::add);NativeProjectileEffects.mipReads(key.gun(),samplers::add);
+             }else{
+-                NativeShieldThrowEffect.mipReads(key.skill(),samplers::add);
++                NativeShieldThrowEffect.mipReads(key.skill(),samplers::add);NativeSilenceSquallEffect.mipReads(key.skill(),samplers::add);
+             }
+             var textures=Minecraft.getInstance().getTextureManager();var allDirect=List.copyOf(direct);var allSamplers=List.copyOf(samplers);
+             direct.removeIf(id->textures.getTexture(id,null)!=null);

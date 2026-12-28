@@ -1,0 +1,38 @@
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+
+// Compile units follow material references, not a weapon preload list.
+def forwardProfiles = fileTree('src/main/resources/assets') { include '**/native/*_lens.json' }
+def forwardTemplate = file('src/main/resources/assets/minecraft/shaders/core/d2_lens_current.json')
+def forwardOutput = layout.buildDirectory.dir('generated/weapon-forward-shaders')
+def generateForward = tasks.register('generateWeaponForwardShaders') {
+    inputs.files(forwardProfiles)
+    inputs.file(forwardTemplate)
+    outputs.dir(forwardOutput)
+    doLast {
+        def json = new JsonSlurper()
+        def variants = new TreeSet<Integer>()
+        forwardProfiles.each { profile ->
+            json.parse(profile).layers.each { layer ->
+                int id = layer.gear_variant ?: 0
+                if (id >= 60) variants.add(id)
+            }
+        }
+        def output = forwardOutput.get().asFile
+        def core = new File(output, 'assets/minecraft/shaders/core')
+        core.mkdirs()
+        def definition = json.parse(forwardTemplate)
+        def entries = variants.collect { variant ->
+            def name = "d2_lens_current_${variant}"
+            definition.fragment = "minecraft:${name}"
+            new File(core, name+'.json').setText(JsonOutput.toJson(definition)+'\n','UTF-8')
+            new File(core, name+'.fsh').setText("#version 150\n#define D2_CURRENT_FORWARD 1\n#define D2_CURRENT_VARIANT ${variant}\n#moj_import <destiny2_lens_core.glsl>\n",'UTF-8')
+            [variant:variant, shader:"minecraft:${name}"]
+        }
+        def index = new File(output, 'assets/destiny2mod/native/current_forward_programs.json')
+        index.parentFile.mkdirs()
+        index.setText(JsonOutput.toJson([schema:1,programs:entries])+'\n','UTF-8')
+    }
+}
+sourceSets.main.resources.srcDir(forwardOutput)
+tasks.named('processResources') { dependsOn generateForward }

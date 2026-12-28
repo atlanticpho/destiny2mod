@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-03",
+  "artifact": "build\\releases\\destiny2mod-1.0.0-emote-facing-20261003.jar",
+  "size": 364046086,
+  "sha256": "c9bfcfd7c75f67522c79e30e62a123bb56e68296f2b0a16b5fe041972e1fa95b",
+  "build": "PASS",
+  "zip_crc": "PASS",
+  "test_classes_excluded": true,
+  "emote_facing_mixin_packaged": true,
+  "client_smoke": "PASS",
+  "actual_render_frames": 1031,
+  "smoke_log": "build/emote-facing-smoke-20261003.log",
+  "build_log": "build/emote-facing-build-20261003.log",
+  "coverage": [
+    "wave",
+    "sit enter/loop/exit",
+    "toast enter/loop/exit",
+    "camera yaw/pitch independence",
+    "render field restoration",
+    "exception restoration",
+    "movement cancellation",
+    "synthetic remote player state"
+  ],
+  "not_verified": [
+    "two-client multiplayer session",
+    "all optional animation/shader combinations"
+  ],
+  "installed_in_user_instance": false
+}

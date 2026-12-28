@@ -1,0 +1,44 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeThrowingHammerPresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeThrowingHammerPresentation.java
+@@ -21,18 +21,18 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,ThrowingHammerLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static NativeSolarGrenadeFactory.Resources resources;
+     private static ClientLevel level;
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=new LinkedHashMap<>();
+     static final float SOURCE_UNITS_PER_BLOCK=NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;
+     public static boolean enabled(){return NativeThrowingHammerSourceAssetPins.RUNTIME_ADMITTED;}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
+     static Cast heldSourceCast(int owner,long identity){
+         var cast=CASTS.get(new NativeSolarGrenadeOwner.Identity(owner,identity));
+         return cast!=null&&cast.release==null&&!cast.naturalEnd?cast:null;
+     }
+-
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     static void install(NativeSolarGrenadeFactory.Resources r)throws IOException{
+         resources=r;
+     }
+@@ -43,8 +43,8 @@
+         assets.installEmitters("throwing_hammer_emitters","throwing_hammer_geometry");
+     }
+     static void retireSources(){sequences.clear();NativeThrowingHammerSockets.clear();}
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}
++    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}
+         if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     public static void receive(ThrowingHammerLifecyclePacket p){
+         if(!enabled())return;sync();if(level==null||p.castIdentity()<=0||p.ownerId()<0||p.phase()<0||p.phase()>9||p.deadline()<p.serverTick()||!finite(p.position())||!finite(p.direction())||!finite(p.normal()))return;
+@@ -54,7 +54,7 @@
+         if(p.phase()==ThrowingHammerLifecyclePacket.STOP||p.phase()==ThrowingHammerLifecyclePacket.RECOVERED||p.phase()==ThrowingHammerLifecyclePacket.CAST_END&&!p.released())retire(id,"transport_phase_"+p.phase());
+     }
+     private static void retire(NativeSolarGrenadeOwner.Identity id){retire(id,"capacity");}
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);RETIRED.put(id,reason);while(RETIRED.size()>512)RETIRED.remove(RETIRED.keySet().iterator().next());if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+     static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&PACKETS.isEmpty())return List.of();
+         if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();double now=(level.getGameTime()+partial)/20.;

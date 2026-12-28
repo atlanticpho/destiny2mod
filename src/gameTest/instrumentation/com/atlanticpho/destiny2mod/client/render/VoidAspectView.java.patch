@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/client/render/VoidAspectView.java
++++ b/com/atlanticpho/destiny2mod/client/render/VoidAspectView.java
+@@ -70,7 +70,8 @@
+                 ||e.kind()==GUARD||e.kind()==BLOCK||e.kind()==WAVE||e.kind()==TETHER));
+         if(transition){
+             track.camera=old.camera;
+-
++            if(NativeSolarGrenadeAudio.mixProbe!=null)
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[VoidFx] release transition id={} skew={}",e.id(),e.start()-level.getGameTime());
+         }
+         if(e.kind()==THROW||e.kind()==AIR_THROW){
+             // Only a matching release in this server tick may hand its lens to the throw.

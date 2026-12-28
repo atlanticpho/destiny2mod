@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeWellPersistentScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeWellPersistentScene.java
+@@ -137,6 +137,8 @@
+         // Gameplay ownership must not turn this fixed field into that player.
+         float localPlayer=cast.viewerActor()==actorId()?1:0;
+         var snapshot=NativeSolarObjectChannels.writeOriginal(List.of(row(0xEC8490C7,local.value),row(0x414428AF,splat(remaining)),row(0xE729F6E8,splat(relation)),row(0x862F5E31,splat(normalizedFieldDeficit(fieldHealth,fieldMaxHealth))),row(0xDC44E70B,splat(localPlayer)),new NativeSolarObjectChannels.Row(NativeWellFieldGraph.KEY,fieldGraph.currentOriginalImport()),new NativeSolarObjectChannels.Row(NativeWellFieldGraph.GATE_KEY,fieldGraph.currentGateOriginalImport())));
++        long serial=NativeSolarFrameReceipt.pendingSerial();
++        if(serial>0){actualNamedSnapshot=snapshot;actualNamedFrame=GuardianPoseSockets.frame();actualNamedReceiptSerial=serial;}
+         return snapshot;
+     }
+     /** C3A668/1724420: source selector0, flags3 => (maximum-current)/maximum. */

@@ -1,0 +1,58 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-traveler-abilities.jar",
+  "bytes": 368449977,
+  "sha256": "3be830c0798d0a21b5e3e1777f5bdc6cf80d9c9c7b9f3a0070fad8259cf2a7e9",
+  "checks": {
+    "native_traveler_abilities": {
+      "log": "build/backpack-traveler-abilities-smoke.log",
+      "result": "PASS"
+    },
+    "existing_backpack_controls": {
+      "log": "build/backpack-traveler-abilities-regression.log",
+      "result": "PASS"
+    },
+    "without_optional_mods": {
+      "log": "build/backpack-traveler-abilities-no-optional.log",
+      "result": "PASS"
+    },
+    "production_build": {
+      "log": "build/backpack-traveler-abilities-production.log",
+      "result": "PASS"
+    }
+  },
+  "optional_versions": {
+    "travelersbackpack": "10.1.39",
+    "sophisticatedcore": "1.5.2.2343",
+    "sophisticatedbackpacks": "3.26.6.2174"
+  },
+  "previews": "docs/menu/previews/2026-10-01-traveler-abilities",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Standard backpack and inventory-carried diamond backpack have no worn ability controls",
+    "Curios-worn owner exposes native ability toggle on same page; opening preserves explicit off",
+    "Native ActionType 14 enables and disables actual diamond armor attribute modifier",
+    "Reopening preserves ability component state",
+    "Global and per-item server config disable button and reject stale action callback",
+    "Chicken native cooldown synced from server; decreases while page open and ability off",
+    "Native chicken first-switch initializes configured cooldown; reopen preserves off and cooldown",
+    "GUI scales 2 and 3 screenshots inspected",
+    "Both-backpack regression: feeding, XP pumps, fluids, crafting, creative and rebound shortcuts",
+    "No optional mods: base menus, crafting and vertical vault navigation"
+  ],
+  "test_fixture_notes": [
+    "Isolated integrated-server smoke world; no user-instance config edits",
+    "Per-item permission test temporarily removes diamond from native ALLOWED_ABILITIES then restores it",
+    "Chicken cooldown is seeded to 440 ticks and later zero only as test fixtures; subsequent first-switch uses native configured cooldown",
+    "First test attempt failed on package-private test reflection; fixed test helper and complete rerun passed",
+    "Missing optional recipe warnings expected in shared smoke world when optional mods removed"
+  ],
+  "limits": [
+    "Remote multiplayer, another player opening worn backpack, and full user modpack not tested",
+    "Native ability dispatch applies to dynamic native item list; only diamond attribute effect and chicken cooldown individually tested",
+    "Placed-backpack interface remains native; recipe-viewer filling and other unadapted upgrades remain pending",
+    "Client displays synchronized native cooldown updates, without client-side interpolation"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

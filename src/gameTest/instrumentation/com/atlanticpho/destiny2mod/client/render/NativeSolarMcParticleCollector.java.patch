@@ -1,0 +1,373 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleCollector.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleCollector.java
+@@ -16,9 +16,11 @@
+ /** One complete MC particle frame: original Work4 -> CPU records -> owned
+  * category22 field -> original birth/update CS -> original prepare CS ->
+  * original geometry/materials/MRT. MC owns storage and cast identities only.
++ * Neither constructing this class nor its receipt API opens runtime admission.
+  */
+ @NativeRenderLayout.Root
+ final class NativeSolarMcParticleCollector implements AutoCloseable {
++    private static final java.util.Set<String> TRIPMINE_STATE_SAMPLES=new java.util.HashSet<>();
+     interface Source {
+         NativeSolarGrenadeOwner.Identity identity();
+         NativeSkillParticleBatch particles();
+@@ -26,7 +28,10 @@
+         default float frameDeltaSeconds(float sharedDeltaSeconds){return sharedDeltaSeconds;}
+         default double frameSeconds(double sharedSeconds){return sharedSeconds;}
+     }
++    /** Identity of the sequence that actually submitted a raster. Several
++     * sources can share a cast id. Only the frame probe requests this. */
+     interface SequenceSource extends Source {
++        long probeInventory();
+         int sequence();
+     }
+     record View(Source cast,NativeSolarMcSharedBindings.Frame shared,
+@@ -42,6 +47,17 @@
+     record Raster(int sourcePass,int resolutionGroup,String material,
+                   NativeSolarMcParticleRenderer.Inputs vertex,NativeSolarMcParticleRenderer.Inputs pixel,
+                   NativeSolarMcParticleRenderer.Geometry geometry,int passDefaults,int passOverride,int sourceSortKey) {}
++    record Receipt(NativeSolarGrenadeOwner.Identity cast,long frameSerial,int cpuBirths,int cpuUpdates,int cpuLive,
++                   int gpuBirthDispatches,int gpuUpdateDispatches,int gpuPrepareDispatches,int rasterDraws,
++                   List<String> cpuTags,List<String> gpuTags,List<String> rasterTags) {
++        Receipt {cpuTags=List.copyOf(cpuTags);gpuTags=List.copyOf(gpuTags);rasterTags=List.copyOf(rasterTags);}
++    }
++    private static final class Counters {
++        int cpuBirths,cpuUpdates,cpuLive,gpuBirths,gpuUpdates,gpuPrepares,rasters;
++        final Set<String>cpuTags=new LinkedHashSet<>(),gpuTags=new LinkedHashSet<>(),rasterTags=new LinkedHashSet<>();
++        Receipt snapshot(NativeSolarGrenadeOwner.Identity cast,long serial){return new Receipt(cast,serial,cpuBirths,cpuUpdates,cpuLive,
++                gpuBirths,gpuUpdates,gpuPrepares,rasters,List.copyOf(cpuTags),List.copyOf(gpuTags),List.copyOf(rasterTags));}
++    }
+     private final class CastState implements AutoCloseable {
+         final ByteBuffer history=ByteBuffer.allocateDirect(4*32).order(ByteOrder.LITTLE_ENDIAN);
+         final NativeSolarMcParticleRecords records=new NativeSolarMcParticleRecords(math);
+@@ -51,15 +67,16 @@
+     }
+     private record Work(View view,CastState owner,NativeSolarMcParticleRecords.Updated frame,int cpuOffset,
+                         int gpuOffset,int preparedOffset,int recordCount,int historyOffset,boolean cpuPrepared,List<Map<String,float[]>> groupBuffers,
+-                        NativeSolarMcParticleScopes.GroupInputs[] inputs,float deltaSeconds) {}
++                        NativeSolarMcParticleScopes.GroupInputs[] inputs,float deltaSeconds,NativeSolarParticleTransformPack.Packed transforms) {}
+     /** One source advance, whose prepared buffers remain live through the
+      * world's field/lighting/colour passes. Rendering it never advances RNG. */
+     static final class Prepared {
+         private final List<View> views;
+         private final List<Work> works;
++        private final Map<NativeSolarGrenadeOwner.Identity,Counters> counts;
+         private final List<Raster> rasters;
+-        private Prepared(List<View> views,List<Work> works,List<Raster> rasters){
+-            this.views=views;this.works=works;this.rasters=rasters;
++        private Prepared(List<View> views,List<Work> works,Map<NativeSolarGrenadeOwner.Identity,Counters> counts,List<Raster> rasters){
++            this.views=views;this.works=works;this.counts=counts;this.rasters=rasters;
+         }
+     }
+     private final NativeSolarSourceAssets assets;
+@@ -81,6 +98,7 @@
+         var result=new ArrayList<View>();for(var view:views)if(seen.add(view.cast()))result.add(view);
+         return result;
+     }
++    private List<Receipt>receipts=List.of();
+     NativeSolarMcParticleRenderer sourceRaster(){return renderer;}
+ 
+     NativeSolarMcParticleCollector(NativeSolarResourceGeneration generation) {
+@@ -115,17 +133,37 @@
+         if(!Float.isFinite(deltaSeconds)||deltaSeconds<0)throw new IllegalArgumentException("Actual MC render delta required");
+         views=distinctSources(views);
+         Set<NativeSolarGrenadeOwner.Identity>live=new LinkedHashSet<>(keepAlive);for(var view:views)live.add(view.cast().identity());
+-        retireAbsent(live);List<Work>works=new ArrayList<>();
++        long t0=System.nanoTime(),scopeNanos=NativeSolarGlScope.diagnosticNanos(),scopeCount=NativeSolarGlScope.diagnosticCount();
++        retireAbsent(live);List<Work>works=new ArrayList<>();Map<NativeSolarGrenadeOwner.Identity,Counters>counts=new LinkedHashMap<>();
++        //Collect each live cast exactly once. Receipt readers never advance
++        //source clocks, random state, births or record compaction.
+         int[] starts=new int[views.size()+1];int ordinalEnd=0;
+         for(View view:views) {
++            var key=view.cast().identity();Counters count=counts.get(key);if(count==null){count=new Counters();counts.put(key,count);}
+             CastState owner=stateFor(view.cast());int cpuCursor=0,gpuCursor=0,preparedCursor=0;
+             view.cast().refreshParticlePlacements();
+             float castDelta=view.cast().frameDeltaSeconds(deltaSeconds);
+             if(!Float.isFinite(castDelta)||castDelta<0)throw new IllegalArgumentException("Actual cast frame delta required");
+             var updates=owner.records.advance(view.cast().particles(),view.shared().values().camera(),castDelta,NativeSkillSourceSpaceCompatibility.hostParticleGravitySourceUnitsPerSecondSquared());
++            if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC&&Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticFlight"))for(var value:updates)
++                if(value.collected().source().tag().equals("80C3571F"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] projectile sprite tick={} pose={} distanceFade32={} records={}",net.minecraft.client.Minecraft.getInstance().level.getGameTime(),java.util.Arrays.toString(value.collected().poses().getFirst().positionScale()),java.util.Arrays.toString(value.collected().effect().CPU.sourceState().originalUncheckedDescriptor(32,1)),value.groups().stream().mapToInt(g->g.records.size()).sum());
+             for(var updated:updates) {
+-                var cpu=updated.collected().cpuSource();int total=0;
+-                for(var group:updated.groups()){total+=group.records.size();}
++                var cpu=updated.collected().cpuSource();int total=0,birthCount=0;
++                for(var group:updated.groups()){total+=group.records.size();birthCount+=group.newBirths;}
++                if(Boolean.getBoolean("destiny2mod.tripmineSignalProbe")&&view.cast() instanceof NativeTripmineGrenadePresentation.Cast mine&&mine.field!=null){
++                    long age=net.minecraft.client.Minecraft.getInstance().level.getGameTime()-mine.field.serverTick();
++                    String tag=updated.collected().source().tag();String token=key+":"+tag+":"+age;
++                    long triggerAge=mine.trigger==null?-1:net.minecraft.client.Minecraft.getInstance().level.getGameTime()-mine.trigger.serverTick();
++                    if(((age==4||age==42||age==45)&&java.util.Set.of("80C44B6D","80C44B74","80C44B76","80C44B7D").contains(tag)
++                        ||triggerAge>=0&&triggerAge<18&&java.util.Set.of("80C44B5C","80C44B5E","80C44B63").contains(tag))&&TRIPMINE_STATE_SAMPLES.add(token)){
++                        var dump=new StringBuilder();
++                        for(var group:updated.groups())if(!group.records.isEmpty()){
++                            var state=group.records.getFirst().state;
++                            for(int row=0;row<Byte.toUnsignedInt(cpu.sourceByte(0x14C));row++)dump.append(row).append(':').append(state.originalWrittenMask(1,row)).append('=').append(java.util.Arrays.toString(state.originalTransportRow(1,row,0))).append(';');break;
++                        }
++                        com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineStateDiagnostic] cast={} particle={} actualAge={} triggerAge={} records={} births={} pose={} fade={} bank1={}",key,tag,age,triggerAge,total,updated.groups().stream().mapToInt(g->g.newBirths).sum(),java.util.Arrays.toString(updated.collected().poses().getFirst().positionScale()),java.util.Arrays.toString(updated.collected().effect().CPU.sourceState().originalUncheckedDescriptor(32,1)),dump);
++                    }
++                }
+                 int cpuBytes=Math.multiplyExact(total,Byte.toUnsignedInt(cpu.sourceByte(0x14C))*16);
+                 boolean cpuPrepared=!updated.gpuBirth()&&geometry.cpuPrepare(updated);
+                 int preparedBytes=updated.gpuBirth()||cpuPrepared?Math.multiplyExact(total,Byte.toUnsignedInt(cpu.sourceByte(0x14D))*16):0;
+@@ -133,8 +171,10 @@
+                 // finishFrame. Only their absent draw/dispatch inputs are skipped.
+                 List<Map<String,float[]>> groupBuffers=List.of();
+                 NativeSolarMcParticleScopes.GroupInputs[] inputs=null;
+-                if(total>0){
+-                    var sharedBuffers=buffers(updated,packTransforms(updated));
++                NativeSolarParticleTransformPack.Packed transforms=null;
++            if(total>0){
++                    transforms=packTransforms(updated);
++                var sharedBuffers=buffers(updated,transforms);
+                     int groups=updated.groups().size();
+                     groupBuffers=new ArrayList<>(groups);
+                     inputs=new NativeSolarMcParticleScopes.GroupInputs[groups];
+@@ -160,10 +200,14 @@
+                     historyOffset=cpuCursor;
+                     cpuCursor=Math.addExact(cpuCursor,Math.multiplyExact(updated.groups().size(),4*32));
+                 }
+-                works.add(new Work(view,owner,updated,cpuCursor,gpuCursor,preparedCursor,total,historyOffset,cpuPrepared,groupBuffers,inputs,castDelta));
++                works.add(new Work(view,owner,updated,cpuCursor,gpuCursor,preparedCursor,total,historyOffset,cpuPrepared,groupBuffers,inputs,castDelta,transforms));
+                 cpuCursor=Math.addExact(cpuCursor,cpuBytes);
+                 if(updated.gpuBirth())gpuCursor=Math.addExact(gpuCursor,cpuBytes);
+                 preparedCursor=Math.addExact(preparedCursor,preparedBytes);
++                if(!updated.gpuBirth()) {
++                    count.cpuBirths+=birthCount;count.cpuUpdates+=total;count.cpuLive+=total;
++                    if(total>0)count.cpuTags.add(updated.collected().source().tag());
++                }
+             }
+             starts[++ordinalEnd]=works.size();
+             owner.compute=gpuCursor>0||preparedCursor>0;
+@@ -174,7 +218,8 @@
+         }
+         //CPU records carry the two actual owned force-field producers. They
+         //must be drawn and published before any original GPU material binds.
+-        List<Raster>rasters=new ArrayList<>();
++        if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC)NativeBurningMaulStreakDiagnostic.poll();
++        long t1=System.nanoTime();List<Raster>rasters=new ArrayList<>();
+         for(int i=0;i<works.size();){
+             var first=works.get(i);
+             if(first.frame().gpuBirth()||first.recordCount()==0){i++;continue;}
+@@ -198,6 +243,7 @@
+                 device.uploadMcStorage(first.owner().buffers.arenaBuffer(0),first.cpuOffset(),geometry.completedRun());
+             }finally{geometry.endRun();}
+         }
++            long t2=System.nanoTime();
+         NativeSolarMcParticleMrtRenderer.Fields fields=null;
+         for(int ordinal=0;ordinal<views.size();ordinal++) {
+             View view=views.get(ordinal);CastState owner=casts.get(view.cast());
+@@ -211,6 +257,7 @@
+             var secondQueue=new ArrayList<NativeSolarParticleGpuOrder.Record>();
+             Map<Integer,NativeSolarParticleGpuOrder.ActualFrameInputs>inputs=new LinkedHashMap<>();
+             Map<Integer,NativeSolarOwnedParticleRuntime.StageSource>materials=new LinkedHashMap<>();
++            Counters count=counts.get(view.cast().identity());
+             Map<String,Object>fieldResources=fields.resources(ordinal,view.originOffsetToCommon(),view.scaleToCommon());
+             int sparkSteps=1;
+             Map<Work,NativeSolarSparkIntegration.FramePlan> sparkPlans=new java.util.IdentityHashMap<>();
+@@ -219,6 +266,7 @@
+                 var step=stepped?NativeSolarSparkIntegration.framePlan(work.view().cast(),work.frame(),work.deltaSeconds()):null;
+                 if(stepped){
+                     sparkPlans.put(work,step);
++                    NativeSolarSparkDiagnostic.beforeIntegration(work.view().cast(),work.frame(),owner.buffers.previousParticleBuffer(),step);
+                     sparkSteps=Math.max(sparkSteps,step.integration().steps());
+                 }
+                 int queue=Byte.toUnsignedInt(work.frame().collected().cpuSource().sourceByte(0x14F));
+@@ -235,6 +283,17 @@
+             if(!ordered.isEmpty()){
+                 var unbindViews=owner.buffers.originalUnbindViews();
+                 renderer.render(new NativeSolarMcParticleRenderer.Frame(ordered,unbindViews,List.of(),List.of()));
++            if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC&&NativeBurningMaulStreakDiagnostic.enabled())for(Work work:works)
++                if(work.owner()==owner&&work.transforms()!=null&&work.frame().gpuBirth()&&work.frame().collected().source().tag().equals("80C3B35A")){
++                    var updated=(NativeSolarMaterialGl.BufferViews)owner.buffers.updatedParticles().originalBacking();
++                    var birth=(NativeSolarMaterialGl.BufferViews)streamViews.getter393050().originalBacking();
++                    NativeBurningMaulStreakDiagnostic.originalGpuInputs(work.view().cast(),work.frame(),owner.buffers.previousParticleBuffer(),
++                        birth.unorderedView().buffer(),updated.unorderedView().buffer(),work.gpuOffset(),sparkPlans.get(work),ordered);
++                }
++            for(var command:ordered)if(command instanceof NativeSolarParticleGpuOrder.BoundDispatch dispatch) {
++                count.gpuTags.add(dispatch.dispatch().source().material());
++                if(dispatch.original().nativeMode()==0)count.gpuBirths++;else count.gpuUpdates++;
++            }
+                 // Only the certified spark paths repeat their unchanged update
+                 // kernel. The first source birth/update order above runs once;
+                 // extra mode1 passes read completed state from distinct scratch.
+@@ -270,6 +329,11 @@
+                     stepCommands.add(NativeSolarParticleGpuOrder.RELEASE_393050);
+                     stepCommands.add(NativeSolarParticleGpuOrder.RELEASE_3926A0);
+                     renderer.render(new NativeSolarMcParticleRenderer.Frame(stepCommands,unbindViews,List.of(),List.of()));
++                if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC&&NativeBurningMaulStreakDiagnostic.enabled())for(Work work:works)if(work.owner()==owner)
++                    NativeBurningMaulStreakDiagnostic.observeExtraDispatches(work.view().cast(),work.frame(),stepCommands);
++                for(var command:stepCommands)if(command instanceof NativeSolarParticleGpuOrder.BoundDispatch dispatch) {
++                    count.gpuTags.add(dispatch.dispatch().source().material());count.gpuUpdates++;
++                }
+                 }
+             }
+             for(var planned:sparkPlans.entrySet())NativeSolarSparkIntegration.completedFrame(
+@@ -277,12 +341,38 @@
+             List<NativeSolarOwnedParticleRuntime.Dispatch>prepares=new ArrayList<>();
+             for(Work work:local)if(work.recordCount()>0&&(work.frame().gpuBirth()||work.cpuPrepared()))prepare(work,fields,fieldResources,prepares);
+             if(!prepares.isEmpty())renderer.render(new NativeSolarMcParticleRenderer.Frame(List.of(),Map.of(),prepares,List.of()));
++            if(NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC&&NativeHammerOfSolLayerDiagnostic.enabled())for(Work work:works)
++                if(work.owner()==owner&&geometry.cpuPrepare(work.frame()))
++                    NativeHammerOfSolLayerDiagnostic.prepared(work.view().cast(),work.frame(),
++                            owner.buffers.arenaBuffer(0),work.cpuOffset(),owner.buffers.preparedVertexBuffer(),
++                            work.preparedOffset(),work.recordCount(),prepares);
++            if(NativeSolarSparkDiagnostic.enabled())for(Work work:works)
++                if(work.owner()==owner&&work.frame().gpuBirth()&&work.frame().collected().source().tag().equals("80C32085")) {
++                    var updated=(NativeSolarMaterialGl.BufferViews)owner.buffers.updatedParticles().originalBacking();
++                    NativeSolarSparkDiagnostic.prepared(work.view().cast(),work.frame(),work.view().shared().values(),
++                            updated.unorderedView().buffer(),work.gpuOffset(),owner.buffers.preparedVertexBuffer(),
++                            work.preparedOffset(),work.recordCount(),work.deltaSeconds());
++                }
++            if(NativeSolarMcRenderer.capturingParticleLayers())for(Work work:works)
++                if(work.owner()==owner&&work.frame().gpuBirth())diagnosePrepared(work);
++            if(Boolean.getBoolean("destiny2mod.incendiaryGrenadeFullHarness")&&Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticLayers"))for(Work work:works)
++                if(work.owner()==owner&&work.frame().gpuBirth()&&work.frame().collected().source().tag().equals("80C32085"))diagnosePrepared(work);
++            if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC&&NativeBurningMaulStreakDiagnostic.enabled())for(Work work:works)
++                if(work.owner()==owner&&work.transforms()!=null&&work.frame().gpuBirth()&&work.frame().collected().source().tag().equals("80C3B35A")){
++                    var updated=(NativeSolarMaterialGl.BufferViews)owner.buffers.updatedParticles().originalBacking();
++                    NativeBurningMaulStreakDiagnostic.gpuPrepared(work.view().cast(),work.frame(),work.transforms(),updated.unorderedView().buffer(),
++                        work.gpuOffset(),owner.buffers.preparedVertexBuffer(),work.preparedOffset(),sparkPlans.get(work),ordered,prepares);
++                }
++            count.gpuPrepares+=prepares.size();for(var prepare:prepares)count.gpuTags.add(prepare.source().material());
+             for(Work work:local)if(work.recordCount()>0&&(work.frame().gpuBirth()||work.cpuPrepared()))appendRasters(rasters,work,owner.buffers.preparedVertexBuffer());
+         }
+         //The original sort key is applied here, after all cast-local bindings
+         //are captured, and before resolution transitions flush the four MRTs.
+         rasters=sortRasters(rasters);
+-        return new Prepared(views,works,rasters);
++        long t3=System.nanoTime();
++        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] particle source prepare frame={} advance={}ms CPUgeometry={}ms fields_gpu_prepare_geometry={}ms stateScopes={} scopeTime={}ms",NativeSolarFrameReceipt.pendingSerial(),
++                (t1-t0)/1e6,(t2-t1)/1e6,(t3-t2)/1e6,NativeSolarGlScope.diagnosticCount()-scopeCount,(NativeSolarGlScope.diagnosticNanos()-scopeNanos)/1e6);
++        return new Prepared(views,works,counts,rasters);
+     }
+     NativeSolarMcWorldParticleFields.Water worldFields(Prepared prepared,NativeSolarMcSharedBindings.Frame shared,
+                                                        NativeSolarMcFrameTargets targets)throws IOException{
+@@ -290,19 +380,54 @@
+     }
+     NativeSolarMcParticleMrtRenderer.Result renderPrepared(Prepared prepared,NativeSolarMcSharedBindings.Frame commonShared,NativeSolarMcFrameTargets targets,
+                           NativeSolarMcFrameTargets.Target scene,NativeSolarMcFrameTargets.Target precedingDistortion)throws IOException{
++        long start=System.nanoTime();
+         var result=mrt.renderScene(prepared.rasters,commonShared,targets,scene,renderer,precedingDistortion);
++        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info(
++                "[SolarDiagnostic] particle scene raster frame={} raster={}ms",NativeSolarFrameReceipt.pendingSerial(),(System.nanoTime()-start)/1e6);
+         for(Work work:prepared.works) {
+             work.owner().records.finishFrame(work.frame(),work.deltaSeconds(),work.gpuOffset());
+             int offset=work.gpuOffset();int stride=Byte.toUnsignedInt(work.frame().collected().cpuSource().sourceByte(0x14C))*16;
+             for(var group:work.frame().groups())for(var record:group.records){if(work.frame().gpuBirth())record.previousGpuByteOffset=offset;offset+=stride;}
+         }
+         for(View view:prepared.views){var owner=casts.get(view.cast());if(owner.compute)owner.buffers.finishFrame();}
++        for(Raster raster:prepared.rasters)if(raster.sourcePass()==0||raster.sourcePass()==7||raster.sourcePass()==8||raster.sourcePass()==15||raster.sourcePass()==17||raster.sourcePass()==22) {
++            //The scalar snapshot identifies its actual cast, rather than
++            //attributing shared compositor draws to every resource inventory.
++            for(View view:prepared.views)if(raster.vertex().resources().get("mc:particle_cast").equals(view.cast().identity())) {
++                Counters count=prepared.counts.get(view.cast().identity());count.rasters++;count.rasterTags.add(raster.material());
++                if(NativeArcGrenadePhases.rasterProbe!=null&&raster.vertex().resources().get("mc:probe_sequence") instanceof SequenceSource observed)
++                {
++                    NativeArcGrenadePhases.rasterProbe.accept(observed.probeInventory(),observed.sequence(),raster.material());
++                    if(NativeArcGrenadePhases.particleRasterProbe!=null&&raster.vertex().resources().get("mc:probe_particle") instanceof String tag)
++                        NativeArcGrenadePhases.particleRasterProbe.accept(observed.probeInventory(),observed.sequence(),tag);
++                }
++                break;
++            }
++        }
++        long serial=NativeSolarFrameReceipt.pendingSerial();List<Receipt>published=new ArrayList<>();
++        for(var previous:receipts)if(previous.frameSerial()==serial&&!prepared.counts.containsKey(previous.cast()))published.add(previous);
++        for(var entry:prepared.counts.entrySet())published.add(entry.getValue().snapshot(entry.getKey(),serial));receipts=List.copyOf(published);
+         return result;
+     }
+     void renderPost(List<Raster> rasters,NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene)throws IOException {
+         mrt.renderPost(rasters,targets,scene,renderer);
+     }
+ 
++    /**Pure reads associated with the completed whole frame's serial. */
++    private void diagnosePrepared(Work work) {
++        int rows=Byte.toUnsignedInt(work.frame().collected().cpuSource().sourceByte(0x14D));
++        int count=Math.min(3,work.recordCount());if(count==0)return;
++        var data=ByteBuffer.allocateDirect(count*rows*16).order(ByteOrder.LITTLE_ENDIAN);
++        int previous=org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL42.GL_COPY_READ_BUFFER_BINDING);
++        device.sourceWriteReadBarrier(org.lwjgl.opengl.GL42.GL_BUFFER_UPDATE_BARRIER_BIT);
++        try{org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL31.GL_COPY_READ_BUFFER,work.owner().buffers.preparedVertexBuffer());
++            org.lwjgl.opengl.GL15.glGetBufferSubData(org.lwjgl.opengl.GL31.GL_COPY_READ_BUFFER,work.preparedOffset(),data);
++        }finally{org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL31.GL_COPY_READ_BUFFER,previous);}
++        float[] values=new float[count*rows*4];data.asFloatBuffer().get(values);
++        com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] prepared particle={} records={} rows={} sampled={} values={}",
++                work.frame().collected().source().tag(),work.recordCount(),rows,count,java.util.Arrays.toString(values));
++    }
++    List<Receipt> receiptSnapshot(){return receipts;}
+     boolean hasAbsentOwners(Set<NativeSolarGrenadeOwner.Identity> live) {
+         for(var cast:casts.keySet())if(!live.contains(cast.identity()))return true;
+         return false;
+@@ -314,12 +439,25 @@
+             var entry=it.next();
+             if(!live.contains(entry.getKey().identity())){var state=entry.getValue();it.remove();state.close();}
+         }
++        receipts=receipts.stream().filter(row->live.contains(row.cast())).toList();
+     }
+ 
+     private void appendRasters(List<Raster> result,Work work,Integer prepared) throws IOException {
+         var actual=work.frame();String material=actual.collected().source().requireSlot(24);var source=actual.collected().cpuSource().sourceView();
+         var packed=geometry.assemble(actual,material,work.owner().buffers.arenaBuffer(0),work.cpuOffset(),prepared,
+                 work.preparedOffset(),work.groupBuffers());
++        if(NativeSolarMaterialGl.HAMMER_GEOMETRY_DIAGNOSTIC)NativeHammerOfSolGeometryEvidence.observe(work.view().cast(),actual,packed);
++        if(Boolean.getBoolean("destiny2mod.fireboltGrenadeFullHarness")&&work.view().cast() instanceof NativeFireboltGrenadePresentation.Cast cast
++                &&actual.collected().source().tag().equals("80C356FB")) {
++            int scope=cast.batch.diagnosticScope(actual.collected().effect());
++            if(scope>=3)com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[FireboltStripDiagnostic] cast={} scope={} records={} draws={} positions={}",cast.id,scope,
++                actual.groups().stream().map(g->g.records.size()).toList(),packed.draws().stream().map(p->p.geometry().count()).toList(),
++                actual.groups().stream().map(g->java.util.Arrays.toString(g.current.positionScale())).toList());
++        }
++        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC&&Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticFlight")&&actual.collected().source().tag().equals("80C3571F")) {
++            var bytes=packed.stream();float[] sample=new float[Math.min(bytes.remaining()/4,32)];bytes.asFloatBuffer().get(sample);
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] sprite actual packed={} geometry={}",java.util.Arrays.toString(sample),packed.draws().stream().map(p->p.geometry().toString()).toList());
++        }
+ 
+         if(prepared!=null){
+             var stream=packed.stream();
+@@ -339,11 +477,20 @@
+             // the prepare allocation, unlike CPU strips addressing arena zero.
+             boolean preparedStrip=actual.gpuBirth()&&source.get(0x154)==2;
+             resources.put("27:0:texture",preparedStrip?work.owner().buffers.preparedOutput():work.owner().buffers.arena(0));
++            resources.put("mc:particle_cast",work.view().cast().identity());
+             if(work.view().cast() instanceof NativeArcGrenadeParticles phaseSource){
+                 // One shared shader may draw the cast, the storm and unrelated effects in one frame.
+                 if(phaseSource.sequence()==0x80C31FBB)resources.put("mc:squall_layer",Boolean.TRUE);
+                 else if(phaseSource.sequence()==0x80C31556)resources.put("mc:squall_layer",Boolean.FALSE);
+             }
++            // Parent and children can share a cast ID. Preserve the actual source for the isolated frame probe.
++            if(NativeArcGrenadePhases.rasterProbe!=null&&work.view().cast() instanceof SequenceSource probeSource)
++                {
++                    resources.put("mc:probe_sequence",probeSource);
++                    if(NativeArcGrenadePhases.particleRasterProbe!=null)resources.put("mc:probe_particle",actual.collected().source().tag());
++                }
++            if(NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC)NativeHammerOfSolLayerDiagnostic.annotate(resources,work.view().cast(),actual);
++            if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC)NativeBurningMaulStreakDiagnostic.annotate(resources,work.view().cast(),actual,packed,part.groupIndex());
+             resources.put("mc:solar_spark_width",NativeSolarSparkPresentation.width(work.view().cast(),actual.collected().source().tag()));
+             if(work.view().cast() instanceof NativeThermiteGrenadePresentation.Cast thermite) {
+                 if(material.equals("80C338F5")&&work.view().cast().particles() instanceof NativeThermiteParticleScene.Batch batch) {
+@@ -353,7 +500,17 @@
+                 }
+                 float[] grade=NativeThermiteParticlePresentation.grade(material);
+                 if(grade!=null)resources.put("mc:thermite_particle_grade",grade);
+-
++                if(NativeSolarMcRenderer.capturingParticleLayers())
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ThermiteDiagnostic] selected particle={} records={} referencePose={} referenceRotation={} grade={}",
++                        actual.collected().source().tag(),actual.groups().get(part.groupIndex()).records.size(),
++                        java.util.Arrays.toString(NativeSolarMcParticleRecords.actualTransform(actual,part.groupIndex(),Byte.toUnsignedInt(source.get(0x41))).positionScale()),
++                        java.util.Arrays.toString(NativeSolarMcParticleRecords.actualTransform(actual,part.groupIndex(),Byte.toUnsignedInt(source.get(0x41))).rotation()),java.util.Arrays.toString(grade));
++                if(NativeSolarMcRenderer.capturingParticleLayers()&&!actual.gpuBirth()) {
++                    var record=actual.groups().get(part.groupIndex()).records.getFirst().state;
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ThermiteDiagnostic] render particle={} localPosition6={} localVelocity7={} lifetime5={} normalizedAge42={}",actual.collected().source().tag(),
++                        java.util.Arrays.toString(record.originalUncheckedDescriptor(6,3)),java.util.Arrays.toString(record.originalUncheckedDescriptor(7,3)),
++                        java.util.Arrays.toString(record.originalUncheckedDescriptor(5,1)),java.util.Arrays.toString(record.originalUncheckedDescriptor(42,1)));
++                }
+             }
+             var vertexBuffers=NativeRenderBindings.overlay(work.view().shared().values().vertexBuffers(),part.actualConstantBuffers());
+             var pixelBuffers=NativeRenderBindings.overlay(work.view().shared().values().pixelBuffers(),part.actualConstantBuffers());
+@@ -566,5 +723,5 @@
+         return rasters;
+     }
+     private static void put(ByteBuffer target,int offset,float[]row){for(int lane=0;lane<4;lane++)target.putFloat(offset+lane*4,row[lane]);}
+-    @Override public void close(){retireAbsent(Set.of());}
++    @Override public void close(){try{NativeBurningMaulStreakDiagnostic.close();}catch(IOException error){throw new java.io.UncheckedIOException(error);}retireAbsent(Set.of());}
+ }

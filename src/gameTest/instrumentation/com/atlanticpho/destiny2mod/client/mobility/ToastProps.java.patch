@@ -1,0 +1,36 @@
+--- a/com/atlanticpho/destiny2mod/client/mobility/ToastProps.java
++++ b/com/atlanticpho/destiny2mod/client/mobility/ToastProps.java
+@@ -43,6 +43,7 @@
+     private static Object world;
+     public static long propDraws;
+     public static long chairDraws,cupDraws;
++    public static final Set<Integer> pixelVerified=new HashSet<>();
+     public static boolean loaded(){return assets!=null&&shader!=null;}
+     public static int capturedCount(){return FRAMES.size();}
+     @EventBusSubscriber(modid="destiny2mod",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@@ -102,6 +103,7 @@
+             assets=prepared;
+             props.clear();
+             FRAMES.clear();
++            pixelVerified.clear();
+         }
+     }
+     private static Quaternionf grip(EmoteClient.Toast state,float[][] frames){
+@@ -230,7 +232,17 @@
+             }
+             shader.safeGetUniform("PropKind").set(kind);shader.safeGetUniform("EffectTime").set(time);
+             var mc=Minecraft.getInstance();
++            boolean probe=worldPass&&Boolean.getBoolean("destiny2mod.mobilitySmoke")&&!pixelVerified.contains(kind);
++            var before=probe?net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget()):null;
+             buffers.endBatch(type);
++            if(before!=null)try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++                int changed=0;
++                for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++){
++                    int a=before.getPixelRGBA(x,y),b=after.getPixelRGBA(x,y);
++                    if(Math.abs((a&255)-(b&255))>8||Math.abs((a>>8&255)-(b>>8&255))>8||Math.abs((a>>16&255)-(b>>16&255))>8)changed++;
++                }
++                if(changed>16){pixelVerified.add(kind);com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[ToastProps] {} changed {} pixels",name,changed);}
++            }
+             if(worldPass){if(kind==0)chairDraws++;else if(kind==1)cupDraws++;}
+         }finally{pose.popPose();}
+     }

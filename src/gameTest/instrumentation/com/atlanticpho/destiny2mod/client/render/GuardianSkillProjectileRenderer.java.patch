@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/client/render/GuardianSkillProjectileRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/GuardianSkillProjectileRenderer.java
+@@ -12,6 +12,7 @@
+ /** Source geometry follows a server-owned MC projectile. Neither its lifetime,
+  * velocity nor this explicit model orientation claims native effect dispatch. */
+ public final class GuardianSkillProjectileRenderer extends EntityRenderer<GuardianSkillProjectileEntity> {
++    public static java.util.function.BiConsumer<Long,Boolean> bodyProbe;
+     private static final ResourceLocation EMPTY=ResourceLocation.fromNamespaceAndPath("destiny2mod","textures/effects/geometry_white.png");
+     public GuardianSkillProjectileRenderer(EntityRendererProvider.Context context){super(context);shadowRadius=0;}
+     @Override public ResourceLocation getTextureLocation(GuardianSkillProjectileEntity entity) {
+@@ -63,9 +64,13 @@
+                 new Vector3f((float)direction.x,(float)direction.y,(float)direction.z)));
+             var origin=source.get().modelOrigin();pose.translate(-origin.x,-origin.y,-origin.z);
+             if(mesh.flightOnly()){
+-
+-                NativeSkillMeshRenderer.flightBody(pose,buffers,light,mesh,NativeVoidMesh.usesDepth(entity.inventoryHash()));
+-
++                var probe=bodyProbe;
++                if(probe!=null){
++                    if(buffers instanceof MultiBufferSource.BufferSource batch)batch.endBatch();
++                    probe.accept(entity.inventoryHash(),false);
++                }
++                NativeSkillMeshRenderer.flightBody(pose,buffers,light,mesh,probe!=null||NativeVoidMesh.usesDepth(entity.inventoryHash()));
++                if(probe!=null)probe.accept(entity.inventoryHash(),true);
+             }else NativeSkillMeshRenderer.world(pose,buffers,light,mesh);
+         }finally{pose.popPose();}
+         if(mesh.flightOnly())NativeVoidMesh.render(entity,partialTick,pose);

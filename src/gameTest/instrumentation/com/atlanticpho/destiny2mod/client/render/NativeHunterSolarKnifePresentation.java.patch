@@ -1,0 +1,36 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifePresentation.java
+@@ -31,7 +31,7 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Long,HunterSolarKnifeLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> SEQUENCES=new LinkedHashMap<>();
+     private record Channel(int sequence,int index,float[] initial,int references) {
+         NativeSolarWork2.Channel create(){return new NativeSolarWork2.Channel(initial,references);}
+@@ -42,8 +42,8 @@
+     private static NativeSolarGrenadeFactory.Resources resources;private static ClientLevel level;
+     public static boolean enabled(){return NativeHunterSolarKnifeSourceAssetPins.RUNTIME_ADMITTED;}
+     static Cast activeCast(NativeSolarGrenadeOwner.Identity id){return CASTS.get(id);}
+-    static List<Cast> activeCasts(){return List.copyOf(CASTS.values());}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     static void install(NativeSolarGrenadeFactory.Resources r)throws IOException{
+         resources=r;
+     }
+@@ -70,10 +70,10 @@
+         }
+     }
+     static void retireSources(){SEQUENCES.clear();WORK2.clear();CHANNELS.clear();}
+-    static void clear(){for(var cast:CASTS.values())cast.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var cast:CASTS.values())cast.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
++    static void clear(){for(var cast:CASTS.values())cast.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var cast:CASTS.values())cast.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     public static void receive(HunterSolarKnifeLifecyclePacket packet){if(!enabled())return;sync();if(level==null||!HunterSolarKnifeLifecyclePacket.owns(packet.inventoryHash())||packet.castIdentity()<=0||packet.ownerId()<0||packet.phase()<0||packet.phase()>5||packet.deadline()<packet.serverTick()||!finite(packet.position())||!finite(packet.direction()))return;var id=new NativeSolarGrenadeOwner.Identity(packet.ownerId(),packet.castIdentity());if(TOMBSTONES.containsKey(id))return;if(packet.inventoryHash()==HunterSolarKnifeLifecyclePacket.LIGHTWEIGHT&&(packet.serverPublishedTick()<packet.serverTick()||packet.phase()==0&&!NativeSkillClientClock.bind(packet.ownerId(),packet.castIdentity(),packet.serverTick(),packet.serverPublishedTick(),NativeHunterSolarKnifePresentation.class,()->PACKETS.containsKey(id))))return;if(!PACKETS.containsKey(id)&&PACKETS.size()>=256)retire(PACKETS.keySet().iterator().next(),"capacity");if(PACKETS.computeIfAbsent(id,k->new LinkedHashMap<>()).putIfAbsent(key(packet.phase(),packet.ordinal()),packet)==null){var active=CASTS.get(id);if(active!=null)active.pendingEvents.add(packet);}if(packet.phase()==5||packet.phase()==2&&!packet.released())retire(id,packet.phase()==5?"server_stop":"pre_release_cancel");}
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var cast=CASTS.remove(id);if(cast!=null)cast.close();PACKETS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var cast=CASTS.remove(id);if(cast!=null)cast.close();PACKETS.remove(id);RETIRED.put(id,reason);while(RETIRED.size()>512)RETIRED.remove(RETIRED.keySet().iterator().next());if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+     static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&PACKETS.isEmpty())return List.of();if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();double worldNow=(level.getGameTime()+partial)/20.;for(var row:List.copyOf(PACKETS.entrySet())){var existing=CASTS.get(row.getKey());if(existing!=null&&(!existing.owner.isAlive()||existing.owner.isRemoved()||existing.owner.level()!=level)){retire(row.getKey(),"owner_removed");continue;}var accepted=row.getValue().get(key(0,-1));if(accepted==null){
+             if(row.getValue().values().stream().allMatch(p->level.getGameTime()>p.deadline()))retire(row.getKey(),"orphan_deadline");

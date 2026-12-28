@@ -1,0 +1,73 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcLightRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcLightRenderer.java
+@@ -55,6 +55,15 @@
+     record Result(NativeSolarMcFrameTargets.Target diffuse,NativeSolarMcFrameTargets.Target specular) {}
+     private record Raster(NativeSolarMaterialGl.RasterPipeline pipeline,NativeSolarSourceAssets.Stage vertex,
+                           NativeSolarSourceAssets.Stage pixel,int selectors) {}
++    record RasterFrameRow4(long actualPoseFrame,long actualReceiptSerial,String material,
++                          float[] actualPixelFrameRow4,long actualDrawCommands,boolean sameFrameRow4,
++                          Set<Integer> actualPixelNormalTextures,int actualMcRoughNormalTexture,
++                          long actualRoughPolicyCommands,long actualRoughNormalBoundCommands,boolean sameFrameRoughNormalTexture) {
++        RasterFrameRow4 {actualPixelFrameRow4=actualPixelFrameRow4==null?null:actualPixelFrameRow4.clone();actualPixelNormalTextures=Set.copyOf(actualPixelNormalTextures);}
++        @Override public float[] actualPixelFrameRow4(){return actualPixelFrameRow4==null?null:actualPixelFrameRow4.clone();}
++    }
++    private static final Map<String,RasterFrameRow4> actualRasterFrameRows=new LinkedHashMap<>();
++    private static long actualRasterReceiptSerial=-1,actualRasterPoseFrame=-1;
+     private final NativeSolarMaterialGl device;
+     private final NativeSolarOriginalMath math;
+     private final NativeSolarMcLightFrame collector;
+@@ -206,6 +215,10 @@
+     /** Reuses the exact collected lights and grid. targets.resources() is
+      * deliberately read now, after the owned mesh stage0 surface publication. */
+     Result raster(GridResult prepared,NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets targets) {
++        return raster(prepared,shared,targets,false);
++    }
++    Result raster(GridResult prepared,NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets targets,boolean legacyWorldNormalDiagnostic) {
++        if(legacyWorldNormalDiagnostic&&!Boolean.getBoolean("destiny2mod.swarmGrenadeFullHarness")&&!Boolean.getBoolean("destiny2mod.throwingHammerFullHarness"))throw new IllegalStateException("Legacy comparison requires the Swarm or Throwing Hammer development harness");
+         if(closed)throw new IllegalStateException("Retired MC light renderer");
+         var frame=shared.values();
+         if(prepared.width()!=targets.width()||prepared.height()!=targets.height()
+@@ -220,7 +233,7 @@
+         var dynamic=new NativeSolarGlRenderStates.SourceDynamic(targets.width(),targets.height(),false,targets.depthFormat());
+         for(var light:prepared.lights().lights()) {
+             Map<String,Object> lightResources=resources;
+-            if(light.roughMcSurface()) {
++            if(light.roughMcSurface()&&!legacyWorldNormalDiagnostic) {
+                 var normal=targets.roughWorldNormals().view();
+                 lightResources=NativeRenderBindings.duringBind(resources,Map.of("3:18:texture",new NativeSolarOwnedMaterialBindings.SourceResourceView(normal.dimension(),normal.scalarKind(),normal)));
+             }
+@@ -230,9 +243,34 @@
+             var selected=NativeSolarRenderStates.resolve(0x00000002,raster.selectors(),0);
+             device.applyOriginalRenderStates(states,selected,dynamic);
+             device.bindRaster(raster.pipeline(),vertex,pixel);device.drawArrays(rasterVao,mrt,GL11.GL_TRIANGLES,0,3,1);
++            recordRasterFrameRow4(light.rasterMaterial(),pixel,light.roughMcSurface()&&!legacyWorldNormalDiagnostic,targets.roughWorldNormals().view().texture());
+         }
+         device.sourceWriteReadBarrier(GL42.GL_TEXTURE_FETCH_BARRIER_BIT|GL42.GL_FRAMEBUFFER_BARRIER_BIT);
+         return new Result(diffuse,specular);
++    }
++
++    /** Only the bound Pixel data of a returned draw is retained for the active
++     * opt-in receipt. Repeated draws keep their first row and expose any mismatch. */
++    private static void recordRasterFrameRow4(String material,NativeSolarOwnedMaterialBindings.BoundStage pixel,boolean roughPolicy,int roughNormalTexture) {
++        long serial=NativeSolarFrameReceipt.pendingSerial();if(serial<=0)return;
++        long frame=GuardianPoseSockets.frame();
++        if(serial!=actualRasterReceiptSerial||frame!=actualRasterPoseFrame){actualRasterFrameRows.clear();actualRasterReceiptSerial=serial;actualRasterPoseFrame=frame;}
++        float[] buffer=pixel.originalConstantBuffers().get("C_cb13");
++        float[] row=buffer==null||buffer.length<20?null:Arrays.copyOfRange(buffer,16,20);
++        int normalTexture=0;
++        for(var binding:pixel.originalResourceBindOrder())if(binding.kind().equals("texture")&&binding.slot()==0
++                &&binding.sourceResource() instanceof NativeSolarOwnedMaterialBindings.SourceResourceView view
++                &&view.originalBacking() instanceof NativeSolarMaterialGl.TextureView texture)normalTexture=texture.texture();
++        var previous=actualRasterFrameRows.get(material);
++        var normalTextures=new java.util.LinkedHashSet<Integer>();if(previous!=null)normalTextures.addAll(previous.actualPixelNormalTextures());normalTextures.add(normalTexture);
++        boolean boundRough=roughPolicy&&roughNormalTexture>0&&normalTexture==roughNormalTexture;
++        actualRasterFrameRows.put(material,new RasterFrameRow4(previous==null?frame:previous.actualPoseFrame(),serial,material,
++                previous==null?row:previous.actualPixelFrameRow4(),previous==null?1:previous.actualDrawCommands()+1,
++                previous==null||previous.sameFrameRow4()&&previous.actualPoseFrame()==frame&&Arrays.equals(previous.actualPixelFrameRow4(),row),normalTextures,
++                previous==null?roughNormalTexture:previous.actualMcRoughNormalTexture(),
++                (previous==null?0:previous.actualRoughPolicyCommands())+(roughPolicy?1:0),
++                (previous==null?0:previous.actualRoughNormalBoundCommands())+(boundRough?1:0),
++                previous==null||previous.sameFrameRoughNormalTexture()&&previous.actualMcRoughNormalTexture()==roughNormalTexture));
+     }
+ 
+     private NativeSolarOwnedMaterialBindings.BoundStage bind(NativeSolarSourceAssets.Stage stage,Map<String,float[]> scalars,

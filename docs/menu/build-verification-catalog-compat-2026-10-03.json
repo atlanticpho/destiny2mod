@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-03",
+  "scope": "KubeJS recipes and FTB Quests acquisition sources only",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-catalog-kubejs-ftb-20261003.jar",
+  "bytes": 350480288,
+  "sha256": "1ba0193af33521a422c1b5376186ac08a8dfc380fcd2fb4f21ed8fd48e45c1ca",
+  "checks": {
+    "production_build": "PASS",
+    "real_kubejs_add_remove_custom_namespace_d2_output": "PASS",
+    "actual_reload_recipe_output_replace_and_remove": "PASS",
+    "ftb_item_choice_random_loot_all_nested_rewards": "PASS",
+    "ftb_zero_weight_guaranteed_and_zero_total_empty": "PASS",
+    "ftb_cycle_guard": "PASS",
+    "ftb_hidden_chapter_quest_details_and_reward_table": "PASS",
+    "ftb_live_reward_removal": "PASS",
+    "ftb_no_claim_no_inventory_change_command_not_executed": "PASS",
+    "optional_mods_absent_client_regression": "PASS",
+    "menu_pagination_stale_replies_gui_scale_regression": "PASS",
+    "production_excludes_fixtures_and_third_party_mods": true,
+    "release_zip_crc": "PASS"
+  },
+  "dependencies": [
+    {
+      "file": "architectury-neoforge-13.0.8.jar",
+      "sha256": "2eb06668281be9c57ed6ba8b2ca39b155567063c3096aa94a1c2140694f787df"
+    },
+    {
+      "file": "ftb-library-neoforge-2101.1.36.jar",
+      "sha256": "5122579e4d55d77057e98a1403b6006dde95d397976fc3c2ee7dd066747c696f"
+    },
+    {
+      "file": "ftb-quests-neoforge-2101.1.36.jar",
+      "sha256": "6a39982c4b3afc00b1e788041a4f0d394e1659e3b3a6e5d078cd790bc36d0018"
+    },
+    {
+      "file": "ftb-teams-neoforge-2101.1.9.jar",
+      "sha256": "c0e4fcb2e349dd24dd3bddb1bcda6c61dad3c1db38e3bf1100e5da9c2753e571"
+    },
+    {
+      "file": "kubejs-neoforge-2101.7.2-build.377.jar",
+      "sha256": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf"
+    },
+    {
+      "file": "rhino-2101.2.7-build.81.jar",
+      "sha256": "a02abde402b5cea16f31dea4026d630f95a3369134d891a196c014d1daf492c3"
+    }
+  ],
+  "logs": [
+    {
+      "path": "build/catalog-compat-integration-final.log",
+      "sha256": "173a36cfe2274dbb32e108dae9f4a5f74ae59577d32ac8583b62f615a998adee"
+    },
+    {
+      "path": "build/catalog-compat-absent-verified.log",
+      "sha256": "e667968819943d12e58ebadef108b5141e2e4b1a265046c96e257ca70f1d4e87"
+    },
+    {
+      "path": "build/catalog-compat-release.log",
+      "sha256": "0b4dd41c1f52fae4a309e64ad1d1aee7d5ef776e323d0f7c09c36779e63ce660"
+    }
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "user_instance_replaced": false,
+  "limitations": [
+    "User instance does not currently contain KubeJS or FTB Quests; tested in isolated local client with listed exact versions",
+    "No full user modpack or remote two-player validation",
+    "Only declared recipe result items; runtime-dependent special outputs remain unknown",
+    "FTB built-in item and reward table types only; command/custom script rewards are not executed or guessed",
+    "Existing Destiny catalog item inclusion rules unchanged"
+  ],
+  "earlier_attempts": {
+    "catalog-compat-integration.log": "Test hidden-quest fixture corrected to native invisible key and unfinished CheckmarkTask; final suite passed",
+    "catalog-compat-absent.log": "Disposable world stopped on experimental-settings confirmation before server start",
+    "catalog-compat-absent-final.log": "Captured BackupConfirmScreen; test harness now chooses create backup and load only in explicit disposable build directories",
+    "catalog-compat-production.log": "Build passed but shared build/libs JAR was rewritten by another process during archive check; rebuilt directly to unique release filename and validated CRC"
+  }
+}

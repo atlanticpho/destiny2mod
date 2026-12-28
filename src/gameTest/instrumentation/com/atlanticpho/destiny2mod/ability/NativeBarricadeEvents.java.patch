@@ -1,0 +1,32 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBarricadeEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBarricadeEvents.java
+@@ -11,7 +11,8 @@
+ /** Real MC birth, HP changes and removal, associated with the paid cast. */
+ @EventBusSubscriber(modid="destiny2mod")
+ public final class NativeBarricadeEvents {
+-
++    private static final Map<Long,List<BarricadeLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static List<BarricadeLifecyclePacket> diagnosticEvents(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static void placed(ServerPlayer owner,long hash,long cast,BarricadeEntity barrier,int duration){
+         if(cast<=0||duration<=0||barrier.isRemoved()||barrier.owner==null||!barrier.owner.equals(owner.getUUID())
+             ||barrier.level()!=owner.level()||!NativeTitanBarricadeSources.matches(hash,barrier.rally()))throw new IllegalArgumentException("Invalid paid barricade association");
+@@ -27,7 +28,10 @@
+     }
+     private static void publish(BarricadeEntity b,int kind){
+         if(b.level().isClientSide||b.sourceCast()<=0)return;var packet=snapshot(b,kind);
+-
++        if(Boolean.getBoolean("destiny2mod.barricadeFullHarness")){
++            DIAGNOSTIC.computeIfAbsent(b.sourceCast(),k->new ArrayList<>()).add(packet);
++            while(DIAGNOSTIC.size()>128)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         for(var viewer:((net.minecraft.server.level.ServerLevel)b.level()).players())
+             if(viewer.getId()==b.sourceOwnerId()||viewer.distanceToSqr(b)<96*96
+                     ||kind==BarricadeLifecyclePacket.TERMINAL&&b.sourceAudience.contains(viewer.getUUID()))
+@@ -44,6 +48,6 @@
+         if(event.getEntity() instanceof ServerPlayer viewer&&event.getTarget() instanceof BarricadeEntity b&&b.sourceCast()>0&&!b.isRemoved())
+             send(viewer,b,snapshot(b,BarricadeLifecyclePacket.PLACED));
+     }
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){DIAGNOSTIC.clear();}
+     private NativeBarricadeEvents(){}
+ }

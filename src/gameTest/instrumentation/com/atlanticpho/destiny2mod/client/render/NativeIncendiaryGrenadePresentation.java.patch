@@ -1,0 +1,51 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeIncendiaryGrenadePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeIncendiaryGrenadePresentation.java
+@@ -24,14 +24,15 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,IncendiaryGrenadeLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static NativeSolarGrenadeFactory.Resources resources;
+     private static ClientLevel level;
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=new HashMap<>();
+     // Explicit MC player-relative choice. All spatial interfaces share it.
+     static final float SOURCE_UNITS_PER_BLOCK=NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;
+     static boolean enabled(){return NativeIncendiarySourceAssetPins.RUNTIME_ADMITTED;}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     static void install(NativeSolarGrenadeFactory.Resources value)throws IOException {
+         resources=value;
+     }
+@@ -43,8 +44,8 @@
+         assets.installEmitters("incendiary_emitters","incendiary_geometry");
+     }
+     static void retireSources(){sequences.clear();}
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}
++    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}
+         if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     public static void receive(IncendiaryGrenadeLifecyclePacket p) {
+         if(!enabled())return;sync();if(level==null||p.castIdentity()<=0||p.ownerId()<0||p.phase()<0||p.phase()>7
+@@ -56,8 +57,8 @@
+         if(old!=null&&old.serverTick()>=p.serverTick())return;map.put(p.phase(),p);
+         if(p.phase()==4||p.phase()==3&&!p.released())retire(id,"terminal_packet");
+     }
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);
+-        if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);RETIRED.put(id,reason);
++        if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());while(RETIRED.size()>1024)RETIRED.remove(RETIRED.keySet().iterator().next());}
+     static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&PACKETS.isEmpty())return List.of();if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();double now=(level.getGameTime()+partial)/20.0;
+         for(var row:List.copyOf(PACKETS.entrySet())){var packets=row.getValue();
+@@ -205,7 +206,7 @@
+             else if(w.kind()==23||w.kind()==33){var cb=callbacks.computeIfAbsent(w.index(),k->auxiliary.create(w,clock));if(cb.hasStart08())cb.start08(w.index(),clock,elapsed);}
+             else if(w.kind()==29)clock.remainingTicks=0; //MC combat owns target queues.
+             //Work13/75 retain their clocks; their original host creation remains separate.
+-            }
++            if(Boolean.getBoolean("destiny2mod.incendiaryGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[IncendiaryDiagnostic] cast={} seq={} work={} kind={} sourceAge={}",cast.id,Integer.toHexString(sequence),w.index(),w.kind(),cast.simulationTime-born);}
+         @Override public void end(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasEnd10())cb.end10(w.index(),s);if(w.kind()==4)cast.batch.stopMcWork(this,w.index());}
+         @Override public void stop(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasStop18())cb.stop18(w.index(),s);if(w.kind()==4)cast.batch.stopMcWork(this,w.index());}
+         @Override public void update(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State s,float dt){var cb=callbacks.get(w.index());if(cb!=null&&cb.hasTick30())cb.tick30(w.index(),s,dt);}

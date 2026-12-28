@@ -1,0 +1,23 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeIncendiaryParticleScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeIncendiaryParticleScene.java
+@@ -99,7 +99,7 @@
+                 var runtime=new NativeSolarOwnedParticleRuntime(tag,cpu,state,0.0f);
+                 runtime.initialize(owner.phase.cast.inputs.cpuInputs(cpu,owner.phase.channels(),0.0f));
+                 NativeSolarSparkIntegration.allocated(mcCast,source,cpu,runtime,owner.phase.cast.simulationTime);
+-
++                NativeSolarSparkDiagnostic.allocated(mcCast,tag,state,bounds,owner.phase.cast.inputs.camera(),owner.phase.cast.simulationTime);
+                 if(nextHandle==Integer.MAX_VALUE)throw new IllegalStateException("MC Solar particle identity space exhausted");
+                 int handle=nextHandle++;
+                 var identity=new NativeSolarWork4.Weak(1,handle); //MC monotonic identity, never recycled within this batch.
+@@ -108,7 +108,10 @@
+                     request.sourceActor(),handle,handle,flags,cpu.flags(),owner.phase.cast.sourceNow(),tail,request.effectDuration());
+                 var entry=new Entry(owner,request,selectors,effect,source,cpu,locations);entry.published=true;
+                 entry.viewClass=owner.phase.cast.inputs.ownerViewClass();entry.viewMask=owner.phase.cast.inputs.ownerViewMask();entries.put(handle,entry);
+-
++                if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] cast={} wrapper={} particle={} cpu={} parentToken={} handle={} flags={} tick={}",
++                            mcCast,String.format("%08X",owner.phase.sequence),tag,source.requireSlot(0),
++                            request.originalParent13F5AF0(),handle,Integer.toHexString(flags),net.minecraft.client.Minecraft.getInstance().level.getGameTime());
+                 return new NativeSolarWork4.SpawnResult(true,identity,effect);
+             } catch(IOException error){throw new UncheckedIOException("Complete grenade source assets are required",error);}
+         }

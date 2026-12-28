@@ -1,0 +1,69 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifePresentation.java
+@@ -23,15 +23,15 @@
+     private static final Map<NativeSolarGrenadeOwner.Identity,Cast> CASTS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Map<Long,ProximityKnifeLifecyclePacket>> PACKETS=new LinkedHashMap<>();
+     private static final Map<NativeSolarGrenadeOwner.Identity,Long> TOMBSTONES=new LinkedHashMap<>();
+-
++    private static final Map<NativeSolarGrenadeOwner.Identity,String> RETIRED=new LinkedHashMap<>();
+     private static NativeSolarGrenadeFactory.Resources resources;private static ClientLevel level;
+     private static final Map<Integer,NativeThermiteSourceTimeline.Plan> sequences=new LinkedHashMap<>();
+     static final float SOURCE_UNITS_PER_BLOCK=NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;
+     static final double MC_TARGET_RESPONSE_WINDOW_SECONDS=5;
+     public static boolean enabled(){return NativeProximityKnifeSourceAssetPins.RUNTIME_ADMITTED;}
+     static Cast activeCast(NativeSolarGrenadeOwner.Identity id){return CASTS.get(id);}
+-    static List<Cast> activeCasts(){return List.copyOf(CASTS.values());}
+-
++    static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
++    static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+     static void install(NativeSolarGrenadeFactory.Resources r)throws IOException{
+         resources=r;
+     }
+@@ -41,13 +41,13 @@
+         assets.installEmitters("proximity_knife_emitters","proximity_knife_geometry");
+     }
+     static void retireSources(){sequences.clear();}
+-    static void clear(){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();resources=null;level=null;}
+-    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
++    static void clear(){NativeProximityKnifeLateReceiptDiagnostic.clear();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();resources=null;level=null;}
++    private static void sync(){var actual=Minecraft.getInstance().level;if(actual!=level){NativeProximityKnifeLateReceiptDiagnostic.clear();for(var c:CASTS.values())c.close();CASTS.clear();PACKETS.clear();TOMBSTONES.clear();RETIRED.clear();level=actual;}if(level!=null)TOMBSTONES.entrySet().removeIf(e->e.getValue()<level.getGameTime());}
+     private static long packetKey(ProximityKnifeLifecyclePacket p){return Integer.toUnsignedLong(p.phase())<<32|Integer.toUnsignedLong(p.phase()==ProximityKnifeLifecyclePacket.REGION_TARGET?p.targetId():-1);}
+     public static void receive(ProximityKnifeLifecyclePacket p){
+         if(!enabled())return;sync();if(level==null||p.castIdentity()<=0||p.ownerId()<0||p.phase()<0||p.phase()>ProximityKnifeLifecyclePacket.REGION_COMPLETED||p.deadline()<p.serverTick()||!finite(p.position())||!finite(p.direction())||!finite(p.normal()))return;
+         var id=new NativeSolarGrenadeOwner.Identity(p.ownerId(),p.castIdentity());if(TOMBSTONES.containsKey(id))return;if(p.serverPublishedTick()<p.serverTick()||p.phase()==0&&!NativeSkillClientClock.bind(p.ownerId(),p.castIdentity(),p.serverTick(),p.serverPublishedTick(),NativeProximityKnifePresentation.class,()->PACKETS.containsKey(id)))return;
+-        admit(p);
++        if(NativeProximityKnifeLateReceiptDiagnostic.hold(p))return;admit(p);
+     }
+     private static void admit(ProximityKnifeLifecyclePacket p){
+         var id=new NativeSolarGrenadeOwner.Identity(p.ownerId(),p.castIdentity());if(level==null||TOMBSTONES.containsKey(id))return;
+@@ -55,10 +55,10 @@
+         var map=PACKETS.computeIfAbsent(id,k->new LinkedHashMap<>());long key=packetKey(p);var old=map.get(key);if(old!=null&&old.serverTick()>=p.serverTick())return;map.put(key,p);
+         if(p.phase()==ProximityKnifeLifecyclePacket.STOP||p.phase()==ProximityKnifeLifecyclePacket.CAST_END&&!p.released())retire(id,"transport_phase_"+p.phase());
+     }
+-    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
++    private static void retire(NativeSolarGrenadeOwner.Identity id,String reason){NativeProximityKnifeLateReceiptDiagnostic.retire(id);var c=CASTS.remove(id);if(c!=null)c.close();PACKETS.remove(id);RETIRED.put(id,reason);while(RETIRED.size()>512)RETIRED.remove(RETIRED.keySet().iterator().next());if(level!=null)TOMBSTONES.put(id,level.getGameTime()+1240);while(TOMBSTONES.size()>1024)TOMBSTONES.remove(TOMBSTONES.keySet().iterator().next());}
+     static List<Cast> liveCasts(float partial){
+         if(CASTS.isEmpty()&&PACKETS.isEmpty())return List.of();
+-        if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();
++        if(!enabled()||resources==null)return List.of();sync();if(level==null)return List.of();NativeProximityKnifeLateReceiptDiagnostic.deliver(NativeProximityKnifePresentation::admit);
+         for(var row:List.copyOf(PACKETS.entrySet())){var existing=CASTS.get(row.getKey());if(existing!=null&&(!existing.owner.isAlive()||existing.owner.isRemoved()||existing.owner.level()!=level)){retire(row.getKey(),"owner_removed");continue;}var start=row.getValue().values().stream().filter(p->p.phase()==0).findFirst().orElse(null);if(start==null){
+             if(row.getValue().values().stream().allMatch(p->level.getGameTime()>p.deadline()))retire(row.getKey(),"orphan_deadline");
+             continue;
+@@ -128,7 +128,7 @@
+             // owner at its actual elapsed age, never replay a historical pose.
+             double before=simulationTime;phase.previousAge=Math.max(0,simulationTime-born);
+             phase.startElapsedSeconds=(float)phase.previousAge;phase.timeline.start(phase.startElapsedSeconds);
+-
++            NativeProximityKnifeLateReceiptDiagnostic.phaseStarted(phase,before,simulationTime);
+         }
+         void close(){for(var p:phases)p.stop();batch.clearMcWorld();phases.clear();}
+         boolean sourceDrained(){return naturalEnd&&batch.empty()&&phases.stream().allMatch(p->!p.timeline.active()&&p.auxiliary.released());}
+@@ -185,7 +185,7 @@
+         @Override public float scalar(int key){return scalarValues().getOrDefault(key,0f);}
+         @Override public float selectDuration(NativeThermiteSourceTimeline.Work w,float authored){return authored;}
+         @Override public void start(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State clock,float elapsed){
+-
++            NativeProximityKnifeLateReceiptDiagnostic.workStarted(this,w,clock,elapsed);
+             if(w.kind()==4){if(mcPose().isEmpty()){pending.put(w.index(),new Pending(w,clock,elapsed));return;}var cb=callbacks.get(w.index());if(cb==null){var definition=cast.batch.sourceDefinition(sequence,w.index());cb=cast.batch.createWork(definition,clock,scene).callbacks();callbacks.put(w.index(),cb);}cb.start08(w.index(),clock,elapsed);}
+             else if(w.kind()==23||w.kind()==33||w.kind()==39){var cb=callbacks.computeIfAbsent(w.index(),k->auxiliary.create(w,clock));if(cb.hasStart08())cb.start08(w.index(),clock,elapsed);}
+             else if(w.kind()==5){materialActive=true;materialClock=clock;}

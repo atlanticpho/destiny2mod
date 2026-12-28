@@ -1,0 +1,42 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeShieldThrowTrailEffect.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeShieldThrowTrailEffect.java
+@@ -46,9 +46,11 @@
+     /** After actual vertex submission, for opt-in QA only. */
+     public record Draw(int entityId,String particle,String program,String material,int points,int segments,
+         float lifetimeSeconds,int depthTexture,long frame) {}
++    public static Consumer<Draw> drawProbe;
+     private static final Map<GuardianSkillProjectileEntity,Trail> TRAILS=new IdentityHashMap<>();
+     private static ByteBufferBuilder memory;
+     private static MultiBufferSource.BufferSource buffers;
++    public static Runnable beforeDrawProbe;
+     private static ShaderInstance shader;
+     private static Profile profile;
+     private static Object world;
+@@ -172,7 +174,8 @@
+                     direction=NativeSkillMetric.sourceUnits(direction.length())>9.99999975e-6?direction.normalize():RIGHT;
+                     samples.add(sample(point,now,direction,eye,p));
+                 }
+-                for(int i=0;i<samples.size()-1;i++){
++                int segments=0;
++        for(int i=0;i<samples.size()-1;i++){
+                     var a=samples.get(i);var b=samples.get(i+1);if(a.point.position.distanceToSqr(b.point.position)<1e-12)continue;
+                     if(depthTexture==0){
+                         depthTexture=DEPTH.capture();
+@@ -181,13 +184,13 @@
+                     shader.safeGetUniform("SourceColorA").set(a.color[0],a.color[1],a.color[2]);shader.safeGetUniform("SourceColorB").set(b.color[0],b.color[1],b.color[2]);
+                     shader.safeGetUniform("SourceAlphaAB").set(a.opacity,b.opacity);shader.safeGetUniform("SourceColorFadeAB").set(a.fade,b.fade);
+                     shader.safeGetUniform("SourceLengthAB").set((float)NativeSkillMetric.sourceUnits(a.point.distance),(float)NativeSkillMetric.sourceUnits(b.point.distance));shader.safeGetUniform("SourceVsAlphaAB").set(a.visibility,b.visibility);
+-
++                    if(segments==0&&beforeDrawProbe!=null)beforeDrawProbe.run();
+                     var out=buffers.getBuffer(TYPE);var aw=a.point.width.scale(NativeSkillMetric.blocks(p.half_width));var bw=b.point.width.scale(NativeSkillMetric.blocks(p.half_width));
+                     vertex(out,pose,a.point.position.subtract(aw).subtract(eye),0,0);vertex(out,pose,a.point.position.add(aw).subtract(eye),1,0);
+                     vertex(out,pose,b.point.position.add(bw).subtract(eye),1,1);vertex(out,pose,b.point.position.subtract(bw).subtract(eye),0,1);
+-                    buffers.endBatch(TYPE);submitted++;
+-                }
+-
++                    buffers.endBatch(TYPE);submitted++;segments++;
++                }
++                var observer=drawProbe;if(segments>0&&observer!=null)observer.accept(new Draw(projectile.getId(),p.particle,p.program,p.material,samples.size(),segments,p.lifetime_seconds,depthTexture,frames));
+             }
+             active=TRAILS.size();
+         }finally{mv.popMatrix();RenderSystem.applyModelViewMatrix();RenderSystem.setProjectionMatrix(savedProjection,sorting);}

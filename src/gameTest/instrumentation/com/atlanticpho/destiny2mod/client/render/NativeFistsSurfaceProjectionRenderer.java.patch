@@ -1,0 +1,37 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFistsSurfaceProjectionRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFistsSurfaceProjectionRenderer.java
+@@ -10,6 +10,7 @@
+  * This target mapping is an MC adapter, not a reconstructed D2 deferred engine.
+  */
+ final class NativeFistsSurfaceProjectionRenderer implements AutoCloseable {
++    interface LayerProbe {void capture(String name,NativeSolarMcFrameTargets.Target target)throws IOException;}
+     interface ActualFrames {
+         /** Same allocation's space, real active camera and full frame providers. */
+         NativeSolarMcSharedBindings.Frame frame(NativeFistsSurfaceProjection.ActualHost actualHost);
+@@ -56,6 +57,10 @@
+     }
+     void render(NativeFistsSurfaceProjection.Pool pool,ActualFrames actualFrames,NativeSolarMcFrameTargets targets,
+                 NativeSolarMcFrameTargets.Target actualScene,boolean emissionPass,float[] pixel12)throws IOException {
++        render(pool,actualFrames,targets,actualScene,emissionPass,pixel12,null);
++    }
++    void render(NativeFistsSurfaceProjection.Pool pool,ActualFrames actualFrames,NativeSolarMcFrameTargets targets,
++                NativeSolarMcFrameTargets.Target actualScene,boolean emissionPass,float[] pixel12,LayerProbe probe)throws IOException {
+         for(var stamp:pool.stamps()) {
+             if((stamp.type==6)!=emissionPass)continue; // Original1: MRT receiver; original6: additive o0 emission.
+             float age=stamp.age(pool.actualWorldSeconds());if(age<0||age>stamp.duration)continue;
+@@ -106,11 +111,12 @@
+             }
+             var draw=new NativeSolarMcParticleRenderer.Draw(stamp.material,v,p,geometry,output,0x81818181,passOverride,
+                 NativeSolarMcSourcePass.dynamic(output,targets.depthFormat()));
+-
++            if(probe!=null)probe.capture("before_"+stamp.material,actualScene);
+             renderer.render(draw);
+-
++            if(probe!=null)probe.capture("after_"+stamp.material,actualScene);
+             pool.actualRendererReturn(stamp);
+-
++            if(NativeArcGrenadePhases.projectionRasterProbe!=null)
++                NativeArcGrenadePhases.projectionRasterProbe.accept(stamp.sequence,stamp.material);
+         }
+     }
+     @Override public void close(){device.releaseMcStorage(buffer,null);}

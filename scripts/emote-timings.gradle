@@ -1,0 +1,56 @@
+// Both sides need the same action clock. Derive only durations at build time
+// so a dedicated server never opens client pose tracks or loads a client class.
+def emoteClips = fileTree('src/main/resources/assets/destiny2mod/guardian_animations/emotes') {
+    include '*.json'
+}
+def emoteSources = layout.buildDirectory.dir('generated/sources/emoteTimings')
+def emoteActions = file('src/main/resources/assets/destiny2mod/mobility/emote_actions.json')
+def emoteTimings = tasks.register('generateEmoteTimings') {
+    inputs.files(emoteClips).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(emoteActions).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(emoteSources)
+    doLast {
+        def cases = emoteClips.files.sort { it.name }.collect { clip ->
+            def name = clip.name.dropRight(5)
+            def ticks = new groovy.json.JsonSlurper().parse(clip).length_ticks
+            "            case \"${name}\" -> ${ticks};"
+        }
+        def target = emoteSources.get().file('com/atlanticpho/destiny2mod/mobility/EmoteTimings.java').asFile
+        target.parentFile.mkdirs()
+        target.setText("""package com.atlanticpho.destiny2mod.mobility;
+
+// Generated from packaged emote clips.
+final class EmoteTimings {
+    static int ticks(String clip) {
+        return switch (clip) {
+${cases.join('\n')}
+            default -> throw new IllegalArgumentException("Unknown emote clip " + clip);
+        };
+    }
+}
+""", 'UTF-8')
+        def catalogue = new groovy.json.JsonSlurper().parse(emoteActions)
+        def definitions = catalogue.actions.collect { row ->
+            def variants = ['hunter', 'titan', 'warlock'].collect { guardian ->
+                def enter = row.enter.replace('{class}', guardian)
+                def loop = row.loop?.replace('{class}', guardian)
+                def exit = row.containsKey('exit_action') ? row.exit_action : -1
+                "java.util.Map.entry(\"${guardian}\", new Variant(\"${enter}\", ${loop == null ? 'null' : '\"'+loop+'\"'}, ${exit}))"
+            }
+            "java.util.Map.entry(${row.id}, new Definition(${row.requestable == true}, java.util.Map.ofEntries(${variants.join(',')})))"
+        }
+        def definitionTarget = emoteSources.get().file('com/atlanticpho/destiny2mod/mobility/EmoteDefinitions.java').asFile
+        definitionTarget.setText("""package com.atlanticpho.destiny2mod.mobility;
+// Generated from the installed action catalogue and its actual clip dependencies.
+public final class EmoteDefinitions {
+    public record Variant(String enter, String loop, int exitAction) {}
+    public record Definition(boolean requestable, java.util.Map<String,Variant> variants) {}
+    private static final java.util.Map<Integer,Definition> ACTIONS=java.util.Map.ofEntries(${definitions.join(',\n')});
+    public static boolean requestable(int id) { var d=ACTIONS.get(id); return d!=null && d.requestable(); }
+    public static Variant variant(int id,String guardian) { var d=ACTIONS.get(id); return d==null?null:d.variants().get(guardian); }
+    private EmoteDefinitions() {}
+}
+""", 'UTF-8')
+    }
+}
+sourceSets.main.java.srcDir(emoteTimings)

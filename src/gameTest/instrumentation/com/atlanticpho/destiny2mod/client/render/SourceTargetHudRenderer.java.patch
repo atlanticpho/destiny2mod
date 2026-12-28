@@ -1,0 +1,52 @@
+--- a/com/atlanticpho/destiny2mod/client/render/SourceTargetHudRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/SourceTargetHudRenderer.java
+@@ -35,7 +35,11 @@
+     private static Map<ResourceLocation,Definition> programs=Map.of();
+     private static final Map<UUID,Long> STARTS=new HashMap<>();
+     private static String instance;
++    private static final boolean OBSERVE=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
++    public record Witness(int target,UUID uuid,float progress,boolean acquired,float x,float y,boolean offscreen,int rectangles){}
++    private static List<Witness> witnesses=List.of();
+     private static long draws,rectangles;
++    public static List<Witness> witnessesForTest(){return witnesses;}
+     public static long drawsForTest(){return draws;}
+     public static long rectanglesForTest(){return rectangles;}
+     @SubscribeEvent public static void view(RenderLevelStageEvent e){
+@@ -67,7 +71,7 @@
+         }
+     }
+     @SubscribeEvent public static void draw(RenderGuiEvent.Post e){
+-        var mc=Minecraft.getInstance();
++        witnesses=List.of();var mc=Minecraft.getInstance();
+         if(mc.player==null||mc.level==null||world!=mc.level||camera==null||mc.screen!=null||mc.options.hideGui
+             ||mc.getCameraEntity()!=mc.player){STARTS.clear();return;}
+         var stack=mc.player.getMainHandItem();var profile=SourceRocketTrackingProfile.of(stack);
+@@ -82,6 +86,7 @@
+         if(resident==null||!PreparedTextureUploads.ready(resident))return;
+         var g=e.getGuiGraphics();int width=g.guiWidth(),height=g.guiHeight();
+         float partial=e.getPartialTick().getGameTimeDeltaPartialTick(true);long tick=mc.level.getGameTime();
++        List<Witness> observed=OBSERVE?new ArrayList<>():null;
+         List<Quad> quads=new ArrayList<>(targets.size()*12);
+         var clip=new Vector4f();var root=new Matrix4f();
+         java.util.function.Function<UUID,Long> started=unused->tick;
+@@ -102,8 +107,11 @@
+             // this authored -X basis; this is an MC viewport adapter.
+             float angle=(float)Math.toDegrees(Math.atan2(ny,nx))+180;
+             var sample=program.sample(row.progress(),Math.max(0,(tick-start+partial)/20f));
++            int before=quads.size();
+             append(program,sample,root.set(g.pose().last().pose()).translate(x,y,0),height,outside,angle,quads);
++            if(observed!=null)observed.add(new Witness(row.entityId(),row.uuid(),row.progress(),row.acquired(),x,y,outside,quads.size()-before));
+         }
++        if(observed!=null)witnesses=List.copyOf(observed);
+         if(quads.isEmpty())return;
+         g.flush();var shader=RenderSystem.getShader();int texture=RenderSystem.getShaderTexture(0);
+         boolean blend=GL11.glIsEnabled(GL11.GL_BLEND),depth=GL11.glIsEnabled(GL11.GL_DEPTH_TEST),cull=GL11.glIsEnabled(GL11.GL_CULL_FACE);
+@@ -160,7 +168,7 @@
+     @SubscribeEvent public static void unload(net.neoforged.neoforge.event.level.LevelEvent.Unload event){
+         if(world==event.getLevel())clear();
+     }
+-    public static void clear(){STARTS.clear();instance=null;world=null;camera=null;}
++    public static void clear(){STARTS.clear();witnesses=List.of();instance=null;world=null;camera=null;}
+     @EventBusSubscriber(modid="destiny2mod",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+     public static final class Reload {
+         @SubscribeEvent public static void register(RegisterClientReloadListenersEvent e){e.registerReloadListener(new SimplePreparableReloadListener<Map<ResourceLocation,Definition>>(){

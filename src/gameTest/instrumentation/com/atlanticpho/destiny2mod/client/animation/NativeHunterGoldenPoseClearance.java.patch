@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/client/animation/NativeHunterGoldenPoseClearance.java
++++ b/com/atlanticpho/destiny2mod/client/animation/NativeHunterGoldenPoseClearance.java
+@@ -38,7 +38,21 @@
+     public static Result solvePhysical(Map<String,float[]> pose,Surface surface){
+         return calculate(pose,surface,null,null,null,false);
+     }
++    public record Cost(long calls,long solves,long cacheHits,long totalNanos,long maximumNanos) {}
++    private static long calls,solves,totalNanos,maximumNanos;
++    public static Cost diagnosticCost(){return new Cost(calls,solves,0,totalNanos,maximumNanos);}
++    static void clear(){calls=solves=totalNanos=maximumNanos=0;}
+     private static Result calculate(Map<String,float[]> pose,Surface surface,Vector3f cameraPixels,
++                               NativeThirdPersonCameraProfile.Sample camera,Matrix4f projection,boolean screenFraming){
++        calls++;
++        long start=System.nanoTime();
++        try{return timedSolve(pose,surface,cameraPixels,camera,projection,screenFraming);}
++        finally{
++            long elapsed=System.nanoTime()-start;
++            solves++;totalNanos+=elapsed;maximumNanos=Math.max(maximumNanos,elapsed);
++        }
++    }
++    private static Result timedSolve(Map<String,float[]> pose,Surface surface,Vector3f cameraPixels,
+                                NativeThirdPersonCameraProfile.Sample camera,Matrix4f projection,boolean screenFraming){
+         if(surface==null||surface.locatorBlocks()==null||surface.locatorBlocks().length==0)return null;
+         for(String name:INPUTS){var v=pose.get(name);if(v==null||v.length!=3)return null;}

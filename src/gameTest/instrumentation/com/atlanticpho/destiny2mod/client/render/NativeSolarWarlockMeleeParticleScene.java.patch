@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarWarlockMeleeParticleScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarWarlockMeleeParticleScene.java
+@@ -155,7 +155,10 @@
+                     request.sourceActor(),handle,handle,flags,cpu.flags(),owner.phase.sourceNow(),tail,request.effectDuration());
+                 var entry=new Entry(owner,request,selectors,particle,effect,source,cpu,locations,bounds);entry.beginEmission(owner.phase.sourceNow());entry.published=true;
+                 entry.viewClass=owner.phase.inputs().ownerViewClass();entry.viewMask=owner.phase.inputs().ownerViewMask();entries.put(handle,entry);
+-
++                if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] cast={} wrapper={} particle={} cpu={} parentToken={} handle={} flags={} sourceTick={}",
++                            mcCast,String.format("%08X",owner.phase.sequence()),tag,source.requireSlot(0),
++                            request.originalParent13F5AF0(),handle,Integer.toHexString(flags),owner.phase.sourceNow());
+                 return new NativeSolarWork4.SpawnResult(true,identity,effect);
+             } catch(IOException error){throw new UncheckedIOException("Complete grenade source assets are required",error);}
+         }

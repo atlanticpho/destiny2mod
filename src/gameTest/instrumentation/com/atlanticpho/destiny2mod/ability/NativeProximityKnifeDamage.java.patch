@@ -1,0 +1,42 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeProximityKnifeDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeProximityKnifeDamage.java
+@@ -18,12 +18,13 @@
+     }
+     public record Event(Kind kind,long cast,long tick,int work){}
+     public record Attempt(int target,double distanceSource,float weight,boolean accepted,long tick){}
+-
++    private static final Map<Long,List<Attempt>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static List<Attempt> diagnosticAttempts(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static boolean direct(ServerPlayer owner,long cast,LivingEntity target,float damage,Entity carrier){
+         return SkillElementCombat.hurt(owner,target,ArmorStat.MELEE,GuardianElement.SOLAR,damage,carrier,
+             new Event(Kind.DIRECT,cast,owner.level().getGameTime(),-1));
+     }
+-    private record Pending(LivingEntity target,float weight){}
++    private record Pending(LivingEntity target,double distance,float weight){}
+     public static int region(ServerPlayer owner,NativeMeleeGameplay.Profile profile,long cast,Vec3 point,
+             Vec3 normal,Entity carrier,double explicitMcQueryScale){
+         if(profile.inventoryHash()!=4016776973L||!Double.isFinite(explicitMcQueryScale)||explicitMcQueryScale<=0)
+@@ -34,8 +35,9 @@
+             var bounds=target.getBoundingBox();
+             double squared=bounds.distanceToSqr(point);
+             if(squared>radius*radius)continue;
+-            float weight=NativeProximityKnifeDamageCurves.sample((float)(Math.sqrt(squared)/radius),0).x();
+-            if(weight>0&&MeleeCombat.visible(owner,eye,bounds.getCenter()))pending.add(new Pending(target,weight));
++            double distance=Math.sqrt(squared);
++            float weight=NativeProximityKnifeDamageCurves.sample((float)(distance/radius),0).x();
++            if(weight>0&&MeleeCombat.visible(owner,eye,bounds.getCenter()))pending.add(new Pending(target,distance*NativeProximityKnifeSourcePolicy.SOURCE_UNITS_PER_BLOCK/explicitMcQueryScale,weight));
+         }
+         int accepted=0;
+         // Source Work0/1 are mutually exclusive. Ordinary hostile MC Living
+@@ -44,9 +46,9 @@
+         for(var row:pending){boolean hit=SkillElementCombat.hurt(owner,row.target,ArmorStat.MELEE,GuardianElement.SOLAR,
+                 profile.payload().splashDamage()*row.weight,carrier,new Event(Kind.REGION,cast,owner.level().getGameTime(),0));
+             if(hit){accepted++;NativeProximityKnifeEvents.regionTarget(owner,cast,row.target,row.target.getBoundingBox().getCenter());}
+-
++            if(Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness"))DIAGNOSTIC.computeIfAbsent(cast,k->new ArrayList<>()).add(new Attempt(row.target.getId(),row.distance,row.weight,hit,owner.level().getGameTime()));
+         }
+-
++        while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
+         return accepted;
+     }
+     private NativeProximityKnifeDamage(){}

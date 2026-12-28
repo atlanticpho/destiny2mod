@@ -1,0 +1,64 @@
+"""Parameterize the existing original prefix ABI by a typed rig's node count.
+
+Original instructions, group comparisons and serialized source are unchanged.
+The count is an explicit offline caller input, not a recovered live dispatch.
+"""
+import struct
+from unicorn import x86_const as ux
+from current_full_weight_prefix import PrefixVM as FixedPrefixVM
+
+
+class BoundedPrefixVM(FixedPrefixVM):
+    def __init__(self, native, rig, group_offsets, nodes):
+        if not 1 <= nodes <= 128: raise ValueError('Bounded rig extent required')
+        self.nodes = nodes
+        super().__init__(native, rig, group_offsets)
+
+    def source_bounds_and_prefix(self):
+        result = {}
+        for key, function in (('source_begin',0xD7A340),('source_end',0xD799A0)):
+            self.execute(function,dict(RCX=self.SOURCE+0x10))
+            result[key] = self.vm.reg_read(ux.UC_X86_REG_EAX)
+        self.execute(0x1414290,dict(R9=self.SOURCE,R8=self.group_context,RDX=self.nodes-1))
+        result['accepted_prefix_count'] = self.vm.reg_read(ux.UC_X86_REG_EAX)
+        return result
+
+    def build_original_views(self, bounds, raw):
+        v = self.vm; v.mem_write(self.STACK,bytes(0x20000))
+        for name in ('RAX','RBX','RCX','RDX','RSI','RDI','RBP',*('R'+str(i) for i in range(8,16))):
+            v.reg_write(getattr(ux,'UC_X86_REG_'+name),0)
+        for i in range(16): v.reg_write(getattr(ux,'UC_X86_REG_XMM'+str(i)),0)
+        sp = self.STACK+0x1000; bp = sp+0x100
+        for name,val in (('RSP',sp),('RBP',bp),('RBX',self.SOURCE),('R12',self.OUTPUT),('R13',raw[0x181])):
+            v.reg_write(getattr(ux,'UC_X86_REG_'+name),val)
+        v.mem_write(bp+0x10420,struct.pack('<I',0x3FE)); v.mem_write(bp+0x68,bytes(8))
+        v.mem_write(bp+0x70,struct.pack('<Q',self.group_context))
+        v.mem_write(sp+0x50,struct.pack('<Q',self.BUFFER+0x240))
+        self.block(0x51AE75,0x51AE7E); self.block(0x51B128,0x51B194)
+        mode = struct.unpack('<I',v.mem_read(sp+0x60,4))[0]
+        if mode != {0:0,2:4}.get(raw[0x181]) or v.reg_read(ux.UC_X86_REG_RSI) != self.OUTPUT:
+            raise ValueError('Original full-weight output branch differs')
+        self.block(0x51B194,0x51B289)
+        for name,val in (('RBX',self.SOURCE),('R13',self.SOURCE+0x10),('RDI',self.OUTPUT)):
+            v.reg_write(getattr(ux,'UC_X86_REG_'+name),val)
+        v.mem_write(bp+0x30,struct.pack('<I',0))
+        for off,val in ((0x48,self.nodes-1),(0x44,bounds['source_end']),(0x78,bounds['source_begin'])):
+            v.mem_write(sp+off,struct.pack('<I',val))
+        self.block(0x51B34E,0x51B79E)
+        accepted = tuple(struct.unpack('<I',v.mem_read(bp+o,4))[0] for o in (0x48,0x4C))
+        views = [bytes(v.mem_read(bp+o,72)) for o in (-0x80,-0x38)]; rows = []
+        for view in views:
+            lane = []
+            for off in (0,24,48):
+                start,end,unused,pointer = struct.unpack_from('<iiQQ',view,off); channels = []
+                if start <= end:
+                    if not self.SOURCE <= pointer < pointer+(end+1)*2 <= self.SOURCE+self.source_length:
+                        raise ValueError('Original view leaves serialized source')
+                    channels = list(struct.unpack('<'+'H'*(end-start+1),v.mem_read(pointer+start*2,(end-start+1)*2)))
+                if any(c >= self.nodes for c in channels): raise ValueError('Original selected channel exceeds target rig')
+                lane.append(dict(start_track_inclusive=start,end_track_inclusive=end,
+                    map_pointer_source_offset=pointer-self.SOURCE if pointer else None,
+                    selected_source_channels=channels,unused_qword=unused))
+            rows.append(lane)
+        return dict(internal_mode=mode,explicit_target_nodes=self.nodes,accepted_prefix_range=accepted,
+            effective_range=[max(bounds['source_begin'],accepted[0]),min(bounds['source_end'],accepted[1])],views=rows),views

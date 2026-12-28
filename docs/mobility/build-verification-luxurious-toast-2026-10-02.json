@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-luxurious-toast-20261002.jar",
+  "sha256": "d34a2b90d67894c35e3f39964d46e54b4401582396709afb1369566a8e886eda",
+  "bytes": 350379066,
+  "prop_scale_ratio": 2.375,
+  "seat_back_offset_source": [
+    -0.24,
+    0,
+    0
+  ],
+  "verified": [
+    "Original three clips and two prop meshes packaged",
+    "156 original upper/lower direction samples and 13 full clips with interpolated/blended connections",
+    "Normal and Iris + ComplementaryUnbound_r5.7.1 with Player Animation Library 2.0.4+1.21.1",
+    "Full mobility regression with enlarged props, followed by focused Toast revalidation after seat-back correction",
+    "Original enter/loop/exit, repeated idle, wrist projection, stop and movement cleanup",
+    "Prop pixels change actual normal/shader framebuffers; final screenshots inspected",
+    "Production build excludes tests and optional animation library"
+  ],
+  "logs": [
+    {
+      "path": "build/toast-scale38-client.log",
+      "sha256": "dd02db6167a1c59cecb383d5bc2acef7acbc1685d919570969bd87c024c1c31b"
+    },
+    {
+      "path": "build/toast-seat-back-client.log",
+      "sha256": "ff6f9c559e143079171ab2dc311d42f2998d9b442cfb71e9047c98155e5f688d"
+    },
+    {
+      "path": "build/toast-final-release.log",
+      "sha256": "fb0075b4b2671d0f4c0e003f504afcb34678829c23d7d3c10e28b285bfd79e45"
+    }
+  ],
+  "screenshots": [
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\luxurious-toast-seat-back-normal-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\luxurious-toast-seat-back-shader-20261002.png"
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "limitations": [
+    "MC emitter visibility, seat/grip and shader exposure adaptation; not native D2 IK/particle VM",
+    "Extra source sparkle particles not simulated",
+    "No dedicated multiplayer visual session or all-shader-pack claim"
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcWorldParticleFields.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcWorldParticleFields.java
+@@ -37,7 +37,7 @@
+         // Current9F6980 descriptors: height DXGI11, slope DXGI35.
+         var height=targets.createTarget("particle_water_ripple_height",512,512,GL11.GL_RGBA16);
+         targets.clear(height,NativeSolarMcFrameTargets.CLEAR_BLACK);
+-
++        NativeSolarFrameReceipt.domain("particle_water_ripple_height");
+         for(int i=first;i<rasters.size();i++){
+             var raster=rasters.get(i);
+             if(raster.sourcePass()==17)draw(raster,view,eye,height.framebuffer(),targets,renderer);
+@@ -45,7 +45,7 @@
+         var slope=targets.createTarget("particle_water_ripple_slope",512,512,GL30.GL_RG16);
+         var heightView=new NativeSolarOwnedMaterialBindings.SourceResourceView("2D",height.view().scalarKind(),height.view());
+         var resources=NativeRenderBindings.duringBind(shared.resources(),Map.of("38:0:texture",heightView));
+-
++        NativeSolarFrameReceipt.domain("particle_water_original_compute_slope");
+         post.draw("80C0D5B9",shared.values(),targets,slope.framebuffer(),
+                 SLOPE_INPUTS,resources,0x81818181,0);
+         return new Water(slope,view);

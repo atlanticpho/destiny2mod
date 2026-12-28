@@ -1,0 +1,79 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeObjectChannels.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeObjectChannels.java
+@@ -180,11 +180,17 @@
+         }
+     }
+     private static ItemStack owner,pendingOwner;private static Object world,pendingWorld;
+-    private static Graph graph;private static State state;private static long tick;private static int pending,ownerSlot=-1,pendingSlot=-1;
++    private static Graph graph;private static State state;private static long tick,lastPulse=Long.MIN_VALUE;private static int pending,ownerSlot=-1,pendingSlot=-1;
+     private static Map<String,float[]> snapshot=Map.of();
+     private static final Map<net.minecraft.world.entity.LivingEntity,HeldState> HELD=new WeakHashMap<>();
+     private static final class HeldState {
+         Graph graph;ItemStack stack;Object world;State state;long tick;int pending,slot=-1;Map<String,float[]> values=Map.of();
++    }
++    private record Consumed(ItemStack stack,Object world,int slot,Map<String,float[]> values,String route,long steps,long firingSteps) {}
++    private static final boolean OBSERVE=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
++    private static final Map<net.minecraft.world.entity.LivingEntity,Consumed> LAST_CONSUMED=new WeakHashMap<>();
++    private static void consumed(net.minecraft.world.entity.LivingEntity entity,ItemStack stack,Map<String,float[]> values,State state,String route){
++        if(OBSERVE&&entity!=null)LAST_CONSUMED.put(entity,new Consumed(stack,entity.level(),NativeWeaponInstance.slot(entity),values,route,state.steps(),state.firingSteps()));
+     }
+     @net.neoforged.fml.common.EventBusSubscriber(modid=com.atlanticpho.destiny2mod.Destiny2Mod.MODID,value=net.neoforged.api.distmarker.Dist.CLIENT)
+     public static final class HeldShots {
+@@ -218,7 +224,7 @@
+             float lifecycle=NativeMaterialFiringInput.sample(stack,entity,(held.tick+1)/60.0,aim);
+             held.values=held.state.step(rounds,Float.isNaN(lifecycle)?(fired?1:0):lifecycle,1f/60f,charge,equipped,energy,targeting,bow,spin,markedTargets);
+             if(fired)held.pending--;held.tick++;}
+-        var result=next.bow_charge==null&&next.actor_direction==null?new HashMap<>(held.values):held.state.renderBow(bow);result.put("79FD498A",splat(aim));if(next.bow_charge==null)result.put("7AA347DD",splat(charge));held.values=result;return result;
++        var result=next.bow_charge==null&&next.actor_direction==null?new HashMap<>(held.values):held.state.renderBow(bow);result.put("79FD498A",splat(aim));if(next.bow_charge==null)result.put("7AA347DD",splat(charge));held.values=result;consumed(entity,stack,result,held.state,"held");return result;
+     }
+     public static void shot(ItemStack stack,Object level){
+         if(com.atlanticpho.destiny2mod.combat.SourceRocketTrackingProfile.of(stack)!=null)return;
+@@ -238,12 +244,12 @@
+         held.pending=Math.min(600,held.pending+1);
+         if(entity==net.minecraft.client.Minecraft.getInstance().player)queueLocalShot(stack,entity.level());
+     }
+-    public static void clear(){owner=null;ownerSlot=-1;world=null;graph=null;state=null;pendingOwner=null;pendingWorld=null;pendingSlot=-1;pending=0;snapshot=Map.of();HELD.clear();cancelledCharge=null;NativeMaterialFiringInput.clear();NativeSpinUpInput.clear();com.atlanticpho.destiny2mod.client.input.NativeTriggerInput.clear();}
++    public static void clear(){owner=null;ownerSlot=-1;world=null;graph=null;state=null;pendingOwner=null;pendingWorld=null;pendingSlot=-1;pending=0;lastPulse=Long.MIN_VALUE;snapshot=Map.of();HELD.clear();LAST_CONSUMED.clear();cancelledCharge=null;NativeMaterialFiringInput.clear();NativeSpinUpInput.clear();com.atlanticpho.destiny2mod.client.input.NativeTriggerInput.clear();}
+     public static Map<String,float[]> sample(Graph next,ItemStack stack,Object level,double seconds,int rounds,float aim){
+         long now=(long)Math.floor(seconds*60);
+         int slot=NativeWeaponInstance.slot(net.minecraft.client.Minecraft.getInstance().player);
+         if(graph!=next||!NativeWeaponInstance.same(owner,stack)||ownerSlot!=slot||world!=level||now<tick||now-tick>600){
+-            graph=next;owner=stack;world=level;state=new State(next);tick=now-1;
++            graph=next;owner=stack;world=level;state=new State(next);tick=now-1;lastPulse=Long.MIN_VALUE;
+             if(!NativeWeaponInstance.same(pendingOwner,stack)||pendingWorld!=level||pendingSlot!=slot)pending=0;
+         }
+         owner=stack;ownerSlot=slot;
+@@ -257,10 +263,31 @@
+             boolean fired=pending>0;float lifecycle=NativeMaterialFiringInput.sample(stack,player,(tick+1)/60.0,aim);
+             snapshot=state.step(rounds,Float.isNaN(lifecycle)?(fired?1:0):lifecycle,1f/60f,charge,equipped,0,
+                 targeting,bow,spin,marked);if(fired)pending--;tick++;
+-        }
+-        var result=next.bow_charge==null&&next.actor_direction==null?new HashMap<>(snapshot):state.renderBow(bow);result.put("79FD498A",splat(aim));if(next.bow_charge==null)result.put("7AA347DD",splat(charge));snapshot=result;return result;
++            if(fired)lastPulse=tick;
++            if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&tick==lastPulse+1){
++                var feedback=new TreeMap<String,String>();for(var c:next.channels)if(c.interpolation!=null)feedback.put(c.hash,Arrays.toString(snapshot.get(c.hash)));
++                System.out.println("[NativeObjectEvent] successful local shot -> original feedback "+feedback);
++                if("body".equals(System.getProperty("destiny2mod.sourceSmokeScope")))NativeLensRenderer.requestPixelProbe("body-shot-frame");
++            }
++        }
++        var result=next.bow_charge==null&&next.actor_direction==null?new HashMap<>(snapshot):state.renderBow(bow);result.put("79FD498A",splat(aim));if(next.bow_charge==null)result.put("7AA347DD",splat(charge));snapshot=result;consumed(player,stack,result,state,"local");return result;
+     }
+     public static float[] splat(float v){return new float[]{v,v,v,v};}
++    /** Observe the last consumed render input without advancing an object a second time. */
++    public static Map<String,float[]> renderSnapshot(net.minecraft.world.entity.LivingEntity entity,ItemStack stack){
++        Map<String,float[]> values=Map.of();var last=LAST_CONSUMED.get(entity);
++        if(last!=null&&NativeWeaponInstance.same(last.stack,stack)&&last.world==entity.level()
++            &&last.slot==NativeWeaponInstance.slot(entity))values=last.values;
++        var result=new HashMap<String,float[]>();values.forEach((key,value)->result.put(key,value.clone()));return result;
++    }
++    /** Read-only receipt for the original fixed steps consumed before this draw.
++     * A low-FPS frame may contain a shot step and finish with a zero raw leaf. */
++    public static Map<String,Object> renderConsumptionSnapshot(net.minecraft.world.entity.LivingEntity entity,ItemStack stack){
++        var last=LAST_CONSUMED.get(entity);
++        if(last==null||!NativeWeaponInstance.same(last.stack,stack)||last.world!=entity.level()
++            ||last.slot!=NativeWeaponInstance.slot(entity))return Map.of();
++        return Map.of("route",last.route,"steps",last.steps,"firing_steps",last.firingSteps);
++    }
+     private static float charge(net.minecraft.world.entity.LivingEntity entity,ItemStack stack){
+         if(entity!=net.minecraft.client.Minecraft.getInstance().player)return com.atlanticpho.destiny2mod.client.sound.NativeChargeAudio.renderFraction(entity,stack);
+         var input=com.atlanticpho.destiny2mod.client.input.WeaponChargeInput.renderSnapshot(stack);

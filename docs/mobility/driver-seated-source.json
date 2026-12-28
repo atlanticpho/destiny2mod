@@ -1,0 +1,48 @@
+{
+  "mc_hip_pivot_px": 12,
+  "mc_pelvis_drop": 0,
+  "seat_component": "80C455EF",
+  "seat_token_offset": 1520,
+  "seat_token": "sparrow_driver",
+  "selector": "80C2FF9C",
+  "context_dimension": 2,
+  "seat_action": "0A56905D",
+  "seat_bank_row": 743,
+  "seat_clip": "80A8A830",
+  "seat_sample": 0,
+  "boost_layer_table": "80C2FFB7",
+  "boost_layer": "vehicle_boost",
+  "boost_clip_reference_offset": 70872,
+  "boost_clip": "80A8ACAC",
+  "composition": "Settled seat sample; boost layer excluded pending native blend contract",
+  "pelvis_translation_m": [
+    0.416792631149292,
+    5.999694622005336e-05,
+    -0.1853892207145691
+  ],
+  "auxiliary_inputs": {
+    "unresolved": [
+      [
+        -1,
+        1,
+        0,
+        902102668
+      ],
+      [
+        -1,
+        1,
+        0,
+        4043185447
+      ]
+    ],
+    "native_targets_applied": false
+  },
+  "source_sha256": {
+    "80A8A830": "37724c1be64a43354dae857956e48d121ce7e3c13d6b5f45ba9f44f470be497d",
+    "80C3AC72": "16bd0c418d04074380d6dfe59e6f1bfcabe6a60067eea5cbe7683e5666721048",
+    "80C3ABDE": "42d7fb1cccf93d1141fb5ecbd1e64bb4320656d25a1b280d9824cff8373a8afc"
+  },
+  "native_ik": false,
+  "native_blend_graph": false,
+  "mc_adapter": "Original settled seat rotation and hand/foot targets. MC rigid torso anchored at saddle; head, shoulder and hip pivots derived from its transform. Two-segment IK (arms 4+6 pixels, legs 6+6 pixels) with source bend plane; native IK is not executed. Boost layer intentionally excluded."
+}

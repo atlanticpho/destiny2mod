@@ -1,0 +1,55 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcFrameTargets.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcFrameTargets.java
+@@ -327,7 +327,7 @@
+         if(!displayEncodedColour||!(actualColourStrength>0))return hdr;
+         var output=createTarget("mc_screen_hdr_display_range",width,height,GL30.GL_RGBA16F);
+         compose(Composition.SCREEN_HDR_DISPLAY,hdr,hdr,null,output,new float[3],1,null,actualColourStrength);
+-
++        NativeSolarFrameReceipt.draw("MC_screen_HDR_display_range",1,3,1);
+         return output;
+     }
+     /** A 0..1 host cannot display the raw 80C0D3F5 result. Use the
+@@ -339,7 +339,7 @@
+         if(!displayEncodedColour)return added;
+         var output=createTarget("mc_screen_hdr_display_range",width,height,GL30.GL_RGBA16F);
+         compose(Composition.SCREEN_ADDITION,before,added,null,output);
+-
++        NativeSolarFrameReceipt.draw("MC_screen_additive_display_range",1,3,1);
+         return output;
+     }
+     /** Map only light added above the captured linear world. A smooth shoulder
+@@ -358,7 +358,7 @@
+         if(!displayEncodedColour)return processed;
+         var output=createTarget("mc_blade_screen_readability",width,height,GL30.GL_RGBA16F);
+         compose(Composition.BLADE_SCREEN_READABILITY,beforeScreen,processed,null,output);
+-
++        NativeSolarFrameReceipt.draw("MC_blade_screen_readability",1,3,1);
+         return output;
+     }
+     // Decoding consumes its input before presentation writes the same scratch.
+@@ -368,7 +368,24 @@
+         FrameTarget.blit(source,input.framebuffer().framebuffer(),width,height,GL11.GL_COLOR_BUFFER_BIT);
+         if(displayEncodedColour)compose(Composition.DISPLAY_DECODE,input,input,null,scene);
+     }
+-
++    void diagnoseDisplayTransfer() {
++        if(!displayEncodedColour)return;
++        int bound=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
++        var encoded=org.lwjgl.system.MemoryUtil.memAllocFloat(width*height*4);
++        var decoded=org.lwjgl.system.MemoryUtil.memAllocFloat(width*height*4);
++        try {
++            GL11.glBindTexture(GL11.GL_TEXTURE_2D,targets.get("mc_solar_host_rgb").view().texture());
++            GL11.glGetTexImage(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA,GL11.GL_FLOAT,encoded);
++            GL11.glBindTexture(GL11.GL_TEXTURE_2D,worldBeforeSolar.view().texture());
++            GL11.glGetTexImage(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA,GL11.GL_FLOAT,decoded);
++            double max=0;int beyondByte=0;
++            for(int i=0;i<encoded.capacity();i++)if((i&3)!=3) {
++                double value=decoded.get(i),back=value<=.0031308?12.92*value:1.055*Math.pow(Math.max(0,value),1/2.4)-.055;
++                double error=Math.abs(back-encoded.get(i));max=Math.max(max,error);if(error>1.0/255)beyondByte++;
++            }
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] actual MC colour transfer roundtrip maxRGBError={} channelsBeyond1byte={}",max,beyondByte);
++        }finally{org.lwjgl.system.MemoryUtil.memFree(encoded);org.lwjgl.system.MemoryUtil.memFree(decoded);GL11.glBindTexture(GL11.GL_TEXTURE_2D,bound);}
++    }
+     /** MC display adaptation, not a recovered Destiny post process. Only
+      * positive Solar energy above unit luminance contributes. Keep the actual
+      * world/occlusion and perform glare before the first-person hand draw.

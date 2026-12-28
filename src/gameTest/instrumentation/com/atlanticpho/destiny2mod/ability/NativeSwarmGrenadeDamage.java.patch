@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeSwarmGrenadeDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeSwarmGrenadeDamage.java
+@@ -15,7 +15,8 @@
+ public final class NativeSwarmGrenadeDamage {
+     public record Attempt(int child,int target,int work,double distanceSource,double radiusSource,float weight,boolean accepted,long tick,int directContactTarget){}
+     private static final Set<Entity> CONTACTED=Collections.newSetFromMap(new WeakHashMap<>());
+-
++    private static final Map<Long,List<Attempt>> DIAGNOSTICS=new LinkedHashMap<>();
++    public static List<Attempt> diagnosticAttempts(long cast){return List.copyOf(DIAGNOSTICS.getOrDefault(cast,List.of()));}
+     public static int contact(ServerPlayer owner,NativeGrenadeGameplay.Profile profile,long cast,
+             Vec3 point,Vec3 normal,Entity projectile,double explicitMcQueryScale){
+         return contact(owner,profile,cast,point,normal,projectile,null,explicitMcQueryScale);
+@@ -47,7 +48,10 @@
+                 finally{if(!accepted)target.invulnerableTime=previous;}
+                 if(accepted){acceptedCount++;if(profile.scorchStacks()>0)SkillElementCombat.scorch(owner,target,profile.scorchStacks(),ArmorStat.GRENADE);}
+             }
+-
++            if(Boolean.getBoolean("destiny2mod.swarmGrenadeFullHarness")){
++                DIAGNOSTICS.computeIfAbsent(cast,k->new ArrayList<>()).add(new Attempt(child.getId(),target.getId(),work,distance,radius,weight,accepted,owner.level().getGameTime(),directContact==null?-1:directContact.getId()));
++                while(DIAGNOSTICS.size()>256)DIAGNOSTICS.remove(DIAGNOSTICS.keySet().iterator().next());
++            }
+         }
+         return acceptedCount;
+     }

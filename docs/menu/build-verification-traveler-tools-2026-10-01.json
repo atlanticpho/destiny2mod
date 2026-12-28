@@ -1,0 +1,60 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-traveler-tools.jar",
+  "bytes": 368448659,
+  "sha256": "20bfe75058ef9cc6af58b13be259629790bd4c3ee790934ddcfd48d352af111d",
+  "checks": {
+    "native_traveler_tools_and_sleeping_bag": {
+      "result": "PASS",
+      "log": "build/backpack-traveler-tools-smoke.log"
+    },
+    "existing_backpack_controls": {
+      "result": "PASS",
+      "log": "build/backpack-traveler-tools-regression.log"
+    },
+    "without_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-traveler-tools-no-optional.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-traveler-tools-production.log"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "travelersbackpack": "10.1.39",
+    "sophisticatedcore": "1.5.2.2343"
+  },
+  "previews": "docs/menu/previews/2026-10-01-traveler-tools",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Native tool slots on the same page; default collapsed state and server-saved expand/collapse",
+    "Manual pickaxe transfer preserves damage 17 and custom name; invalid stone stack rejected unchanged",
+    "Quick move routes shovel into open tools; with tools collapsed axe goes to storage",
+    "Tool return produces exactly one pickaxe; reopen preserves collapse and inventory state",
+    "Curios equipped backpack exposes native sleeping action; inventory-carried bag does not",
+    "Server quickSleepingBag false removes sleeping controls",
+    "Blocked two-part deployment leaves terrain intact and no sleeping bag blocks",
+    "Actual night sleep produces two native sleeping bag blocks and preserves configured respawn point",
+    "Wake removes temporary sleeping blocks; detach returns exactly one red sleeping bag",
+    "Reopen after detach has no sleeping action and native color is -1; stored shovel survives",
+    "GUI scales 2 and 3 inspected",
+    "Both-backpack regression: feeding, XP pumps, fluids, crafting, creative inventory and rebound shortcuts",
+    "No optional mods: basic inventory, character tabs and vertical vault navigation"
+  ],
+  "test_fixture_notes": [
+    "Isolated client-smoke world; sleep uses native server packets and real player sleeping state",
+    "Daylight and sleeping-percentage game rules temporarily isolate sleep/wake verification then restore",
+    "Optional backpack settings changed only in isolated test runtime, not user instance",
+    "Missing-recipe warnings expected when optional jars removed from shared isolated test world"
+  ],
+  "limits": [
+    "Remote multiplayer, another player opening a worn bag, and full user modpack not tested",
+    "Tool tests use standard Traveler backpack default two tool slots; larger counts wrap using common layout",
+    "Placed-backpack world interface remains native; only inventory/worn Guardian menu controls included",
+    "Native tool radial menu unchanged; special backpack abilities and recipe-viewer filling remain pending"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

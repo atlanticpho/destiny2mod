@@ -1,0 +1,25 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarGrenadeAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarGrenadeAudio.java
+@@ -22,9 +22,13 @@
+     private static final Set<Long> DEFERRED=Set.of(key(0x80C38F6C,4),key(0x80C39472,6));
+     public record SourceEvent(Entity owner,long parent,long inventory,int sequence,int work,String phase,
+             int routes,Vec3 actualMcPoint,int playbackIdentity){}
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     public interface Samples {void read(int sequence,int work,int sound,int channels,java.nio.ByteBuffer data);}
+     public interface ActionProbe {void dispatched(int sequence,String target,float elapsed);}
++    public static volatile ActionProbe actionProbe;
+     public interface MixProbe {void sample(int tag,int host,String leaf,float elapsed,float fade,float volume);}
++    public static volatile MixProbe mixProbe;
++    public static volatile Samples sampleProbe;
+     private static long key(int sequence,int work){return Integer.toUnsignedLong(sequence)<<32|Integer.toUnsignedLong(work);}
+     private static int hex(String value){return Integer.parseUnsignedInt(value,16);}
+     static Map<Long,Source> prepare(ResourceLocation resource,JsonObject root)throws IOException {
+@@ -92,7 +96,7 @@
+         return new NativeSolarSequenceOwner.Callbacks(null,(i,c,t)->work.start(),(i,c)->work.end(),(i,c)->work.end(),(i,c,dt)->work.parameters(),null);
+     }
+     private Vec3 placement(){var point=actualPoint.get();if(point!=null)lastPoint=point;return lastPoint;}
+-    private void event(int index,String phase,int routes){}
++    private void event(int index,String phase,int routes){if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,parent,inventory,sequence,index,phase,routes,lastPoint,System.identityHashCode(playback)));}
+     void publishPending(){if(!closed)for(var work:works.values())work.tryStart();}
+     void frame(float dt){if(closed)return;publishPending();if(playback!=null)playback.frame(dt);}
+     boolean idle(){return works.values().stream().noneMatch(w->w.requested)&&(playback==null||playback.idle());}

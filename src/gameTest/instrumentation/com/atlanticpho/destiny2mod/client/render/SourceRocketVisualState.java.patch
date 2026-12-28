@@ -1,0 +1,33 @@
+--- a/com/atlanticpho/destiny2mod/client/render/SourceRocketVisualState.java
++++ b/com/atlanticpho/destiny2mod/client/render/SourceRocketVisualState.java
+@@ -20,9 +20,12 @@
+     public record Snapshot(long serverTick,long receivedTick,float progress,List<Integer> targets,long launches){}
+     private static Object world;
+     private static final Map<Integer,Sample> STATES=new HashMap<>();
++    private static final boolean OBSERVE=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
+     public record LaunchReceipt(long serverTick,long receivedTick,long receivedNanos,long launch,
+                                 NativeMaterialFiringInput.Snapshot phaseAfterEnqueue){}
++    private static final List<LaunchReceipt> OBSERVED_LAUNCHES=new ArrayList<>();
+     /** Read-only smoke timeline; normal clients never allocate launch receipts. */
++    public static List<LaunchReceipt> launchReceiptsForTest(){return List.copyOf(OBSERVED_LAUNCHES);}
+     private static void world(){var level=Minecraft.getInstance().level;if(world!=level){world=level;STATES.clear();}}
+     public static void receive(SourceRocketPackets.State packet){
+         world();var level=Minecraft.getInstance().level;if(level==null)return;
+@@ -37,7 +40,8 @@
+             NativeObjectChannels.rocketShot(living,stack);
+             NativeMaterialFiringInput.acceptedVolleyBolt(living,stack);
+             com.atlanticpho.destiny2mod.client.gameplay.SourceRocketShotPresentation.acceptedLaunch(living,stack);
+-
++            if(OBSERVE)OBSERVED_LAUNCHES.add(new LaunchReceipt(packet.tick(),level.getGameTime(),System.nanoTime(),launches+1,
++                NativeMaterialFiringInput.snapshot(living)));
+         }
+     }
+     private static Sample current(LivingEntity entity,ItemStack stack){
+@@ -89,6 +93,6 @@
+             else STATES.remove(id);
+         }
+     }
+-    public static void clear(){world=null;STATES.clear();}
++    public static void clear(){world=null;STATES.clear();OBSERVED_LAUNCHES.clear();}
+     private SourceRocketVisualState(){}
+ }

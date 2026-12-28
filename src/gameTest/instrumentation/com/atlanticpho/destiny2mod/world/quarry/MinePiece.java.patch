@@ -1,0 +1,19 @@
+--- a/com/atlanticpho/destiny2mod/world/quarry/MinePiece.java
++++ b/com/atlanticpho/destiny2mod/world/quarry/MinePiece.java
+@@ -149,12 +149,15 @@
+     }
+     @Override public void postProcess(WorldGenLevel level,StructureManager manager,ChunkGenerator gen,RandomSource random,
+                                       BoundingBox clip,ChunkPos cp,BlockPos origin) {
++        long start=QuarryStructure.PROFILE?System.nanoTime():0;
+         var chunk=level.getChunk(cp.x,cp.z);
+         var pos=new BlockPos.MutableBlockPos();
++        int count=0;
+         for(int x=Math.max(boundingBox.minX(),clip.minX());x<=Math.min(boundingBox.maxX(),clip.maxX());x++)
+             for(int z=Math.max(boundingBox.minZ(),clip.minZ());z<=Math.min(boundingBox.maxZ(),clip.maxZ());z++)
+-                earth(chunk,pos.set(x,0,z),p.u(x,z),p.v(x,z));
++                if(earth(chunk,pos.set(x,0,z),p.u(x,z),p.v(x,z)))count++;
+         MineSector.bind(chunk,p);
+         PatrolVenues.bind(chunk,CabalSite.IDS.length,p.x(),p.y(),p.z(),p.turn());
++        if(QuarryStructure.PROFILE) com.mojang.logging.LogUtils.getLogger().info("[MinePerf] place {} {} {} {}",cp.x,cp.z,System.nanoTime()-start,count);
+     }
+ }

@@ -1,0 +1,10 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeProximityKnifeGameplay.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeProximityKnifeGameplay.java
+@@ -32,6 +32,7 @@
+         void update(){if(anchor==null||anchor.isRemoved()||anchor.level()!=level)return;float angle=(float)Math.toRadians(anchorYaw-anchor.getYRot());var next=anchor.position().add(localOffset.yRot(angle));var facing=localNormal.yRot(angle);if(!point.equals(next)||!normal.equals(facing))query=null;point=next;normal=facing;}
+     }
+     private static final java.util.Set<Trap> TRAPS=new java.util.LinkedHashSet<>();
++    public static int diagnosticTraps(long cast){return(int)TRAPS.stream().filter(t->t.cast()==cast).count();}
+     public static boolean projectileImpact(GuardianSkillProjectileEntity projectile,Entity direct,Vec3 point){
+         if(projectile.inventoryHash()!=4016776973L)return false;
+         var profile=NativeMeleeGameplay.profile(projectile.inventoryHash());

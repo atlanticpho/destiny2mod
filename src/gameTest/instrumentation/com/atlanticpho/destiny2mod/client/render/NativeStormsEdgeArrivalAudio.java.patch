@@ -1,0 +1,19 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeArrivalAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeArrivalAudio.java
+@@ -41,6 +41,7 @@
+      * A dispatch observation alone is neither nonzero PCM nor listening acceptance. */
+     public record SourceEvent(Player owner,long session,long identity,long inventory,int sequence,int work,
+             int sourceEvent,int sourceAction,int playback,String phase){}
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     private static int hex(JsonObject row,String name){return Integer.parseUnsignedInt(row.get(name).getAsString(),16);}
+     private static double ordinal(){var mc=Minecraft.getInstance();return NativeSkillClientClock.eventOrdinal(mc.getTimer().getGameTimeDeltaPartialTick(false));}
+     private static NativeSolarWork6.Definition prepare(net.minecraft.server.packs.resources.ResourceManager manager)throws IOException {
+@@ -127,7 +128,7 @@
+         }
+         void close(String phase){if(closed)return;closed=true;audio.close();event(phase);}
+         void bodyEnd(){if(bodyEnded)return;bodyEnded=true;event("natural_body_end_source_tail");}
+-        void event(String phase){}
++        void event(String phase){if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,packet.sessionId(),packet.castIdentity(),INVENTORY,0x80C34AF5,31,0x7EB191E2,0x2EE23871,System.identityHashCode(audio),phase));}
+     }
+     @SubscribeEvent public static void tick(ClientTickEvent.Pre event){advance();}
+     @SubscribeEvent public static void render(RenderFrameEvent.Pre event){advance();}

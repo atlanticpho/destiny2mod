@@ -1,0 +1,28 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeShieldThrowEffect.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeShieldThrowEffect.java
+@@ -44,6 +44,8 @@
+     /** Observer runs after a real draw submission, never determines gameplay. */
+     public record Draw(int entityId,long inventoryHash,String particle,String program,String material,
+         long frame,float size,float alpha,int submittedVertices) {}
++    public static Consumer<Draw> drawProbe;
++    public static Runnable beforeDrawProbe;
+     private static ShaderInstance shader;
+     private static Profile profile;
+     private static Object world;
+@@ -156,7 +158,7 @@
+                 shader.safeGetUniform("SourceCb11").set(cb11[0],cb11[1],cb11[2],cb11[3]);
+ 
+                 shader.safeGetUniform("SourceOpacity").set(alpha);
+-
++                if(beforeDrawProbe!=null)beforeDrawProbe.run();
+                 var out=drawing.buffers.getBuffer(drawing.type);
+                 // Source vertex order 0,1,3,2 converts the native triangle strip
+                 // to a quad while preserving its swapped 1:4 corners and UVs.
+@@ -165,6 +167,7 @@
+                 vertex(out,pose,center.subtract(axis.scale(.25*size)).add(side.scale(size)).subtract(eye),1,1);
+                 vertex(out,pose,center.add(axis.scale(.25*size)).add(side.scale(size)).subtract(eye),1,0);
+                 drawing.buffers.endBatch(drawing.type);submitted++;
++                var observer=drawProbe;if(observer!=null)observer.accept(new Draw(projectile.getId(),HASH,p.particle,p.program,p.material,frame,size,alpha,4));
+ 
+             }
+         }finally{

@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeHeldSource.java
+@@ -119,7 +119,7 @@
+         if(level==null||!(level.getEntity(held.ownerId()) instanceof AbstractClientPlayer owner)||CURRENT.get(owner)!=held||!visible(owner,held))return;
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+         int submitted=meshes.heldSource("80C35066",pose,Map.of(),Map.of(),shared,targets,scene,false,NativeHammerOfSolHeldSource.sourceModelToSourceWorld(held,space),false);
+-
++        NativeSkillHeldSourceCapture.submitted(held,"80C35066",submitted,false);
+     }
+     private NativeStormsEdgeHeldSource(){}
+ }

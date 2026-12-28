@@ -1,0 +1,317 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeLensRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeLensRenderer.java
+@@ -61,8 +61,10 @@
+          transient Map<String,List<Layer>> byBone;
+          transient Map<String,List<NativeLensDistortion.Layer>> distortionByBone;
+          public Layer[] layers; public NativeLensDistortion.Layer[] distortions; public NativeObjectChannels.Graph object_graph; }
+-    private record Draw(Layer layer,Matrix4f pose,Matrix3f normal,Matrix4f projection,float[] vertices,int[] indices,float gain,float aim,int roundsLoaded,Map<String,float[]> objects,float[][] tangents,ResourceLocation colorTexture,ResourceLocation normalTexture,int light,Matrix4f lightTransform,boolean world,double seconds,Matrix4f cameraToWorld,long frame){}
++    private record Draw(Layer layer,Matrix4f pose,Matrix3f normal,Matrix4f projection,float[] vertices,int[] indices,float gain,float aim,int roundsLoaded,Map<String,float[]> objects,float[][] tangents,ResourceLocation colorTexture,ResourceLocation normalTexture,int light,Matrix4f lightTransform,int bowPixelStage,boolean world,double seconds,Matrix4f cameraToWorld,long frame){}
+     private static final List<Draw> QUEUE=new ArrayList<>();
++    private static final Set<String> GPU_DIAGNOSTICS=new HashSet<>();
++    public static final Set<String> blockedSourceShotGates=new LinkedHashSet<>();
+     private static final String[] CONSTANTS=java.util.stream.IntStream.rangeClosed(0,76).mapToObj(i->"Cb"+i).toArray(String[]::new);
+     private static final String[] FLOW_LOD={"FlowLod1","FlowLod2","FlowLod3"}, FLOW_WRAP={"FlowWrap1","FlowWrap2","FlowWrap3"};
+     private static ShaderInstance shader,bowForwardShader,trinityShader;
+@@ -120,6 +122,27 @@
+             }
+         }
+     }
++    public static long renderedMeshes,passedDepthSamples,shadowCapturesRejected;
++    public static long thermalDraws;
++    /** Optional development observer after a completed draw. */
++    public static java.util.function.BiConsumer<Layer,Map<String,float[]>> submittedLayer;
++    public static float[] thermalWorldScale=new float[0];
++    private static final Map<Integer,long[]> BOW_MIP_SAMPLES=new LinkedHashMap<>();
++    private static final Map<String,Integer> BOW_PIXEL_STAGES=new HashMap<>();
++    public static void resetBowMipSamplesForTest(){if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){BOW_MIP_SAMPLES.clear();BOW_PIXEL_STAGES.clear();}}
++    public static Map<Integer,Map<String,Long>> bowMipSamplesForTest(){
++        var result=new LinkedHashMap<Integer,Map<String,Long>>();
++        BOW_MIP_SAMPLES.forEach((variant,value)->result.put(variant,Map.of("draws",value[0],"depth_samples",value[1],"query_shader_draws",value[2],
++            "actual_fbo_pixel_probes",value[3],"changed_rgb_pixels",value[4],"hip_charge_changed_rgb_pixels",value[5],"ads_changed_rgb_pixels",value[6])));
++        return result;
++    }
++    public static boolean suppressForTest;
++    public static String suppressProgramForTest;
++    public static float vertexInputForTest=Float.NaN;
++    public static float vertexProbeMaximum;
++    private static String pixelProbe;
++    public static int lastProbePixels=-1;
++    public static void requestPixelProbe(String label){if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){pixelProbe=label;NativeLensDistortion.probe=true;}}
+     private NativeLensRenderer(){}
+     /** Shared with atlas fallback selection; late MC GGX must not overwrite Iris. */
+     public static boolean sourceOpaqueAvailable(){return !MeshShaders.isIrisShaderPackInUse()&&(GunHandRenderContext.active()||worldPass&&HeldWeaponRenderContext.current()!=null);}
+@@ -183,6 +206,7 @@
+         closeFrameImages();
+         QUEUE.clear();shader=null;bowForwardShader=null;trinityShader=null;currentShaders.clear();
+         PREVIEWS.clear();renderingItem=null;
++        GPU_DIAGNOSTICS.clear();blockedSourceShotGates.clear();
+         NativeMipTexture.clear();NativeBowCubeTexture.clear();
+         SourceOpaquePbrAtlas.reload(event.getResourceProvider());
+         NativeThermalWeaponParts.clear();
+@@ -338,7 +362,7 @@
+         // A shadow-camera mesh is only geometry for the shadow map. Retaining
+         // its pose/projection for the main-camera AFTER_LEVEL pass draws a second
+         // weapon at an unrelated world position. The base mesh still casts shadows.
+-        if(com.atlanticpho.destiny2mod.client.compat.IrisShadowPass.active()){return false;}
++        if(com.atlanticpho.destiny2mod.client.compat.IrisShadowPass.active()){shadowCapturesRejected++;return false;}
+         var mc=Minecraft.getInstance();
+         if(shader==null)return false;
+         var drawn=renderingItem;
+@@ -375,6 +399,9 @@
+             float gain=layer.ads_gain[i]+(layer.ads_gain[i+1]-layer.ads_gain[i])*(at-i);
+             if(gain<=0)continue;
+             var matrix=new Matrix4f(RenderSystem.getModelViewMatrix()).mul(pose.pose());
++            if(layer.gear_variant==87&&worldPass&&held!=null&&Boolean.getBoolean("destiny2mod.renegadesThermalBodyValidation")){
++                var scale=matrix.getScale(new Vector3f());thermalWorldScale=new float[]{scale.x,scale.y,scale.z};
++            }
+             // Capture from the same held stack as the mesh, before deferred draw.
+             int rounds=Math.clamp((long)item.getCurrentAmmoCount(stack)+(item.hasBulletInBarrel(stack)?1:0),0,256);
+             double seconds=mc.level==null?net.minecraft.Util.getMillis()/1000.0
+@@ -403,7 +430,13 @@
+             if(layer.gear_variant==65&&layer.vertex_deformation!=null)
+                 objects.put("2B0592DB",NativeObjectChannels.splat(4.5f*com.atlanticpho.destiny2mod.combat.RenegadesExotics.aimCharge(stack)));
+             var vertexObjects=objects;
++            boolean vertexProbe=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&Float.isFinite(vertexInputForTest)&&layer.vertex_deformation!=null;
++            if(vertexProbe){
++                vertexObjects=new HashMap<>(objects);
++                for(String key:layer.vertex_deformation.neutral_inputs.keySet())vertexObjects.put(key,NativeObjectChannels.splat(vertexInputForTest));
++            }
+             float[] surface=layer.vertex_deformation==null?vertices:layer.vertex_deformation.apply(bone,vertices,vertexObjects);
++            if(vertexProbe)for(int v=0;v<surface.length;v+=8)for(int k=0;k<3;k++)vertexProbeMaximum=Math.max(vertexProbeMaximum,Math.abs(surface[v+k]-vertices[v+k]));
+             if(firstPerson)AdsReticleMotion.captureOptic(bone,matrix,surface,layer.program,
+                 layer.aim_anchor!=null&&bone.equals(layer.aim_anchor.bone)?layer.aim_anchor.point:null,layer.eye_aligned);
+             var tangents=layer.tangents==null?null:layer.tangents.get(bone);
+@@ -411,8 +444,9 @@
+             if(layer.vertex_deformation!=null)tangents=layer.vertex_deformation.applyTangents(tangents,vertexObjects);
+             if(tangents!=null&&tangents.length!=surface.length/8)throw new IllegalStateException("Source tangent/vertex mismatch");
+             if(atlasOpaque){
+-                SourceOpaquePbrAtlas.update(stack,bone,layer,surface,indices,tangents,matrix,new Matrix3f(matrix).invert().transpose(),
++                boolean updated=SourceOpaquePbrAtlas.update(stack,bone,layer,surface,indices,tangents,matrix,new Matrix3f(matrix).invert().transpose(),
+                     RenderSystem.getProjectionMatrix(),seconds,aim,rounds,objects);
++                if(updated&&layer.gear_variant==87)thermalDraws++;
+                 // The ordinary resident mesh consumes the atlas inside Iris's
+                 // actual hand/world pass; no late source scene draw is queued.
+                 continue;
+@@ -440,10 +474,16 @@
+             var lightTransform=new Matrix4f(RenderSystem.getModelViewMatrix());
+             // Deferred flush runs after GunHandRenderContext closes. Observe the
+             // actual enqueued first-person pose; never re-read its vanished scope.
++            int bowPixelStage=0;
++            if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&firstPerson){
++                var charge=com.atlanticpho.destiny2mod.client.input.WeaponChargeInput.renderSnapshot(stack);
++                bowPixelStage=aim>=.999f?2:charge!=null&&charge.fraction()>=.9f&&aim<.01f?1:0;
++                if(layer.gear_variant==56&&objects.containsKey("1BB3068B")&&objects.get("1BB3068B")[0]>.1f)bowPixelStage=1;
++            }
+             // Iris captures its solid hand before AFTER_LEVEL, while vanilla
+             // captures it afterwards. The eventual flush's worldPass flag and
+             // clock therefore do not describe the owner of these vertices.
+-            var draw=new Draw(layer,matrix,new Matrix3f(matrix).invert().transpose(),new Matrix4f(RenderSystem.getProjectionMatrix()),surface,indices,gain,at,rounds,objects,tangents,colorTexture,normalTexture,light,lightTransform,!firstPerson&&worldPass,seconds,
++            var draw=new Draw(layer,matrix,new Matrix3f(matrix).invert().transpose(),new Matrix4f(RenderSystem.getProjectionMatrix()),surface,indices,gain,at,rounds,objects,tangents,colorTexture,normalTexture,light,lightTransform,bowPixelStage,!firstPerson&&worldPass,seconds,
+                 new Matrix4f().rotation(mc.gameRenderer.getMainCamera().rotation()),com.atlanticpho.destiny2mod.client.event.ClientEvent.frameSeq());
+             QUEUE.add(draw);
+             if(drawn==null||drawn.material==null)prepareImages(draw);
+@@ -477,7 +517,10 @@
+             default->shader;
+         };
+     }
+-    static boolean layerAvailable(Layer layer){return shader!=null&&shaderFor(layer)!=null;}
++    private static boolean suppressed(Layer layer){
++        return Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&(suppressForTest||layer.program.equals(suppressProgramForTest));
++    }
++    static boolean layerAvailable(Layer layer){return shader!=null&&shaderFor(layer)!=null&&!suppressed(layer);}
+     private static void prepareImages(Draw draw){
+         var images=frameImages;
+         // Standalone calls outside a real frame retain the original reader.
+@@ -500,7 +543,49 @@
+             if(count==0)return;
+         }
+         var draws=count==QUEUE.size()?QUEUE:QUEUE.subList(0,count);
++        if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&suppressForTest){QUEUE.clear();return;}
+         var mc=Minecraft.getInstance();var previousShader=RenderSystem.getShader();
++        var before=pixelProbe==null?null:net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget());
++        var probeSamples=new LinkedHashMap<String,Integer>();
++        boolean observeBody=pixelProbe!=null&&pixelProbe.startsWith("body-");
++        boolean flowProbe=before!=null&&!observeBody&&QUEUE.stream().anyMatch(d->"d2_gear_flow_v1".equals(d.layer.program));
++        boolean ammoProbe=before!=null&&!observeBody&&QUEUE.stream().anyMatch(d->d.layer.rounds_loaded_constants!=null);
++        Map<String,float[]> fireProbe=null;
++        if(before!=null&&!observeBody&&mc.player!=null){
++            var gun=IGun.getIGunOrNull(mc.player.getMainHandItem());var p=gun==null?null:profile(gun.getGunId(mc.player.getMainHandItem()));
++            if(p!=null&&p.object_graph!=null&&p.object_graph.keys().contains("59E4FF8D")){
++                var s=new NativeObjectChannels.State(p.object_graph);
++                // Include the active pulse: direct weapon_firing consumers return to zero next frame.
++                int rounds=QUEUE.get(0).roundsLoaded;
++                for(int i=0;i<=30;i++)fireProbe=s.step(rounds,i%10==0,1f/60f);
++                boolean changedConstant=false;
++                double seconds=(mc.level.getGameTime()+mc.getTimer().getGameTimeDeltaPartialTick(true))/20.0;
++                for(var draw:QUEUE){
++                    var candidate=new HashMap<>(draw.objects);candidate.putAll(fireProbe);candidate.put("79FD498A",NativeObjectChannels.splat(draw.aim/1000));
++                    if(draw.layer.object_constants!=null)for(var expression:draw.layer.object_constants.values())
++                        changedConstant|=!Arrays.equals(expression.evaluate(draw.objects),expression.evaluate(candidate));
++                    if(draw.layer.time_constants!=null)for(var expression:draw.layer.time_constants.values())
++                        changedConstant|=!Arrays.equals(expression.evaluate(seconds,draw.aim/1000,draw.objects),expression.evaluate(seconds,draw.aim/1000,candidate));
++                }
++                if(!changedConstant){
++                    var id=gun.getGunId(mc.player.getMainHandItem()).toString();blockedSourceShotGates.add(id);fireProbe=null;
++                    Destiny2Mod.LOGGER.info("[LensInputUnobservable] weapon={} blocked_source_gate: active weapon_firing leaves all original constants unchanged; dynamic pixels NOT verified",id);
++                    try{var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);
++                        var evidence=new LinkedHashMap<String,Object>();evidence.put("status","blocked_source_gate");evidence.put("weapons",blockedSourceShotGates);evidence.put("dynamic_pixels_verified",false);
++                        java.nio.file.Files.writeString(dir.resolve("lens-source-gaps.json"),new Gson().toJson(evidence));
++                    }catch(IOException e){throw new IllegalStateException("Cannot save material gate evidence",e);}
++                }
++            }
++        }
++        FrameTarget probeScene=null;
++        com.mojang.blaze3d.platform.NativeImage firstPhase=null;
++        if(flowProbe||ammoProbe||fireProbe!=null){
++            var main=mc.getMainRenderTarget();
++            probeScene=new FrameTarget(GL11.GL_RGBA8,GL11.GL_NEAREST);
++            var copy=probeScene.get(main.width,main.height,true,main.isStencilEnabled());
++            FrameTarget.blit(main.frameBufferId,copy.frameBufferId,main.width,main.height,GL11.GL_COLOR_BUFFER_BIT|GL11.GL_DEPTH_BUFFER_BIT);
++            main.bindWrite(true);
++        }
+         var projection=new Matrix4f(RenderSystem.getProjectionMatrix());var sorting=RenderSystem.getVertexSorting();
+         var mv=RenderSystem.getModelViewStack();mv.pushMatrix();mv.identity();RenderSystem.applyModelViewMatrix();
+         int[] textures=new int[12];for(int i=0;i<textures.length;i++)textures[i]=RenderSystem.getShaderTexture(i);
+@@ -511,6 +596,12 @@
+         int eq=GL11.glGetInteger(GL20.GL_BLEND_EQUATION_RGB),eqA=GL11.glGetInteger(GL20.GL_BLEND_EQUATION_ALPHA);
+         try{
+             RenderSystem.setShader(()->shader);
++            for(int phase=0;phase<(fireProbe!=null?4:ammoProbe?3:flowProbe?2:1);phase++){
++            if(phase>0){
++                var main=mc.getMainRenderTarget();
++                FrameTarget.blit(probeScene.current().frameBufferId,main.frameBufferId,main.width,main.height,GL11.GL_COLOR_BUFFER_BIT|GL11.GL_DEPTH_BUFFER_BIT);
++                main.bindWrite(true);
++            }
+             NativeLensComposite.begin();
+             mc.gameRenderer.lightTexture().turnOnLightLayer();
+             int lightmapTexture=RenderSystem.getShaderTexture(2);
+@@ -519,6 +610,7 @@
+             RenderSystem.setShader(()->shader);
+             var normal=new Vector3f();var direction=new Vector3f();var inverseHand=new Matrix4f();
+             for(var d:draws){
++                if(suppressed(d.layer))continue;
+                 RenderSystem.setProjectionMatrix(d.projection,VertexSorting.DISTANCE_TO_ORIGIN);
+                 var l=d.layer;
+                 ShaderInstance shader=shaderFor(l);
+@@ -553,11 +645,13 @@
+                     shader.safeGetUniform("Cb"+entry.getKey()).set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f);
+                 }
+                 if(l.rounds_loaded_constants!=null)for(var entry:l.rounds_loaded_constants.entrySet()){
+-                    int rounds=d.roundsLoaded;
++                    int rounds=ammoProbe?(phase==2?256:0):d.roundsLoaded;
+                     var v=entry.getValue()[rounds];shader.safeGetUniform("Cb"+entry.getKey()).set(v[0],v[1],v[2],v[3]);
+                 }
+-                var objects=d.objects;
++                var objects=new HashMap<>(d.objects);
++                if(phase==3&&fireProbe!=null){objects.putAll(fireProbe);objects.put("79FD498A",NativeObjectChannels.splat(d.aim/1000));}
+                 if(l.object_constants!=null){
++                    if(ammoProbe)objects.put("271D5FA3",NativeObjectChannels.splat(phase==2?1:0));
+                     for(var entry:l.object_constants.entrySet()){
+                         var v=entry.getValue().evaluate(objects);shader.safeGetUniform("Cb"+entry.getKey()).set(v[0],v[1],v[2],v[3]);
+                     }
+@@ -583,6 +677,7 @@
+                 }
+                 if(flow){
+                     double seconds=d.seconds;
++                    if(flowProbe||ammoProbe)seconds=phase==1?1.25:0;
+                     for(var e:l.time_constants.entrySet()){
+                         var v=e.getValue().evaluate(seconds);shader.safeGetUniform("Cb"+e.getKey()).set(v[0],v[1],v[2],v[3]);
+                     }
+@@ -632,6 +727,14 @@
+                 }
+                 shader.safeGetUniform("SourceGain").set(d.gain);
+                 shader.safeGetUniform("Srgb").set(l.mask_srgb?1f:0f,l.cube_srgb?1f:0f);
++                if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&GPU_DIAGNOSTICS.add(l.material)){
++                    int previousTexture=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);var actual=new ArrayList<String>();
++                    try{for(int unit=0;unit<9;unit++){
++                        int id=RenderSystem.getShaderTexture(unit);com.mojang.blaze3d.platform.GlStateManager._bindTexture(id);
++                        actual.add(unit+":"+GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D,0,GL11.GL_TEXTURE_INTERNAL_FORMAT)+":"+GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D,0,GL11.GL_TEXTURE_WIDTH)+":"+GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D,GL12.GL_TEXTURE_MAX_LEVEL));
++                    }}finally{com.mojang.blaze3d.platform.GlStateManager._bindTexture(previousTexture);}
++                    Destiny2Mod.LOGGER.info("[LensGpuContract] material={} fboSrgb={} blend={}/{} textures(unit:format:width:maxLevel)={} sourceFlowLod={} sourceCubeLod={}",l.material,GL11.glIsEnabled(GL30.GL_FRAMEBUFFER_SRGB),GL11.glGetInteger(GL14.GL_BLEND_SRC_RGB),GL11.glGetInteger(GL14.GL_BLEND_DST_RGB),actual,Arrays.deepToString(l.flow_lod),Arrays.toString(l.cube_lod));
++                }
+                 var buffer=Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.NEW_ENTITY);
+                 var uv=l.uv_transform;
+                 for(int index:d.indices){
+@@ -642,15 +745,80 @@
+                     buffer.addVertex(d.pose,v[k]/16f,v[k+1]/16f,v[k+2]/16f).setColor(red,green,blue,alpha)
+                         .setUv(v[k+3]*uv[0]+uv[2],v[k+4]*uv[1]+uv[3]).setOverlay(0).setLight(0xf000f0).setNormal(normal.x,normal.y,normal.z);
+                 }
++                int bowPixelStage=0;NativeBowPixelProbe bowPixels=null;
++                if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&Set.of(47,48,49,52,53,54,55,56).contains(l.gear_variant)&&d.bowPixelStage>0){
++                    bowPixelStage=d.bowPixelStage;
++                    String stageKey=l.gear_variant+":"+bowPixelStage;
++                    if(bowPixelStage>0&&BOW_PIXEL_STAGES.getOrDefault(stageKey,0)<3){BOW_PIXEL_STAGES.merge(stageKey,1,Integer::sum);bowPixels=NativeBowPixelProbe.begin();}
++                }
++                int query=0;if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")){query=GL15.glGenQueries();GL15.glBeginQuery(GL15.GL_SAMPLES_PASSED,query);}
+                 NativeBowCubeTexture.Binding nativeCube=null;
+                 try{
+                     if(NativeLensTextureReads.nativeCube(l))nativeCube=NativeBowCubeTexture.bind(l.cubeSource);
+-                    BufferUploader.drawWithShader(buffer.buildOrThrow());
++                    BufferUploader.drawWithShader(buffer.buildOrThrow());renderedMeshes++;if(l.gear_variant==87)thermalDraws++;
++                    if(submittedLayer!=null)submittedLayer.accept(l,objects);
+                 }finally{if(nativeCube!=null)nativeCube.close();}
++                if(query!=0){GL15.glEndQuery(GL15.GL_SAMPLES_PASSED);int samples=GL15.glGetQueryObjecti(query,GL15.GL_QUERY_RESULT);passedDepthSamples+=samples;
++                    if(Set.of(47,48,49,52,53,54,55,56).contains(l.gear_variant)){
++                        var stats=BOW_MIP_SAMPLES.computeIfAbsent(l.gear_variant,key->new long[7]);stats[0]++;stats[1]+=samples;
++                        if((shader==bowForwardShader||shader==trinityShader)&&RenderSystem.getShader()==shader)stats[2]++;
++                        if(bowPixels!=null){long changed=bowPixels.changedRgbPixels();stats[3]++;stats[4]+=changed;stats[bowPixelStage==1?5:6]+=changed;if(changed>0)BOW_PIXEL_STAGES.put(l.gear_variant+":"+bowPixelStage,3);
++                            Destiny2Mod.LOGGER.info("[NativeBowPixelAcceptance] variant={} stage={} material={} changedRGB={} depth={}",l.gear_variant,bowPixelStage,l.material,changed,samples);}
++                    }
++                    if(d.world&&l.held_world&&samples>0&&GPU_DIAGNOSTICS.add("held:"+l.material))Destiny2Mod.LOGGER.info("[NativeHeldMaterial] original opaque material={} depthSamples={} bones={}",l.material,samples,Arrays.toString(l.bones));
++                    if(before!=null&&phase==0)probeSamples.merge(l.material,samples,Integer::sum);GL15.glDeleteQueries(query);}
+             }
+             NativeLensComposite.resolve();
++            if((flowProbe||ammoProbe||fireProbe!=null)&&phase==0)firstPhase=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget());
++            if((flowProbe&&phase==1)||(ammoProbe&&phase==2)||(fireProbe!=null&&phase==3)){
++                try(var sample=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++                    int changed=0;
++                    for(int y=0;y<sample.getHeight();y++)for(int x=0;x<sample.getWidth();x++)if(firstPhase.getPixelRGBA(x,y)!=sample.getPixelRGBA(x,y))changed++;
++                    var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);
++                    firstPhase.writeToFile(dir.resolve("lens-input-baseline.png"));sample.writeToFile(dir.resolve(phase==3?"lens-shot-feedback.png":phase==2?"lens-ammo-full.png":"lens-time-changed.png"));
++                    var diagnostic=new LinkedHashMap<String,Object>();diagnostic.put("phase",phase);diagnostic.put("changed_pixels",changed);diagnostic.put("material_depth_samples",probeSamples);
++                    java.nio.file.Files.writeString(dir.resolve("lens-input-diagnostics.json"),new Gson().toJson(diagnostic));
++                    Destiny2Mod.LOGGER.info("[LensInputDiagnostic] phase={} changed={} materialDepth={}",phase,changed,probeSamples);
++                    if(changed==0)throw new AssertionError("Source material input changed but GPU output stayed static");
++                    Destiny2Mod.LOGGER.info("[LensInputAcceptance] {} only, identical pose/scene/depth, changed={}",phase==3?"original shot feedback":phase==2?"rounds_loaded 0 vs 256":"time 0 vs 1.25",changed);
++                }catch(IOException e){throw new RuntimeException(e);}
++            }
++            }
++            if(before!=null){
++                try(var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++                    if(flowProbe&&!ammoProbe){
++                        int animated=0;
++                        for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++)if(firstPhase.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y))animated++;
++                        if(animated==0)throw new AssertionError("Material time changed but GPU output stayed static");
++                        var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);
++                        firstPhase.writeToFile(dir.resolve("lens-flow-phase-0.png"));after.writeToFile(dir.resolve("lens-flow-phase-1.png"));
++                        Destiny2Mod.LOGGER.info("[LensFlowAcceptance] identical pose/scene/depth, t=0 vs 1.25, changed={}",animated);
++                    }
++                    int changed=0,x0=after.getWidth(),y0=after.getHeight(),x1=0,y1=0;
++                    for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++){
++                        if(before.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y)){changed++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
++                    }
++                    lastProbePixels=changed;
++                    if(changed==0&&!observeBody&&!"all_imported".equals(System.getProperty("destiny2mod.sourceSmokeScope")))throw new AssertionError("Lens pass did not change the final image");
++                    // Saved hand projection must keep the effect on its actual mesh.
++                    float bx0=Float.POSITIVE_INFINITY,by0=bx0,bx1=Float.NEGATIVE_INFINITY,by1=bx1;
++                    for(var d:QUEUE)for(int index:d.indices){
++                        int k=index*8;var v=d.vertices;
++                        var clip=new org.joml.Vector4f(v[k]/16f,v[k+1]/16f,v[k+2]/16f,1).mul(d.pose).mul(d.projection);
++                        if(clip.w<=0)continue;
++                        float x=(clip.x/clip.w*.5f+.5f)*after.getWidth(),y=(.5f-clip.y/clip.w*.5f)*after.getHeight();
++                        bx0=Math.min(bx0,x);bx1=Math.max(bx1,x);by0=Math.min(by0,y);by1=Math.max(by1,y);
++                    }
++                    if(changed>0&&(x0<bx0-2||x1>bx1+2||y0<by0-2||y1>by1+2))throw new AssertionError("Lens pixels escaped projected geometry");
++                    var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);
++                    before.writeToFile(dir.resolve("lens-"+pixelProbe+"-before.png"));after.writeToFile(dir.resolve("lens-"+pixelProbe+"-after.png"));
++                    Destiny2Mod.LOGGER.info("[LensPixelAcceptance] {} changed={} bounds={},{},{},{}",pixelProbe,changed,x0,y0,x1,y1);
++                    Destiny2Mod.LOGGER.info("[LensMaterialSamples] {}",probeSamples);
++                }catch(IOException e){throw new IllegalStateException("Lens acceptance capture failed",e);}
++            }
+         }finally{
+-            mc.getMainRenderTarget().bindWrite(true);
++            if(firstPhase!=null)firstPhase.close();if(probeScene!=null)probeScene.close();mc.getMainRenderTarget().bindWrite(true);
++            if(before!=null)before.close();pixelProbe=null;
+             NativeLensComposite.restoreSrgb();
+             draws.clear();mv.popMatrix();RenderSystem.applyModelViewMatrix();RenderSystem.setProjectionMatrix(projection,sorting);
+             RenderSystem.setShader(()->previousShader);for(int i=0;i<textures.length;i++)RenderSystem.setShaderTexture(i,textures[i]);

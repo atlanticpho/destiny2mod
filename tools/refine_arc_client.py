@@ -1,0 +1,12 @@
+from pathlib import Path
+r=Path('src/main/java/com/atlanticpho/destiny2mod')
+p=r/'client/AbilityClient.java';s=p.read_text(encoding='utf-8')
+s=s.replace('SuperClient.selection()==1?ThundercrashRules.DURATION:FistsRules.DURATION','SuperClient.selection()==1?ThundercrashRules.DURATION:SuperClient.selection()>1?ArcClassAbilities.DURATION:FistsRules.DURATION')
+s=s.replace('SuperClient.selection()==1?"thundercrash":"fists_of_havoc"','SuperClient.selection()==1?"thundercrash":SuperClient.selection()==2?"arc_staff":SuperClient.selection()==3?"stormtrance":"fists_of_havoc"')
+s=s.replace('slot(g,x+54,y,melee.icon,MELEE','slot(g,x+54,y,titan()?melee.icon:classIcon(3),MELEE')
+s=s.replace('(melee==ArcLoadout.Melee.THUNDERCLAP||arc.charged())','(!titan()||melee==ArcLoadout.Melee.THUNDERCLAP||arc.charged())')
+s=s.replace('state.thruster()?"thruster":state.rally()?"rally_barricade":"towering_barricade"','titan()?(state.thruster()?"thruster":state.rally()?"rally_barricade":"towering_barricade"):classIcon(1)')
+s=s.replace('SuperClient.selection()==1?"雷霆冲击  移动视角控制飞行方向":"浩劫之拳  左键肩撞 / 右键跃起砸地"','SuperClient.selection()==1?"雷霆冲击  移动视角控制飞行方向":SuperClient.selection()==2?"电弧法杖  左键挥击 / 右键重击":SuperClient.selection()==3?"风暴之拳  按住左键释放电弧":"浩劫之拳  左键肩撞 / 右键跃起砸地"')
+s=s.replace('private static boolean titan()', 'private static String classIcon(int slot){var kind=Minecraft.getInstance().player.getData(com.atlanticpho.destiny2mod.light.ModAttachmentTypes.GUARDIAN_CLASS.get());var options=com.atlanticpho.destiny2mod.client.gui.GuardianSkillScreen.choices(slot,kind);int index=slot==1&&GuardianSkillClient.loadout!=null?GuardianSkillClient.loadout.classAbility():0;return options[Math.clamp(index,0,options.length-1)].icon();}\n    private static boolean titan()')
+p.write_text(s,encoding='utf-8')
+p=r/'client/render/armor/ClothSimulation.java';s=p.read_text().replace('float carry=1-(float)Math.pow(robe?.10:.16,elapsed*60);','float carry=robe?.90f:.84f; // Fraction of this frame\'s incremental transform, not a time-scaled force.');p.write_text(s)

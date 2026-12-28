@@ -1,0 +1,74 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcAudioPlayback.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcAudioPlayback.java
+@@ -286,7 +286,8 @@
+     }
+     private void action(Session session,JsonObject action,ActionTime time) {
+         String target=action.get("target").getAsString();
+-
++        var probe=NativeSolarGrenadeAudio.actionProbe;
++        if(probe!=null)probe.dispatched(session.source.sequence(),target,now-session.started);
+         switch(action.get("kind").getAsString()) {
+             case "CAkActionPlayEvent" -> event(session,target);
+             case "CAkActionPlay" -> playNode(session,target,time.fadeSeconds(),action.get("fade_curve").getAsInt());
+@@ -632,7 +633,7 @@
+             stream.exceptionally(error->{ended=true;return null;});
+             if(fade>0){fadeValue=0;fadeTo(1,fade,curve);}
+             updateParameters();
+-
++            probe(-1,volume);
+         }
+         private PreparedAudioClip clip(String leaf){
+             var media=session.nodes.getAsJsonObject(leaf).get("media").getAsString();
+@@ -648,7 +649,11 @@
+             return session.includes(target,selected);
+         }
+         void seek(float fraction) { stream.thenAccept(p->p.seek=Math.max(0,Math.min(fraction,.99999994f))); }
+-
++        void probe(float elapsed,float gain){
++            var probe=NativeSolarGrenadeAudio.mixProbe;
++            if(probe!=null)probe.sample(session.source.soundTag(),System.identityHashCode(NativeSolarMcAudioPlayback.this),
++                    currentLeaf,elapsed,fadeValue,gain);
++        }
+         void fadeOut(float duration,int curve) { if(duration==0)stopMc();else fadeTo(0,duration,curve); }
+         void fadeTo(float target,float duration,int curve) {
+             // A positive companion fade belongs to the voice. The skill clock can
+@@ -656,7 +661,7 @@
+             releaseAwaitingChannel=target==0&&!effectPool;
+             fadeStart=now;fadeDuration=duration;fadeFrom=fadeValue;fadeTo=target;
+             fadeCurve=ramp(fadeFrom,fadeTo,curve);
+-
++            if(target==0)probe(0,volume);
+         }
+         private NativeAudioCurve ramp(float from,float to,int curve){
+             return new NativeAudioCurve(from,to,curve);
+@@ -678,7 +683,7 @@
+                     volume=0;
+                     var soundEngine=((SoundManagerAccessor)Minecraft.getInstance().getSoundManager()).destiny2mod$soundEngine();
+                     ((NativeSoundChannelParameters)soundEngine).destiny2mod$updateParameters(this);
+-                    stopMc();return;
++                    probe(now-fadeStart,0);stopMc();return;
+                 }}
+             }
+             var p=session.position;x=p.x;y=p.y;z=p.z;
+@@ -709,7 +714,7 @@
+             volume=distance*distance*fadeValue;
+             if(!pitchProperty&&propertyValue!=0)volume*=(float)Math.pow(10,propertyValue/20);
+             var engine=((SoundManagerAccessor)Minecraft.getInstance().getSoundManager()).destiny2mod$soundEngine();
+-
++            if(fadedIn||fadeCurve!=null&&fadeTo==0)probe(now-fadeStart,volume);
+             ((NativeSoundChannelParameters)engine).destiny2mod$updateParameters(this);
+         }
+         void stopMc(){stop();stream.thenAccept(Pcm::close);}
+@@ -834,7 +839,11 @@
+                 }
+                 offset+=step;
+             }
+-
++            var probe=NativeSolarGrenadeAudio.sampleProbe;
++            if(probe!=null&&!closed&&result.position()>0){
++                var src=voice.session.source;
++                probe.read(src.sequence(),src.workIndex(),src.soundTag(),channels,result.asReadOnlyBuffer().flip());
++            }
+             // Let OpenAL drain the final buffer; do not stop at decoder lookahead EOF.
+             return closed||result.position()==0?null:result.flip();
+         }

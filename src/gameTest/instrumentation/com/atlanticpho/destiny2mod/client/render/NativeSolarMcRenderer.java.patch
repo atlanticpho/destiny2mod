@@ -1,0 +1,588 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcRenderer.java
+@@ -44,6 +44,9 @@
+     // Resolve the frame callbacks on the same worker that owns the
+     // selected skill layout. No GL object or world is needed for linking.
+     static void linkFrameLayout(){NativeRenderLayout.link(Session.class);}
++    public static java.util.function.Function<String,java.nio.file.Path> layerProbe;
++    /** Optional smoke-test readback. The test owns encoding and disposal after the cast. */
++    public static java.util.function.BiConsumer<String,NativeImage> layerReadback;
+     private static Session session;
+     private static ClientLevel level;
+     private static NativeSolarResourceGeneration resourceGeneration;
+@@ -57,6 +60,14 @@
+         return Map.copyOf(result);
+     }
+     static boolean hasSession(){return session!=null;}
++    static List<NativeSolarMcParticleCollector.Receipt> particleReceipts() {
++        return session==null||session.particles==null?List.of():session.particles.receiptSnapshot();
++    }
++    static void captureParticleLayer(String name,NativeSolarMcFrameTargets.Target target) throws IOException {
++        if(session!=null)session.captureDiagnosticLayer(name,target);
++    }
++    static boolean capturingParticleLayers(){return session!=null&&session.captureLayersThisFrame;}
++    static void resetDiagnosticLayers(){if(session!=null)session.layerDiagnosticCaptured=false;}
+ 
+     @EventBusSubscriber(modid=Destiny2Mod.MODID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+     public static final class Registration {
+@@ -92,7 +103,8 @@
+         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL||session==null)return;
+         if(Minecraft.getInstance().level!=level)return;
+         try{session.render(event);}
+-        catch(IOException error){throw new IllegalStateException("Complete Solar Grenade frame failed",error);}
++        catch(IOException error){NativeSolarFrameReceipt.abort();throw new IllegalStateException("Complete Solar Grenade frame failed",error);}
++        catch(RuntimeException|Error error){NativeSolarFrameReceipt.abort();throw error;}
+     }
+     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {if(level!=null)dispose();}
+     @SubscribeEvent public static void removed(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event) {
+@@ -106,7 +118,8 @@
+     public static void finishFrame() {
+         if(session==null||level==null)return;
+         try{session.finishFrame();}
+-        catch(IOException error){throw new IllegalStateException("Complete Solar Grenade final composition failed",error);}
++        catch(IOException error){NativeSolarFrameReceipt.abort();throw new IllegalStateException("Complete Solar Grenade final composition failed",error);}
++        catch(RuntimeException|Error error){NativeSolarFrameReceipt.abort();throw error;}
+     }
+     private static void replace(ResourceProvider provider,ClientLevel actualLevel,boolean reload) throws IOException {
+         RenderSystem.assertOnRenderThread();
+@@ -164,7 +177,7 @@
+         }catch(IOException e){throw new java.io.UncheckedIOException("Phase model resources",e);}
+     }
+     private static void dispose() {
+-
++        NativeSolarFrameReceipt.abort();
+         if(session!=null){session.close();session=null;}level=null;
+     }
+ 
+@@ -213,6 +226,14 @@
+         private record FistsBodySurface(NativeFistsBodyMaterialStack.Overlay overlay,NativeSolarMcSharedBindings.Frame shared) {}
+         private List<FistsBodySurface> pendingFistsBodies=List.of();
+         private boolean pendingEmpty;
++        private boolean layerDiagnosticCaptured,captureLayersThisFrame;
++        private long timingMark;
++        private final StringBuilder frameTiming=new StringBuilder();
++        private void timing(String name) {
++            if(!NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)return;
++            long now=System.nanoTime();if(timingMark!=0)frameTiming.append(name).append('=').append((now-timingMark)/1_000_000.0).append("ms ");
++            timingMark=now;
++        }
+ 
+         static Session create(NativeSolarResourceGeneration generation,boolean world,boolean reload) throws IOException {
+             NativeRenderLayout.link(Session.class);
+@@ -416,7 +437,7 @@
+                     screens.advanceHistory(NativeSolarMcFrame.historyClip(event,commonSpace),
+                             (mc.level.getGameTime()+partial)/20.0f);
+                 }
+-                pendingEmpty=true;
++                NativeSolarFrameReceipt.begin(mc.level.getGameTime(),List.of());pendingEmpty=true;
+                 return;
+             }
+             if(commonSpace==null&&sourceCastsEmpty)commonSpace=new NativeSolarMcSpace(event.getCamera().getPosition(),NativeSkillMetric.SOURCE_UNITS_PER_BLOCK);
+@@ -474,6 +495,7 @@
+             }
+ 
+             int thermitesLight=lightGroups.size();
++            NativeSolarFrameReceipt.begin(mc.level.getGameTime(),casts);
+             for(var cast:thermites) {
+                 var offset=commonSpace.offsetFrom(cast.space());
+                 var castFrame=worldCamera.frame(cast.space(),(float)seconds,delta,frameBindings,camera,partial);
+@@ -724,8 +746,41 @@
+                 lightGroups.add(new NativeSolarMcLightFrame.Group(List.of(),cast.registry,castFrame,viewer,offset,ownedLights,scale));
+                 screenGroups.add(new NativeSolarMcScreenFrame.View(List.of(),castFrame,viewer,offset,ownedScreens,scale));
+             }
++            frameTiming.setLength(0);timingMark=0;timing("begin");
++            String thermiteLayerCase=System.getProperty("destiny2mod.thermiteGrenadeLayerCase",System.getProperty("destiny2mod.solarGrenadeDiagnosticCase","fp"));
++            boolean castLayers=thermiteLayerCase.equals("castlayers"),impactLayers=thermiteLayerCase.equals("impactlayers"),eruptionLayers=thermiteLayerCase.startsWith("eruptionlayers");
++            captureLayersThisFrame=Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticLayers")
++                    &&(!layerDiagnosticCaptured||castLayers)
++                    &&(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC
++                       &&particles.receiptSnapshot().stream().anyMatch(r->r.rasterTags().contains("80C357AB"))
++                       ||Boolean.getBoolean("destiny2mod.thermiteGrenadeFullHarness")
++                       &&thermites.stream().anyMatch(c->castLayers
++                           ? c.batch.collect(0).stream().anyMatch(p->p.source().tag().startsWith("80C321"))
++                           :c.field!=null&&(eruptionLayers
++                               ?c.batch.collect(0).stream().anyMatch(p->p.source().tag().equals("80C394A9")&&(p.effect().flagsAC&1)!=0)
++                               :impactLayers
++                               ?c.phases.stream().anyMatch(p->p.scope==2&&p.particles.containsKey(2))
++                               :seconds-c.field.serverTick()/20.0>=1.0))
++                       ||Boolean.getBoolean("destiny2mod.fireboltGrenadeFullHarness")
++                       &&firebolts.stream().anyMatch(c->c.phases.stream().anyMatch(p->p.scope==6&&!p.stopped&&seconds>=p.born+.1))
++                       ||Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")
++                       &&tripmines.stream().anyMatch(c->c.detonation!=null&&seconds>=c.detonation.serverTick()/20.0+.1)
++                       ||Boolean.getBoolean("destiny2mod.swarmGrenadeFullHarness")
++                       &&swarms.stream().anyMatch(c->c.field!=null&&seconds>=c.field.serverTick()/20.0+.2)
++                       ||Boolean.getBoolean("destiny2mod.throwingHammerFullHarness")
++                       &&hammers.stream().anyMatch(c->c.contact!=null&&seconds>=c.contact.serverTick()/20.0+.1
++                           &&c.lights().stream().anyMatch(NativeSolarMcLightFrame.Input::visible)));
++            // Only the opt-in Incendiary/Fusion source-spark probe requests
++            // repeated same-age layer captures. Ordinary capture stays once.
++            captureLayersThisFrame|=Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticLayers")
++                    &&NativeSolarSparkDiagnostic.layerRequested(fusions,incendiaries);
++            captureLayersThisFrame|=Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticLayers")
++                    &&Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness")&&!layerDiagnosticCaptured
++                    &&solarHammers.stream().anyMatch(c->c.phases.stream().anyMatch(p->p.scope==3&&!p.stopped));
+             try(var scope=device.beginCompleteSourceScope()) {
+-                targets.capture(camera);
++                targets.capture(camera);NativeSolarFrameReceipt.domain("light_grid");
++                if(captureLayersThisFrame)targets.diagnoseDisplayTransfer();
++                captureDiagnosticLayer("01_world",targets.scene());
+                 var lightGrid=lights.prepareGrid(lightGroups,common,mc.options.getCameraType().isFirstPerson(),
+                         NativeSolarMcLightFrame.GridSettings.forMcSpace(commonSpace),targets);
+                 var sky=atmosphere.capture(common,targets);
+@@ -753,7 +808,7 @@
+                     var group=lightGroups.get(castsLight++);
+                     var offset=group.offsetToCommon();
+                     var shared=sharedBindings.bind(group.castFrame(),sky.resources(),lightGrid,offset,sky.advancedRows(),sky.transparentScalars(),group.scaleToCommon());
+-                    sharedFrames.put(cast,shared);meshes.opaque(cast,shared,targets,targets.scene());
++                    sharedFrames.put(cast,shared);NativeSolarFrameReceipt.domain("mesh_opaque");meshes.opaque(cast,shared,targets,targets.scene());
+                     particleGroups.add(new NativeSolarMcParticleCollector.View(cast,shared,offset));
+                 }
+                 for(var cast:thermites) {
+@@ -821,7 +876,7 @@
+                     var group=lightGroups.get(hunterKnivesLight++);
+                     var offset=group.offsetToCommon();
+                     var shared=sharedBindings.bind(group.castFrame(),sky.resources(),lightGrid,offset,sky.advancedRows(),sky.transparentScalars(),group.scaleToCommon());
+-
++                    NativeSolarFrameReceipt.domain("hunter_knife_model_opaque");
+                     NativeHunterSolarKnifeRigidRenderer.frame(cast,meshes,shared,targets,targets.scene(),false);
+                     hunterFrames.put(cast,shared);particleGroups.add(new NativeSolarMcParticleCollector.View(cast,shared,offset));
+                 }
+@@ -904,6 +959,8 @@
+                     var castFrame=worldCamera.timedFrame(commonSpace,space,(float)seconds,delta,frameBindings,camera,partial);
+                     var offset=castFrame.camera().offsetToCommon();
+                     var shared=sharedBindings.bind(castFrame,sky.resources(),lightGrid,offset,sky.advancedRows(),sky.transparentScalars(),space.scaleTo(commonSpace));
++                    if(layerProbe!=null)Destiny2Mod.LOGGER.info("[VoidSurface] seq={} work={} stage={} material={} frame={}",
++                            Integer.toHexString(overlay.sequence()),overlay.work(),overlay.sourceStage(),overlay.material(),NativeSolarFrameReceipt.pendingSerial());
+                     fistsBodyFrames.add(new FistsBodySurface(overlay,shared));
+                 }
+                 for(var cast:arcbolts){
+@@ -954,7 +1011,7 @@
+                     var group=lightGroups.get(solarHammersLight++);
+                     var offset=group.offsetToCommon();
+                     var shared=sharedBindings.bind(group.castFrame(),sky.resources(),lightGrid,offset,sky.advancedRows(),sky.transparentScalars(),group.scaleToCommon());
+-
++                    NativeSolarFrameReceipt.domain("hammer_of_sol_model_opaque");
+                     NativeHammerOfSolRigidRenderer.frame(cast,meshes,shared,targets,targets.scene(),false);
+                     solarHammerFrames.put(cast,shared);                    particleGroups.add(new NativeSolarMcParticleCollector.View(cast,shared,offset));
+                 }
+@@ -982,30 +1039,47 @@
+                 VoidAspectView.appendRelics(props);
+                 for(var held:props)drawHeldProp(held,commonShared,targets.scene(),false);
+                 for(var body:fistsBodyFrames)if(body.overlay().sourceStage()==0){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("owned_body_original_opaque");
+                     meshes.posedSurfaceSourceOpaque(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),
+                         overlay.material(),overlay.inputs(),body.shared(),targets,targets.scene(),false);
+                 }
+ 
+-                if(actualFistsProjectionFrames!=null)fistsProjections.render(NativeFistsHostFacts.surfacePool(),actualFistsProjectionFrames,targets,targets.scene(),false,projectionViewport);
++                if(actualFistsProjectionFrames!=null){
++                NativeSolarFrameReceipt.domain("fists_surface_receiver");
++                fistsProjections.render(NativeFistsHostFacts.surfacePool(),actualFistsProjectionFrames,targets,targets.scene(),false,projectionViewport);
++                }
++                captureDiagnosticLayer("02_mesh_opaque",targets.scene());
++                timing("capture_grid_atmosphere_mesh");
+                 // Advance source CPU/GPU records once, then publish world
+                 // fields before lighting consumes the actual water normals.
+                 var preparedParticles=particles.prepare(particleGroups,commonShared,targets,delta,retainedParticleIds);
+                 var particleWorld=particles.worldFields(preparedParticles,commonShared,targets);
+                 waterSurfaces.frame(particleWorld,Minecraft.getInstance().level,commonSpace,commonShared,targets);
+-
++                NativeSolarFrameReceipt.domain("light_raster");
++                if(captureLayersThisFrame&&(Boolean.getBoolean("destiny2mod.swarmGrenadeFullHarness")||Boolean.getBoolean("destiny2mod.throwingHammerFullHarness"))) {
++                    var legacy=lights.raster(lightGrid,commonShared,targets,true);
++                    captureDiagnosticLayer("02a_legacy_light_diffuse",legacy.diffuse());
++                    captureDiagnosticLayer("02b_legacy_light_specular",legacy.specular());
++                }
+                 var lit=targets.scene();
+-                if(lightGrid.hasLights()){
++                if(lightGrid.hasLights()||captureLayersThisFrame){
+                     var lightResult=lights.raster(lightGrid,commonShared,targets);
++                    captureDiagnosticLayer("02c_light_diffuse",lightResult.diffuse());
++                    captureDiagnosticLayer("02d_light_specular",lightResult.specular());
+                     lit=targets.createTarget("solar_lit_scene",targets.width(),targets.height(),GL30.GL_RGBA16F);
+                     targets.composeWorldLight(targets.scene(),lightResult.diffuse(),lightResult.specular(),lit,aspectLight);
+                 }
+ 
+-                if(actualFistsProjectionFrames!=null)fistsProjections.render(NativeFistsHostFacts.surfacePool(),actualFistsProjectionFrames,targets,lit,true,projectionViewport);
++                if(actualFistsProjectionFrames!=null){
++                NativeSolarFrameReceipt.domain("fists_surface_emission");
++                fistsProjections.render(NativeFistsHostFacts.surfacePool(),actualFistsProjectionFrames,targets,lit,true,projectionViewport);
++                }
+                 for(var cast:casts) {
+-
++                    NativeSolarFrameReceipt.domain("mesh_translucent");
+                     meshes.translucent(cast,sharedFrames.get(cast),targets,lit);
+                 }
++                captureDiagnosticLayer("03_mesh_translucent",lit);
++                timing("lights_translucent");
+                 for(var cast:tripmines){
+                     meshes.rigidTripmine(cast,tripmineFrames.get(cast),targets,lit,true);
+                     NativeTripmineRecipientSurface.frame(cast,meshes,tripmineFrames.get(cast),targets,lit,false);
+@@ -1014,10 +1088,11 @@
+                 for(var cast:hammers)NativeThrowingHammerRigidRenderer.frame(cast,meshes,hammerFrames.get(cast),targets,lit,true);
+                 for(var cast:proximityKnives)NativeProximityKnifeRigidRenderer.frame(cast,meshes,proximityFrames.get(cast),targets,lit,true);
+                 for(var entry:grenadeFrames.entrySet())entry.getKey().drawFlightModel(meshes,entry.getValue(),targets,lit,true);
+-                for(var cast:hunterKnives){NativeHunterSolarKnifeRigidRenderer.frame(cast,meshes,hunterFrames.get(cast),targets,lit,true);}
+-                for(var cast:solarHammers){NativeHammerOfSolRigidRenderer.frame(cast,meshes,solarHammerFrames.get(cast),targets,lit,true);}
++                for(var cast:hunterKnives){NativeSolarFrameReceipt.domain("hunter_knife_model_transparent");NativeHunterSolarKnifeRigidRenderer.frame(cast,meshes,hunterFrames.get(cast),targets,lit,true);}
++                for(var cast:solarHammers){NativeSolarFrameReceipt.domain("hammer_of_sol_model_transparent");NativeHammerOfSolRigidRenderer.frame(cast,meshes,solarHammerFrames.get(cast),targets,lit,true);}
+                 for(var cast:proximityKnives)for(var overlay:NativeProximityKnifeTargetSurface.overlays(cast)){
+-
++                    NativeSolarFrameReceipt.domain("proximity_knife_target_surface");
++                    if(Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness"))NativeProximityKnifeTargetSurface.diagnostic(overlay,partial);
+                     meshes.posedSurfaceSource(overlay.target(),cast.space(),overlay.material(),overlay.inputs(),proximityFrames.get(cast),targets,lit,false);
+                 }
+                 var barricadeSurfaces=barricades.isEmpty()?null:new NativeBarricadeRigidRenderer.Surface[barricades.size()];
+@@ -1026,7 +1101,7 @@
+                 drawStrikeSurfaces(strikes,strikeFrames,lit,false);
+                 for(var cast:mauls)if(cast.owner instanceof net.minecraft.client.player.AbstractClientPlayer player)
+                     for(var overlay:NativeBurningMaulPresentation.bodyOverlays(player))if(overlay.cast()==cast&&overlay.sourceStage()==7){
+-
++                        NativeSolarFrameReceipt.domain("burning_maul_body_colour");
+                         meshes.posedSurfaceSource(player,cast.space(),overlay.material(),overlay.inputs(),maulFrames.get(cast),targets,lit,false);
+                     }
+                 for(var field:wellFields)NativeWellOfRadiancePresentation.render(field,commonSpace,meshes,
+@@ -1034,39 +1109,44 @@
+                 for(var cast:songs)if(cast.paidOwnerBodyActive()){
+                     var actualSurface=NativeSongOfFlamePaidBodySurface.mcSurfaceFrame(cast.owner,cast.space(),partial);
+                     var overlay=cast.paidOwnerBodyOverlay(actualSurface).orElseThrow();
+-
++                    NativeSolarFrameReceipt.domain("song_paid_owner_body_colour_mc_adapter");
+                     meshes.posedSongPaidSurfaceSource(cast.owner,cast.space(),overlay.material(),overlay.inputs(),songFrames.get(cast),targets,lit,false,
+                             actualSurface);
+                 }
+                 for(var cast:songs)if(cast.bodyOverlay().isPresent()){
+                     var overlay=cast.bodyOverlay().orElseThrow();
+-
++                    NativeSolarFrameReceipt.domain("song_primary_body_colour");
+                     meshes.posedSurfaceSource(cast.owner,cast.space(),overlay.material(),overlay.inputs(),songFrames.get(cast),targets,lit,false);
+                 }
+                 for(var entry:wellBodyFrames.entrySet())for(var overlay:entry.getKey().bodyOverlays())if(overlay.sourceStage()==7){
+-
++                    NativeSolarFrameReceipt.domain("well_bdca_body_colour");
+                     meshes.posedSurfaceSource(entry.getKey().owner,entry.getKey().space(),overlay.material(),overlay.inputs(),entry.getValue(),targets,lit,false);
+                 }
+                 for(var cast:bladeFx)for(var overlay:NativeBladeBarrageFxPresentation.bodyOverlays(cast.owner))
+                     if(overlay.cast()==cast&&overlay.sourceStage()==7)
+                         meshes.posedSurfaceSource(cast.owner,cast.space(),overlay.material(),overlay.inputs(),bladeFrames.get(cast),targets,lit,false);
+                 for(var body:fistsBodyFrames)if(body.overlay().sourceStage()==7){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("fists_original_body_colour");
+                     var material=overlay.material();
++                    String sample=layerProbe==null?null:"surface_"+Integer.toHexString(overlay.sequence())+"_"+overlay.work()+"_"+material;
++                    if(sample!=null)captureDiagnosticLayer(sample+"_before",lit);
+                     meshes.posedSurfaceSource(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),material,overlay.inputs(),body.shared(),targets,lit,false);
++                    if(sample!=null)captureDiagnosticLayer(sample+"_after",lit);
+                 }
+                 for(var held:props)drawHeldProp(held,commonShared,lit,true);
+                 for(var cast:thermites)thermiteGround.render(cast,thermiteFrames.get(cast),targets,lit);
+-
++                NativeSolarFrameReceipt.domain("well_persistent_field_projection");
+                 for(var entry:wellFieldFrames.entrySet())wellGround.render(entry.getKey(),entry.getValue(),targets,lit);
+-
++                NativeSolarFrameReceipt.domain("solar_rift_field_projection");
+                 for(var entry:riftFieldFrames.entrySet())riftGround.render(entry.getKey(),entry.getValue(),targets,lit);
++                captureDiagnosticLayer("03b_thermite_surface_projection",lit);
+                 // Both Rift variants use the same projection path across elements.
+                 // Resolve before drawing companions and other transparent effects.
+                 if(!riftFieldFrames.isEmpty()){
+                     lit=targets.fieldDisplay(lit);
+-                }
+-
++                    if(layerProbe!=null)captureDiagnosticLayer("03c_field_display",lit);
++                }
++                NativeSolarFrameReceipt.domain("particles");
+                 var particleResult=particles.renderPrepared(preparedParticles,commonShared,targets,lit,null);
+                 var scene=particleResult.scene();
+                 eventParticles.render(eventRecords,commonSpace,commonShared,targets,scene);
+@@ -1075,7 +1155,7 @@
+                 for(var entry:grenadeFrames.entrySet())
+                     distortion=entry.getKey().distortion(meshes,entry.getValue(),targets,distortion);
+                 for(var entry:wellBodyFrames.entrySet())for(var overlay:entry.getKey().bodyOverlays())if(overlay.sourceStage()==8){
+-
++                    NativeSolarFrameReceipt.domain("well_bdca_body_distortion");
+                     distortion=meshes.posedSurfaceSourceDistortion(entry.getKey().owner,entry.getKey().space(),overlay.material(),overlay.inputs(),entry.getValue(),targets,distortion);
+                 }
+                 for(var cast:bladeFx)for(var overlay:NativeBladeBarrageFxPresentation.bodyOverlays(cast.owner))
+@@ -1083,20 +1163,22 @@
+                         distortion=meshes.posedSurfaceSourceDistortion(cast.owner,cast.space(),overlay.material(),overlay.inputs(),bladeFrames.get(cast),targets,distortion);
+                 for(var cast:mauls)if(cast.owner instanceof net.minecraft.client.player.AbstractClientPlayer player)
+                     for(var overlay:NativeBurningMaulPresentation.bodyOverlays(player))if(overlay.cast()==cast&&overlay.sourceStage()==8){
+-
++                        NativeSolarFrameReceipt.domain("burning_maul_body_distortion");
+                         distortion=meshes.posedSurfaceSourceDistortion(player,cast.space(),overlay.material(),overlay.inputs(),maulFrames.get(cast),targets,distortion);
+                     }
+                 for(var body:fistsBodyFrames)if(body.overlay().sourceStage()==8){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("fists_original_body_distortion");
+                     var material=overlay.material();
+                     distortion=meshes.posedSurfaceSourceDistortion(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),material,overlay.inputs(),body.shared(),targets,distortion);
+                 }
+                 surfaceIndex=0;
+                 for(var cast:barricades)distortion=NativeBarricadeRigidRenderer.distortion(cast,meshes,barricadeSurfaces[surfaceIndex++],targets,distortion);
++                captureDiagnosticLayer("04_particles",scene);
++                timing("particles");
+                 var flareFrame=auxiliaryFlares.new Frame(event,commonShared,targets,scene,environment.exposure(),camera.width(),camera.height());
+                 if(flares.batch().hasLiveInstances()){
+                     var flareInputs=flareFrame.inputs();
+-
++                    NativeSolarFrameReceipt.domain("flares");
+                     flares.frame(camera,(float)seconds,environment.exposure(),flareInputs,flareInputs,null,
+                             node->java.util.Objects.requireNonNull(nodeOffsets.get(node),"A flare has no live owning cast"));
+                 }
+@@ -1129,8 +1211,11 @@
+                 flareFrame.finishGroups();
+                 flareFrame.activations(daybreakFx,goldenActivation,seconds);
+                 flareFrame.fields(wellFieldFrames,riftFieldFrames,flareSeconds);
++                captureDiagnosticLayer("05_flares",scene);
+                 boolean detail=aspectFrame&&!preserveHdrHue&&!spectralStreaks;
++                if(ArcAspectView.glareProbe!=null)ArcAspectView.glareProbe.accept(detail);
+                 scene=targets.solarGlare(scene,spectralStreaks,detail);
++                captureDiagnosticLayer("05b_mc_hdr_glare",scene);
+                 var worldParticleIds=new java.util.LinkedHashSet<NativeSolarGrenadeOwner.Identity>();
+                 for(var view:particleGroups)worldParticleIds.add(view.cast().identity());
+                 // Transfer this frame's private collections. finishFrame consumes pending once.
+@@ -1146,34 +1231,37 @@
+                     break;
+                 }
+                 targets.present(scene,preserveHdrHue);
++                timing("flares_present");
+             }
+ 
+         }
+         @NativeRenderLayout.FrameEntry
+         void finishFrame() throws IOException {
++            NativeHammerOfSolAsyncSamples.poll();
+             var frame=pending;
+             var wellBodies=pendingWellBodies;pendingWellBodies=List.of();
+             var fistsBodies=pendingFistsBodies;pendingFistsBodies=List.of();
+-            if(frame==null){if(pendingEmpty){pendingEmpty=false;}return;}
++            if(frame==null){if(pendingEmpty){pendingEmpty=false;NativeSolarFrameReceipt.complete();}return;}
+             pending=null;
++            timing("hand_host_gap");
+             try(var scope=device.beginCompleteSourceScope()) {
+                 targets.captureCompletedColour();var scene=targets.scene();
+                 drawHandProps(frame.heldShared(),scene);
+                 for(var body:fistsBodies)if(body.overlay().sourceStage()==0&&NativeFistsBodyMaterialStack.isSelected(body.overlay())){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("owned_body_original_first_person_opaque");
+                     meshes.posedSurfaceSourceOpaque(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),
+                         overlay.material(),overlay.inputs(),body.shared(),targets,scene,true);
+                 }
+                 for(var body:wellBodies){
+-
++                    NativeSolarFrameReceipt.domain("well_bdca_first_person_body_colour");
+                     meshes.posedSurfaceSource(body.cast().owner,body.cast().space(),body.overlay().material(),body.overlay().inputs(),body.shared(),targets,scene,true);
+                 }
+                 for(var body:fistsBodies)if(body.overlay().sourceStage()==7&&NativeFistsBodyMaterialStack.isSelected(body.overlay())){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("fists_original_first_person_colour");
+                     var material=overlay.material();
+                     meshes.posedSurfaceSource(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),material,overlay.inputs(),body.shared(),targets,scene,true);
+                 }
+-
++                NativeSolarFrameReceipt.domain("mesh_first_person");
+                 for(var cast:frame.casts())meshes.firstPersonSurface(cast,frame.shared().get(cast),targets,scene);
+                 drawStrikeSurfaces(frame.strikes(),frame.strikeShared(),scene,true);
+                 var songHands=NativeSongOfFlamePresentation.firstPersonCasts(frame.partial());
+@@ -1186,7 +1274,7 @@
+                 var completedScreens=frame.screens();
+                 var completedDistortion=frame.distortion();
+                 for(var body:fistsBodies)if(body.overlay().sourceStage()==8&&NativeFistsBodyMaterialStack.isSelected(body.overlay())){
+-                    var overlay=body.overlay();
++                    var overlay=body.overlay();NativeSolarFrameReceipt.domain("fists_original_first_person_distortion");
+                     var material=overlay.material();
+                     completedDistortion=meshes.posedSurfaceSourceDistortion(overlay.target().actualTarget(),overlay.target().actualSourceSpace(),
+                         material,overlay.inputs(),body.shared(),targets,completedDistortion,true);
+@@ -1242,13 +1330,13 @@
+                         if(cast.paidOwnerBodyActive()){
+                             var actualSurface=NativeSongOfFlamePaidBodySurface.mcSurfaceFrame(cast.owner,cast.space(),frame.partial());
+                             var overlay=cast.paidOwnerBodyOverlay(actualSurface).orElseThrow();
+-
++                            NativeSolarFrameReceipt.domain("song_paid_owner_first_person_colour_mc_adapter");
+                             meshes.posedSongPaidSurfaceSource(cast.owner,cast.space(),overlay.material(),overlay.inputs(),shared,targets,scene,true,
+                                     actualSurface);
+                         }
+                         if(cast.bodyOverlay().isPresent()){
+                             var overlay=cast.bodyOverlay().orElseThrow();
+-
++                            NativeSolarFrameReceipt.domain("song_primary_first_person_colour");
+                             meshes.posedSurfaceSource(cast.owner,cast.space(),overlay.material(),overlay.inputs(),shared,targets,scene,true);
+                         }
+                         views.add(new NativeSolarMcParticleCollector.View(cast,shared,offset));
+@@ -1260,18 +1348,24 @@
+                         var shared=sharedBindings.bind(castFrame,frame.atmosphere().resources(),lateGrid,offset,frame.atmosphere().advancedRows(),frame.atmosphere().transparentScalars(),cast.space().scaleTo(commonSpace));
+                         views.add(new NativeSolarMcParticleCollector.View(cast,shared,offset));
+                     }
+-
++                    NativeSolarFrameReceipt.domain("native_first_person_particles");
+                     var result=particles.frame(views,frame.heldShared(),targets,scene,frame.frame().environment().deltaSeconds(),frame.worldParticles(),completedDistortion);
+                     scene=result.scene();completedDistortion=result.distortion();latePost=result.post();
+                     auxiliaryFlares.hands(goldenActivationHands,frame.worldCamera(),frame.heldShared(),targets,scene,
+                             frame.frame().environment().seconds(),frame.frame().environment().exposure());
+                     scene=targets.solarGlare(scene,lateBaseline,"mc_solar_late");
+                 }
+-
++                captureDiagnosticLayer("06a_hand_surface",scene);
++                NativeSolarFrameReceipt.domain("screen_effects");
+                 var screenFrame=screens.collect(completedScreens);
+-
++                NativeSolarFrameReceipt.screens(screenFrame);
+                 var preScreenScene=scene;
+                 var screenColour=screenFrame.colour();
++                if(layerProbe!=null&&screenColour!=null)Destiny2Mod.LOGGER.info("[ArcLayers] inventory={} source={} gain={}",screenColour.inventory(),Integer.toHexString(screenColour.sourceTag()),screenColour.colourStrength());
++                if(layerProbe!=null)for(var effect:screenFrame.effects())
++                    Destiny2Mod.LOGGER.info("[VoidLayers] serial={} tag={} weight={} colour={} radial={} active={} {}",
++                        NativeSolarFrameReceipt.pendingSerial(),Integer.toHexString(effect.sourceTag()),effect.weight(),
++                        effect.colourStrength(),effect.radialStrength(),effect==screenColour,effect==screenFrame.radial());
+                 // Shared class scenes also run on other subclasses. Carry the actual
+                 // winning owner's inventory through screen sorting and weighting.
+                 long inventory=screenColour==null?0:screenColour.inventory();
+@@ -1317,32 +1411,42 @@
+                 // any unrelated radial blur, colour grade and camera effects.
+                 scene=screens.render(screenFrame,frame.frame(),targets,scene,completedDistortion,
+                         NativeSolarMcScreenCameraSettings.capture(frame.frame()),!mappedImpact&&!bladeFlash);
++                if(layerProbe!=null&&mappedImpact){
++                    captureDiagnosticLayer("impact_before",preScreenScene);
++                    captureDiagnosticLayer("impact_raw",scene);
++                }
+                 // These Work23 records also use the original additive nine-tap
+                 // screen pass. Resolve its gain before an LDR Minecraft target.
+                 if(mappedImpact)scene=targets.normalizedScreenHdr(scene,screenColour.colourStrength());
+                 if(bladeFlash){
+-
++                    NativeSolarFrameReceipt.domain("blade_screen_hdr_display");
+                     scene=targets.normalizedScreenHdr(scene,screenColour.colourStrength());
+                 }
+-                scene=feedback.frame(screenFrame,frame.frame(),targets,scene,
++                captureDiagnosticLayer("06b_screen_effects",scene);
++                NativeSolarFrameReceipt.domain("colour_feedback");scene=feedback.frame(screenFrame,frame.frame(),targets,scene,
+                         NativeSolarMcColourFeedback.Settings.mc()).colour();
+                 var radial=screenFrame.radial();
+                 // Use the same MC visibility composition for the negative/low-LUT
+                 // part of a flash too. Gain conversion alone can black out the actor.
+                 if(mappedImpact&&(radial==null||(crystalFlash||aspectFlash||classFlash||superFlash||slamFlash||stormFlash)&&radial.inventory()==inventory)){
+-
++                    NativeSolarFrameReceipt.domain(crystalFlash?"stasis_crystal_screen_visibility_mc_adapter":aspectFlash?"arc_aspect_screen_visibility_mc_adapter":stormFlash?"arc_storm_screen_visibility_mc_adapter":slamFlash?"arc_slam_screen_visibility_mc_adapter":"void_screen_visibility_mc_adapter");
+                     scene=targets.impactScreenReadability(preScreenScene,scene);
+                 }
++                if(layerProbe!=null&&mappedImpact)captureDiagnosticLayer("impact_display",scene);
+                 if(bladeFlash
+                         &&(radial==null||radial.sourceTag()==0x80A5BE54)){
+-
++                    NativeSolarFrameReceipt.domain("blade_screen_visibility_mc_adapter");
+                     scene=targets.impactScreenReadability(preScreenScene,scene);
+                 }
+-                particles.renderPost(frame.post(),targets,scene);
++                NativeSolarFrameReceipt.domain("post_particles");particles.renderPost(frame.post(),targets,scene);
+                 if(!latePost.isEmpty())particles.renderPost(latePost,targets,scene);
++                captureDiagnosticLayer("06_final_composition",scene);
++                if(captureLayersThisFrame){layerDiagnosticCaptured=true;captureLayersThisFrame=false;}
+                 targets.present(scene,frame.preserveHdrHue());
+             }finally{lights.endFrame();atmosphere.endFrame();}
+-
++            timing("screen_feedback");
++            if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)Destiny2Mod.LOGGER.info("[SolarDiagnostic] CPU submission timing frame={} {}; not GPU duration",NativeSolarFrameReceipt.pendingSerial(),frameTiming);
++            NativeSolarFrameReceipt.complete();
+         }
+         private void drawHandProps(NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets.Target scene)throws IOException {
+             var held=NativeSkillHeldSourceCapture.current(NativeSkillMeshAssets.View.FP);
+@@ -1363,6 +1467,7 @@
+ 
+         private void drawHeldProp(NativeSkillHeldSourceCapture.Held held,NativeSolarMcSharedBindings.Frame actual,
+                                   NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException {
++            NativeSolarFrameReceipt.domain(held.view()==NativeSkillMeshAssets.View.FP?"native_skill_held_first_person":"native_skill_held_world");
+             if(held.inventoryHash()==NativeTwilightHeldSource.INVENTORY)
+                 NativeTwilightHeldSource.render(held,commonSpace,meshes,actual,targets,scene,transparent);
+             else if(NativeThrowingHammerHeldSource.supports(held.inventoryHash()))
+@@ -1372,9 +1477,10 @@
+             else if(NativeBurningMaulHeldSource.supports(held.inventoryHash()))
+                 NativeBurningMaulHeldSource.render(held,commonSpace,meshes,actual,targets,scene,transparent);
+             else if(held.inventoryHash()==com.atlanticpho.destiny2mod.ability.SolarPassives.CRACK){
+-                meshes.heldGoldenSource(NativeHunterGoldenPalette.BIND,held.sourceTime(),GOLDEN_ORIGIN,java.util.Map.of(),
++                int parts=meshes.heldGoldenSource(NativeHunterGoldenPalette.BIND,held.sourceTime(),GOLDEN_ORIGIN,java.util.Map.of(),
+                     actual,targets,scene,transparent,
+                     NativeHunterGoldenFpUnits.sourceModelToSourceWorld(held,commonSpace),false);
++                    if(parts>0)NativeSkillHeldSourceCapture.submitted(held,"80C3342C",parts,transparent);
+             }
+             else if(NativeHunterGoldenHeldSource.supports(held.inventoryHash()))
+                 NativeHunterGoldenHeldSource.render(held,commonSpace,meshes,actual,targets,scene,transparent);
+@@ -1393,12 +1499,58 @@
+         private void drawStrikeSurfaces(List<NativeHammerStrikePresentation.Cast> casts,
+                 Map<NativeHammerStrikePresentation.Cast,NativeSolarMcSharedBindings.Frame> frames,
+                 NativeSolarMcFrameTargets.Target scene,boolean firstPerson)throws IOException {
+-
++            NativeSolarFrameReceipt.domain(firstPerson?"hammer_strike_surface_hand":"hammer_strike_surface_world");
+             for(var cast:casts)if(cast.owner instanceof net.minecraft.client.player.AbstractClientPlayer player)
+                 for(var overlay:NativeHammerStrikePresentation.bodyOverlays(player))if(overlay.cast()==cast)
+                     meshes.posedSurfaceSource(player,cast.space(),overlay.material(),overlay.inputs(),frames.get(cast),targets,scene,firstPerson);
+         }
+-
++        private void captureDiagnosticLayer(String name,NativeSolarMcFrameTargets.Target target) throws IOException {
++            var probe=layerProbe;
++            var selected=probe==null?null:probe.apply(name);
++            if(!captureLayersThisFrame&&selected==null)return;
++            var folder=selected!=null?selected:Minecraft.getInstance().gameDirectory.toPath().resolve("solar-grenade-development-diagnostic")
++                    .resolve(System.getProperty("destiny2mod.solarGrenadeDiagnosticLabel","run1"));
++            java.nio.file.Files.createDirectories(folder);
++            if(name.equals("01_world")&&Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness")) {
++                var actual=new com.google.gson.JsonObject();actual.addProperty("actual_receipt_frame",NativeSolarFrameReceipt.pendingSerial());actual.addProperty("actual_pose_frame",GuardianPoseSockets.frame());
++                actual.addProperty("actual_camera",Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().toString());
++                actual.addProperty("width",target.width());actual.addProperty("height",target.height());
++                var source=new com.google.gson.JsonArray();for(var cast:NativeHammerOfSolPresentation.diagnosticCasts()){
++                    var row=new com.google.gson.JsonObject();row.addProperty("cast",cast.id.cast());row.addProperty("owner",cast.id.owner());row.addProperty("actual_source_simulation_seconds",cast.simulationTime);
++                    row.addProperty("actual_super_elapsed_ticks",(cast.simulationTime-cast.accepted.serverTick()/20.)*20);
++                    row.add("actual_received_packets",new com.google.gson.Gson().toJsonTree(cast.events()));
++                    var phases=new com.google.gson.JsonArray();for(var p:cast.phases){var phase=new com.google.gson.JsonObject();phase.addProperty("scope",p.scope);phase.addProperty("sequence",String.format("%08X",p.sequence));phase.addProperty("actual_age_seconds",cast.simulationTime-p.born);phase.addProperty("stopped",p.stopped);phases.add(phase);}row.add("actual_source_phases",phases);source.add(row);
++                }actual.add("actual_casts",source);actual.addProperty("development_diagnostic",true);actual.addProperty("forced_readback_workload",true);actual.addProperty("visual_acceptance",false);
++                java.nio.file.Files.writeString(folder.resolve("layer_frame_"+NativeSolarFrameReceipt.pendingSerial()+"_actual_source_metadata.json"),actual.toString());
++            }
++            int bound=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
++            device.sourceWriteReadBarrier(GL42.GL_TEXTURE_UPDATE_BARRIER_BIT|GL42.GL_FRAMEBUFFER_BARRIER_BIT);
++            try(var image=new NativeImage(target.width(),target.height(),false)) {
++                GL11.glBindTexture(GL11.GL_TEXTURE_2D,target.view().texture());image.downloadTexture(0,false);image.flipY();
++                var sink=layerReadback;
++                if(sink!=null&&selected!=null){
++                    var copy=new NativeImage(target.width(),target.height(),false);
++                    copy.copyFrom(image);
++                    try{sink.accept(folder.getFileName()+"/layer_"+name+"_frame_"+NativeSolarFrameReceipt.pendingSerial(),copy);}
++                    catch(RuntimeException error){copy.close();throw error;}
++                }else image.writeToFile(folder.resolve("layer_"+name+"_frame_"+NativeSolarFrameReceipt.pendingSerial()+".png"));
++                if(name.equals("05_flares")) {
++                    var pixels=org.lwjgl.system.MemoryUtil.memAllocFloat(target.width()*target.height()*4);
++                    try {
++                        GL11.glGetTexImage(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA,GL11.GL_FLOAT,pixels);
++                        float max=0;float[] rgb=new float[3];int bright=0;
++                        for(int i=0;i<pixels.capacity();i+=4) {
++                            float r=pixels.get(i),g=pixels.get(i+1),b=pixels.get(i+2);
++                            float luminance=.2126f*r+.7152f*g+.0722f*b;
++                            if(luminance>1)bright++;
++                            if(luminance>max){max=luminance;rgb=new float[]{r,g,b};}
++                        }
++                        Destiny2Mod.LOGGER.info("[SolarDiagnostic] pre-present HDR peakLuminance={} peakRGB={} pixelsAboveUnit={}; PNG clips HDR",max,java.util.Arrays.toString(rgb),bright);
++                    }finally{org.lwjgl.system.MemoryUtil.memFree(pixels);}
++                }
++            }finally{GL11.glBindTexture(GL11.GL_TEXTURE_2D,bound);}
++            Destiny2Mod.LOGGER.info("[SolarDiagnostic] captured actual layer={} frame={} target={}; development image only",name,NativeSolarFrameReceipt.pendingSerial(),target.name());
++        }
+         @Override public void close() {
+             if(closed)return;
+             closed=true;
+@@ -1434,6 +1586,8 @@
+             NativeHammerOfSolPresentation.clear();NativeHunterSolarKnifePresentation.clear();NativeProximityKnifePresentation.clear();NativeHammerStrikePresentation.clear();NativeSolarWarlockMeleePresentation.clear();NativeBarricadePresentation.clear();NativeThrowingHammerPresentation.clear();NativeSwarmGrenadePresentation.clear();NativeTripmineGrenadePresentation.clear();NativeHealingGrenadePresentation.clear();NativeFireboltGrenadePresentation.clear();NativeIncendiaryGrenadePresentation.clear();NativeFusionGrenadePresentation.clear();NativeThermiteGrenadePresentation.clear();NativeSolarGrenadeFactory.uninstallComplete();
+             if(device==null)return;
+             try(var scope=device.beginCompleteSourceScope()) {
++                IOException samplesFailure=null;
++                try{NativeHammerOfSolAsyncSamples.close();}catch(IOException error){samplesFailure=error;}
+                 if(eventParticles!=null)eventParticles.close();
+                 if(waterSurfaces!=null)waterSurfaces.close();
+                 if(legacyEventParticles!=null)legacyEventParticles.close();
+@@ -1441,6 +1595,7 @@
+                 if(feedback!=null)feedback.close();if(lights!=null)lights.close();if(flares!=null)flares.close();
+                 if(auxiliaryFlares!=null)auxiliaryFlares.close();
+                 if(auxiliaries!=null)auxiliaries.clear();if(targets!=null)targets.close();device.releaseWorldStorage();
++                if(samplesFailure!=null)throw new java.io.UncheckedIOException(samplesFailure);
+             }
+         }
+     }

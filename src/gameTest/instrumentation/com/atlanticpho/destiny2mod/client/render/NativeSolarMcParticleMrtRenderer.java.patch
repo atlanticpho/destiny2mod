@@ -1,0 +1,79 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleMrtRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleMrtRenderer.java
+@@ -195,6 +195,10 @@
+                 //owned translucent models, instead of relying on a zero stencil.
+                 int mcOverride=(raster.passOverride()&0xffff00ff)|0x00008f00;
+                 submit(raster,output,targets.hardwareDepth(),targets.depthFormat(),raster.passDefaults(),mcOverride,batch,targets,scene);
++                if(NativeSolarMcRenderer.capturingParticleLayers()){
++                    batch.flush();
++                    NativeSolarMcRenderer.captureParticleLayer("particle_after_"+raster.material(),scene);
++                }
+             } else {
+                 if(!lowPending)batch.flush();
+                 if(low==null) {
+@@ -206,6 +210,10 @@
+                     targets.clear(low.get(2),CLEAR_WHITE);targets.clear(low.get(3),CLEAR_WHITE);lowPending=true;
+                 }
+                 submit(raster,targets.framebuffer(low,lowDepth),statistics,lowDepth.format(),LOW_DEFAULTS,raster.passOverride(),batch,targets,scene);
++                if(NativeSolarMcRenderer.capturingParticleLayers()){
++                    batch.flush();
++                    NativeSolarMcRenderer.captureParticleLayer("low_colour_after_"+raster.material(),low.get(0));
++                }
+             }
+         }
+         batch.flush();
+@@ -258,6 +266,10 @@
+             var draw=new NativeSolarMcParticleRenderer.Draw(raster.material(),vertex,pixel,raster.geometry(),output,
+                     POST_DEFAULTS,0x00008100,batch.dynamic(output,targets.depthFormat()));
+             batch.add(draw);
++            if(NativeSolarMcRenderer.capturingParticleLayers()){
++                batch.flush();
++                NativeSolarMcRenderer.captureParticleLayer("post_particle_after_"+raster.material(),scene);
++            }
+         }
+         batch.flush();
+     }
+@@ -269,13 +281,13 @@
+         var vertex=pair.vertex();var pixel=pair.pixel();
+         if(assets.stage(source.material(),"Pixel").prepared().readsSceneColour()){
+             batch.flush();
+-            pixel=currentSceneColour(pixel,output,targets,actualScene);
++            pixel=currentSceneColour(source.material(),pixel,output,targets,actualScene);
+         }
+         var draw=new NativeSolarMcParticleRenderer.Draw(source.material(),vertex,pixel,source.geometry(),output,defaults,
+                 override,batch.dynamic(output,depthFormat));
+         batch.add(draw);
+     }
+-    private NativeSolarMcParticleRenderer.Inputs currentSceneColour(
++    private NativeSolarMcParticleRenderer.Inputs currentSceneColour(String material,
+             NativeSolarMcParticleRenderer.Inputs source,NativeSolarMaterialGl.Framebuffer output,
+             NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target actualScene)throws IOException {
+         // A refresh occurs immediately before every actual consumer draw,
+@@ -291,7 +303,17 @@
+             throw new IllegalStateException("Actual scene colour snapshot aliases its source or draw output");
+         targets.copy(actualScene,snapshot);
+         var actualView=new NativeSolarOwnedMaterialBindings.SourceResourceView("2D",snapshot.view().scalarKind(),snapshot.view());
+-        var resources=NativeRenderBindings.overlay(source.resources(),Map.of("40:12:texture",actualView,"frame:Pixel:t23",actualView));
++        var facts=new java.util.LinkedHashMap<String,Object>();facts.put("MC_facility","actual current draw scene colour snapshot");
++        facts.put("original_shared_key","40:12:texture");facts.put("original_pixel_register","t23");facts.put("material",material);
++        facts.put("actual_frame",GuardianPoseSockets.frame());facts.put("actual_source_submit_serial",NativeSolarFrameReceipt.pendingSerial());
++        facts.put("actual_source_colour_name",actualScene.name());facts.put("actual_source_colour_texture",actualScene.view().texture());
++        facts.put("actual_source_colour_FBO",actualScene.framebuffer().framebuffer());facts.put("actual_snapshot_texture",texture);
++        facts.put("actual_snapshot_FBO",snapshot.framebuffer().framebuffer());facts.put("actual_colour_dimensions",List.of(actualScene.width(),actualScene.height()));
++        facts.put("actual_colour_format",actualScene.format());facts.put("actual_draw_FBO",output.framebuffer());
++        facts.put("actual_draw_colour_textures",output.colors().stream().map(a->a.actualView().texture()).toList());
++        facts.put("copy_before_this_actual_GL_draw",true);facts.put("native40_12_provider_captured",false);
++        var resources=NativeRenderBindings.overlay(source.resources(),Map.<String,Object>of(
++                "40:12:texture",actualView,"frame:Pixel:t23",actualView,"mc:current_scene_colour_copy",Map.copyOf(facts)));
+         return new NativeSolarMcParticleRenderer.Inputs(source.scalars(),source.buffers(),resources,source.materialBuffer());
+     }
+     private record PassInputs(NativeSolarMcParticleRenderer.Inputs vertex,NativeSolarMcParticleRenderer.Inputs pixel){}
+@@ -348,6 +370,8 @@
+         values.put("38:9:vec4",dimensions(statistics));values.put("38:12:vec4",CLEAR_WHITE);
+         post.drawOriginal("80C0D40D",shared.values(),targets,scene.framebuffer(),values,inputs,POST_DEFAULTS,
+                 0x81818185,GL11.GL_TRIANGLES,0x480);
++        try{NativeSolarMcRenderer.captureParticleLayer("low_resolved",scene);}
++        catch(IOException error){throw new IllegalStateException("Actual low resolution composition capture failed",error);}
+     }
+     private static float[] dimensions(NativeSolarMcFrameTargets.Target target) {
+         return new float[]{target.width(),target.height(),1f/target.width(),1f/target.height()};

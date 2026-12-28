@@ -1,0 +1,111 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcParticleRenderer.java
+@@ -327,9 +327,71 @@
+                 batch.cursor++;
+             }
+         }
++        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC&&Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticFlight")&&draw.material().equals("80A5BA95"))
++
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] projectile strip 80A5BA95 material VS={} PS={} rigid={}",java.util.Arrays.toString(vertex.originalConstantBuffers().get("C_cb0")),java.util.Arrays.toString(pixel.originalConstantBuffers().get("C_cb0")),java.util.Arrays.toString(vertex.originalConstantBuffers().get("C_cb1")));
++
++        if(NativeSolarMcRenderer.capturingParticleLayers()&&(draw.material().equals("80C3578D")||draw.material().equals("80C35799"))) {
++
++            var constants=pixel.originalConstantBuffers();float[] material=constants.get("C_cb0");
++
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] raster material={} rigid={} frame13={} material97={}",draw.material(),
++
++                    java.util.Arrays.toString(vertex.originalConstantBuffers().get("C_cb1")),java.util.Arrays.toString(constants.get("C_cb13")),
++
++                    java.util.Arrays.toString(java.util.Arrays.copyOfRange(material,97*4,98*4)));
++
++        }
++
+         device.bindRaster(pipeline,vertex,pixel);
+ 
++        boolean tripmineProbe=Boolean.getBoolean("destiny2mod.tripmineRasterProbe")&&java.util.Set.of("80C44B59","80C44B5D","80C44B62","80C44B6A","80C44B6F","80C44B75","80C44B7C","80C44B83").contains(draw.material());
++
++        if(tripmineProbe){
++
++            if(tripmineProbeProgram==0){
++
++                int shader=GL20.glCreateShader(GL20.GL_FRAGMENT_SHADER);GL20.glShaderSource(shader,"#version 430 core\nlayout(location=0)out vec4 Probe;void main(){Probe=vec4(1,0,1,1);}");GL20.glCompileShader(shader);
++
++                if(GL20.glGetShaderi(shader,GL20.GL_COMPILE_STATUS)==0)throw new IllegalStateException(GL20.glGetShaderInfoLog(shader));
++
++                tripmineProbeProgram=GL20.glCreateProgram();GL41.glProgramParameteri(tripmineProbeProgram,GL41.GL_PROGRAM_SEPARABLE,GL11.GL_TRUE);GL20.glAttachShader(tripmineProbeProgram,shader);GL20.glLinkProgram(tripmineProbeProgram);GL20.glDeleteShader(shader);
++
++                if(GL20.glGetProgrami(tripmineProbeProgram,GL20.GL_LINK_STATUS)==0)throw new IllegalStateException(GL20.glGetProgramInfoLog(tripmineProbeProgram));
++
++            }
++
++            // Development isolation only: actual original VS, VAO, buffers,
++
++            // transforms and depth remain. Restore its source PS after draw.
++
++            GL41.glUseProgramStages(pipeline.pipeline(),GL41.GL_FRAGMENT_SHADER_BIT,tripmineProbeProgram);
++
++            if(tripmineProbeLogged.add(draw.material()))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[TripmineRasterDiagnostic] material={} rigid={} frame13={} material97={} geometry={}",draw.material(),java.util.Arrays.toString(vertex.originalConstantBuffers().get("C_cb1")),slice(pixel.originalConstantBuffers().get("C_cb13"),1),slice(pixel.originalConstantBuffers().get("C_cb0"),97),draw.geometry());
++
++        }
++
+         device.solarSparkWidth(((Number)draw.vertex().resources().getOrDefault("mc:solar_spark_width",1f)).floatValue());
++
++        if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC)NativeBurningMaulStreakDiagnostic.particleBefore(draw,vertex);
++
++        var sparkBefore=NativeSolarSparkDiagnostic.before(draw);
++
++        var hammerLayerBefore=NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC?NativeHammerOfSolLayerDiagnostic.before(draw,vertex,pixel):null;
++
++        boolean sparkDiagnostic=sparkBefore!=null||(Boolean.getBoolean("destiny2mod.incendiaryGrenadeFullHarness")||Boolean.getBoolean("destiny2mod.fusionGrenadeFullHarness"))&&draw.material().equals("80C30521")&&sparkDiagnosticFrames++<12;
++
++        int sparkQuery=sparkDiagnostic?org.lwjgl.opengl.GL15.glGenQueries():0;
++
++        if(sparkDiagnostic) {
++
++            org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,sparkQuery);
++
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SparkRasterDiagnostic] VS2={} VS102={} PS105={} PSframe1={} PSadvanced7={} geometry={}",
++
++                slice(vertex.originalConstantBuffers().get("C_cb0"),2),slice(vertex.originalConstantBuffers().get("C_cb0"),102),slice(pixel.originalConstantBuffers().get("C_cb0"),105),slice(pixel.originalConstantBuffers().get("C_cb13"),1),slice(pixel.originalConstantBuffers().get("C_cb8"),7),draw.geometry());
++
++        }
+ 
+         device.squallLayer(draw.pixel().resources());
+         device.fieldOriginShift((float[])draw.pixel().resources().get("mc:field_output_shift"));
+@@ -346,9 +408,24 @@
+ 
+             else device.drawOriginalIndexed(vao,draw.targets(),geometry.mode(),geometry.count(),geometry.indexType(),geometry.indexOffset(),geometry.baseVertex(),instances);
+ 
+-        }finally{releaseStreams(vertexLayouts.get(pipeline.vertex().program()),geometry.indexBuffer()!=null);}
+-
+-    }
++            NativeSolarDrawReplay.submitted(draw.material(),vertex,pixel);
++
++            if(NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC)NativeHammerOfSolLayerDiagnostic.after(draw,hammerLayerBefore);
++
++        }finally{if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC)NativeBurningMaulStreakDiagnostic.afterDraw();if(tripmineProbe)GL41.glUseProgramStages(pipeline.pipeline(),GL41.GL_FRAGMENT_SHADER_BIT,pipeline.pixel().program());releaseStreams(vertexLayouts.get(pipeline.vertex().program()),geometry.indexBuffer()!=null);
++            if(sparkDiagnostic){org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);int samples=org.lwjgl.opengl.GL15.glGetQueryObjecti(sparkQuery,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SparkRasterDiagnostic] samples={}",samples);org.lwjgl.opengl.GL15.glDeleteQueries(sparkQuery);
++
++                NativeSolarSparkDiagnostic.after(draw,sparkBefore,samples,vertex,pixel,selected.toString());}}
++
++    }
++
++    private int sparkDiagnosticFrames;
++
++    private int tripmineProbeProgram;
++
++    private final java.util.Set<String> tripmineProbeLogged=new java.util.HashSet<>();
++
++    private static String slice(float[] data,int row){return data==null||data.length<(row+1)*4?"absent":java.util.Arrays.toString(java.util.Arrays.copyOfRange(data,row*4,row*4+4));}
+ 
+     static boolean adjacent(Draw a,Draw b,int count){
+         if(!a.material().equals(b.material())||a.targets()!=b.targets()||a.passDefaults()!=b.passDefaults()
+@@ -420,7 +497,7 @@
+         if(indexed)GL15.glBindBuffer(GL15.GL_ELEMENT_ARRAY_BUFFER,0);
+         GL30.glBindVertexArray(0);
+     }
+-    @Override public void close(){for(var layout:vertexLayouts.values())GL30.glDeleteVertexArrays(layout.vao());vertexLayouts.clear();}
++    @Override public void close(){for(var layout:vertexLayouts.values())GL30.glDeleteVertexArrays(layout.vao());vertexLayouts.clear();if(tripmineProbeProgram!=0)GL20.glDeleteProgram(tripmineProbeProgram);tripmineProbeProgram=0;}
+ 
+ }
+ 

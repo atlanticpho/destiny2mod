@@ -1,0 +1,17 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcStaffEnergyPresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcStaffEnergyPresentation.java
+@@ -56,7 +56,13 @@
+         }
+         return List.copyOf(CASTS.values());
+     }
+-
++    public static Map<String,Object> snapshot(AbstractClientPlayer owner){
++        var c=CASTS.values().stream().filter(v->v.owner==owner).findFirst().orElse(null);
++        var out=new LinkedHashMap<String,Object>(NativeArcStaffEnergySource.snapshot(owner));out.put("allocated",c!=null);
++        if(c!=null){out.put("paid_cast",c.key.cast());out.put("source_work0_starts",c.scene.starts0);out.put("source_work0_active",c.scene.heldMaterialClock()!=null);out.put("source_work0_strength",NativeArcStaffHeldSource.materialStrength());out.put("camera_weight",c.cameraWeight[0]);out.put("MC_invisibility_level",owner.isInvisible()?1:0);out.put("source_work5_starts",c.scene.starts5);out.put("source_work6_starts",c.scene.starts6);out.put("source_work7_starts",c.scene.starts7);out.put("source_work8_starts",c.scene.starts8);out.put("source_work12_starts",c.scene.starts12);
++            out.put("elapsed_seconds",c.age);out.put("source_body_work41",c.scene.bodySnapshot());out.put("source_record_entries",c.batch.collect(0).size());}
++        out.put("native_actor_lifecycle_verified",false);out.put("MC_paid_activity_lifecycle",true);out.put("visual_acceptance",false);return out;
++    }
+     @NativeRenderLayout.Root(catalog=NativeArcStaffEnergySourceAssetPins.CATALOG)
+     static final class Cast implements NativeSolarMcParticleCollector.Source {
+         final Key key;final AbstractClientPlayer owner;final double firstOrdinal;

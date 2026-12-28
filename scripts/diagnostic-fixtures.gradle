@@ -1,0 +1,126 @@
+// Production compilation and packaging never depend on the diagnostic source tree.
+def patchRoot = file('src/gameTest/instrumentation')
+def patches = fileTree(patchRoot) { include '**/*.java.patch' }
+def paths = patches.files.collect { patchRoot.toPath().relativize(it.toPath()).toString().replace('\\','/').minus('.patch') }.sort()
+def mainRoot = file('src/main/java')
+def generated = layout.buildDirectory.dir('generated/sources/gameTestProbes')
+def prepareProbes = tasks.register('prepareGameTestProbes') {
+    inputs.files(patches).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(paths.collect { new File(mainRoot, it) }).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(generated)
+    doLast {
+        def out = generated.get().asFile
+        project.delete(out)
+        paths.each { path ->
+            def lines = new File(mainRoot, path).readLines('UTF-8')
+            def patch = new File(patchRoot, path + '.patch').readLines('UTF-8')
+            def result = []
+            int cursor = 0
+            // Full context only. Fail a test build rather than silently drop a probe.
+            for (int i = 2; i < patch.size();) {
+                def header = patch[i++] =~ /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@$/
+                if (!header.matches()) throw new GradleException("Invalid probe hunk in $path at $i")
+                int pos = header.group(1).toInteger() - 1
+                def expected = [], replacement = []
+                while (i < patch.size() && !patch[i].startsWith('@@ ')) {
+                    def row = patch[i++]
+                    if (!row.startsWith('+')) expected.add(row.substring(1))
+                    if (!row.startsWith('-')) replacement.add(row.substring(1))
+                }
+                def matchesAt = { int n -> n >= cursor && n + expected.size() <= lines.size() &&
+                        lines.subList(n, n + expected.size()) == expected }
+                if (!matchesAt(pos)) {
+                    def found = (cursor..<lines.size()).findAll(matchesAt)
+                    if (found.size() != 1) throw new GradleException("Update gameTest instrumentation for $path near $pos")
+                    pos = found.first()
+                }
+                result.addAll(lines.subList(cursor, pos))
+                result.addAll(replacement)
+                cursor = pos + expected.size()
+            }
+            result.addAll(lines.subList(cursor, lines.size()))
+            def target = new File(out, path)
+            target.parentFile.mkdirs()
+            target.setText(result.join('\n') + '\n', 'UTF-8')
+        }
+    }
+}
+def productionSmoke = providers.gradleProperty('productionSmoke').isPresent()
+if (!productionSmoke) sourceSets.gameTest.java.srcDir(prepareProbes)
+// Deleting an overlay returns its class to main. Force full test recompilation
+// when ownership changes so javac cannot retain a stale duplicate on the test path.
+tasks.named('compileGameTestJava', JavaCompile) {
+    inputs.property('diagnosticSources', productionSmoke ? [] : paths)
+    if (!productionSmoke) {
+        def testRoot = file('src/gameTest/java')
+        def active = paths as Set
+        doFirst {
+            // Switching between smoke and standard output directories can leave
+            // old probe bytecode that is no longer tracked by javac's history.
+            def output = destinationDirectory.get().asFile
+            fileTree(output).matching { include 'com/atlanticpho/destiny2mod/**/*.class' }.visit { item ->
+                if (item.directory) return
+                def owner = item.path.minus('.class').split('\\$', 2)[0] + '.java'
+                if (!active.contains(owner) && new File(mainRoot, owner).isFile() &&
+                        !new File(testRoot, owner).isFile()) {
+                    project.delete(item.file)
+                }
+            }
+        }
+    }
+}
+ext.loadGameTests = providers.gradleProperty('gameTests').isPresent() || gradle.startParameter.taskNames.any {
+    it.tokenize(':').last() in ['runCollectionBatchSmoke', 'runCollectionSwordGameTest']
+}
+ext.useProbeHost = loadGameTests && !productionSmoke
+if (useProbeHost) {
+    // Exactly one definition per class in NeoForge, including anonymous classes.
+    def host = tasks.register('gameTestHostClassesOnly', Sync) {
+        dependsOn tasks.named('classes')
+        from sourceSets.main.output.classesDirs
+        into layout.buildDirectory.dir('classes/gameTestHost')
+        def replaced = paths.collect { it.minus('.java') } as Set
+        exclude { entry -> !entry.directory && entry.path.endsWith('.class') &&
+                replaced.contains(entry.path.minus('.class').split('\\$', 2)[0]) }
+    }
+    sourceSets.create('gameTestHost') {
+        output.classesDirs.setFrom(files(host))
+        output.resourcesDir = sourceSets.main.output.resourcesDir
+    }
+
+    // Match the mod class roots for direct JavaExec fixtures as well.
+    def tests = sourceSets.gameTest
+    def main = sourceSets.main
+    tests.runtimeClasspath = tests.output + sourceSets.gameTestHost.output +
+            configurations.gameTestRuntimeClasspath + (main.runtimeClasspath - main.output)
+    def verifyIsolation = tasks.register('verifyGameTestIsolation') {
+        group = 'verification'
+        description = 'Check production bytecode and the disjoint NeoForge test class roots.'
+        dependsOn host, tasks.named('gameTestClasses')
+        doLast {
+            def classNames = { roots ->
+                def names = [] as Set
+                roots.files.findAll { it.isDirectory() }.each { root ->
+                    fileTree(root).matching { include '**/*.class' }.visit { item ->
+                        if (!item.directory) names.add(item.path)
+                    }
+                }
+                names
+            }
+            def prod = classNames(main.output.classesDirs)
+            def base = classNames(sourceSets.gameTestHost.output.classesDirs)
+            def test = classNames(tests.output.classesDirs)
+            def overlap = base.intersect(test)
+            if (!overlap.empty) throw new GradleException("Duplicate gameTest classes $overlap")
+            def required = paths.collect { it.minus('.java') + '.class' } as Set
+            def missing = (required - prod) + (required - test)
+            if (!missing.empty) throw new GradleException("Missing production or instrumented definitions $missing")
+            def leaked = prod.findAll { it.startsWith('com/atlanticpho/destiny2mod/gametest/') ||
+                    it.endsWith('/NativeSkillTimePacketMixin.class') || it.endsWith('/NativeSolarFrameReceipt.class') ||
+                    it.endsWith('/NativeSolarDrawReplay.class') || it.endsWith('/NativeSilenceSquallEffect.class') }
+            if (!leaked.empty) throw new GradleException("Test-only class in main $leaked")
+            logger.lifecycle("Verified {} fixture sources and {} production classes", required.size(), prod.size())
+        }
+    }
+    tasks.named('check') { dependsOn verifyIsolation }
+}

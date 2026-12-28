@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarFlares.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarFlares.java
+@@ -221,7 +221,7 @@
+         void fields(Map<NativeWellOfRadianceParticles.FieldCast,NativeSolarMcSharedBindings.Frame> wellFrames,
+                 Map<NativeSolarRiftPresentation.FieldCast,NativeSolarMcSharedBindings.Frame> riftFrames,float seconds){
+             if(!wellFrames.isEmpty()||!wells.live.isEmpty()){
+-
++                NativeSolarFrameReceipt.domain("well_persistent_field_flare");
+                 wells.retain(c->wellFrames.containsKey(c)&&c.persistent!=null&&c.persistent.fieldFlare!=null&&c.persistent.fieldFlare.allocated);
+                 for(var entry:wellFrames.entrySet()){
+                     var cast=entry.getKey();
+@@ -231,7 +231,7 @@
+                 }
+             }
+             if(!riftFrames.isEmpty()||!fields.live.isEmpty()){
+-
++                NativeSolarFrameReceipt.domain("solar_rift_field_flare");
+                 fields.retain(riftFrames::containsKey);
+                 for(var entry:riftFrames.entrySet()){
+                     var cast=entry.getKey();

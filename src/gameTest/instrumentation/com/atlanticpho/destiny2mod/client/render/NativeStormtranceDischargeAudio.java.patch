@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeStormtranceDischargeAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeStormtranceDischargeAudio.java
+@@ -167,7 +167,8 @@
+         float relation=NativeAudioListenerInputs.sample(owner,Minecraft.getInstance().player).relation();
+         var values=List.of(new NativeSolarWork6.ParameterValue(sound.parameters().get(0).originalName(),relation));
+         mixer.playOneShot(sound,null,NativeSolarAudioParameters.ownedWork6(values,-1,null));
+-
++        var probe=NativeArcSuperAudio.sourceEventProbe;
++        if(probe!=null)probe.accept(new NativeArcSuperAudio.SourceEvent(owner,phase.cast(),NativeArcAbilityAudioPacket.STORMTRANCE,sound.sequence(),sound.workIndex(),"entry"));
+     }
+     public float selectDuration(NativeThermiteSourceTimeline.Work work,float duration){return duration;}
+     public void update(NativeThermiteSourceTimeline.Work work,NativeSolarWorkClock.State state,float dt){}

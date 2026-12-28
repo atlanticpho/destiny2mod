@@ -1,0 +1,111 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadePhases.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadePhases.java
+@@ -1487,13 +1487,20 @@
+         void sample(int selected,int viewer,float distance,float facing,float age,float weight,float radial);
+         void composed(int selected,float strength);
+     }
++    public static PulseViewProbe pulseViewProbe;
+     public interface RasterProbe {void accept(long inventory,int sequence,String material);}
++    public static RasterProbe rasterProbe,particleRasterProbe;
+     public interface ParticleWorkProbe {void accept(long inventory,int sequence,int index);}
++    public static ParticleWorkProbe particleWorkProbe, projectionWorkProbe;
+     public interface SurfaceProbe {void accept(int sequence,int wrapper,Map<String,Object> receipt);}
++    public static SurfaceProbe surfaceProbe;
+     public interface SurgeProbe {void sample(int sequence,int work,int tag,double value);}
++    public static SurgeProbe surgeProbe;
++    public static java.util.function.BiConsumer<Integer,String> projectionRasterProbe;
+     @FunctionalInterface public interface TargetEndProbe {
+         void end(int sequence,int sourceWork,Vec3 position);
+     }
++    public static TargetEndProbe targetEndProbe;
+     private static NativeSolarGrenadeFactory.Resources resources;
+     static void graphics(NativeSolarGrenadeFactory.Resources value){
+         if(value!=resources){retirePhases();resources=value;if(value!=null)ArcAspectView.rebind();}
+@@ -1916,11 +1923,12 @@
+         contacts.add(wave);
+         wave.start(0);
+     }
++    public static java.util.function.BiConsumer<Integer,Vec3> movingFieldProbe;
+     private static void dispatch(ArcGrenadeContactPacket event){
+         var level=Minecraft.getInstance().level;
+         if(level==null||Minecraft.getInstance().player==null)return;
+         var owner=level.getEntity(event.owner());
+-
++        
+         if(owner==null||!owner.getUUID().equals(event.ownerUuid()))return;
+         if(event.kind()==ArcGrenadeContactPacket.Kind.SPIKE_ENTER||event.kind()==ArcGrenadeContactPacket.Kind.SPIKE_EXIT){
+             var subject=level.getEntity(event.targetId());
+@@ -2557,7 +2565,7 @@
+             if(followField&&field.detonated()){
+                 point=field.position();
+                 if(particles!=null)particles.updatePose(point);
+-
++                if(movingFieldProbe!=null)movingFieldProbe.accept(definition.sequence(),point);
+             }
+             return true;
+         }
+@@ -2821,7 +2829,7 @@
+                 boolean delayed=motion.source.terminal()==definition.sequence();
+                 if(terminal){
+                     movingTarget=null;
+-
++                    if(targetEndProbe!=null)targetEndProbe.end(motion.source.terminal(),motion.seed,point);
+                     if(delayed){
+                         start(0);
+                         return;
+@@ -2941,7 +2949,9 @@
+             long age=novaHoldStart<0?0:sourceTime/FRAME_TICKS-novaHoldFrame;
+             novaCharge=Math.clamp(age/(3f*definitions.novaChargeTicks),0f,1f);
+             for(String name:definitions.novaChargePorts.values())particles.scalar(name,novaCharge);
+-
++            if(NativeSolarMcRenderer.layerProbe!=null)
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[VoidNovaSample] cast={} frame={} start={} age={} charge={} port19={} alias19={}",
++                        paid,sourceTime,novaHoldStart,age,novaCharge,scalar(0xD4F00BC6),scalar(0x25730E88));
+         }
+         private float superState;
+         private void superState(float state){
+@@ -3156,7 +3166,13 @@
+             return surfaceResponse;
+         }
+         public void start(NativeThermiteSourceTimeline.Work w,NativeSolarWorkClock.State state,float elapsed){
+-
++            if(NativeArcGrenadeParticles.TRACK_PRESENTATION)workStarts++;
++            if(relic!=null&&rasterProbe!=null)
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[VoidRelicWork] id={} seq={} work={} kind={} seconds={} held={}",
++                        paid,Integer.toHexString(definition.sequence()),w.index(),w.kind(),relicSeconds(),equipped());
++            if(NativeSolarMcRenderer.layerProbe!=null&&com.atlanticpho.destiny2mod.network.NativeArcAbilityAudioPacket.voidSuper(inventory))
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[VoidSuperWork] item={} sequence={} work={} kind={} time={}",
++                        inventory,Integer.toHexString(definition.sequence()),w.index(),w.kind(),sourceTime);
+             if(w.kind()==14&&owner instanceof net.minecraft.world.entity.LivingEntity living){
+                 var settings=definitions.hudSettings.get(creationKey(definition.sequence(),w.index()));
+                 if(settings!=null){
+@@ -3455,7 +3471,7 @@
+             if(w.kind()==3&&definition.sequence()==0x80C33690){
+                 // W1 stores 42004C00 with zero constant after the .7s W0.
+                 particles.scalar("2D343CAB",0);
+-
++                if(surgeProbe!=null)surgeProbe.sample(definition.sequence(),w.index(),0x2D343CAB,0);
+                 state.remainingTicks=0;
+                 return;
+             }
+@@ -3524,17 +3540,18 @@
+                 if(projections==null)projections=new ArrayList<>();
+                 projections.add(projection);
+                 cb=projection.callbacks();callbacks.put(w.index(),cb);cb.start08(w.index(),state,elapsed);
+-
++                if(projectionWorkProbe!=null)projectionWorkProbe.accept(inventory,definition.sequence(),w.index());
+                 return;
+             }
+             if(w.kind()==2)return;
+             if(definition.auxiliaryWorks().contains(w.index())){
+                 if(particles==null)return;
+                 cb=particles.auxiliary.create(w,state);callbacks.put(w.index(),cb);
++                if(NativeArcGrenadeParticles.TRACK_PRESENTATION&&w.kind()==33)lightStarts++;
+             }else if(w.kind()==4){
+                 if(particles==null)return;
+                 particleStarts++;cb=particles.start(w.index(),state);callbacks.put(w.index(),cb);
+-
++                if(particleWorkProbe!=null)particleWorkProbe.accept(inventory,definition.sequence(),w.index());
+             }else if(w.kind()==6&&definition.flash()!=null){
+                 if(flashAudio==null)flashAudio=new NativeFistsWholeAudio.Unit(new NativeFistsWholeAudio.Host(){
+                     final NativeSolarMcSpace soundSpace=particles!=null?particles.space:new NativeSolarMcSpace(point,

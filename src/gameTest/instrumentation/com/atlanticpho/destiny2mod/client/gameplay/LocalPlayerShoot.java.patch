@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/client/gameplay/LocalPlayerShoot.java
++++ b/com/atlanticpho/destiny2mod/client/gameplay/LocalPlayerShoot.java
+@@ -313,8 +313,11 @@
+     private static boolean presentLocalShot(LocalPlayer player,ItemStack stack,GunData gunData,
+                                             GunDisplayInstance display,long request,long acceptedInterval) {
+         if(NeoForge.EVENT_BUS.post(new GunFireEvent(player,stack,LogicalSide.CLIENT)).isCanceled())return false;
++        SourceRocketShotPresentation.observe("fire_event",player,stack,0,java.util.Map.of());
++        SourceRocketShotPresentation.observe("muzzle",player,stack,com.atlanticpho.destiny2mod.client.render.NativeWeaponEffects.shotsQueued,java.util.Map.of());
+         com.atlanticpho.destiny2mod.client.render.NativeMaterialFiringInput.acceptedShot(player,stack,acceptedInterval);
+         LocalPlayerRecoil.predicted(player,stack,gunData,acceptedInterval,request);
++        SourceRocketShotPresentation.observe("recoil",player,stack,LocalPlayerRecoil.appliedShots,java.util.Map.of());
+         com.atlanticpho.destiny2mod.client.render.ReticleBloomInput.fired(stack,acceptedInterval);
+         com.atlanticpho.destiny2mod.client.render.GunSurfaceProfiles.fired(stack);
+         AnimationStateMachine stateMachine=display.getAnimationStateMachine();
+@@ -323,9 +326,12 @@
+             if(stateMachine instanceof com.atlanticpho.destiny2mod.client.animation.statemachine.NativeSourceStateMachine source)
+                 source.confirmedLocalShot(acceptedInterval);
+         }
++        if(SourceRocketShotPresentation.observing()&&stateMachine instanceof com.atlanticpho.destiny2mod.client.animation.statemachine.NativeSourceStateMachine source)
++            SourceRocketShotPresentation.observe("animation",player,stack,source.confirmedLocalShots,source.shotPlaybackSnapshot());
+         SoundPlayManager.stopPlayGunSound(display,SoundManager.INSPECT_SOUND);
+         if(useSilenceSound(player))SoundPlayManager.playSilenceSound(player,display);
+         else SoundPlayManager.playShootSound(player,display,stack);
++        SourceRocketShotPresentation.observe("audio",player,stack,com.atlanticpho.destiny2mod.client.sound.NativeWeaponAudio.shotAnnouncements,java.util.Map.of());
+         return true;
+     }
+ 

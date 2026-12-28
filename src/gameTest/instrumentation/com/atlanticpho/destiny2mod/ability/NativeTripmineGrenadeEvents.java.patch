@@ -1,0 +1,23 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeTripmineGrenadeEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeTripmineGrenadeEvents.java
+@@ -27,7 +27,8 @@
+     }
+     private static final int LIMIT=256;
+     private static final Map<Key,Cast> ACTIVE=new LinkedHashMap<>();
+-
++    private static final Map<Long,Map<Integer,TripmineGrenadeLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static TripmineGrenadeLifecyclePacket diagnosticPacket(long cast,int phase){return DIAGNOSTIC.getOrDefault(cast,Map.of()).get(phase);}
+     public static void accepted(ServerPlayer owner,long hash,long identity,long start,int duration) {
+         if(hash!=TripmineGrenadeLifecyclePacket.INVENTORY_HASH)return;
+         var profile=NativeGrenadeGameplay.profile(hash);
+@@ -102,6 +103,10 @@
+     private static void publish(Cast c,int phase,long tick,long deadline,Vec3 point,Vec3 direction,Vec3 normal,float radius) {
+         var p=new TripmineGrenadeLifecyclePacket(c.owner.getId(),c.identity,phase,tick,deadline,c.projectile,c.field,point,direction,normal,radius,c.released,c.armingTicks);
+         if(c.phases.putIfAbsent(phase,p)!=null)return;
++        if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")||Boolean.getBoolean("destiny2mod.guardianFeedbackBatch")){
++            DIAGNOSTIC.computeIfAbsent(c.identity,k->new LinkedHashMap<>()).put(phase,p);
++            while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         boolean stopping=phase==TripmineGrenadeLifecyclePacket.STOP||phase==TripmineGrenadeLifecyclePacket.NATURAL_STOP;
+         for(var viewer:c.level.players()){
+             if(stopping){

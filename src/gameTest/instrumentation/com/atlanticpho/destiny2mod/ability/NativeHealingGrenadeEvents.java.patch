@@ -1,0 +1,23 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeHealingGrenadeEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeHealingGrenadeEvents.java
+@@ -27,7 +27,8 @@
+     }
+     private static final int LIMIT=256;
+     private static final Map<Key,Cast> ACTIVE=new LinkedHashMap<>();
+-
++    private static final Map<Long,Map<Integer,HealingGrenadeLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static HealingGrenadeLifecyclePacket diagnosticPacket(long cast,int phase){return DIAGNOSTIC.getOrDefault(cast,Map.of()).get(phase);}
+     public static void accepted(ServerPlayer owner,long hash,long identity,long start,int duration) {
+         if(hash!=HealingGrenadeLifecyclePacket.INVENTORY_HASH)return;
+         var profile=NativeGrenadeGameplay.profile(hash);
+@@ -88,6 +89,10 @@
+     private static void publish(Cast c,int phase,long tick,long deadline,Vec3 point,Vec3 direction,Vec3 normal,float radius) {
+         var p=new HealingGrenadeLifecyclePacket(c.owner.getId(),c.identity,phase,tick,deadline,c.projectile,c.field,point,direction,normal,radius,c.released,c.recipientId);
+         if(c.phases.putIfAbsent(phase,p)!=null)return;
++        if(Boolean.getBoolean("destiny2mod.healingGrenadeFullHarness")){
++            DIAGNOSTIC.computeIfAbsent(c.identity,k->new LinkedHashMap<>()).put(phase,p);
++            while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         boolean stopping=phase==HealingGrenadeLifecyclePacket.STOP||phase==HealingGrenadeLifecyclePacket.NATURAL_STOP;
+         for(var viewer:c.level.players()){
+             if(stopping){

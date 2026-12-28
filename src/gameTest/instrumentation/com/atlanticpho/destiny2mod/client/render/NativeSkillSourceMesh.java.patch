@@ -1,0 +1,15 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSkillSourceMesh.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSkillSourceMesh.java
+@@ -21,10 +21,12 @@
+     }
+     private final Descriptor description;
+     private final int indexCount;
++    final int sourceVertexCount;
+     private byte[] vertices,indices;
+     private int vao,vertexBuffer,indexBuffer;
+     NativeSkillSourceMesh(Descriptor d,ResourceProvider resources)throws Exception {
+         vertices=read(resources,d.vertex_resource);
++        sourceVertexCount=vertices.length/(8*Float.BYTES);
+         indices=read(resources,d.index_resource);
+         indexCount=indices.length/Short.BYTES;
+         description=d;

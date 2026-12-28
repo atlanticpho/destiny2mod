@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeThrowingHammerDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeThrowingHammerDamage.java
+@@ -19,7 +19,8 @@
+     }
+     public record Event(Kind kind,long cast,long tick){}
+     public record Seen(int target,Event event,float before,float after,float weight,boolean accepted){}
+-
++    private static final Map<Long,List<Seen>> DIAGNOSTIC=new LinkedHashMap<>();
++    public static List<Seen> diagnosticEvents(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static Event contact(long cast,long tick){return new Event(Kind.CONTACT,cast,tick);}
+     public static final double TERMINAL_RADIUS_BLOCKS=NativeSkillMetric.blocks(5.0); // C34299 Work7 9138 radius5 source units.
+     public static void terminal(ServerPlayer owner,long cast,Vec3 point,Vec3 normal,Entity direct){
+@@ -46,10 +47,11 @@
+         // Resolve occlusion before health changes can remove an intervening pane.
+         pending.removeIf(hit->!Float.isFinite(hit.weight)||hit.weight<=0||!visible(owner,from,hit.point,hit.target,walls));
+         for(var hit:pending){
+-            if(hit.target instanceof LivingEntity target)SkillElementCombat.hurt(owner,target,ArmorStat.MELEE,GuardianElement.SOLAR,health*hit.weight,direct,event);
+-            else if(hit.target instanceof BarricadeEntity wall)wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(direct,owner),ArmorStat.MELEE,true,event),health*hit.weight);
++            float before,after;boolean accepted;
++            if(hit.target instanceof LivingEntity target){before=target.getHealth();accepted=SkillElementCombat.hurt(owner,target,ArmorStat.MELEE,GuardianElement.SOLAR,health*hit.weight,direct,event);after=target.getHealth();}
++            else if(hit.target instanceof BarricadeEntity wall){before=wall.health();accepted=wall.hurt(new ArmorEffects.AbilityDamageSource(owner.damageSources().indirectMagic(direct,owner),ArmorStat.MELEE,true,event),health*hit.weight);after=wall.health();}
+             else throw new IllegalStateException("Unbound Hammer recipient");
+-
++            if(Boolean.getBoolean("destiny2mod.throwingHammerFullHarness")){DIAGNOSTIC.computeIfAbsent(cast,k->new ArrayList<>()).add(new Seen(hit.target.getId(),event,before,after,hit.weight,accepted));while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());}
+         }
+     }
+     public static float weight(double normalizedDistance){return NativeThrowingHammerDamageCurves.sample("terminal",(float)normalizedDistance,0).x();}

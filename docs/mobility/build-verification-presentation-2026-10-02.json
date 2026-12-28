@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-02",
+  "accepted_scope": "Original assets and available clips, MC-driven playable lifecycle",
+  "accepted_playable_scope_complete": true,
+  "full_original_engine_parity": false,
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-ghost-sparrow-playable-20261002.jar",
+  "bytes": 323232192,
+  "sha256": "a7f4572d1ec2384a2b4807126a43645ccb2f4172cd8f4bb4538ed36fe9a7e2e2",
+  "verified": [
+    "23 server tests",
+    "normal and Iris + ComplementaryUnbound_r5.7.1 Ghost client flows",
+    "normal and Iris + Complementary Sparrow, gestures, audio, mount/dismount, terrain, camera and emote flows",
+    "303 connected dynamic pose combinations; 0.001 model pixel tolerance",
+    "unchanged artist BB and rider.json hashes",
+    "3 source particle models and 13 byte-identical source textures in JAR",
+    "no gameTest fixtures in release",
+    "no missing entries relative to prior character-perk release"
+  ],
+  "pixel_validation": "Ghost final probes require >16 pixels with >8/255 RGB change. Sparrow exhaust also inspected in normal and shader client screenshots.",
+  "logs": [
+    {
+      "name": "server",
+      "path": "build/presentation-server-20261002.log",
+      "required_marker": "All 23 required tests passed",
+      "sha256": "dae9c9880f2118afe67ca80f970142a42203079901b20ddc2cbe6a71246d819a"
+    },
+    {
+      "name": "mobility",
+      "path": "build/presentation-client-20261002.log",
+      "required_marker": "[MobilitySmoke] PASS artist BB pose",
+      "sha256": "32ded86f885777555e2ca55ebe0ec0064ac13cecb989d09b42fa00b70da95f42"
+    },
+    {
+      "name": "mobility_shader",
+      "path": "build/presentation-mobility-shader-verified-20261002.log",
+      "required_marker": "[MobilitySmoke] PASS artist BB pose",
+      "sha256": "0e8f7bcea59c01eb2e732038532a4c89c23113a44c706ae0aafa374beb490681"
+    },
+    {
+      "name": "ghost_normal_and_shader",
+      "path": "build/presentation-vfx-verified-20261002.log",
+      "required_marker": "[GhostSmoke] PASS native third-person upper-body hold",
+      "sha256": "a578a6af82cfacd07d3bb300a434630a5c3bdfd66d516f8a90bbcec8131235c5"
+    }
+  ],
+  "not_claimed": [
+    "Native D2 emitter VM / native IK / native driver entry clips / Wwise DSP parity",
+    "Every shader pack or a dedicated multiplayer visual session"
+  ]
+}

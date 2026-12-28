@@ -1,0 +1,14 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeThrowingHammerHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeThrowingHammerHeldSource.java
+@@ -47,9 +47,9 @@
+         // Source C34281 W5+50 is constant1; C38BB9's actual VS/PS consume
+         // extern44/index1, not the Work age. Selection while held is MC-owned.
+         NativeSolarMcFrameBindings.scalar(inputs,"44:1:float",1f);
+-        meshes.heldSource("80C34258",IDENTITY,inputs,MATERIAL,shared,targets,scene,
++        int submitted=meshes.heldSource("80C34258",IDENTITY,inputs,MATERIAL,shared,targets,scene,
+             transparent,sourceModelToSourceWorld(held,space),held.view()==NativeSkillMeshAssets.View.FP);
+-
++        NativeSkillHeldSourceCapture.submitted(held,"80C34258",submitted,transparent);
+     }
+ 
+     /** C34258 source-local -> same final accepted held pose -> source world.

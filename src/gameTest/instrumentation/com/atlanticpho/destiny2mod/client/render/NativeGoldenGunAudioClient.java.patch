@@ -1,0 +1,39 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeGoldenGunAudioClient.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeGoldenGunAudioClient.java
+@@ -26,6 +26,7 @@
+ public final class NativeGoldenGunAudioClient {
+     /** Read-only witness after successful source-event dispatch, not audible acceptance. */
+     public record SourceEvent(AbstractClientPlayer owner,long parent,long actionIdentity,String phase) {}
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+ 
+     private static final ResourceLocation PROFILE=ResourceLocation.parse("destiny2mod:native_skills/hunter/golden_gun/audio.json");
+     private static final NativeSolarWork6.Definition ACTIVATE=new NativeSolarWork6.Definition(
+@@ -94,16 +95,16 @@
+             ledger.activation=GuardianActionIdentity.cast(identity);
+             var cast=cast(player,identity,0,now);
+             if(cast!=null){cast.audio.playMcOneShot(ACTIVATE);activationEvents++;
+-                }
++                    if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner,cast.parent,identity,"activation"));}
+         }
+         if(state==null||!golden(state.inventoryHash())||!GuardianActionIdentity.valid(state.castId()))return;
+         var cast=cast(player,state.castId(),state.inventoryHash(),now);if(cast==null)return;
+         cast.inventory=state.inventoryHash();
+         if(!cast.released&&!cast.ended){cast.released=true;cast.hold=cast.audio.startMcControlled(HOLD);releasedHoldEvents++;
+-            }
++                if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner,cast.parent,cast.parent,"hold"));}
+         if(action==187&&!cast.ended&&GuardianActionIdentity.valid(identity)&&GuardianActionIdentity.cast(identity)>ledger.shot){
+             ledger.shot=GuardianActionIdentity.cast(identity);cast.audio.playMcOneShot(FIRE);shotEvents++;
+-
++                if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner,cast.parent,identity,"shot"));
+         }
+     }
+     private static void frame(boolean tick){
+@@ -120,7 +121,7 @@
+             boolean casting=GuardianActionClient.actionKind(cast.owner)==144&&GuardianActionClient.actionInstance(cast.owner)==cast.parent;
+             if(!cast.ended&&!live){
+                 if(cast.released){cast.ended=true;cast.audio.stop(cast.hold,-1,4);exitEvents++;
+-                    }
++                    if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner,cast.parent,cast.parent,"exit"));}
+                 else if(!casting){cast.audio.close();iterator.remove();interrupted++;continue;}
+             }
+             cast.audio.frame((float)(Math.max(0,now-cast.last)/20));cast.last=now;

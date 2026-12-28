@@ -1,0 +1,30 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolRigidRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolRigidRenderer.java
+@@ -9,15 +9,25 @@
+  * addition is enabled. Authoritative budget is an explicit MC shader bridge. */
+ final class NativeHammerOfSolRigidRenderer {
+     private static final java.util.HexFormat CHANNEL_HEX=java.util.HexFormat.of().withUpperCase();
++ record Draw(long frame,long tick,long cast,int ordinal,int projectileId,long actionIdentity,String model,
++             List<String> materialTags,NativeSolarWork33.Pose sourcePose,Vec3 actualMCPoint,Vec3 actualCamera,
++             boolean transparent,int submittedPasses,boolean nearCameraSkipped,double sourceSeconds,int carrierAgeTicks){}
++ private static final Map<Long,ArrayDeque<Draw>> RECENT=new LinkedHashMap<>();
++ static void clear(){RECENT.clear();}
++ static List<Draw> diagnosticDraws(long cast){var rows=RECENT.get(cast);return rows==null?List.of():List.copyOf(rows);}
++ private static List<String> selectedMaterials(NativeSolarSourceAssets assets,boolean transparent)throws IOException{
++  var result=new ArrayList<String>();for(var m:assets.model("80C34258").getAsJsonArray("meshes"))for(var p:m.getAsJsonObject().getAsJsonArray("parts")){var row=p.getAsJsonObject();if(row.get("lod").getAsString().endsWith("0")&&row.get("render_stage").getAsInt()==(transparent?7:0))result.add(row.get("material").getAsString());}return List.copyOf(result);
++ }
+  static void frame(NativeHammerOfSolPresentation.Cast cast,NativeSolarMcMeshRenderer meshes,NativeSolarMcSharedBindings.Frame shared,
+         NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException{
+   for(var phase:cast.phases){if(phase.scope!=3||phase.sequence!=0x80C3D65A||phase.stopped)continue;var poses=phase.mcPose();if(poses.isEmpty())continue;var pose=poses.getFirst();var p=pose.positionScale();var point=cast.space.positionToMc(new Vec3(p[0],p[1],p[2]));var mc=Minecraft.getInstance();var camera=mc.gameRenderer.getMainCamera().getPosition();boolean near=mc.options.getCameraType().isFirstPerson()&&mc.getCameraEntity()==cast.owner&&camera.distanceToSqr(point)<.75*.75;
++   int submitted=0;
+    if(!near){var inputs=new LinkedHashMap<String,float[]>();for(var row:phase.channels().rows()){var v=row.value();inputs.put(CHANNEL_HEX.toHexDigits(row.name()),new float[]{Float.intBitsToFloat(v.xBits()),Float.intBitsToFloat(v.yBits()),Float.intBitsToFloat(v.zBits()),Float.intBitsToFloat(v.wBits())});}
+     // This existing generic sourceModel entry returns actual draw submissions;
+     // it does not consult HeldCapture. firstPerson=false uses world depth.
+-    meshes.heldSource("80C34258",pose,inputs,Map.of(),shared,targets,scene,transparent,null,false);
++    submitted=meshes.heldSource("80C34258",pose,inputs,Map.of(),shared,targets,scene,transparent,null,false);
+    }
+-
++   if(Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness")){var materials=selectedMaterials(cast.resource().assets(),transparent);var rows=RECENT.computeIfAbsent(cast.id.cast(),k->new ArrayDeque<>());var carrier=mc.level.getEntity(phase.projectileId);rows.addLast(new Draw(GuardianPoseSockets.frame(),mc.level.getGameTime(),cast.id.cast(),phase.ordinal,phase.projectileId,phase.actionIdentity(),"80C34258",materials,pose,point,camera,transparent,submitted,near,cast.simulationTime,carrier==null?-1:carrier.tickCount));while(rows.size()>32)rows.removeFirst();while(RECENT.size()>64)RECENT.remove(RECENT.keySet().iterator().next());}
+   }
+  }
+  private NativeHammerOfSolRigidRenderer(){}

@@ -1,0 +1,56 @@
+{
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-ghost-sparrow-presentation-20261001.jar",
+  "bytes": 368690562,
+  "sha256": "5a4e2518aab667a465de6302d070492d52750f719d9246a45e25f11437ce242d",
+  "full_original_presentation_complete": false,
+  "verified": [
+    "native held Ghost cast_exit handoff and scan/audio timing",
+    "four original Sparrow driver gestures and server authority",
+    "unchanged artist BB and held pose",
+    "22 server tests",
+    "Ghost and mobility client flows",
+    "five weapon Tab round trips"
+  ],
+  "logs": [
+    {
+      "path": "build/ghost-sparrow-presentation-tests.log",
+      "required_marker": "All 22 required tests passed"
+    },
+    {
+      "path": "build/ghost-sparrow-presentation-client-verified.log",
+      "required_marker": "[MobilitySmoke] PASS artist BB pose"
+    },
+    {
+      "path": "build/ghost-sparrow-presentation-client-verified.log",
+      "required_marker": "[MobilitySmoke] PASS four native driver gestures"
+    },
+    {
+      "path": "build/ghost-presentation-final.log",
+      "required_marker": "[GhostSmoke] PASS original joint Ghost ready/idle/put-away"
+    },
+    {
+      "path": "build/ghost-presentation-weapons-final.log",
+      "required_marker": "[GhostWeaponSmoke] PASS all five weapon Tab round trips"
+    },
+    {
+      "path": "build/ghost-sparrow-presentation-build.log",
+      "required_marker": "BUILD SUCCESSFUL"
+    }
+  ],
+  "test_environment_notes": [
+    "Earlier client fixture failures were stale E input expectations; updated to Tab then E.",
+    "Combined Ghost/weapon run passed Ghost but next client stalled in NeoForge early font initialization. Weapon run passed separately with temporary earlyWindowControl=false; test config restored."
+  ],
+  "native_gesture_resources_checked": 5,
+  "game_tests_included": false,
+  "artist_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "source_gaps": "docs/ghost/presentation-gaps-2026-10-01.json",
+  "not_verified": [
+    "full Ghost/Sparrow particle or transmat playback",
+    "complete dynamic rider state graph",
+    "Iris",
+    "two real network clients",
+    "optional PlayerAnimator",
+    "all armor sets"
+  ]
+}

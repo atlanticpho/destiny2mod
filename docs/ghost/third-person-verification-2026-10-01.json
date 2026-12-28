@@ -1,0 +1,47 @@
+{
+  "release": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-ghost-third-person-20261001.jar",
+  "sha256": "5c8c7e793dd9e0cd30477ff6eed9fb2989759223902ef364638c6cb07c7de060",
+  "bytes": 368724106,
+  "jar_check": {
+    "jar": "E:\\destiny2mod-template-1.21.10\\build\\libs\\destiny2mod-1.0.0.jar",
+    "bytes": 368724106,
+    "sha256": "5c8c7e793dd9e0cd30477ff6eed9fb2989759223902ef364638c6cb07c7de060",
+    "requiredEntriesPresent": true,
+    "gameTestsIncluded": false,
+    "ghostAudioFiles": 34,
+    "ghostResourceFiles": 55,
+    "allGhostResourceHashesMatch": true,
+    "eyeShaderIncluded": true
+  },
+  "logs": {
+    "ghost_patrol_server_and_full_client": "build/ghost-third-person-acceptance.log",
+    "sparrow_emotes_client": "build/ghost-third-person-client.log",
+    "final_third_person_client": "build/ghost-third-person-final-focused.log",
+    "production": "build/ghost-third-person-final-release.log"
+  },
+  "server_tests": 25,
+  "artist_bb_preserved": true,
+  "artist_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "verified": [
+    "native Ghost upper-arm pose and shared articulated wrist rendering",
+    "single first/third-person projection ownership",
+    "walking legs retained",
+    "view changes and recall cleanup",
+    "Brave Titan armor render",
+    "existing Sparrow, source gestures and emotes regression"
+  ],
+  "unverified": [
+    "Iris shaders",
+    "optional PlayerAnimator runtime",
+    "two actual clients",
+    "every armor variant"
+  ],
+  "remaining": [
+    "Ghost scan/transmat particle dispatch",
+    "full original third-person body blend and IK",
+    "Sparrow exhaust selection and nozzle transforms",
+    "Sparrow dynamic riding and mount/dismount",
+    "original Wwise RTPC/DSP"
+  ],
+  "full_original_presentation_complete": false
+}

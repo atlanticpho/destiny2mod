@@ -1,0 +1,23 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeSolarGrenadeConstructDamage.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeSolarGrenadeConstructDamage.java
+@@ -20,6 +20,8 @@
+     private record Key(UUID owner,long cast,NativeSolarGrenadeDamage.Kind kind,long tick){}
+     private record Pending(BarricadeEntity target,float weight){}
+     private static final Map<Key,Set<UUID>> DELIVERED=new LinkedHashMap<>();
++    private static final Map<Long,List<Seen>> DIAGNOSTICS=new LinkedHashMap<>();
++    public static List<Seen> diagnosticEvents(long cast){return List.copyOf(DIAGNOSTICS.getOrDefault(cast,List.of()));}
+ 
+     public static void fusion(ServerPlayer owner,NativeGrenadeGameplay.Profile profile,long cast,Vec3 point,Vec3 normal,Entity direct){
+         require(profile,NativeSolarGrenadeDamage.Kind.FUSION);
+@@ -136,7 +138,10 @@
+         float before=wall.health();boolean accepted=wall.hurt(source,p.damage()*weight);
+         // BarricadeEntity is not LivingEntity: it has no scorch status adapter
+         // or NeoForge LivingDamageEvent. Retain its own health/Techsec path.
+-
++        if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")||Boolean.getBoolean("destiny2mod.incendiaryGrenadeFullHarness")||Boolean.getBoolean("destiny2mod.fusionGrenadeFullHarness")){
++            DIAGNOSTICS.computeIfAbsent(cast,k->new ArrayList<>()).add(new Seen(wall.getId(),source.grenadeEvent,before,wall.health(),weight,accepted));
++            while(DIAGNOSTICS.size()>256)DIAGNOSTICS.remove(DIAGNOSTICS.keySet().iterator().next());
++        }
+     }
+     /** Match BarricadeGeometry.clip/clipRally, including its72 authoring slabs. */
+     private static List<AABB> slabs(BarricadeEntity wall){

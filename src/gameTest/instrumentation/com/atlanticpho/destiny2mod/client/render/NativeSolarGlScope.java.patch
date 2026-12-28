@@ -1,0 +1,43 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarGlScope.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarGlScope.java
+@@ -24,6 +24,9 @@
+  * Construction remains behind the same whole-skill device admission gate.
+  */
+ final class NativeSolarGlScope implements AutoCloseable {
++    private static long diagnosticScopeNanos,diagnosticScopeCount;
++    static long diagnosticNanos(){return diagnosticScopeNanos;}
++    static long diagnosticCount(){return diagnosticScopeCount;}
+     private static final int GL_BLEND_COLOR=0x8005;
+     // Reuse storage only, never state. Nested scopes cannot see an active
+     // snapshot. Nothing in this pool owns a GL object or a resource manager.
+@@ -61,6 +64,7 @@
+     private boolean closed;
+ 
+     NativeSolarGlScope(int actualTextureUnitCount,int actualBufferSlotCount,int actualImageSlotCount) {
++        long diagnosticStart=NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC?System.nanoTime():0;
+         if(actualTextureUnitCount<0 || actualBufferSlotCount<0 || actualImageSlotCount<0)
+             throw new IllegalArgumentException("Actual source shader binding ranges required");
+         currentProgram=GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);pipeline=GL11.glGetInteger(GL41.GL_PROGRAM_PIPELINE_BINDING);
+@@ -135,6 +139,7 @@
+                 b.red=mask.get(0)!=0;b.green=mask.get(1)!=0;b.blue=mask.get(2)!=0;b.alpha=mask.get(3)!=0;
+             }
+         }
++        if(diagnosticStart!=0){diagnosticScopeNanos+=System.nanoTime()-diagnosticStart;diagnosticScopeCount++;}
+     }
+ 
+     private static StencilFace stencil(boolean back) {
+@@ -152,6 +157,7 @@
+     }
+ 
+     @Override public void close() {
++        long diagnosticStart=NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC?System.nanoTime():0;
+         if(closed)return;
+         for(int unit=0;unit<textureCount;unit++) {
+             TextureUnit old=slots.textures.get(unit);GL13.glActiveTexture(GL13.GL_TEXTURE0+unit);
+@@ -192,5 +198,6 @@
+         GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,drawFramebuffer);GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER,readFramebuffer);
+         GL30.glBindVertexArray(vao);GL20.glUseProgram(currentProgram);GL41.glBindProgramPipeline(pipeline);closed=true;
+         SPARE.set(slots);
++        if(diagnosticStart!=0)diagnosticScopeNanos+=System.nanoTime()-diagnosticStart;
+     }
+ }

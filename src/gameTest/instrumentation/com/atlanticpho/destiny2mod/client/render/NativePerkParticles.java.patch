@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativePerkParticles.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativePerkParticles.java
+@@ -181,6 +181,7 @@
+     private static final List<Hit> impacts=new ArrayList<>();
+     public static long contactDraws,contacts,beamDraws,poolMeshes,poolRims;
+     /** Optional isolated-client observer. Production never reads the framebuffer. */
++    public static java.util.function.Consumer<Runnable> pelletProbe;
+     public static void receive(ServerPelletImpact packet){
+         worldChanged();
+         if(world==null||!Double.isFinite(packet.point().lengthSqr())||packet.surface()<0||packet.surface()>3
+@@ -366,7 +367,8 @@
+                 }
+                 pose.popPose();contactDraws++;
+             }
+-            buffers.endBatch(type);
++            if(!beam&&pelletProbe!=null)pelletProbe.accept(()->buffers.endBatch(type));
++            else buffers.endBatch(type);
+         }
+     }
+     // The original portal/taken_pool group opens after 0.5 s. Its

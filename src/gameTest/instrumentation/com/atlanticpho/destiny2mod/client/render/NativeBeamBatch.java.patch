@@ -1,0 +1,22 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBeamBatch.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBeamBatch.java
+@@ -10,15 +10,15 @@
+     @Override Draw newDraw(){return new Draw();}
+     static final class Draw extends NativeQuadBatch.Draw {
+         final float[][] prism=new float[NativeBeamUniforms.PRISM_KEYS.length][];
+-        NativeBeamEffects.Layer layer;float scale;
+-        void reset(NativeBeamEffects.Layer next,float metres){layer=next;scale=metres;}
++        NativeBeamEffects.Layer layer;String probeKey;float scale;
++        void reset(NativeBeamEffects.Layer next,String key,float metres){layer=next;probeKey=key;scale=metres;}
+     }
+-    int segment(NativeBeamEffects.Layer layer,float scale,float[] tint,
++    int segment(NativeBeamEffects.Layer layer,String key,float scale,float[] tint,
+         float visibility,float bias,float gain,float intensity,float[] uv,float[] mask,float phase,NativeBeamUniforms prism){
+         if(states>=CAPACITY)throw new IllegalStateException("Source beam segment budget exceeded");
+         if(prism!=null||current==null||current.layer!=layer||Float.floatToRawIntBits(current.scale)!=Float.floatToRawIntBits(scale)){
+             nextDraw();
+-            current.reset(layer,scale);
++            current.reset(layer,key,scale);
+             if(prism!=null)for(int i=0;i<current.prism.length;i++)current.prism[i]=prism.value(NativeBeamUniforms.PRISM+i,0);
+         }
+         int row=states++;

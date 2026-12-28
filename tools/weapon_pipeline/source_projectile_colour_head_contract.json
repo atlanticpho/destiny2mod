@@ -1,0 +1,481 @@
+{
+  "schema": "owned_colour_head_source_v1",
+  "sequence": "80CEE0F4",
+  "work_index": 0,
+  "work_offset": 7056,
+  "particle": "80CF3114",
+  "duration_seconds": 1.0,
+  "source_sequence": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\new-entities\\raw\\80CEE0F4.bin",
+    "sha256": "bfd9bfaf04f3a16d6fb39987b489762244378c23b3af7a6e2281af26d44f6b4a",
+    "bytes": 13896
+  },
+  "source_image": {
+    "path": "E:\\destiny2mod-workspace\\research\\runs\\native-weapon-third-person-20261019\\native-image\\synthetic-image.bin",
+    "sha256": "215dfad762392288983f4e95a6503268b57f7ebbae7a2ea98ca10af017fbf064"
+  },
+  "descriptor2": {
+    "raw": [
+      5,
+      15
+    ],
+    "destination": "Generic3.w",
+    "role": "normalized emitter age",
+    "initial": "3906D0 descriptor2 zero after stage0",
+    "update": "38F0C0 delta/effect+88 adds to same descriptor2 and caps1 before stage1"
+  },
+  "clock_chain": "Work0 flags0, duration[1,1], kind4 null override ->10E7D40 clock+8 ->774200 10D2220 ->38C1F0 ->18FC410 ->77C5F0 effect+88",
+  "host_clock_boundary": "MC confirmed own projectile birth supplies selected Work start at elapsed0; full native controlled-start caller and original emission scheduler remain open",
+  "source_strength": 1.0,
+  "work_strength_curves": [
+    {
+      "relative_offset": 56,
+      "bytecode": "42004c00",
+      "constants_hex": [
+        "0000803f0000803f0000803f0000803f"
+      ]
+    },
+    {
+      "relative_offset": 128,
+      "bytecode": "42004c00",
+      "constants_hex": [
+        "0000803f0000803f0000803f0000803f"
+      ]
+    },
+    {
+      "relative_offset": 200,
+      "bytecode": "42004c00",
+      "constants_hex": [
+        "0000803f0000803f0000803f0000803f"
+      ]
+    }
+  ],
+  "source_strength_chain": [
+    {
+      "rva": "00774277",
+      "instruction": "mov r8d, dword ptr [r15]",
+      "bytes": "458b07"
+    },
+    {
+      "rva": "00774288",
+      "instruction": "call 0x14038c1f0",
+      "bytes": "e8637fc1ff"
+    },
+    {
+      "rva": "0038C2AA",
+      "instruction": "mov esi, dword ptr [r15 + 0x24]",
+      "bytes": "418b7724"
+    },
+    {
+      "rva": "0038C474",
+      "instruction": "mov r8d, esi",
+      "bytes": "448bc6"
+    },
+    {
+      "rva": "0038C49E",
+      "instruction": "mov dword ptr [rsp + 0x20], r13d",
+      "bytes": "44896c2420"
+    },
+    {
+      "rva": "0038C4A3",
+      "instruction": "call 0x1418fc410",
+      "bytes": "e868ff5601"
+    },
+    {
+      "rva": "018FC460",
+      "instruction": "mov r13d, r8d",
+      "bytes": "458be8"
+    },
+    {
+      "rva": "018FCC6F",
+      "instruction": "mov r8d, r13d",
+      "bytes": "458bc5"
+    },
+    {
+      "rva": "018FCCED",
+      "instruction": "mov eax, dword ptr [rbp - 0x80]",
+      "bytes": "8b4580"
+    },
+    {
+      "rva": "018FCCF0",
+      "instruction": "mov dword ptr [rsp + 0x20], eax",
+      "bytes": "89442420"
+    },
+    {
+      "rva": "018FCCF4",
+      "instruction": "call 0x14077c5f0",
+      "bytes": "e8f7f8e7fe"
+    },
+    {
+      "rva": "0077C61C",
+      "instruction": "mov word ptr [rcx + 0x44], ax",
+      "bytes": "66894144"
+    },
+    {
+      "rva": "0077C629",
+      "instruction": "mov dword ptr [rcx + 0x48], r8d",
+      "bytes": "44894148"
+    },
+    {
+      "rva": "00771D37",
+      "instruction": "mov r8d, dword ptr [r15 + 0x48]",
+      "bytes": "458b4748"
+    },
+    {
+      "rva": "00771DD9",
+      "instruction": "movsx rax, word ptr [r15 + 0x44]",
+      "bytes": "490fbf4744"
+    },
+    {
+      "rva": "00771E4C",
+      "instruction": "cmp qword ptr [rax], -1",
+      "bytes": "488338ff"
+    },
+    {
+      "rva": "00771E75",
+      "instruction": "call 0x141646f80",
+      "bytes": "e80651ed00"
+    },
+    {
+      "rva": "00771E83",
+      "instruction": "movaps xmm6, xmm7",
+      "bytes": "0f28f7"
+    },
+    {
+      "rva": "00771ED3",
+      "instruction": "call 0x1410ed660",
+      "bytes": "e888b79700"
+    },
+    {
+      "rva": "00771EDE",
+      "instruction": "mulss xmm6, dword ptr [rax]",
+      "bytes": "f30f5930"
+    },
+    {
+      "rva": "00771EE2",
+      "instruction": "movss dword ptr [r13 + 0x3c], xmm6",
+      "bytes": "f3410f11753c"
+    },
+    {
+      "rva": "0077305C",
+      "instruction": "imul rax, rcx, 0xf0",
+      "bytes": "4869c1f0000000"
+    },
+    {
+      "rva": "00773068",
+      "instruction": "add rax, qword ptr [r14 + 0x48]",
+      "bytes": "49034648"
+    },
+    {
+      "rva": "007732FC",
+      "instruction": "mov eax, dword ptr [rcx + 0x3c]",
+      "bytes": "8b413c"
+    },
+    {
+      "rva": "007732FF",
+      "instruction": "mov dword ptr [r13 + 0x34], eax",
+      "bytes": "41894534"
+    },
+    {
+      "rva": "00773A76",
+      "instruction": "mov rsi, qword ptr [rdx + 8]",
+      "bytes": "488b7208"
+    },
+    {
+      "rva": "00773C0D",
+      "instruction": "mov qword ptr [rsp + 0x38], rsi",
+      "bytes": "4889742438"
+    },
+    {
+      "rva": "0038E997",
+      "instruction": "lea r8d, [r13 + 0x1b]",
+      "bytes": "458d451b"
+    },
+    {
+      "rva": "0038E9A1",
+      "instruction": "call 0x140527990",
+      "bytes": "e8ea8f1900"
+    },
+    {
+      "rva": "0038EAC7",
+      "instruction": "mov eax, dword ptr [rsi + 0x34]",
+      "bytes": "8b4634"
+    },
+    {
+      "rva": "0038EACA",
+      "instruction": "mov dword ptr [r15 + 0x134], eax",
+      "bytes": "41898734010000"
+    },
+    {
+      "rva": "005279C3",
+      "instruction": "mov qword ptr [rcx + rsi*8 + 0x4008], rdx",
+      "bytes": "488994f108400000"
+    },
+    {
+      "rva": "00526EF7",
+      "instruction": "mov rax, qword ptr [r14 + rax*8 + 0x4008]",
+      "bytes": "498b84c608400000"
+    },
+    {
+      "rva": "00526EFF",
+      "instruction": "movss xmm0, dword ptr [rax + rcx*4]",
+      "bytes": "f30f100488"
+    },
+    {
+      "rva": "01646FA9",
+      "instruction": "movss xmm5, dword ptr [rcx]",
+      "bytes": "f30f1029"
+    },
+    {
+      "rva": "01646FB0",
+      "instruction": "movss xmm4, dword ptr [rcx + 0x48]",
+      "bytes": "f30f106148"
+    },
+    {
+      "rva": "0164709E",
+      "instruction": "movaps xmm0, xmm3",
+      "bytes": "0f28c3"
+    },
+    {
+      "rva": "010EF9B9",
+      "instruction": "call 0x140443750",
+      "bytes": "e8923d35ff"
+    }
+  ],
+  "checked_instructions": [
+    {
+      "rva": "00769A36",
+      "instruction": "lea rdx, [rsp + 0x30]",
+      "bytes": "488d542430"
+    },
+    {
+      "rva": "00769A43",
+      "instruction": "xorps xmm0, xmm0",
+      "bytes": "0f57c0"
+    },
+    {
+      "rva": "00769A52",
+      "instruction": "mov ecx, 4",
+      "bytes": "b904000000"
+    },
+    {
+      "rva": "00769A5F",
+      "instruction": "movups xmmword ptr [rsp + 0x30], xmm0",
+      "bytes": "0f11442430"
+    },
+    {
+      "rva": "00769A64",
+      "instruction": "mov qword ptr [rsp + 0x38], rax",
+      "bytes": "4889442438"
+    },
+    {
+      "rva": "00769AC6",
+      "instruction": "call 0x1410f0340",
+      "bytes": "e875689800"
+    },
+    {
+      "rva": "010E7C19",
+      "instruction": "movss xmm6, dword ptr [rcx + 0x18]",
+      "bytes": "f30f107118"
+    },
+    {
+      "rva": "010E7C23",
+      "instruction": "movss xmm7, dword ptr [rcx + 0x14]",
+      "bytes": "f30f107914"
+    },
+    {
+      "rva": "010E7E80",
+      "instruction": "test byte ptr [rcx + 8], 0x18",
+      "bytes": "f6410818"
+    },
+    {
+      "rva": "010E7E86",
+      "instruction": "call 0x1410e7c10",
+      "bytes": "e885fdffff"
+    },
+    {
+      "rva": "010E7E97",
+      "instruction": "test rax, rax",
+      "bytes": "4885c0"
+    },
+    {
+      "rva": "010E7EB7",
+      "instruction": "movss dword ptr [rsi + 4], xmm0",
+      "bytes": "f30f114604"
+    },
+    {
+      "rva": "010E7EEC",
+      "instruction": "call 0x1410d22e0",
+      "bytes": "e8efa3feff"
+    },
+    {
+      "rva": "010E7F07",
+      "instruction": "mov qword ptr [rsi + 8], rax",
+      "bytes": "48894608"
+    },
+    {
+      "rva": "010E7F58",
+      "instruction": "call rax",
+      "bytes": "ffd0"
+    },
+    {
+      "rva": "00774242",
+      "instruction": "call 0x1410f1370",
+      "bytes": "e829d19700"
+    },
+    {
+      "rva": "00774267",
+      "instruction": "cmp qword ptr [rbx + 8], -1",
+      "bytes": "48837b08ff"
+    },
+    {
+      "rva": "00774272",
+      "instruction": "call 0x1410d2220",
+      "bytes": "e8a9df9500"
+    },
+    {
+      "rva": "0077427A",
+      "instruction": "movaps xmm3, xmm0",
+      "bytes": "0f28d8"
+    },
+    {
+      "rva": "00774288",
+      "instruction": "call 0x14038c1f0",
+      "bytes": "e8637fc1ff"
+    },
+    {
+      "rva": "0038C208",
+      "instruction": "movaps xmm7, xmm3",
+      "bytes": "0f28fb"
+    },
+    {
+      "rva": "0038C477",
+      "instruction": "movss dword ptr [rsp + 0x30], xmm7",
+      "bytes": "f30f117c2430"
+    },
+    {
+      "rva": "0038C4A3",
+      "instruction": "call 0x1418fc410",
+      "bytes": "e868ff5601"
+    },
+    {
+      "rva": "018FCC45",
+      "instruction": "movss xmm0, dword ptr [rbp + 0x700]",
+      "bytes": "f30f108500070000"
+    },
+    {
+      "rva": "018FCCE3",
+      "instruction": "movss dword ptr [rsp + 0x30], xmm0",
+      "bytes": "f30f11442430"
+    },
+    {
+      "rva": "018FCCF4",
+      "instruction": "call 0x14077c5f0",
+      "bytes": "e8f7f8e7fe"
+    },
+    {
+      "rva": "0077C616",
+      "instruction": "movss xmm0, dword ptr [rsp + 0x70]",
+      "bytes": "f30f10442470"
+    },
+    {
+      "rva": "0077C630",
+      "instruction": "movss dword ptr [rcx + 0x88], xmm0",
+      "bytes": "f30f118188000000"
+    },
+    {
+      "rva": "003908F9",
+      "instruction": "movzx ecx, word ptr [rax + 4]",
+      "bytes": "0fb74804"
+    },
+    {
+      "rva": "0039090A",
+      "instruction": "mov dword ptr [rax + rcx*4], r14d",
+      "bytes": "44893488"
+    },
+    {
+      "rva": "0038FAB2",
+      "instruction": "movss xmm2, dword ptr [rdi + 0x88]",
+      "bytes": "f30f109788000000"
+    },
+    {
+      "rva": "0038FB15",
+      "instruction": "movzx ecx, word ptr [rax + 4]",
+      "bytes": "0fb74804"
+    },
+    {
+      "rva": "0038FB58",
+      "instruction": "divss xmm1, xmm2",
+      "bytes": "f30f5eca"
+    },
+    {
+      "rva": "0038FB5C",
+      "instruction": "addss xmm1, dword ptr [rcx + rdx*4]",
+      "bytes": "f30f580c91"
+    },
+    {
+      "rva": "0038FB73",
+      "instruction": "movss dword ptr [rcx + rdx*4], xmm1",
+      "bytes": "f30f110c91"
+    },
+    {
+      "rva": "0038FB78",
+      "instruction": "mov edx, 1",
+      "bytes": "ba01000000"
+    },
+    {
+      "rva": "0038FB84",
+      "instruction": "call 0x140c2b050",
+      "bytes": "e8c7b48900"
+    }
+  ],
+  "original_functions": [
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\00769950.asm",
+      "sha256": "39dbee17c7918db6dd43571d31a9ccef081a28da9fe21d25fb5a343e130b307d",
+      "bytes": 2791
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\010E7C10.asm",
+      "sha256": "9f8a22962399e53d8edf3d016ad777a7c1e0f508bf8e8e7ee5bd4612ea907b39",
+      "bytes": 812
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\010E7D40.asm",
+      "sha256": "acec8f2bd30595c4a643b5fda673ea5508ac148b8e11abb4d929cd6725300b69",
+      "bytes": 5238
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\00774200.asm",
+      "sha256": "291b5566fc06af3884c5027d713895a12f4326e47b15b4bcd1d626d11fc0b5a3",
+      "bytes": 2021
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\0038C1F0.asm",
+      "sha256": "20e9c4b64012d6972009ebe6e3a9df13e993e5548fe485137dbbb8bc762c4cf7",
+      "bytes": 9492
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\018FC410.asm",
+      "sha256": "ab329d9bbfeec6b18beb40d60b49aedc2199f37e4b0465eb53146563a25d21e3",
+      "bytes": 22408
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\0077C5F0.asm",
+      "sha256": "ad3e3b709252a7c9bcab7c30d6253992429a728d5738bdd55d9d5b0fd21f8923",
+      "bytes": 5862
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\003906D0.asm",
+      "sha256": "46f7d00bf3dd413f83f791fbb75ef7b7463fa5b0df4534f0280700e93e82dcd8",
+      "bytes": 5476
+    },
+    {
+      "path": "E:\\destiny2mod-workspace\\research\\runs\\user-feedback-20261021\\projectiles\\remaining-native-branches\\colour-head-80cf3114\\native\\0038F0C0.asm",
+      "sha256": "d9dd52e71bb9b0fd3c35d28223b2a8e6ea5fb1a0b99cac980e201ba50dd47c7a",
+      "bytes": 33806
+    }
+  ],
+  "source_only": true,
+  "MC_run": false
+}

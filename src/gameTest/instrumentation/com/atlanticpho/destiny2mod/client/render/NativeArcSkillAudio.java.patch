@@ -1,0 +1,74 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcSkillAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcSkillAudio.java
+@@ -60,6 +60,7 @@
+     private static final Map<NativeSolarMcAudioPlayback,Double> anchoredSounds=new HashMap<>();
+     public record SourceEvent(Entity owner,long identity,long inventory,int sequence,int work,String phase){}
+     /** Actual dispatch evidence; this is not a listening acceptance result. */
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     public static boolean supports(long inventory){return schedules.containsKey(new ScheduleKey(inventory,Trigger.ACTION));}
+     private static int hex(JsonObject row,String name){return Integer.parseUnsignedInt(row.get(name).getAsString(),16);}
+     static void prepare(ResourceLocation id,JsonObject root,Map<ScheduleKey,Schedule> destination)throws IOException {
+@@ -165,14 +166,14 @@
+                 relationInput(NativeAudioListenerInputs.sample(owner,Minecraft.getInstance().player).relation());
+         audio.playOneShot(work,null,parameters);
+         anchoredSounds.put(audio,ordinal());
+-
++        if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,message.event(),inventory,work.sequence(),work.workIndex(),"start"));
+     }
+     enum GambleSound { FLIGHT, SHOT, BURN, ATTACHED }
+-    record ActorVoice(NativeSolarMcAudioPlayback audio,int handle){
++    record ActorVoice(NativeSolarMcAudioPlayback audio,int handle,SourceEvent stopEvent){
+         void stop(){
+             if(!anchoredSounds.containsKey(audio))return;
+             audio.stop(handle,-1,4);
+-
++            if(stopEvent!=null&&sourceEventProbe!=null)sourceEventProbe.accept(stopEvent);
+         }
+     }
+     public static void stasisRelease(Entity owner,long event,long inventory){
+@@ -197,7 +198,7 @@
+             var audio=new NativeSolarMcAudioPlayback(owner,event,schedule.resource(),owner::position);
+             audio.playOneShot(work,null,NativeSolarAudioParameters.ownedWork6(inputs,-1,null));
+             anchoredSounds.put(audio,ordinal());
+-
++            if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,event,inventory,sequence,index,"start"));
+             return;
+         }
+     }
+@@ -280,9 +281,10 @@
+         if(work.sequence()==0x80C3196D)preparingStaff.put(new StaffShot(owner,event),audio);
+         ActorVoice voice=null;
+         if(work.companionEvent()==NativeSolarWork6.EMPTY_NAME)audio.playOneShot(work,null,parameters);
+-        else voice=new ActorVoice(audio,audio.startControlled(work,null,parameters));
++        else voice=new ActorVoice(audio,audio.startControlled(work,null,parameters),
++                sourceEventProbe==null?null:new SourceEvent(owner,event,inventory,work.sequence(),work.workIndex(),"stop"));
+         anchoredSounds.put(audio,ordinal());
+-
++        if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,event,inventory,work.sequence(),work.workIndex(),"start"));
+         return voice;
+     }
+     private static void register(Map<ScheduleKey,Schedule> destination,long inventory,Schedule schedule)throws IOException{
+@@ -462,7 +464,7 @@
+         var values=new ArrayList<NativeSolarWork6.ParameterValue>();
+         for(var input:work.parameters())values.add(new NativeSolarWork6.ParameterValue(input.originalName(),listener.relation()));
+         audio.playOneShot(work,null,NativeSolarAudioParameters.ownedWork6(values,-1,null));
+-
++        if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,identity,inventory,sequence,index,"start"));
+         anchoredSounds.put(audio,ordinal());
+     }
+     static void field(SolarRiftLifecyclePacket event){
+@@ -704,12 +706,12 @@
+                 int handle=audio.startControlled(work,null,bundle);
+                 if(handle!=-1)controlled.put(handle,work);
+             }
+-
++            if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(listenerOwner(),identity,inventory,work.sequence(),work.workIndex(),"start"));
+         }
+         void finish(){
+             if(ended)return;
+             ended=true;
+-            controlled.forEach((handle,work)->audio.stop(handle,-1,4));
++            controlled.forEach((handle,work)->{audio.stop(handle,-1,4);if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(listenerOwner(),identity,inventory,work.sequence(),work.workIndex(),"stop"));});
+             controlled.clear();
+         }
+         boolean done(){return (ended||next==schedule.cues().size())&&controlled.isEmpty()&&audio.idle();}

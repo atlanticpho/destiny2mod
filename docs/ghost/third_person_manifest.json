@@ -1,0 +1,191 @@
+{
+  "selector": "80C2FF9C",
+  "bank": "80C2FF98",
+  "skeleton": "80C3ABDE",
+  "control": "80C3AC72",
+  "clips": [
+    {
+      "action": "ready",
+      "selection": {
+        "choices": [
+          {
+            "offset": 33904,
+            "bank_row": 788,
+            "weight": 1.0,
+            "hash64": "CC5FE09D00780000",
+            "name": "4D1028E2"
+          }
+        ],
+        "path": [
+          {
+            "dimension": 0,
+            "node": 0,
+            "input_token": "811C9DC5",
+            "token": "811C9DC5",
+            "names": []
+          },
+          {
+            "dimension": 3,
+            "node": 25,
+            "input_token": "EFCD14BE",
+            "token": "EFCD14BE",
+            "names": [
+              "ghost"
+            ]
+          },
+          {
+            "dimension": 10,
+            "node": 26,
+            "input_token": "A4C2F6BD",
+            "token": "A4C2F6BD",
+            "names": [
+              "combat"
+            ]
+          },
+          {
+            "dimension": 1,
+            "node": 27,
+            "input_token": "ACE6F0CE",
+            "token": "ACE6F0CE",
+            "names": []
+          }
+        ]
+      },
+      "clip": "80A8A726",
+      "pose_clip": "80A8A62E",
+      "decode": {
+        "tag": "80A8A726",
+        "frames": 20,
+        "samples": 39,
+        "samples_per_frame": 2,
+        "missing_channel_policy": "control_rig_rest",
+        "sha256": "f04af1648238a454aab81772cf8e8325b6b02e210ffdb95c8b93a368c8809f4c",
+        "mode_raw": 0,
+        "position_range_metres": 0.0,
+        "min_quaternion_norm": 0.9999998211860657,
+        "max_quaternion_norm": 1.0000004768371582,
+        "embedded_event_paths": [
+          "content\\sandbox\\characters\\player\\base\\sequences\\ghost_teleport_in.sequence.tft"
+        ],
+        "sample_sha256": "fe11db51bfa8cde748e0105f7ddc44cfe6bc7b5fd552ccac840beb54ecaf576d"
+      },
+      "output_sha256": "3c49bee9a38942d33e8c1f30ea10d0150d111f7447355ac64a1cea54cbea5458"
+    },
+    {
+      "action": "ghost_idle",
+      "selection": {
+        "choices": [
+          {
+            "offset": 28080,
+            "bank_row": 627,
+            "weight": 1.0,
+            "hash64": "4B48E17D0FBA0000",
+            "name": "7CC75607"
+          }
+        ],
+        "path": [
+          {
+            "dimension": 10,
+            "node": 0,
+            "input_token": "A4C2F6BD",
+            "token": "A4C2F6BD",
+            "names": [
+              "combat"
+            ]
+          }
+        ]
+      },
+      "clip": "80A8A62E",
+      "pose_clip": "80A8A62E",
+      "decode": {
+        "tag": "80A8A62E",
+        "frames": 94,
+        "samples": 187,
+        "samples_per_frame": 2,
+        "missing_channel_policy": "control_rig_rest",
+        "sha256": "c7cefced4922db6a2f5f4194f9210592020976412d70bebb6cc130c8c83ee176",
+        "mode_raw": 0,
+        "position_range_metres": 0.015912532806396484,
+        "min_quaternion_norm": 0.9999997019767761,
+        "max_quaternion_norm": 1.0000004768371582,
+        "embedded_event_paths": [],
+        "sample_sha256": "46a582a152050f0bdbc3bcee8a223ff8887a85d4b44eb504e5e75380e2a2521b"
+      },
+      "output_sha256": "aedd9c5ea8f1fc51e42198c12ade116506bd9cc8eeb682a5139ea240e9f728d0"
+    },
+    {
+      "action": "ghost_exit",
+      "selection": {
+        "choices": [
+          {
+            "offset": 27520,
+            "bank_row": 329,
+            "weight": 1.0,
+            "hash64": "1225A2721F580000",
+            "name": "E816FEB7"
+          }
+        ],
+        "path": [
+          {
+            "dimension": 10,
+            "node": 0,
+            "input_token": "A4C2F6BD",
+            "token": "A4C2F6BD",
+            "names": [
+              "combat"
+            ]
+          },
+          {
+            "dimension": 1,
+            "node": 1,
+            "input_token": "ACE6F0CE",
+            "token": "ACE6F0CE",
+            "names": []
+          }
+        ]
+      },
+      "clip": "80A8A74B",
+      "pose_clip": "80A8A62E",
+      "decode": {
+        "tag": "80A8A74B",
+        "frames": 12,
+        "samples": 23,
+        "samples_per_frame": 2,
+        "missing_channel_policy": "control_rig_rest",
+        "sha256": "be973b14e6ff09a0ecf809dc94031b0857e1930790c8e3da5a0e3aae2440b872",
+        "mode_raw": 0,
+        "position_range_metres": 0.0,
+        "min_quaternion_norm": 0.9999998211860657,
+        "max_quaternion_norm": 1.0000004768371582,
+        "embedded_event_paths": [
+          "content\\sandbox\\characters\\player\\base\\sequences\\ghost_teleport_out.sequence.tft"
+        ],
+        "sample_sha256": "e07911445cee00fe6636533190c2ccd9d280a123b4749c9d08779d1bae4c1138"
+      },
+      "output_sha256": "5369c9b60fce4e0f7b6b44193547abca620e7618996b99a93362906482d9518d"
+    }
+  ],
+  "decoder": {
+    "source_strategy": "DESTINY2_LATEST",
+    "rig": "80C3AC72",
+    "skeleton": "80C3ABDE",
+    "rig_sha256": "16bd0c418d04074380d6dfe59e6f1bfcabe6a60067eea5cbe7683e5666721048",
+    "skeleton_sha256": "42d7fb1cccf93d1141fb5ecbd1e64bb4320656d25a1b280d9824cff8373a8afc",
+    "backend": "SK2999_original_x64_compatibility",
+    "backend_sha256": "05e1003488d03739f2e9dd7f563f751a8f77bcfe6deee77a8439530ef3b6e26c",
+    "decoder_sha256": "bca71b4184356784566da085199e8561d9b1c70bad0528d746aa285295cb9ef9",
+    "latest_executable_parity_verified": false,
+    "ik_applied": false,
+    "rest_position_error": 0.658957839012146
+  },
+  "attachment_source": "80A8A04F endpoint, inverse(left_hand) * Ghost root",
+  "attachment_source_sha256": "7326b686860099efc945d772a6aa3d98a11e38ae217ef6e1d7e6896a586db729",
+  "socket_sha256": "98482d33c88ce0993b3dd66402da4f433f1e85d6b0a1d1e9573ebde6cf0f35d4",
+  "adapters": [
+    "Original upper-arm/forearm rotations relative to chest; MC torso and walking legs remain live.",
+    "MC arm lengths and 4-pixel elbow; source hover offset/orientation, no new Ghost geometry.",
+    "MC two-tick weight transition; original teleport event dispatch still unresolved."
+  ],
+  "native_full_body_graph": false,
+  "native_ik": false
+}

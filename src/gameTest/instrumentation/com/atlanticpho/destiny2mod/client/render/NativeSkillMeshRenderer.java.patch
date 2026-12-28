@@ -1,0 +1,98 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSkillMeshRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSkillMeshRenderer.java
+@@ -29,6 +29,7 @@
+      * default; counts are submission evidence, not screenshot/GPU visibility. */
+     public record SustainedMeshDraw(int ownerId,long inventoryHash,String bodyClip,String texture,String hand,
+         float sourceTime,boolean roaming,int submittedVertices) {}
++    public static java.util.function.Consumer<SustainedMeshDraw> sustainedMeshProbe;
+     /** Optional read-only witness from the real TP prop consumer. poseClip is
+      * the actual frozen blended body object, not a separately sampled pose.
+      * Legacy casts without a completed wrist-pair contract leave those fields null.
+@@ -38,6 +39,7 @@
+         float poseTime,boolean roaming,float[] positionSourcePixels,float[] leftWristSourcePixels,float[] contract,
+         Vector3f locatorOffsetBlocks,Quaternionf locatorRotation,Matrix4f forearmMatrix,Matrix4f wristMatrix,Matrix4f propMatrix,
+         float[] mcHandAnchorContract,float[] rightHandAnchorPixels,float[] leftHandAnchorPixels,Matrix4f handAnchorMatrix) {}
++    public static java.util.function.Consumer<SolarWristDraw> solarWristProbe;
+     private record Active(GuardianActionClient.MotionFrame frame,List<NativeSkillMeshAssets.Binding> bindings) {}
+     private static boolean actorPresent(AbstractClientPlayer player) {
+         var mc=Minecraft.getInstance();
+@@ -182,7 +184,10 @@
+                 if(nativeSource)NativeSkillHeldSourceCapture.capture(player,binding,pose,false,time);
+                 int submitted=nativeSource?0:draw(pose,buffers,light,binding,false);
+                 if((binding.inventoryHash()==3683904166L||binding.inventoryHash()==2543177538L)&&submitted>0)NativeSkillHeldSourceCapture.winter(player,binding,pose,false,time);
+-
++                if(sustainedMeshProbe!=null&&submitted>0)sustainedMeshProbe.accept(new SustainedMeshDraw(player.getId(),binding.inventoryHash(),
++                    binding.bodyClip(),binding.texture().toString(),binding.hand().name(),time,false,submitted));
++                if(binding.inventoryHash()==375052471L&&submitted>0)
++                    com.atlanticpho.destiny2mod.client.NativeBladeBarrageSalvoClient.meshDrawn(player,binding.bodyClip(),binding.hand().name(),time,submitted,GuardianPoseSockets.frame());
+             }finally{pose.popPose();}
+         }
+     }
+@@ -205,7 +210,11 @@
+                 boolean nativeSource=NativeSkillHeldSourceCapture.ownsDraw(binding);
+                 if(nativeSource)NativeSkillHeldSourceCapture.capture(player,binding,pose);
+                 int vertices=nativeSource?0:draw(pose,buffers,light,binding.mesh(),binding.texture(),binding.emission(),false);
+-
++                if(sustainedMeshProbe!=null&&vertices>0){
++                    var donor=binding.sourceBinding();
++                    sustainedMeshProbe.accept(new SustainedMeshDraw(player.getId(),donor==null?0:donor.inventoryHash(),
++                        donor==null?"MC_static_source_rig_rest":donor.bodyClip(),binding.texture().toString(),binding.hand().name(),-1,false,vertices));
++                }
+             }finally{pose.popPose();}
+         }
+         for(var binding:roamingContinuous(player)) {
+@@ -226,7 +235,8 @@
+                 if(nativeSource)NativeSkillHeldSourceCapture.capture(player,binding,pose,false,binding.curve().end());
+                 int vertices=nativeSource?0:draw(pose,buffers,light,binding,false);
+                 if(binding.inventoryHash()==3683904166L&&vertices>0)NativeSkillHeldSourceCapture.winter(player,binding,pose,false,binding.curve().end());
+-
++                if(sustainedMeshProbe!=null&&vertices>0)sustainedMeshProbe.accept(new SustainedMeshDraw(player.getId(),binding.inventoryHash(),
++                    binding.bodyClip(),binding.texture().toString(),binding.hand().name(),binding.curve().end(),true,vertices));
+             }finally{pose.popPose();}
+         }
+     }
+@@ -271,6 +281,7 @@
+             &&rightPalm!=null&&leftPalm!=null&&sourceGrip!=null;
+         boolean targetAnchor=fitted||goldenContinuous;
+         var anchor=targetAnchor?new Vector3f(rightPalm).div(16):new Vector3f(0,8f/16,0);
++        var forearm=solarWristProbe==null?null:new Matrix4f(pose.last().pose());
+         var position=new Vector3f(com.atlanticpho.destiny2mod.ability.NativeSkillMetric.blocks(offset[0]/16),
+             com.atlanticpho.destiny2mod.ability.NativeSkillMetric.blocks(offset[1]/16),
+             com.atlanticpho.destiny2mod.ability.NativeSkillMetric.blocks(offset[2]/16));
+@@ -284,7 +295,14 @@
+         }else pose.translate(anchor.x+position.x,anchor.y+position.y,anchor.z+position.z);
+         pose.mulPose(orientation);
+         if(binding.inventoryHash()!=2747500760L)pose.mulPose(binding.meshToLocator());
+-
++        if(solarWristProbe!=null){
++            var leftOffset=body.sample("weapon.left_wrist_position",time);
++            solarWristProbe.accept(new SolarWristDraw(player.getUUID(),player.getId(),binding.inventoryHash(),GuardianPoseSockets.frame(),GuardianPoseSockets.worldPass(),
++                binding.bodyClip(),body,time,roaming,offset.clone(),leftOffset==null?null:leftOffset.clone(),contract.clone(),new Vector3f(position),new Quaternionf(orientation),
++                forearm,new Matrix4f(forearm).translate(0,8f/16,0),new Matrix4f(pose.last().pose()),
++                targetAnchor?palmContract.clone():null,targetAnchor?rightPalm.clone():null,targetAnchor?leftPalm.clone():null,
++                targetAnchor?new Matrix4f(forearm).translate(anchor):null));
++        }
+         return true;
+     }
+     /** Maul's completed full body and HOS's completed upper body share their
+@@ -311,15 +329,19 @@
+             if(body!=null&&attachSolarPose(pose,binding,player,body.clip(),body.time(),false))return true;
+         }
+         var socket=binding.curve().sample(time);
++        var forearm=solarWristProbe==null?null:new Matrix4f(pose.last().pose());
+         pose.translate(socket.position().x,8f/16+socket.position().y,socket.position().z);
+         pose.mulPose(socket.rotation());pose.mulPose(binding.meshToLocator());
+-
++        if(solarWristProbe!=null)solarWristProbe.accept(new SolarWristDraw(player.getUUID(),player.getId(),binding.inventoryHash(),GuardianPoseSockets.frame(),GuardianPoseSockets.worldPass(),
++            binding.bodyClip(),null,time,false,null,null,null,new Vector3f(socket.position()),new Quaternionf(socket.rotation()),forearm,
++            new Matrix4f(forearm).translate(0,8f/16,0),new Matrix4f(pose.last().pose()),null,null,null,null));
+         return true;
+     }
+     /** Called inside the independent native FP hand pass, before its buffers flush.
+      * A TP-only binding cannot enter this path. */
+     public static void firstPerson(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
+         NativeGuardianFPAssets.Clip clip,float sourceTime,float partial) {
++        NativeSkillHeldSourceCapture.diagnose(player,true,"actual_FP_prop_pass");
+         if(NativeHunterGoldenHeldSource.firstPersonProp(pose,player,clip,sourceTime,partial))return;
+         var active=active(player,partial,NativeSkillMeshAssets.View.FP);if(active==null)return;
+         if(NativeGuardianFPAssets.get(active.frame().definition().action())!=clip)return;

@@ -1,0 +1,110 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-emote-rig-fix-20261002.jar",
+  "bytes": 349577091,
+  "sha256": "7e0edb2641e12930649b315f5b60012cc4f97fe0e52cf361964f7f99b0b1d29f",
+  "verified": [
+    "120 original source upper/lower direction samples; 10 complete clips at half-tick intervals and 0/0.5/1 blend weights",
+    "Normal and Iris + ComplementaryUnbound_r5.7.1 mobility flows without optional animation library",
+    "Normal and Iris + ComplementaryUnbound_r5.7.1 mobility flows with Player Animation Library 2.0.4+1.21.1",
+    "Wave, three class sit/stand-up, interrupt exit and Sparrow regression",
+    "Ghost full client regression with Player Animation Library 2.0.4+1.21.1",
+    "Normal and shader wave/sit screenshots inspected",
+    "Production build; packaged emote tracks match sources; test classes/fixtures and optional animation library excluded"
+  ],
+  "logs": [
+    {
+      "path": "build/emote-rig-client.log",
+      "sha256": "63daca9585ab390d9b569821f8bbd6de6c660a75a6a350d583004c709c5ed3ef"
+    },
+    {
+      "path": "build/emote-rig-playeranimator-client.log",
+      "sha256": "eaceaffb352527b0f8dbdcbfa63f7217362f604b73a7c13d3e5f731bee3b8bb9"
+    },
+    {
+      "path": "build/emote-rig-ghost-compat.log",
+      "sha256": "1172c036bfd43d66bb54ea63396463c4695a59a39c1728eb855dc1a6a414a7d6"
+    },
+    {
+      "path": "build/emote-rig-final-release.log",
+      "sha256": "d4b1ffec5772d93891939c6f6a52d058d69135ff1c8e8e2f221b56dc3e45456b"
+    }
+  ],
+  "screenshots": [
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\emote-wave-rig-fix-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\emote-hunter-sit-rig-fix-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\emote-sit-rig-fix-20261002.png",
+    "E:\\destiny2mod-template-1.21.10\\build\\releases\\emote-warlock-sit-rig-fix-20261002.png"
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "clips": [
+    {
+      "name": "hunter_sit_enter",
+      "source_clip": "80CC940A",
+      "source_sha256": "6cf0ec02c5bf8e3667b1e5dcb0994a51918d3cbc7a3d42030b829000a43085e2",
+      "export_sha256": "ddc1b8e95a2bf152d2f16886c8c3538f2983d34fca5b22f98ecd81b1fc7b6c64"
+    },
+    {
+      "name": "hunter_sit_exit",
+      "source_clip": "80CC940B",
+      "source_sha256": "c59ef6a9fa82eb538eadc760669242bfe197aae102c524292c8addcf31b8062e",
+      "export_sha256": "781d1594d0bfcdfe08383232cd6023e90df98b11054c48e766ace87216b93a66"
+    },
+    {
+      "name": "hunter_sit_loop",
+      "source_clip": "80CC940C",
+      "source_sha256": "d860c7d88c36e672065f7ebd43d29ce191d44f78f605ffaa81a4e6ac06c26d89",
+      "export_sha256": "fb6fc16fbc311b0f5f8032a64ad65504e8c5688a5972446cd1252825e2f9f97e"
+    },
+    {
+      "name": "titan_sit_enter",
+      "source_clip": "80CC93E2",
+      "source_sha256": "580a955c46d2a042aa42d2359e2e5121e4e7326b1e8458a0872b90b9271636ed",
+      "export_sha256": "e815f88177d6d1b0a8b7c5630a22b5b2f84089b6b7a32b2e1219bd069ed5611d"
+    },
+    {
+      "name": "titan_sit_exit",
+      "source_clip": "80CC93E4",
+      "source_sha256": "8014bdbaa3f4258e0a759904721839490a1b1da450f4923b7424ac7ae3c7b7d7",
+      "export_sha256": "b6c9c533a3dae55a48e7dd0ce28a5a66b8d86aff4007dd5aafdaf9749a271d3f"
+    },
+    {
+      "name": "titan_sit_loop",
+      "source_clip": "80CC93EF",
+      "source_sha256": "9a49ac9e167092535f2e40aead8979ee1536f7fd641a0feee1b971a2bd7a1b26",
+      "export_sha256": "e2959a82c42c5aac0769ab4b257ae9b6f4004939176603aa6ac0c5114303a363"
+    },
+    {
+      "name": "warlock_sit_enter",
+      "source_clip": "80A8B4F9",
+      "source_sha256": "a5589a790f48ef1f9bd5c226aa841e170452634de2f04c73ed9a8ba76574a210",
+      "export_sha256": "2a72bf10a930ef55c0bd76bcae3fd8acecde6080d01ee59a49a145507beb52d5"
+    },
+    {
+      "name": "warlock_sit_exit",
+      "source_clip": "80A8B4FA",
+      "source_sha256": "39212e18f021ecb676f23a4f09461cd77f4e75f90d2692f104413cead335f316",
+      "export_sha256": "999d220a3aacdfeaed1fbe7c2e5b830e496976e4079f622e6d4edb1c0e74b8fa"
+    },
+    {
+      "name": "warlock_sit_loop",
+      "source_clip": "80A8B4F8",
+      "source_sha256": "47379aab0c2864d839fab2ee8238581be2e68c4313bb0ec72a092593767e7182",
+      "export_sha256": "fabc9e592c0d59cd0183c1681bad641d553b9961c4120d9e3b5032fd03725c79"
+    },
+    {
+      "name": "wave",
+      "source_clip": "80A8B002",
+      "source_sha256": "fae99e7bf8cf00c6ccfe34574c262ba1fe8060d18c5635b28a260e3b56b8f056",
+      "export_sha256": "709bbf14f164195ba3c6e9092f428646416d1c9931522d0834d493a497506267"
+    }
+  ],
+  "limits": [
+    "MC proportions and state-driven retarget, not Destiny native IK",
+    "No dedicated multiplayer visual session or all shader pack claim",
+    "Not exhaustively checked with every custom player model/skin rig"
+  ]
+}

@@ -1,0 +1,13 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifeRigidRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifeRigidRenderer.java
+@@ -21,7 +21,9 @@
+         if(phase.materialActive){var clock=Objects.requireNonNull(phase.materialClock);float remaining=NativeSolarWorkClock.ticksToSeconds(clock.remainingTicks);float age=clock.selectedDuration>0?Math.clamp(1-remaining/clock.selectedDuration,0,1):0;
+             NativeSolarMcFrameBindings.scalar(inputs,"44:0:float",age);NativeSolarMcFrameBindings.scalar(inputs,"44:1:float",1); // Actual source curve constant1, empty90/D8 envelopes.
+             additional=java.util.Map.of(7,"80C3722D");}
+-        meshes.rigidSource("80C3E523",poses.getFirst(),inputs,additional,shared,targets,scene,transparent,null);
++        NativeProximityKnifeRigidDiagnostic.begin(cast,phase);
++        try{meshes.rigidSource("80C3E523",poses.getFirst(),inputs,additional,shared,targets,scene,transparent,null);}
++        finally{NativeProximityKnifeRigidDiagnostic.end();}
+     }
+     private NativeProximityKnifeRigidRenderer(){}
+ }

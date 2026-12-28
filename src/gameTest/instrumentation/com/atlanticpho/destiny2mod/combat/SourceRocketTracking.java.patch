@@ -1,0 +1,13 @@
+--- a/com/atlanticpho/destiny2mod/combat/SourceRocketTracking.java
++++ b/com/atlanticpho/destiny2mod/combat/SourceRocketTracking.java
+@@ -129,6 +129,10 @@
+             state.lastSent=now;state.sentProgress=progress;state.sentTargets=List.copyOf(ids);state.sentMarkers=List.copyOf(markers);
+         }
+     }
++    public static List<UUID> lockedTargets(ServerPlayer player) {
++        var state=STATES.get(player);if(state==null)return List.of();
++        return state.locks.entrySet().stream().filter(e->e.getValue().acquired).map(Map.Entry::getKey).toList();
++    }
+     /** One immutable target selection and one refund budget for all six missiles. */
+     public static final class Volley {
+         final SourceRocketTrackingProfile profile;final ShotContext shot;final ServerPlayer player;

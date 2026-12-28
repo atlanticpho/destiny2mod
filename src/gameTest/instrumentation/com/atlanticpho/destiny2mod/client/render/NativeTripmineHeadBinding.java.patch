@@ -1,0 +1,31 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeTripmineHeadBinding.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeTripmineHeadBinding.java
+@@ -15,6 +15,12 @@
+             .filter(row->row.sourceOffset()==2560&&row.name28()==0xCD887E07&&row.poseSelector24()==18&&row.condition20()==0)
+             .findFirst().orElseThrow();
+ 
++    record Sample(long frame,long cast,int target,UUID uuid,long actionInstance,int actionKind,
++                  double sourceAgeSeconds,NativeSolarWork33.Pose actualMcHead,
++                  NativeSolarWork33.Pose selectedSourcePose) {}
++    private static final Map<Long,ArrayDeque<Sample>> SAMPLES=new LinkedHashMap<>();
++    static List<Sample> diagnosticSamples(long cast){var rows=SAMPLES.get(cast);return rows==null?List.of():List.copyOf(rows);}
++    static void clearDiagnostics(){SAMPLES.clear();}
+     /** Keep the original source bytes/rows; only the explicit MC runtime view
+      * admits the already proved Guardian static branch and three leaf Works. */
+     static JsonObject runtimeTimeline(JsonObject original){
+@@ -37,7 +43,14 @@
+         // Presence marker for the existing target-unload retirement check.
+         // This is never used as a replacement location on a later frame.
+         phase.lastRecipientPose=result;
+-
++        if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")){
++            var sample=new Sample(GuardianPoseSockets.frame(),phase.cast.id.cast(),target.getId(),target.getUUID(),
++                com.atlanticpho.destiny2mod.client.GuardianActionClient.actionInstance(target),
++                com.atlanticpho.destiny2mod.client.GuardianActionClient.actionKind(target),phase.cast.simulationTime-phase.born,actual.orElseThrow(),result);
++            var rows=SAMPLES.computeIfAbsent(sample.cast(),k->new ArrayDeque<>());
++            if(rows.isEmpty()||rows.getLast().frame()!=sample.frame())rows.addLast(sample);
++            while(rows.size()>160)rows.removeFirst();while(SAMPLES.size()>64)SAMPLES.remove(SAMPLES.keySet().iterator().next());
++        }
+         return List.of(result);
+     }
+     private NativeTripmineHeadBinding(){}

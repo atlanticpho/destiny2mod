@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeGrenadeGameplay.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeGrenadeGameplay.java
+@@ -161,7 +161,8 @@
+     public static boolean impact(GuardianSkillProjectileEntity projectile,Entity direct,Vec3 point){
+         if(!(projectile.getOwner() instanceof ServerPlayer owner)||!owner.isAlive()||owner.level()!=projectile.level())return false;
+         var profile=profile(projectile.inventoryHash());if(profile==null)return false;
+-
++        if(projectile.inventoryHash()==2216698406L&&Boolean.getBoolean("destiny2mod.solarGrenadeDevelopmentDiagnostic"))
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] actual server Solar impact collider={} point={} normal={}",direct==null?"block":EntityType.getKey(direct.getType()),point,projectile.surfaceNormal());
+         var field=new Field(owner,projectile,direct,point,profile);FIELDS.add(field);
+         if(profile.behaviour().equals("shatter")){
+             GuardianElementFx.send(owner,profile.inventoryHash(),GuardianElement.STASIS,
+@@ -549,10 +550,10 @@
+             case "firebolt"->{
+                 if(time==0){
+                     var nearby=targets(f);Vec3 origin=f.point.add(f.normal.scale(.12));
+-
+                     NativeFireboltGrenadeEvents.detonating(f.owner,f.cast,origin,f.direction,f.normal,(float)f.radius);
+                     NativeFireboltGrenadeEvents.detonated(f.owner,f.cast,origin,f.direction,f.normal,(float)f.radius);
+                     int count=Math.min(f.touch?5:3,nearby.size());
++                    if(Boolean.getBoolean("destiny2mod.fireboltGrenadeFullHarness"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[FireboltSelectedTargets] cast={} point={} eligible={} selected={}",f.cast,f.point,nearby.stream().map(t->t.getId()+":"+t.position()).toList(),nearby.stream().limit(count).map(Entity::getId).toList());
+                     if(count==0)return time<15;
+                     var payload=new Payload("grenade_child",f.profile.element(),f.profile.damage(),0,0,12,0,1,0,0,f.profile.scorchStacks(),0,0,false,0,false,8,1,0);
+                     for(int i=0;i<count;i++){

@@ -1,0 +1,134 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBeamEffects.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBeamEffects.java
+@@ -28,6 +28,7 @@
+         public NativeMuzzleFlash.Texture texture;public NativeMuzzleFlash.Texture[] textures;public Map<String,NativeParticleUniforms.Expression> expressions;public Map<String,NativeParticleUniforms.Expression>[] expression_variants;
+         transient NativeBeamUniforms[] uniformPlans;
+         transient NativeMipTexture.Sampler[] samplers;
++        transient String probeKey;
+     }
+     public static final class Profile {
+         public int schema;public String source;public JsonObject source_components;
+@@ -56,6 +57,8 @@
+     }
+     private static final Map<Key,Beam> BEAMS=new LinkedHashMap<>();
+     private static final Map<ResourceLocation,RenderType> TYPES=new HashMap<>();
++    private static final Set<String> PIXELS=new HashSet<>();
++    private static final Map<String,Integer> PROBES=new HashMap<>();
+     private static ShaderInstance shader;private static Object level;private static int serial;
+     private static long definitionsGeneration=-1;
+     private static final NativeBeamBatch BATCH=new NativeBeamBatch();
+@@ -70,15 +73,29 @@
+     public record FrameRoutingMetrics(long capturesBeforeWorld,long capturesAfterWorld,long currentDepthDraws,long savedDepthDraws,long uniqueEarlyCaptureFrames,long uniqueLateCaptureFrames,long capturedFramesExpiredAtWorldStage) {}
+     private static long earlyCaptures,lateCaptures,currentDepthDraws,savedDepthDraws,uniqueEarlyCaptures,uniqueLateCaptures,expiredCaptureFrames;
+     public static FrameRoutingMetrics frameRoutingMetrics(){return new FrameRoutingMetrics(earlyCaptures,lateCaptures,currentDepthDraws,savedDepthDraws,uniqueEarlyCaptures,uniqueLateCaptures,expiredCaptureFrames);}
++    public record SmokeFrame(long renderFrame,long worldFrame,long captureFrame,Vec3 eye,Vec3 muzzle,Vec3 endpoint,Vec3 wanted,Vec3 currentRay) {}
++    private static final Map<String,List<SmokeFrame>> SMOKE_FRAMES=new HashMap<>();
++    public static List<SmokeFrame> smokeFrames(ResourceLocation gun,String perspective){return List.copyOf(SMOKE_FRAMES.getOrDefault(gun+":"+perspective,List.of()));}
++    public static long acceptedPackets,renderedSegments;
++    /** Source quad count is unchanged; submissions count actual material batches. */
++    public static long drawSubmissions,renderedQuads;
+     public record BatchMetrics(long geometryUploads,long uploadedVertices,long parameterUploads,long uniformEvaluations,long invariantCacheHits) {}
+     public static BatchMetrics batchMetrics(){return new BatchMetrics(BATCH.uploads,BATCH.uploadedVertices,BATCH.parameterUploads,NativeBeamUniforms.evaluations,NativeBeamUniforms.cacheHits);}
++    public record SmokeMetrics(long frames,long socketFrames,long ribbonSamples,long wallFrames,double maxSocketError,double maxWidthMetreError,double maxEndpointExtension,double maxEndpointOffAxis,long currentFrameMuzzleFrames,long liveAimFrames,double maxAimError,double maxPacketEndpointLag) {}
++    private static final class SmokeProbe {
++        long frames,socketFrames,ribbonSamples,wallFrames,currentFrames,liveFrames;double socketError,widthError,endpointExtension,endpointOffAxis,aimError,packetLag;
++        SmokeMetrics snapshot(){return new SmokeMetrics(frames,socketFrames,ribbonSamples,wallFrames,socketError,widthError,endpointExtension,endpointOffAxis,currentFrames,liveFrames,aimError,packetLag);}
++    }
++    private static final Map<String,SmokeProbe> SMOKE=new HashMap<>();
++    public static void resetSmokeMetrics(ResourceLocation gun,String perspective){String key=gun+":"+perspective;SMOKE.put(key,new SmokeProbe());SMOKE_FRAMES.remove(key);}
++    public static SmokeMetrics smokeMetrics(ResourceLocation gun,String perspective){var p=SMOKE.get(gun+":"+perspective);return p==null?new SmokeProbe().snapshot():p.snapshot();}
+     private static final RenderStateShard.TransparencyStateShard ADD=new RenderStateShard.TransparencyStateShard("native_beam_add",()->{
+         RenderSystem.enableBlend();RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE,GlStateManager.DestFactor.ONE,GlStateManager.SourceFactor.ONE,GlStateManager.DestFactor.ONE);
+     },()->{RenderSystem.disableBlend();RenderSystem.defaultBlendFunc();});
+     private NativeBeamEffects(){}
+     static void shutdown(){BATCH.close();}
+     static void register(RegisterShadersEvent e)throws IOException {
+-        BEAMS.clear();TYPES.clear();shader=null;
++        BEAMS.clear();TYPES.clear();PIXELS.clear();PROBES.clear();shader=null;
+         BATCH.reset();
+         releaseViewport();
+         e.registerShader(new ShaderInstance(e.getResourceProvider(),ResourceLocation.withDefaultNamespace("d2_projectile_beam_batch"),DefaultVertexFormat.NEW_ENTITY),s->shader=s);
+@@ -89,7 +106,7 @@
+     }
+     private static void changed(){
+         var mc=Minecraft.getInstance();
+-        if(level!=mc.level){level=mc.level;BEAMS.clear();}
++        if(level!=mc.level){level=mc.level;BEAMS.clear();PIXELS.clear();PROBES.clear();}
+         long generation=NativeWeaponEffectDefinitions.generation();
+         if(definitionsGeneration!=generation){definitionsGeneration=generation;BEAMS.clear();}
+     }
+@@ -162,8 +179,10 @@
+             if(mc.level.getEntity(shot.shooterId()) instanceof net.minecraft.world.entity.LivingEntity shooter)
+                 beam.impact=com.atlanticpho.destiny2mod.combat.WeaponShotGeometry.trace(shooter,shot.origin(),beam.impact).getLocation();
+         }
+-        beam.shot=shot;beam.updated=now;while(BEAMS.size()>64)BEAMS.remove(BEAMS.keySet().iterator().next());return true;
+-    }
++        beam.shot=shot;beam.updated=now;acceptedPackets++;while(BEAMS.size()>64)BEAMS.remove(BEAMS.keySet().iterator().next());return true;
++    }
++    public static boolean pixelsVerified(ResourceLocation gun,String perspective){return pixelsVerified(gun,perspective,false);}
++    public static boolean pixelsVerified(ResourceLocation gun,String perspective,boolean includePrism){var p=profile(gun);return p!=null&&Arrays.stream(p.layers).anyMatch(l->perspective.equals(l.perspective))&&Arrays.stream(p.layers).filter(l->(includePrism||l.mode!=4)&&perspective.equals(l.perspective)).allMatch(l->PIXELS.contains(gun+":"+l.node));}
+     public static int activeCount(ResourceLocation gun){changed();return (int)BEAMS.entrySet().stream().filter(e->e.getKey().gun.equals(gun)).count();}
+     private static float channel(net.minecraft.world.entity.Entity owner,ResourceLocation gun,String key,float mcValue){
+         if(!(owner instanceof net.minecraft.world.entity.LivingEntity living))return mcValue;
+@@ -277,7 +296,20 @@
+                 var obstruction=mc.level.clip(new net.minecraft.world.level.ClipContext(a,b,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,owner));
+                 if(obstruction.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)b=obstruction.getLocation();
+                 difference=b.subtract(a);double distance=difference.length();if(distance<1e-5)continue;
+-
++                SmokeProbe probe=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")?SMOKE.computeIfAbsent(shot.gunId()+":"+(first?"first_person":"third_person"),unused->new SmokeProbe()):null;
++                if(probe!=null){
++                    probe.frames++;if(socket!=null)probe.socketFrames++;
++                    if(first&&capturedMuzzle!=null)probe.currentFrames++;
++                    if(liveTarget!=null){probe.liveFrames++;probe.packetLag=Math.max(probe.packetLag,packetEndpoint.distanceTo(authoritativeEndpoint));
++                        probe.aimError=Math.max(probe.aimError,liveTarget.subtract(aimEye).normalize().distanceTo(aimForward.normalize()));}
++                    if(first){var frames=SMOKE_FRAMES.computeIfAbsent(shot.gunId()+":first_person",unused->new ArrayList<>());
++                        if(frames.size()<4096)frames.add(new SmokeFrame(FRAME_ROUTING.frame(),FRAME_ROUTING.worldFrame(),capturedMuzzle==null?-1:FRAME_ROUTING.captureFrame(),eye,a,b,authoritativeEndpoint,aimForward));}
++                    var endOffset=b.subtract(a);double along=endOffset.dot(unclippedAxis);
++                    probe.endpointExtension=Math.max(probe.endpointExtension,Math.max(-along,along-unclippedDistance));
++                    probe.endpointOffAxis=Math.max(probe.endpointOffAxis,endOffset.subtract(unclippedAxis.scale(along)).length());
++                    var wall=mc.level.clip(new net.minecraft.world.level.ClipContext(a,authoritativeEndpoint.add(unclippedAxis.scale(.02)),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,owner));
++                    if(wall.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){probe.wallFrames++;probe.endpointExtension=Math.max(probe.endpointExtension,distance-a.distanceTo(wall.getLocation()));}
++                }
+                 // Source VS transforms each center with cb1, then expands the
+                 // normalized world-space side by width CB. Rig conversion is
+                 // already finished and must not scale this world-space width.
+@@ -313,15 +345,19 @@
+                     var pa=a.lerp(b,start);var pb=a.lerp(b,end);
+                     var da=side.scale(wa);var db=side.scale(wb);
+                     q[0]=pa.subtract(da);q[1]=pa.add(da);q[2]=pb.add(db);q[3]=pb.subtract(db);
+-
++                    if(probe!=null){
++                        probe.ribbonSamples++;probe.widthError=Math.max(probe.widthError,Math.max(Math.abs(q[0].distanceTo(q[1])*.5-sourceWa),Math.abs(q[2].distanceTo(q[3])*.5-sourceWb)));
++                        if(segment==0&&socket!=null)probe.socketError=Math.max(probe.socketError,q[0].add(q[1]).scale(.5).distanceTo(socket));
++                    }
+                     var mask=l.mode>0?uniforms.value(NativeBeamUniforms.MASK_UV,middle):null;
+                     float visible=l.mode==2?uniforms.value(NativeBeamUniforms.VISIBILITY,middle)[0]:1f;
+                     float phase=l.mode==2?uniforms.value(NativeBeamUniforms.PHASE,middle)[0]:
+                         l.mode==3?uniforms.value(NativeBeamUniforms.DISTORTION,middle)[0]:0f;
+-                    int state=BATCH.segment(l,scale,tint,visible,bias,gain,intensity,uv,mask,phase,firstPrism?uniforms:null);
++                    int state=BATCH.segment(l,l.probeKey,scale,tint,visible,bias,gain,intensity,uv,mask,phase,firstPrism?uniforms:null);
+                     firstPrism=false;
+                     BATCH.quad(q,length*start,length*end,state);
+                     budget--;
++                    renderedSegments++;renderedQuads++;
+                     }
+                 }
+             }
+@@ -355,6 +391,16 @@
+                 shader.safeGetUniform(NativeBeamUniforms.PRISM_SLOTS[i]).set(v[0],v[1],v[2],v[3]);
+             }
+         }
+-        draw.render(type(source),shader,BATCH.texture());
++        String key=draw.probeKey;
++        boolean pixelProbe=(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")
++                ||Boolean.getBoolean("destiny2mod.collectionBeamPixels")&&PROBES.getOrDefault(key,0)<5)&&!PIXELS.contains(key);
++        var before=pixelProbe?net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget()):null;
++        draw.render(type(source),shader,BATCH.texture());drawSubmissions++;
++        if(before!=null)try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++            int count=0;for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++)if(before.getPixelRGBA(x,y)!=after.getPixelRGBA(x,y))count++;
++            int attempt=PROBES.merge(key,1,Integer::sum);if(count>0||attempt<=3)Destiny2Mod.LOGGER.info("[SourceBeam] PIXELS {} changed={} quads={}",key,count,draw.quads);
++            if(count>0){PIXELS.add(key);var dir=mc.gameDirectory.toPath().resolve("screenshots/source-beam");java.nio.file.Files.createDirectories(dir);
++                String name=key.substring(key.indexOf(':')+1).replace(':','-');before.writeToFile(dir.resolve(name+"-before.png"));after.writeToFile(dir.resolve(name+"-after.png"));}
++        }catch(IOException error){throw new IllegalStateException(error);}
+     }
+ }

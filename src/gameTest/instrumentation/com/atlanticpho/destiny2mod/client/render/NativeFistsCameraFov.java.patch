@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFistsCameraFov.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFistsCameraFov.java
+@@ -115,7 +115,8 @@
+             float surge=NativeArcGrenadePhases.surgeHorizontal(player);
+             if(surge>0){
+                 event.setFOV(resolveMcLens(event.getFOV(),surge,0));
+-
++                if(NativeArcGrenadePhases.surgeProbe!=null)
++                    NativeArcGrenadePhases.surgeProbe.sample(0x80C32ECA,4,0x80C37670,event.getFOV());
+             }
+             return;
+         }

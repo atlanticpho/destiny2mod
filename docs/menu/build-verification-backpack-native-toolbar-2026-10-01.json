@@ -1,0 +1,31 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-native-toolbar-20261001.jar",
+  "bytes": 368729696,
+  "sha256": "edc90c114e7c88f9943480162cc586512adac43bea2ceb64013c5c5fd4aad128",
+  "source_assets": {
+    "sophisticated": "Native ButtonDefinitions, MemorySettingsTab, NoSortSettingsTab and active language pack",
+    "traveler": "Native SortingButtons, MemoryWidget, UnsortablesWidget atlas regions and translation keys"
+  },
+  "checks": {
+    "management_native_two_mods_gui_2_3": "PASS",
+    "layout_dimensions_nonoverlap_translations": "PASS",
+    "inventory_conservation_memory_jei_persistence_placed_native": "PASS",
+    "visual_screenshots_inspected": [
+      "backpack-management-0-toolbar.png",
+      "backpack-management-1-toolbar.png"
+    ],
+    "production_build": "PASS",
+    "no_test_or_optional_mod_classes_bundled": "PASS"
+  },
+  "logs": [
+    "build/backpack-native-toolbar-test.log",
+    "build/backpack-native-toolbar-build.log"
+  ],
+  "previews": "docs/menu/previews/2026-10-01-backpack-native-toolbar",
+  "user_instance_replaced": false,
+  "untested": [
+    "Full user modpack and remote multiplayer",
+    "Physical Shift keyboard input; modifier branches matched against native sources",
+    "Upgrade-panel icon remapping outside this toolbar change"
+  ]
+}

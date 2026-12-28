@@ -1,0 +1,35 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-character-perk-fixes-20261001.jar",
+  "bytes": 374628247,
+  "sha256": "85e88d1508cfda133eab90904fd69824de8b3d05b6994b5ddf930eb54bd045e2",
+  "checks": {
+    "production_build": "PASS",
+    "armory_smoke": "PASS",
+    "armor_exchange_inventory_curio_vault": "PASS",
+    "armor_wrong_class_binding_curse_stale_destination": "PASS",
+    "owned_perk_nonheld_and_vault": "PASS",
+    "perk_stale_and_out_of_range": "PASS",
+    "actual_ui_armor_grid_left_equip_right_detail": "PASS",
+    "actual_ui_nonheld_perk_selection": "PASS",
+    "gui_2_3_visual_inspection": "PASS",
+    "chinese_source_coverage": 30790,
+    "stat_icons_packaged": 6,
+    "no_test_classes_in_jar": true
+  },
+  "logs": [
+    "build/character-repair-smoke.log",
+    "build/character-repair-build.log"
+  ],
+  "previews": "docs/menu/previews/2026-10-01-character-repair",
+  "user_instance_replaced": false,
+  "untested": [
+    "Complete user modpack",
+    "Remote multiplayer with two clients",
+    "All third-party armor renderers and armor appearance combinations"
+  ],
+  "notes": [
+    "Initial GUI 3 screenshot exposed vanilla entity scissor not following the themed pose; converted both character/progress to GUI coordinates and repeated the consolidated suite.",
+    "Candidate pool display removed; only instance-owned perks can be requested.",
+    "Partial D2 armor fixture keeps skin torso/legs visible; raw player rendering includes vanilla boots and Curios armor."
+  ]
+}

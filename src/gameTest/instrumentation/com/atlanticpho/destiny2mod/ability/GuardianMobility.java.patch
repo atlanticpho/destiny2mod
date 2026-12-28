@@ -1,0 +1,28 @@
+--- a/com/atlanticpho/destiny2mod/ability/GuardianMobility.java
++++ b/com/atlanticpho/destiny2mod/ability/GuardianMobility.java
+@@ -76,6 +76,25 @@
+             ||GuardianActionAuthority.tracking(p,GuardianActionAuthority.Channel.GLIDE)!=flight.packet
+             )return;
+         flight.glideForward=input.forward();flight.glideLeft=input.left();flight.inputSequence++;flight.inputTick=now;
++    }
++    /** Current actual server flight facts only. Never prepares a flight,
++     * advances physics, publishes input, or queries client presentation. */
++    public static Map<String,Object> flightSnapshot(ServerPlayer p){
++        var flight=FLIGHTS.get(p);
++        if(flight==null||flight.level!=p.serverLevel()||flight.kind!=GuardianClass.WARLOCK||!glide(flight.option.mode()))return Map.of();
++        var out=new LinkedHashMap<String,Object>();
++        out.put("entity",p.getId());out.put("level_identity",System.identityHashCode(flight.level));out.put("dimension",flight.level.dimension().location().toString());
++        out.put("actual_instance",flight.packet.instance());out.put("actual_start",flight.started);out.put("actual_duration",flight.packet.duration());out.put("actual_tick",p.level().getGameTime());
++        out.put("inventory_hash",flight.option.inventoryHash());out.put("guardian",flight.kind.name());out.put("element",flight.element.getSerializedName());out.put("style",glideStyle(flight.option.mode()).name());
++        out.put("authority_matches_flight",GuardianActionAuthority.tracking(p,GuardianActionAuthority.Channel.GLIDE)==flight.packet);
++        out.put("entry_known_movement",flight.enteredMovement);out.put("initial_commanded_velocity",flight.initial);
++        out.put("last_known_publication",flight.knownMovement);out.put("current_known_movement",p.getKnownMovement());out.put("commanded_velocity",flight.glideVelocity);
++        out.put("input_sequence",flight.inputSequence);out.put("input_tick",flight.inputTick);out.put("forward",flight.glideForward);out.put("left",flight.glideLeft);
++        out.put("command_tick",flight.commandTick);out.put("command_input_sequence",flight.commandInputSequence);out.put("command_forward",flight.commandForward);out.put("command_left",flight.commandLeft);
++        out.put("command_yaw",flight.commandYaw);out.put("command_pitch",flight.commandPitch);if(flight.commandMomentum!=null)out.put("command_momentum",flight.commandMomentum);
++        out.put("physics_origin",flight.nativeParameters==null?"retained_MC_adapter_tuning":"original_CD4510_with_explicit_MC_host_binding");
++        if(flight.nativeParameters!=null){out.put("native_parameters",flight.nativeParameters);out.put("entry_y",flight.enteredY);out.put("gravity_scale",flight.gravityScale);out.put("catch_applied_to_command",flight.catchApplied);out.put("native_world_gravity_per_tick",p.getGravity());out.put("fuel_ticks_MC_adapter",90);out.put("source_units_per_block_MC_adapter",1);out.put("super_glide_control_scale_MC_adapter",NativeWarlockSuperMovement.glideControl(p,1));out.put("super_glide_speed_scale_MC_adapter",NativeWarlockSuperMovement.glideCap(p,1));}
++        return Map.copyOf(out);
+     }
+     private static boolean eligible(ServerPlayer p){return eligible(p,false,GuardianLoadouts.current(p));}
+     private static boolean eligible(ServerPlayer p,boolean acceptedHunterBlink,GuardianLoadout loadout){return (acceptedHunterBlink?GuardianMovementEvents.canMaintainAirAction(p):GuardianMovementEvents.canAirJump(p))&&GuardianPlayerInstances.canPublish(p)&&!SourcePerkBridge.suppressed(p)&&!p.isSleeping()

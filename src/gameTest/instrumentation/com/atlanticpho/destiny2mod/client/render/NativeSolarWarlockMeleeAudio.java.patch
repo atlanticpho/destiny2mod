@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarWarlockMeleeAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarWarlockMeleeAudio.java
+@@ -16,6 +16,7 @@
+ 
+     /** Dispatch/lifecycle witness only; it is not proof of audible acceptance. */
+     public record SourceEvent(int owner,long cast,int sequence,int work,int sound,int entry,String callback,Float sourceElapsed){}
++    public static Consumer<SourceEvent> sourceEventProbe;
+     private final NativeSolarWarlockMeleePresentation.Cast cast;
+     private final NativeSolarMcAudioPlayback playback;
+ 
+@@ -25,7 +26,8 @@
+     }
+ 
+     private void event(String callback,Float elapsed){
+-
++        if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(cast.owner.getId(),cast.id.cast(),SOURCE.sequence(),
++            SOURCE.workIndex(),SOURCE.soundTag(),SOURCE.entryEvent(),callback,elapsed));
+     }
+ 
+     NativeSolarSequenceOwner.Callbacks callbacks(NativeSolarWarlockMeleePresentation.Phase phase,NativeThermiteSourceTimeline.Work work){

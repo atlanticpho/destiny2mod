@@ -1,0 +1,52 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFirstPersonFrame.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFirstPersonFrame.java
+@@ -22,7 +22,10 @@
+     private static WorldPose worldPose;
+     private static boolean worldIsolated;
+     public static long worldIsolations;
++    public static java.util.function.BiConsumer<BedrockGunModel,Boolean> worldPoseProbe;
++    public static java.util.function.Consumer<org.joml.Matrix4f> neutralHandParentProbe;
+     public record GuardianCameraSample(float depth,org.joml.Matrix4f before,org.joml.Matrix4f after) {}
++    public static java.util.function.Consumer<GuardianCameraSample> guardianCameraProbe;
+     public interface Scope extends AutoCloseable { @Override void close(); }
+     private static final Scope NOOP=()->{};
+     public static long evaluations, reused, cameraFrame = Long.MIN_VALUE, bodyFrame = Long.MIN_VALUE;
+@@ -77,7 +80,7 @@
+         float yaw=player.getViewYRot(partial)-net.minecraft.util.Mth.lerp(partial,player.yBobO,player.yBob);
+         pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-yaw*.1f));
+         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-pitch*.1f));
+-
++        if(neutralHandParentProbe!=null)neutralHandParentProbe.accept(pose.last().pose());
+     }
+     /** Apply one camera-space eye separation to arms, held props and captured
+      * sockets together. Conjugate through the actual hand parent: host bob or
+@@ -89,7 +92,10 @@
+         if(!before.isFinite()||Math.abs(before.determinant())<1e-8f)return;
+         var local=new org.joml.Vector3f(0,0,-depth).mulDirection(new org.joml.Matrix4f(before).invert());
+         pose.translate(local.x,local.y,local.z);
+-
++        if(guardianCameraProbe!=null){
++            var after=new org.joml.Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).mul(pose.last().pose());
++            guardianCameraProbe.accept(new GuardianCameraSample(depth,new org.joml.Matrix4f(before),after));
++        }
+     }
+     /** RenderHand already performs the normal cleanup. Only a skipped hand
+      * requires cleanup at the next prepare, avoiding a second bone traversal. */
+@@ -106,7 +112,7 @@
+         if(worldPose==null||worldPose.model!=model)worldPose=new WorldPose(model);
+         worldPose.save();worldIsolated=true;worldIsolations++;
+         model.cleanAnimationTransform();model.cleanCameraAnimationTransform();
+-
++        if(worldPoseProbe!=null)worldPoseProbe.accept(model,true);
+         return worldPose;
+     }
+     private static final class WorldPose implements Scope {
+@@ -140,7 +146,7 @@
+                 }
+                 model.getCameraAnimationObject().rotationQuaternion.set(camera);
+                 var constraint=model.getConstraintObject();if(constraint!=null){constraint.rotationConstraint.set(rotation);constraint.translationConstraint.set(translation);}
+-
++                if(worldPoseProbe!=null)worldPoseProbe.accept(model,false);
+             }finally{worldIsolated=false;}
+         }
+     }

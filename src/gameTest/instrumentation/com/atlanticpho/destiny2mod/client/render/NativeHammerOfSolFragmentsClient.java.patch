@@ -1,0 +1,25 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolFragmentsClient.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHammerOfSolFragmentsClient.java
+@@ -12,8 +12,9 @@
+ public final class NativeHammerOfSolFragmentsClient {
+  private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,State>> CASTS=new LinkedHashMap<>();private static ClientLevel level;
+  private static final Map<NativeSolarGrenadeOwner.Identity,Map<Integer,Integer>> REQUESTS=new LinkedHashMap<>();
++ private static final Map<NativeSolarGrenadeOwner.Identity,List<Map<String,Object>>> RETIRED=new LinkedHashMap<>();
+  private static final class State {final Map<Integer,HammerOfSolFragmentPacket> packets=new LinkedHashMap<>();boolean born,removed;Vec3 actualLast,actualVelocity;}
+- static void sync(){var l=Minecraft.getInstance().level;if(level!=l){CASTS.clear();REQUESTS.clear();level=l;}}
++ static void sync(){var l=Minecraft.getInstance().level;if(level!=l){CASTS.clear();REQUESTS.clear();RETIRED.clear();level=l;}}
+  public static void receive(HammerOfSolFragmentPacket p){sync();if(level==null||p.ownerId()<0||p.castIdentity()<=0||p.parentOrdinal()<0||p.parentProjectile()<0||p.fragmentOrdinal()<0||p.fragmentOrdinal()>=4||p.entityId()<0||p.phase()<0||p.phase()>2||p.serverTick()<0||p.serverPublishedTick()<p.serverTick()||!finite(p.position())||!finite(p.velocitySource())||!finite(p.perpendicularMc()))return;
+   if((p.selectedWork()!=7&&p.selectedWork()!=8)||!Float.isFinite(p.parentElapsedSeconds())||p.parentElapsedSeconds()<0||(p.parentElapsedSeconds()<com.atlanticpho.destiny2mod.ability.NativeHammerOfSolFragmentSource.CONTACT_ELAPSED_THRESHOLD?7:8)!=p.selectedWork())return;
+   var id=new NativeSolarGrenadeOwner.Identity(p.ownerId(),p.castIdentity());if(!CASTS.containsKey(id)&&CASTS.size()>=256)retire(CASTS.keySet().iterator().next());var s=CASTS.computeIfAbsent(id,k->new LinkedHashMap<>()).computeIfAbsent(p.entityId(),k->new State());
+@@ -49,8 +50,9 @@
+   return List.of(new NativeSolarWork33.Pose(q,new float[]{(float)p.x,(float)p.y,(float)p.z,1}));
+  }
+  static float[] motion(NativeHammerOfSolPresentation.Phase phase){var s=CASTS.getOrDefault(phase.cast.id,Map.of()).get(phase.projectileId);if(s==null)throw new IllegalStateException("Actual own fragment state required");var born=s.packets.get(HammerOfSolFragmentPacket.BORN);var e=level.getEntity(phase.projectileId);Vec3 v;if(e instanceof NativeHammerOfSolFragmentEntity actual&&actual.castIdentity()==phase.cast.id.cast()&&actual.ownerId()==phase.cast.id.owner()){v=actual.getDeltaMovement();s.actualVelocity=v;}else if(s.actualVelocity!=null)v=s.actualVelocity;else v=com.atlanticpho.destiny2mod.ability.NativeHammerOfSolFragmentSource.mc(born.velocitySource()).scale(1/(20.*com.atlanticpho.destiny2mod.ability.NativeSkillMetric.SOURCE_UNITS_PER_BLOCK));var source=phase.cast.space.vectorFromMc(v.scale(20));return new float[]{(float)source.x,(float)source.y,(float)source.z,0};}
+- static void retire(NativeSolarGrenadeOwner.Identity id){CASTS.remove(id);REQUESTS.remove(id);}
+-    static void clear(){CASTS.clear();REQUESTS.clear();level=null;}
++ public static List<Map<String,Object>> diagnostic(NativeSolarGrenadeOwner.Identity id){if(!CASTS.containsKey(id))return RETIRED.getOrDefault(id,List.of());return CASTS.get(id).entrySet().stream().map(e->Map.<String,Object>of("entity",e.getKey(),"born_admitted",e.getValue().born,"removed_admitted",e.getValue().removed,"actual_last",String.valueOf(e.getValue().actualLast),"source_requested_work",REQUESTS.getOrDefault(id,Map.of()).getOrDefault(e.getValue().packets.values().iterator().next().parentProjectile(),-1),"packets",List.copyOf(e.getValue().packets.values()))).toList();}
++ @SuppressWarnings("unchecked") public static List<HammerOfSolFragmentPacket> diagnosticPackets(NativeSolarGrenadeOwner.Identity id){return diagnostic(id).stream().flatMap(r->((List<HammerOfSolFragmentPacket>)r.get("packets")).stream()).toList();}
++ static void retire(NativeSolarGrenadeOwner.Identity id){if(CASTS.containsKey(id)){RETIRED.put(id,diagnostic(id));while(RETIRED.size()>256)RETIRED.remove(RETIRED.keySet().iterator().next());}CASTS.remove(id);REQUESTS.remove(id);}static void clear(){CASTS.clear();REQUESTS.clear();RETIRED.clear();level=null;}
+  private static boolean finite(Vec3 v){return Double.isFinite(v.x)&&Double.isFinite(v.y)&&Double.isFinite(v.z);}
+  private NativeHammerOfSolFragmentsClient(){}
+ }

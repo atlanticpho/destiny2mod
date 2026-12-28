@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulAttackActions.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulAttackActions.java
+@@ -10,7 +10,7 @@
+ public final class NativeBurningMaulAttackActions {
+     public record Attack(long parent,long identity,long start,int action,int duration,boolean secondary,String request,boolean upwardContact,int sourceArray) {}
+     private static final Map<ServerPlayer,Attack> ACTIVE=new WeakHashMap<>();
+-
++    private static final Map<Long,List<Attack>> DIAGNOSTIC=new LinkedHashMap<>();
+     public static boolean busy(ServerPlayer owner){
+         var a=ACTIVE.get(owner);return a!=null&&owner.level().getGameTime()<a.start()+a.duration();
+     }
+@@ -37,10 +37,13 @@
+             com.atlanticpho.destiny2mod.network.BurningMaulActorPacket.START,
+             action==183?0x80C2F312:0x80C2F32B,0,owner.position(),owner.getLookAngle(),new net.minecraft.world.phys.Vec3(0,1,0));
+         NativeBurningMaulHitActions.begin(owner,attack);
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){
++            DIAGNOSTIC.computeIfAbsent(parent,k->new ArrayList<>()).add(attack);
++            while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         GuardianActionAuthority.send(owner,packet);return packet;
+     }
+-
++    public static List<Attack> diagnostic(long parent){return List.copyOf(DIAGNOSTIC.getOrDefault(parent,List.of()));}
+     public static void ended(ServerPlayer owner,long parent){
+         var attack=ACTIVE.get(owner);if(attack==null||attack.parent()!=parent)return;
+         ACTIVE.remove(owner);

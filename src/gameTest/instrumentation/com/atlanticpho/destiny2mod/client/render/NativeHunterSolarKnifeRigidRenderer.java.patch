@@ -1,0 +1,35 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifeRigidRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterSolarKnifeRigidRenderer.java
+@@ -7,20 +7,26 @@
+  * Model/world orientation and two-source-units/block are explicit MC bridges. */
+ final class NativeHunterSolarKnifeRigidRenderer {
+ 
+-
++    record Attempt(long frame,long tick,long cast,int ordinal,int projectile,net.minecraft.world.phys.Vec3 point,net.minecraft.world.phys.Vec3 camera,
++                   double distance,boolean ownerFirstPerson,boolean skippedNearCamera,boolean materialActive,boolean transparent,boolean drawPathCompleted,double sourceSeconds,
++            long actualServerReleaseTick,long currentlyReceivedServerContactTick,int clientCarrierAgeTicks,
++            net.minecraft.world.phys.Vec3 actualClientCarrierPosition,net.minecraft.world.phys.Vec3 actualInterpolatedClientCarrierPosition,
++            boolean clientPredictionHeld,net.minecraft.world.phys.Vec3 clientPredictionPoint) {}
++    private static final Map<Long,ArrayDeque<Attempt>> RECENT=new LinkedHashMap<>();
++    static List<Attempt> diagnosticAttempts(long cast){var rows=RECENT.get(cast);return rows==null?List.of():List.copyOf(rows);}
++    private static void diagnostic(NativeHunterSolarKnifePresentation.Phase phase,net.minecraft.world.phys.Vec3 point,boolean ownerFirstPerson,boolean skipped,boolean transparent,boolean complete){
++        if(!Boolean.getBoolean("destiny2mod.hunterSolarKnifeFullHarness"))return;var mc=net.minecraft.client.Minecraft.getInstance();var camera=mc.gameRenderer.getMainCamera().getPosition();var rows=RECENT.computeIfAbsent(phase.cast.id.cast(),k->new ArrayDeque<>());var release=phase.cast.event(1,phase.ordinal);var contact=phase.cast.event(3,phase.ordinal);var carrier=mc.level.getEntity(phase.projectileId);var knife=carrier instanceof com.atlanticpho.destiny2mod.entity.GuardianSkillProjectileEntity k?k:null;rows.addLast(new Attempt(GuardianPoseSockets.frame(),mc.level.getGameTime(),phase.cast.id.cast(),phase.ordinal,phase.projectileId,point,camera,point.distanceTo(camera),ownerFirstPerson,skipped,phase.materialActive,transparent,complete,phase.cast.simulationTime,release==null?-1:release.serverTick(),contact==null?-1:contact.serverTick(),carrier==null?-1:carrier.tickCount,carrier==null?null:carrier.position(),carrier==null?null:carrier.getPosition(mc.getTimer().getGameTimeDeltaPartialTick(false)),knife!=null&&knife.clientKnifePredictionHeld(),knife==null?null:knife.clientKnifePredictionPoint()));while(rows.size()>32)rows.removeFirst();while(RECENT.size()>64)RECENT.remove(RECENT.keySet().iterator().next());
++    }
+     static void frame(NativeHunterSolarKnifePresentation.Cast cast,NativeSolarMcMeshRenderer meshes,
+             NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets targets,
+             NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException{
+         for(var phase:cast.phases){if(phase.scope!=1||phase.stopped)continue;var poses=phase.mcPose();if(poses.isEmpty())continue;var pose=poses.getFirst();
+-            var mc=net.minecraft.client.Minecraft.getInstance();
+-            if(mc.options.getCameraType().isFirstPerson()&&mc.getCameraEntity()==cast.owner){
+-                var p=pose.positionScale();
+-                if(mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(cast.space.positionToMc(new net.minecraft.world.phys.Vec3(p[0],p[1],p[2])))<.75*.75)continue;
+-            }
++            var mc=net.minecraft.client.Minecraft.getInstance();var p=pose.positionScale();var point=cast.space.positionToMc(new net.minecraft.world.phys.Vec3(p[0],p[1],p[2]));boolean ownerFirstPerson=mc.options.getCameraType().isFirstPerson()&&mc.getCameraEntity()==cast.owner;if(ownerFirstPerson&&mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(point)<.75*.75){diagnostic(phase,point,true,true,transparent,false);continue;}
+             var hex=java.util.HexFormat.of().withUpperCase();
+             var inputs=new LinkedHashMap<String,float[]>();for(var row:phase.channels().rows()){var value=row.value();inputs.put(hex.toHexDigits(row.name()),new float[]{Float.intBitsToFloat(value.xBits()),Float.intBitsToFloat(value.yBits()),Float.intBitsToFloat(value.zBits()),Float.intBitsToFloat(value.wBits())});}
+             java.util.Map<Integer,String> additional=java.util.Map.of();if(phase.materialActive){var clock=Objects.requireNonNull(phase.materialClock);float remaining=NativeSolarWorkClock.ticksToSeconds(clock.remainingTicks);float age=clock.selectedDuration>0?Math.clamp(1-remaining/clock.selectedDuration,0,1):0;var selected=NativeHunterSolarKnifeModelSources.selected(cast.resource().assets(),phase.sequence);NativeSolarMcFrameBindings.scalar(inputs,"44:0:float",age);NativeSolarMcFrameBindings.scalar(inputs,"44:1:float",selected.strength().evaluateScalar(age));additional=java.util.Map.of(7,selected.material());}
+             meshes.rigidSource(cast.profile.model(),pose,inputs,additional,shared,targets,scene,transparent,null);
++            diagnostic(phase,point,ownerFirstPerson,false,transparent,true);
+         }
+     }
+     private NativeHunterSolarKnifeRigidRenderer(){}

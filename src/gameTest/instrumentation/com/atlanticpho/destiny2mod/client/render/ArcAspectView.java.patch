@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/ArcAspectView.java
++++ b/com/atlanticpho/destiny2mod/client/render/ArcAspectView.java
+@@ -17,6 +17,8 @@
+     private static final Map<Player,ArcAspectEvent> actions=new IdentityHashMap<>();
+     private static final Map<Long,ArcAspectEvent> actors=new HashMap<>();
+     private static ClientLevel world;
++    public static java.util.function.Consumer<ArcAspectEvent> probe;
++    public static java.util.function.Consumer<Boolean> glareProbe;
+     private static String clip(Kind k){
+         return switch(k){
+             case ASCEND -> "arc_aspects/80a8acd6";
+@@ -33,7 +35,7 @@
+     public static void receive(ArcAspectEvent e){
+         level(Minecraft.getInstance().level);
+         if(world==null||!(world.getEntity(e.owner()) instanceof AbstractClientPlayer p)||!p.getUUID().equals(e.uuid()))return;
+-
++        if(probe!=null)probe.accept(e);
+         if(e.kind()==Kind.STOP||e.kind()==Kind.SHIELD_BROKEN){
+             var prev=actors.remove(e.id());
+             actions.computeIfPresent(p,(key,v)->v.id()==e.id()?null:v);

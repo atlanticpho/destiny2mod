@@ -1,0 +1,53 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-management.jar",
+  "bytes": 368551226,
+  "sha256": "0af6c32b40d019e6b77beb6ec50415ce851ab90cf8fa1cbea126d3b2ed0e42ee",
+  "checks": {
+    "management_and_ghost_samples": {
+      "log": "build/backpack-management-final-ui.log",
+      "scope": "Both native mods: toolbar sorting and sort modes, bulk transfer conservation, memory/drag/no-sort, all-pages edit, JEI visible source list plus registered item/fluid/memory ghost targets, reopen persistence, stale/out-of-range requests, ground native screens, GUI 2/3",
+      "marker": "[BackpackManagementSmoke] PASS",
+      "result": "PASS"
+    },
+    "jei_recipe_transfer": {
+      "log": "build/backpack-management-release-check.log",
+      "marker": "[BackpackJeiSmoke] PASS",
+      "result": "PASS"
+    },
+    "existing_backpack_regression": {
+      "log": "build/backpack-management-final.log",
+      "marker": "[BackpackSmoke] PASS",
+      "result": "PASS"
+    },
+    "no_optional_mods": {
+      "log": "build/backpack-management-no-optional.log",
+      "marker": "[MenuSmoke] PASS",
+      "result": "PASS"
+    },
+    "production_build": {
+      "log": "build/backpack-management-production.log",
+      "marker": "BUILD SUCCESSFUL",
+      "result": "PASS"
+    },
+    "artifact_classes": {
+      "management_packet_present": true,
+      "optional_or_test_classes": 0,
+      "result": "PASS"
+    }
+  },
+  "corrected_during_consolidated_verification": [
+    "Native settings reload and slot-info sync added so memory and no-sort changes appear immediately.",
+    "Void fluid adapter accesses the native anonymous container override; retains native item/fluid exclusivity.",
+    "Ground fixture waits for block-entity contents synchronization before native interaction; native zero-slot auto-close was expected in the unsynchronized fixture.",
+    "JEI source-list area added and checked; small-GUI toolbar uses compact labels; footer fits before JEI search field."
+  ],
+  "previews": "docs/menu/previews/2026-10-01-backpack-management",
+  "user_instance_replaced": false,
+  "rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "untested": [
+    "Full user modpack",
+    "Remote multiplayer server",
+    "Every third-party custom recipe",
+    "Physical mouse drag end-to-end; integration tests invoke JEI runtime-registered targets and validate native packets/persistence"
+  ]
+}

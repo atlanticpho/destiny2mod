@@ -1,0 +1,12 @@
+--- a/com/atlanticpho/destiny2mod/mixin/client/NativeSoundParametersMixin.java
++++ b/com/atlanticpho/destiny2mod/mixin/client/NativeSoundParametersMixin.java
+@@ -28,5 +28,8 @@
+         });
+         return true;
+     }
+-
++    @Override public boolean destiny2mod$probePlaying(SoundInstance sound,java.util.function.Consumer<Boolean> result){
++        var channel=instanceToChannel.get(sound);if(channel==null)return false;
++        channel.execute(actual->result.accept(actual.playing()));return true;
++    }
+ }

@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/enemy/fallen/FallenAssets.java
++++ b/com/atlanticpho/destiny2mod/enemy/fallen/FallenAssets.java
+@@ -87,6 +87,8 @@
+         }
+         return new Bank(names,Map.copyOf(clips),bones);
+     }
++    private static final Map<String,Integer> SOURCE_READS=new java.util.concurrent.ConcurrentHashMap<>();
++    public static Map<String,Integer> sourceReads(){return Map.copyOf(SOURCE_READS);}
+     private static final class Holder {
+         static final Map<String,Variant> VARIANTS=loadVariants();
+         static final Map<String,Bank> BANKS=new java.util.concurrent.ConcurrentHashMap<>();
+@@ -104,7 +106,7 @@
+     public static Bank bank(String species) {return Objects.requireNonNull(Holder.BANKS.get(species),species);}
+     private static Reader reader(String name,boolean gzip) throws IOException {
+         InputStream in=FallenAssets.class.getResourceAsStream("/data/destiny2mod/fallen/"+name);
+-        if(in==null)throw new FileNotFoundException(name);
++        if(in==null)throw new FileNotFoundException(name);SOURCE_READS.merge(name,1,Integer::sum);
+         try {return new InputStreamReader(gzip?new GZIPInputStream(in):in,StandardCharsets.UTF_8);}
+         catch(IOException | RuntimeException failure){try{in.close();}catch(IOException close){failure.addSuppressed(close);}throw failure;}
+     }

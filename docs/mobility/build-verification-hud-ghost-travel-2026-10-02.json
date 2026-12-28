@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-ghost-travel-sparrow-hud-20261002.jar",
+  "bytes": 338459342,
+  "sha256": "037f1427ae79c25fcc9d84200d07b499ea78a0277084328eb28e1c768e231d9b",
+  "verified": [
+    "Normal and Iris + ComplementaryUnbound_r5.7.1 Ghost flows",
+    "Actual hand departure captured; beam absent during flight/entry; scan_loop reached",
+    "Sparrow shader flow and final normal riding flow",
+    "Actual riding and driving HUD screenshots inspected",
+    "Final normal build; new classes and mixin present; no gameTest fixtures",
+    "Artist BB and rider pose hashes unchanged"
+  ],
+  "logs": [
+    {
+      "path": "build\\ghost-travel-hud-verified.log",
+      "sha256": "81db399638aa2347bd37f2e130df47f53f3b21d065a3bc47f118ef6c565cdecc"
+    },
+    {
+      "path": "build\\sparrow-hud-final-smoke.log",
+      "sha256": "029700fa97e09d4513761225ae7e74c51cc35e5b9609bd4beb26b401cbcdd304"
+    },
+    {
+      "path": "build\\ghost-travel-hud-release.log",
+      "sha256": "7da50d52ec546755f2151ff5a8c405c1768731c234d1d4eaea3a468b6f809f58"
+    }
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "previous_release_difference": {
+    "removed_entries": [
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_alpha.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_color.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_emission.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_metal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_normal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_baked_rough.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_1946491241_base_normal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_alpha.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_color.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_emission.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_metal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_normal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_baked_rough.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_2907129557_base_normal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_alpha.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_color.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_emission.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_metal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_normal.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_baked_rough.png",
+      "assets/destiny2_gunpack/textures/gun/uv/weapon_3504336176_base_normal.png"
+    ],
+    "reason": "Existing workspace gun texture migration; current replacement texture set verified present, no source JSON/Java references to removed names found. Unrelated assets were not restored."
+  },
+  "not_claimed": [
+    "All shader packs",
+    "Dedicated multiplayer visual session",
+    "Native D2 engine scheduling parity"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-ghost-drag.jar",
+  "bytes": 368553508,
+  "sha256": "3ce83a98078233aad6383317600eaf40ff65f31a33bfbdd1dfea77dee0a4be93",
+  "checks": {
+    "ghost_drag_events": {
+      "log": "build/backpack-ghost-drag-verified.log",
+      "marker": "[BackpackGhostDragSmoke] PASS",
+      "result": "PASS"
+    },
+    "management_and_ground_native": {
+      "log": "build/backpack-ghost-drag-final.log",
+      "marker": "[BackpackManagementSmoke] PASS",
+      "result": "PASS"
+    },
+    "jei_recipe_transfer": {
+      "log": "build/backpack-ghost-drag-final.log",
+      "marker": "[BackpackJeiSmoke] PASS",
+      "result": "PASS"
+    },
+    "no_optional_mods": {
+      "log": "build/backpack-ghost-drag-no-optional.log",
+      "marker": "[MenuSmoke] PASS",
+      "result": "PASS"
+    },
+    "production_build": {
+      "log": "build/backpack-ghost-drag-production.log",
+      "marker": "BUILD SUCCESSFUL",
+      "result": "PASS"
+    },
+    "artifact_classes": {
+      "optional_or_test_classes": 0,
+      "result": "PASS"
+    }
+  },
+  "scope": [
+    "Actual NeoForge press, drag, wheel and release events through JEI 19.38.0.367, not direct target callbacks",
+    "SophisticatedBackpacks 3.26.6.2174 + Core 1.5.2.2343; TravelersBackpack 10.1.39; both at GUI 2 and 3",
+    "Native item replacement, real-storage rejection, stationary clicks, memory crossing without painting, moving cached highlights, hidden fluid target revealed by scrolling, water bucket fluid sample, void item/fluid mutual exclusion both directions, resize cancellation, reopen persistence and item conservation"
+  ],
+  "verification_notes": [
+    "JEI returns the same exact-class ghost handler twice; reuse the same drag session and consume it once.",
+    "Test fixture was corrected to locate the native filter slots rather than the preceding tag-selection slot, and to page the real JEI list for pure fluid entries.",
+    "The combined regression log contains an earlier ghost fixture failure; final ghost results are in backpack-ghost-drag-verified.log. The recipe and management regressions in the combined log passed against the final production code."
+  ],
+  "previews": "docs/menu/previews/2026-10-01-backpack-ghost-drag",
+  "user_instance_replaced": false,
+  "rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+  "untested": [
+    "Manual physical-mouse acceptance in the full user modpack",
+    "Remote multiplayer server",
+    "Other recipe-viewer mods or versions"
+  ]
+}

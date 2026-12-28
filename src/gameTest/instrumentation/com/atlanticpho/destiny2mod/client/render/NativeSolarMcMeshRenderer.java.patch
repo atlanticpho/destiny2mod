@@ -1,0 +1,238 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcMeshRenderer.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcMeshRenderer.java
+@@ -141,6 +141,7 @@
+     private final MeshStream captured=new MeshStream(NativeSolarMcMeshRenderer::capturedLayout);
+     private static final int[] QUAD_ORDER={0,1,2,0,2,3};
+     private SurfaceProgram surfaceProgram;
++    private final java.util.Set<String> rigidDiagnosticCaptures=new java.util.HashSet<>();
+ 
+     /** Source-owned rigid parts for additional basic skills. An optional
+      * 16-float affine matrix is an explicit MC fit; source decompression/UV
+@@ -360,9 +361,32 @@
+             }
+         }
+         if(!transparent){
++            if(Boolean.getBoolean("destiny2mod.tripmineGrenadeFullHarness")&&System.getProperty("destiny2mod.solarGrenadeDiagnosticCase","").equals("worldspace")&&cast.field!=null)
++                diagnoseRigidWorld(cast,modelPose,shared,opaque.normal());
+             targets.refreshRasterDepth(shared.values().camera());composeSurface(targets,scene,opaque,true);}
+     }
+-
++    /** Actual model-only MRT pixels, before particles/bloom; four translated
++     * camera views in the paid fixture. This is a regression diagnostic. */
++    private void diagnoseRigidWorld(NativeTripmineGrenadePresentation.Cast cast,NativeSolarWork33.Pose pose,
++            NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets.Target normal)throws IOException {
++        long age=Minecraft.getInstance().level.getGameTime()-cast.field.serverTick();int view=age<25?0:age<45?1:age<65?2:3;
++        if(age<new int[]{8,32,52,72}[view]||age>=80||!rigidDiagnosticCaptures.add(cast.id+":"+view))return;
++        var folder=Minecraft.getInstance().gameDirectory.toPath().resolve("tripmine-development-diagnostic")
++            .resolve(System.getProperty("destiny2mod.solarGrenadeDiagnosticLabel","run1")).resolve("worldspace");
++        java.nio.file.Files.createDirectories(folder);int bound=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
++        int minX=normal.width(),minY=normal.height(),maxX=-1,maxY=-1,count=0;
++        try(var image=new com.mojang.blaze3d.platform.NativeImage(normal.width(),normal.height(),false)){
++            GL11.glBindTexture(GL11.GL_TEXTURE_2D,normal.view().texture());image.downloadTexture(0,false);image.flipY();
++            image.writeToFile(folder.resolve("rigid_model_only_view_"+view+"_age_"+age+".png"));
++            for(int y=0;y<normal.height();y++)for(int x=0;x<normal.width();x++)if((image.getPixelRGBA(x,y)&0x00ffffff)!=0){count++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
++        }finally{GL11.glBindTexture(GL11.GL_TEXTURE_2D,bound);}
++        float[] p=pose.positionScale();var clip=new org.joml.Vector4f(p[0],p[1],p[2],1).mul(new org.joml.Matrix4f().set(shared.values().camera().sourceClipFromWorld()));
++        float x=(clip.x/clip.w+1)*normal.width()/2f,y=(1-clip.y/clip.w)*normal.height()/2f;
++        var row=new JsonObject();row.addProperty("view",view);row.addProperty("field_age",age);row.addProperty("world_anchor",cast.field.position().toString());
++        row.addProperty("camera",Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().toString());row.addProperty("normal_pixels",count);row.addProperty("pixel_bounds",minX+","+minY+","+maxX+","+maxY);row.addProperty("projected_anchor",x+","+y);row.addProperty("development_diagnostic",true);
++        java.nio.file.Files.writeString(folder.resolve("rigid_world_pixels.jsonl"),row+"\n",java.nio.file.StandardOpenOption.CREATE,java.nio.file.StandardOpenOption.APPEND);
++        if(count<2||clip.w<=0||x<minX-24||x>maxX+24||y<minY-24||y>maxY+24)throw new IllegalStateException("Rigid source model did not rasterize at its actual MC world anchor: "+row);
++    }
+     /** Distinct source main/drone model streams follow their own real entities. */
+     void rigidSwarm(NativeSwarmGrenadePresentation.Cast cast,NativeSolarMcSharedBindings.Frame shared,
+             NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException {
+@@ -442,6 +466,24 @@
+         }
+         vb.put("C_cb1",rigidRows);
+         vb.put("C_cb12",NativeSolarMcFrameBindings.rigidModelVertexRows(shared.values()));
++        boolean proximityDiagnostic=NativeProximityKnifeRigidDiagnostic.wanted(model.source(),tag);
++        boolean maulStreakDiagnostic=NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC&&NativeBurningMaulStreakDiagnostic.heldWanted(model.source(),tag);
++        boolean hunterHeldDiagnostic=NativeHunterHeldGeometryDiagnostic.wanted(model.source(),tag);
++        boolean hammerLayerDiagnostic=NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC&&NativeHammerOfSolLayerDiagnostic.rigidWanted(model.source(),part,tag);
++        var hammerColourDiagnostic=NativeSolarMaterialGl.HAMMER_LAYER_DIAGNOSTIC?NativeHammerOfSolLayerDiagnostic.beforeRigid(model.source(),mesh.source(),part,tag,submittedStage,output):null;
++        NativeHammerOfSolAsyncSamples.Probe hammerSamples;
++        try{hammerSamples=NativeHammerOfSolAsyncSamples.begin(model.source(),mesh.source(),part,tag,submittedStage,material.pipeline(),vao(mesh,material),output);}catch(IOException error){throw new java.io.UncheckedIOException(error);}
++        boolean goldenDiagnostic=goldenSkin&&NativeHunterGoldenGpuObserver.wanted(part,tag);
++        java.util.function.Consumer<NativeSolarOwnedMaterialBindings.BoundStage> diagnostic=goldenDiagnostic||proximityDiagnostic||hunterHeldDiagnostic||hammerLayerDiagnostic||hammerColourDiagnostic!=null||hammerSamples!=null?bound->{
++            if(goldenDiagnostic)NativeHunterGoldenGpuObserver.record(assets,mesh.source(),part,tag,shared.values(),bound,material.pipeline(),mesh.vb0(),mesh.vb1(),mesh.indices(),mesh.skin(),output);
++            if(proximityDiagnostic)NativeProximityKnifeRigidDiagnostic.record(assets,mesh.source(),part,shared.values(),bound,targets.width(),targets.height());
++            if(hunterHeldDiagnostic)NativeHunterHeldGeometryDiagnostic.record(assets,mesh.source(),part,shared.values(),bound,targets,output);
++            if(hammerLayerDiagnostic)try{NativeHammerOfSolLayerDiagnostic.rigid(model.source(),mesh.source(),part,tag,bound);}catch(IOException error){throw new java.io.UncheckedIOException(error);}
++            if(hammerColourDiagnostic!=null)NativeHammerOfSolLayerDiagnostic.rigidBound(hammerColourDiagnostic,bound);
++            NativeHammerOfSolAsyncSamples.bound(hammerSamples,bound);
++        }:null;
++        boolean originalDrawSucceeded=false;
++        if(maulStreakDiagnostic)NativeBurningMaulStreakDiagnostic.selectHeld(model.source(),part,tag);
+         var pixelRows=shared.values().pixelBuffers();
+         // The pickup VS passes the packed position through TEXCOORD5. Its
+         // PS multiplies the Z lane by the same model decode scale cb1[5].w.
+@@ -449,7 +491,10 @@
+             pixelRows=new HashMap<>(pixelRows);
+             pixelRows.put("C_cb1",rigidRows);
+         }
+-        draw(material,mainViewStates(submittedStage),scalars,vb,pixelRows,resources,targets,output,vao(mesh,material),part.get("primitive_type").getAsInt(),part.get("index_count").getAsInt(),2L*part.get("index_offset").getAsInt(),false,targets.depthFormat() );
++        try{draw(material,mainViewStates(submittedStage),scalars,vb,pixelRows,resources,targets,output,vao(mesh,material),part.get("primitive_type").getAsInt(),part.get("index_count").getAsInt(),2L*part.get("index_offset").getAsInt(),false,targets.depthFormat(),diagnostic);originalDrawSucceeded=true;}
++        finally{NativeHammerOfSolAsyncSamples.end(hammerSamples,originalDrawSucceeded);if(maulStreakDiagnostic)NativeBurningMaulStreakDiagnostic.afterDraw();}
++        try{NativeHammerOfSolGpuVertexReplay.afterDraw(model.source(),mesh.source(),part,tag,submittedStage,material.pipeline(),vao(mesh,material));}catch(IOException error){throw new java.io.UncheckedIOException(error);}
++        try{if(hammerColourDiagnostic!=null)NativeHammerOfSolLayerDiagnostic.afterRigid(hammerColourDiagnostic,output);}catch(IOException error){throw new java.io.UncheckedIOException(error);}
+     }
+ 
+     NativeSolarMcMeshRenderer(NativeSolarSourceAssets assets,NativeSolarMaterialGl device,
+@@ -969,11 +1014,12 @@
+         var surface=NativeSolarMcMeshCapture.current(player,view);if(surface==null)return 0;
+         var material=preparedMaterial(tag);
+         var current=posedSurfaceFrame(shared,space,targets,firstPerson);
++        double[] actualReconstructionError=actualSurfaceFrame!=null&&actualSurfaceFrame.feedbackEnabled()?new double[1]:null;
+         if(actualSurfaceFrame!=null)return drawSongBindSurface(player,space,tag,actualInputs,current,shared.resources(),targets,scene,
+                 firstPerson,surface,actualSurfaceFrame,material);
+         // MC attachment of Sentinel's active Work 40 to its mounted shield.
+         var shield=!firstPerson&&tag.equals("80A5BABC")?NativeVoidShieldMaterial.current(player):null;
+-        var vertices=capturedVertices(space,surface,actualSurfaceFrame,shield);
++        var vertices=capturedVertices(space,surface,actualSurfaceFrame,actualMcObjectRows,actualReconstructionError,shield);
+         var scalars=NativeRenderBindings.duringBind(current.scalarProviders(),actualInputs);
+         var vertex=new HashMap<>(current.vertexBuffers());
+         var sourceRoute=route(tag,7,true);int rigidRows=sourceRoute.rigidRows();
+@@ -1005,8 +1051,17 @@
+         if(sourceRoute.rigidClipOffset())vertex.put("C_cb12",NativeSolarMcFrameBindings.rigidModelVertexRows(current));
+         var resources=new HashMap<>(shared.resources());resources.putAll(material.textures());
+         var passStates=firstPerson?BODY_FP:BODY_TP;
++        var actualFrame=current;
++        java.util.function.Consumer<NativeSolarOwnedMaterialBindings.BoundStage> diagnostic=
++                tag.equals("80C3A6F1")&&Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness")
++                ?bound->NativeProximityKnifeTargetSurface.recordFinalProjection(player,space,surface,actualFrame,bound):null;
++        var replay=NativeSolarDrawReplay.begin(player.getUUID(),firstPerson,tag,vertices,targets,scene);
++        try{
+             draw(material,passStates,scalars,vertex,pixel,resources,targets,targets.framebuffer(List.of(scene),true),
+-                    uploadCaptured(vertices,material),3,vertices.remaining()/64,0,true,targets.depthFormat());
++                    uploadCaptured(vertices,material),3,vertices.remaining()/64,0,true,targets.depthFormat(),diagnostic);
++        }finally{NativeSolarDrawReplay.end(replay);}
++        if(actualReconstructionError!=null)NativeSongOfFlamePaidBodySurface.recordSurfaceDraw(
++                actualSurfaceFrame,firstPerson,vertices.remaining()/64,actualReconstructionError[0],pixel.get("C_cb12")[53]);
+         return vertices.remaining()/64;
+     }
+     /** Main-view source G-buffer material on the same captured body used by
+@@ -1021,7 +1076,7 @@
+         var surface=NativeSolarMcMeshCapture.current(player,view);if(surface==null)return 0;
+         var material=Objects.requireNonNull(materials.get(tag),"Source body material must be prepared before draw");
+         var current=posedSurfaceFrame(shared,space,targets,firstPerson);
+-        var vertices=capturedVertices(space,surface,null,null);
++        var vertices=capturedVertices(space,surface,null,null,null);
+         var sourceRoute=route(tag,0,true);
+         var scalars=NativeRenderBindings.duringBind(current.scalarProviders(),actualInputs);
+         var vertex=new HashMap<>(current.vertexBuffers());
+@@ -1067,21 +1122,27 @@
+             batches=NativeSolarMcBindSurface.surfaceBatches(batches);
+         var route=route(tag,7,true);var scalars=NativeRenderBindings.duringBind(current.scalarProviders(),actualInputs);
+         var resources=new HashMap<>(sharedResources);resources.putAll(material.textures());
+-        int total=0;
++        int total=0,bind=0,legacy=0,commands=0,uvSurfaceVertices=0,uvSurfaceCommands=0;double maximumError=0;
+         var passStates=firstPerson?BODY_FP:BODY_TP;
+         var instances=binder.instances(scalars,resources);
+         var clip=route.rigidClipOffset()?NativeSolarMcFrameBindings.rigidModelVertexRows(current):null;
+-        for(var batch:batches){
++        var replay=NativeSolarDrawReplay.beginBatch(player.getUUID(),firstPerson,tag,targets,scene);
++        try{for(var batch:batches){
+             float[] rows=batch.objectRows();
+             float[] rigid=java.util.Arrays.copyOf(rows,route.rigidRows()*4);
+             var vertex=NativeRenderBindings.duringBind(current.vertexBuffers(),clip==null
+                     ?Map.of("C_cb1",rigid):Map.of("C_cb1",rigid,"C_cb12",clip));
+             var pixel=NativeRenderBindings.duringBind(current.pixelBuffers(),Map.of("C_cb1",rows));
+             var selected=batch.surfaceTransport()?Objects.requireNonNull(songSurfaceMaterial):material;
+-            draw(selected,passStates,scalars,vertex,pixel,resources,targets,targets.framebuffer(List.of(scene),true),
+-                    uploadCaptured(batch.vertices(),selected,batch.stride()),3,batch.vertexCount(),0,true,targets.depthFormat(),instances);
+-            total+=batch.vertexCount();
+-        }
++            var actual=NativeSolarDrawReplay.beginPart(replay,commands,batch.vertices(),batch.stride());
++            try{draw(selected,passStates,scalars,vertex,pixel,resources,targets,targets.framebuffer(List.of(scene),true),
++                    uploadCaptured(batch.vertices(),selected,batch.stride()),3,batch.vertexCount(),0,true,targets.depthFormat(),null,instances);}
++            finally{NativeSolarDrawReplay.end(actual);}
++            commands++;total+=batch.vertexCount();bind+=batch.bindVertices();legacy+=batch.legacyVertices();
++            if(batch.surfaceTransport()){uvSurfaceVertices+=batch.vertexCount();uvSurfaceCommands++;}
++            maximumError=Math.max(maximumError,batch.reconstructionError());
++        }}finally{NativeSolarDrawReplay.endBatch(replay,total,commands);}
++        NativeSongOfFlamePaidBodySurface.recordSurfaceDraw(owner,firstPerson,total,maximumError,current.pixelBuffers().get("C_cb12")[53],commands,bind,legacy,uvSurfaceVertices,uvSurfaceCommands);
+         return total;
+     }
+     /** Own Maul Work30/stage8 on the same current posed MC body. The PS
+@@ -1114,8 +1175,13 @@
+         NativeSolarMcFrameTargets.put(resources,"3:15:texture",depthView);
+         NativeSolarMcFrameTargets.put(resources,"frame:Pixel:t"+sourceRoute.radialDepthSlot(),depthView);
+         var depth=firstPerson?distortionDepth.handHalfRaster(targets):distortionDepth.halfRaster(targets);
++        var probe=NativeSolarMaterialGl.MAUL_DISTORTION_DIAGNOSTIC&&player instanceof net.minecraft.client.player.AbstractClientPlayer actualPlayer
++            ?NativeBurningMaulDistortionDiagnostic.before(actualPlayer,tag,actualInputs,shared,targets,result,depthView,depth):null;
++        try {
+             draw(material,mainViewStates(8),scalars,vertex,current.pixelBuffers(),resources,targets,targets.framebuffer(List.of(result),depth),
+                 uploadCaptured(vertices,material),3,vertices.remaining()/64,0,true,depth.format());
++            if(probe!=null)NativeBurningMaulDistortionDiagnostic.after(probe,result);
++        } finally {if(probe!=null)NativeBurningMaulDistortionDiagnostic.clearActive(probe);}
+         return result;
+     }
+     private void draw(Material material,PassStates passStates,Map<String,float[]> scalars,Map<String,float[]> vertex,Map<String,float[]> pixel,
+@@ -1131,17 +1197,31 @@
+     private void draw(Material material,PassStates passStates,Map<String,float[]> scalars,Map<String,float[]> vertex,Map<String,float[]> pixel,
+             Map<String,Object> resources,NativeSolarMcFrameTargets targets,NativeSolarMaterialGl.Framebuffer output,
+             int vao,int primitive,int count,long offset,boolean arrays,int depthFormat,
+-            NativeSolarMcSourcePass.Instances instances) {
++            java.util.function.Consumer<NativeSolarOwnedMaterialBindings.BoundStage> vertexDiagnostic) {
++        draw(material,passStates,scalars,vertex,pixel,resources,targets,output,vao,primitive,count,offset,arrays,depthFormat,vertexDiagnostic,null);
++    }
++    private void draw(Material material,PassStates passStates,Map<String,float[]> scalars,Map<String,float[]> vertex,Map<String,float[]> pixel,
++            Map<String,Object> resources,NativeSolarMcFrameTargets targets,NativeSolarMaterialGl.Framebuffer output,
++            int vao,int primitive,int count,long offset,boolean arrays,int depthFormat,
++            java.util.function.Consumer<NativeSolarOwnedMaterialBindings.BoundStage> vertexDiagnostic,NativeSolarMcSourcePass.Instances instances) {
+         var vs=instances==null?binder.bind(material.vertex(),scalars,vertex,resources):instances.bind(material.vertex(),vertex);
+         var ps=instances==null?binder.bind(material.pixel(),scalars,pixel,resources):instances.bind(material.pixel(),pixel);
++        if(NativeSolarMaterialGl.MAUL_DISTORTION_DIAGNOSTIC)NativeBurningMaulDistortionDiagnostic.bound(material.vertex().material(),vs,ps);
++        if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC&&Boolean.getBoolean("destiny2mod.solarGrenadeDiagnosticFlight")&&material.vertex().material().equals("80C308C5")) {
++            var v=vs.originalConstantBuffers();var p=ps.originalConstantBuffers();
++            com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] actual projectile mesh tick={} VS0={} PS0={} rigid={}",net.minecraft.client.Minecraft.getInstance().level.getGameTime(),java.util.Arrays.toString(v.get("C_cb0")),java.util.Arrays.toString(p.get("C_cb0")),java.util.Arrays.toString(v.get("C_cb1")));
++        }
+         int selectors=material.pixel().renderStateSelectors();
+         device.applyOriginalRenderStates(states,NativeSolarRenderStates.resolve(passStates.defaults(),selectors,passStates.override()),NativeSolarMcSourcePass.dynamic(output,depthFormat));
+         device.bindRaster(material.pipeline(),vs,ps);
++        if(NativeSolarMaterialGl.MAUL_STREAK_DIAGNOSTIC)NativeBurningMaulStreakDiagnostic.heldBoundCurrent(material.vertex().material(),vs);
+         int topology=switch(primitive){case 3->GL11.GL_TRIANGLES;case 5->GL11.GL_TRIANGLE_STRIP;default->throw new IllegalArgumentException("Unclosed owned topology");};
+         boolean restart=GL11.glIsEnabled(GL43.GL_PRIMITIVE_RESTART_FIXED_INDEX);
+         try {if(primitive==5)GL11.glEnable(GL43.GL_PRIMITIVE_RESTART_FIXED_INDEX);else GL11.glDisable(GL43.GL_PRIMITIVE_RESTART_FIXED_INDEX);
+             if(arrays)device.drawArrays(vao,output,topology,0,count,1);else device.drawOriginalIndexed(vao,output,topology,count,GL11.GL_UNSIGNED_SHORT,offset,0,1);
+         }finally{if(restart)GL11.glEnable(GL43.GL_PRIMITIVE_RESTART_FIXED_INDEX);else GL11.glDisable(GL43.GL_PRIMITIVE_RESTART_FIXED_INDEX);}
++        if(vertexDiagnostic!=null)vertexDiagnostic.accept(vs);
++        NativeSolarDrawReplay.submitted(material.vertex().material(),vs,ps);
+     }
+     private static int vao(Mesh mesh,Material material) {
+         String tag=material.vertex().material();
+@@ -1183,11 +1263,16 @@
+         return capturedVertices(cast.space(),surface);
+     }
+     private ByteBuffer capturedVertices(NativeSolarMcSpace space,NativeSolarMcMeshCapture.Surface surface) {
+-        return capturedVertices(space,surface,null,null);
++        return capturedVertices(space,surface,null,null,null);
+     }
+     private ByteBuffer capturedVertices(NativeSolarMcSpace space,NativeSolarMcMeshCapture.Surface surface,
+-            NativeSongOfFlamePaidBodySurface.McSurfaceFrame actualSurfaceFrame,
+-            NativeVoidShieldMaterial.Mounted shield) {
++            NativeSongOfFlamePaidBodySurface.McSurfaceFrame actualSurfaceFrame,float[] actualObjectRows,
++            double[] actualReconstructionError) {
++        return capturedVertices(space,surface,actualSurfaceFrame,actualObjectRows,actualReconstructionError,null);
++    }
++    private ByteBuffer capturedVertices(NativeSolarMcSpace space,NativeSolarMcMeshCapture.Surface surface,
++            NativeSongOfFlamePaidBodySurface.McSurfaceFrame actualSurfaceFrame,float[] actualObjectRows,
++            double[] actualReconstructionError,NativeVoidShieldMaterial.Mounted shield) {
+         int quads=surface.vertices().size()/4;
+         ByteBuffer result=captured.begin(Math.addExact(Math.multiplyExact(quads,6*64),shield==null?0:shield.bytes()));
+         for(int q=0;q<quads;q++) {
+@@ -1199,6 +1284,13 @@
+             for(int corner:QUAD_ORDER) {
+                 var v=surface.vertices().get(q*4+corner);
+                 Vec3 p=actualSurfaceFrame==null?space.positionFromMc(v.world()):actualSurfaceFrame.vertexFromWorld(v.world());
++                if(actualReconstructionError!=null){
++                    Vec3 before=space.positionFromMc(v.world());
++                    double error=Math.max(Math.abs(((float)p.x+actualObjectRows[12])-(float)before.x),
++                            Math.max(Math.abs(((float)p.y+actualObjectRows[13])-(float)before.y),
++                                    Math.abs(((float)p.z+actualObjectRows[14])-(float)before.z)));
++                    actualReconstructionError[0]=Math.max(actualReconstructionError[0],error);
++                }
+                 result.putFloat((float)p.x).putFloat((float)p.y).putFloat((float)p.z).putFloat(1);
+                 result.putFloat(v.nx()).putFloat(v.nz()).putFloat(-v.ny()).putFloat(0);
+                 result.putFloat((float)tangent.x).putFloat((float)tangent.y).putFloat((float)tangent.z).putFloat(det<0?-1:1);

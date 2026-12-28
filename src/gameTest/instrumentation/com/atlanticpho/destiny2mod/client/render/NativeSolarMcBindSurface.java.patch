@@ -1,0 +1,95 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcBindSurface.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcBindSurface.java
+@@ -17,7 +17,7 @@
+  * source rigid shader receives model coordinates again; no body-part names,
+  * item selectors, material colours or procedural coverage enter this bridge. */
+ final class NativeSolarMcBindSurface {
+-    record Batch(ByteBuffer vertices,float[] objectRows,int bindVertices,int legacyVertices,int stride) {
++    record Batch(ByteBuffer vertices,float[] objectRows,int bindVertices,int legacyVertices,double reconstructionError,int stride) {
+         int vertexCount(){return vertices.remaining()/stride;}
+         boolean surfaceTransport(){return stride==80;}
+     }
+@@ -62,7 +62,7 @@
+                     var a=input.get(start);var b=input.get(start+1+triangle);var c=input.get(start+2+triangle);
+                     var vertices=storage.slice((first*6+triangle*3)*64,3*64).order(ByteOrder.LITTLE_ENDIAN);
+                     var batch=jointTriangle(space,List.of(a,b,c),localPosition(space,owner,a),
+-                            localPosition(space,owner,b),localPosition(space,owner,c),vertices);
++                            localPosition(space,owner,b),localPosition(space,owner,c),owner.feedbackEnabled(),vertices);
+                     if(batch!=null)result.add(batch);
+                 }
+                 first++;
+@@ -72,7 +72,7 @@
+             float[] rows=bind==null?owner.objectRows():objectRows(space,bind);
+             inverse.set(rows[0],rows[1],rows[2],rows[4],rows[5],rows[6],rows[8],rows[9],rows[10]).invert();
+             if(!inverse.isFinite())throw new IllegalStateException("Actual MC bind placement is singular");
+-            var vertices=storage.slice(first*6*64,(end-first)*6*64).order(ByteOrder.LITTLE_ENDIAN);
++            var vertices=storage.slice(first*6*64,(end-first)*6*64).order(ByteOrder.LITTLE_ENDIAN);double error=0;
+             for(int q=first;q<end;q++){
+                 var a=input.get(q*4);var b=input.get(q*4+1);var c=input.get(q*4+2);
+                 Vec3 edge1=b.world().subtract(a.world()),edge2=c.world().subtract(a.world());
+@@ -89,13 +89,17 @@
+                     Vec3 p=localPosition(space,owner,v);
+                     // NativeSolarMcSpace.directionFromMc maps (x,y,z) to (x,-z,y).
+                     n.set(v.nx(),-v.nz(),v.ny()).mul(inverse).normalize();
++                    if(owner.feedbackEnabled()){
++                        Vec3 actual=space.positionFromMc(v.world()),decoded=transform(rows,p);
++                        error=Math.max(error,Math.max(Math.abs(decoded.x-actual.x),Math.max(Math.abs(decoded.y-actual.y),Math.abs(decoded.z-actual.z))));
++                    }
+                     vertices.putFloat((float)p.x).putFloat((float)p.y).putFloat((float)p.z).putFloat(1);
+                     vertices.putFloat(n.x).putFloat(n.y).putFloat(n.z).putFloat(0);
+                     vertices.putFloat(t.x).putFloat(t.y).putFloat(t.z).putFloat(det<0?-1:1);
+                     vertices.putFloat(v.u()).putFloat(v.v()).putFloat(0).putFloat(0);
+                 }
+             }
+-            int total=(end-first)*6;result.add(new Batch(vertices.flip(),rows,bind==null?0:total,bind==null?total:0,64));first=end;
++            int total=(end-first)*6;result.add(new Batch(vertices.flip(),rows,bind==null?0:total,bind==null?total:0,error,64));first=end;
+         }
+         return List.copyOf(result);
+     }
+@@ -112,7 +116,7 @@
+     }
+ 
+     static Batch jointTriangle(NativeSolarMcSpace space,List<NativeSolarMcMeshCapture.Vertex> corners,
+-            Vec3 localA,Vec3 localB,Vec3 localC,ByteBuffer output){
++            Vec3 localA,Vec3 localB,Vec3 localC,boolean measure,ByteBuffer output){
+         var a=corners.get(0);var b=corners.get(1);var c=corners.get(2);
+         V[] rest={vector(localA),vector(localB),vector(localC)};
+         V[] posed={vector(space.positionFromMc(a.world())),vector(space.positionFromMc(b.world())),vector(space.positionFromMc(c.world()))};
+@@ -126,6 +130,7 @@
+         put(rows,0,placement.x);put(rows,4,placement.y);put(rows,8,placement.z);put(rows,12,shift);
+         double du1=b.u()-a.u(),dv1=b.v()-a.v(),du2=c.u()-a.u(),dv2=c.v()-a.v(),det=du1*dv2-du2*dv1;
+         V tangent=(det==0?re:re.mul(dv2/det).sub(rf.mul(dv1/det))).unit();
++        double error=0;
+         for(int i=0;i<3;i++){
+             var v=corners.get(i);V p=rest[i];
+             var normal=new V(v.nx(),-v.nz(),v.ny());
+@@ -134,8 +139,9 @@
+             output.putFloat((float)n.x).putFloat((float)n.y).putFloat((float)n.z).putFloat(0);
+             output.putFloat((float)tangent.x).putFloat((float)tangent.y).putFloat((float)tangent.z).putFloat(det<0?-1:1);
+             output.putFloat(v.u()).putFloat(v.v()).putFloat(0).putFloat(0);
+-        }
+-        return new Batch(output.flip(),rows,3,0,64);
++            if(measure)error=Math.max(error,matrix(rows).apply(p).add(vector(rows,12)).sub(posed[i]).maxAbs());
++        }
++        return new Batch(output.flip(),rows,3,0,error,64);
+     }
+ 
+     /** MC flat-surface transport for the original source's effective XY
+@@ -231,11 +237,14 @@
+         }
+         Batch output(ByteBuffer bytes){
+             int stride=coded==null?64:80;
++            double error=original.reconstructionError();
+             for(int i=0;i<shade.length;i++){
+                 for(int k=0;k<16;k++)bytes.putFloat(coded==null?raw(i*16+k):coded[i*16+k]);
+-                if(coded!=null){var s=inverse.apply(shade[i]);bytes.putFloat((float)s.x).putFloat((float)s.y).putFloat((float)s.z).putFloat(0);}
+-            }
+-            return new Batch(bytes.flip(),coded==null?original.objectRows():rows,shade.length,0,stride);
++                if(coded!=null){var s=inverse.apply(shade[i]);bytes.putFloat((float)s.x).putFloat((float)s.y).putFloat((float)s.z).putFloat(0);
++                    var before=matrix(original.objectRows()).apply(point(i)).add(vector(original.objectRows(),12));
++                    var after=matrix(rows).apply(vector(coded,i*16)).add(vector(rows,12));error=Math.max(error,before.sub(after).maxAbs());}
++            }
++            return new Batch(bytes.flip(),coded==null?original.objectRows():rows,shade.length,0,error,stride);
+         }
+     }
+     private record Corner(Quad quad,int index){V point(){return quad.point(index);}}

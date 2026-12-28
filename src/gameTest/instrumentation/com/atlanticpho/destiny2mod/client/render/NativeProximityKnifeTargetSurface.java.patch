@@ -1,0 +1,87 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifeTargetSurface.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeProximityKnifeTargetSurface.java
+@@ -13,12 +13,24 @@
+  * Native recipient-category/relationship inputs and the MC five-second response
+  * window remain separate policies in the real accepted-target phase. */
+ final class NativeProximityKnifeTargetSurface {
++    record Diagnostic(long frame,int vertices,int target,AABB capturedWorldBounds,AABB actualInterpolatedTargetBounds,
++                      Vec3 actualCameraPosition,float actualCameraYaw,float actualCameraPitch) {}
++    record FinalProjection(long frame,int target,int vertices,int projectedVertices,double maxClipComponentError,double maxRelativeClipError,
++                           double maxNdcError,double[] actualGlNdcBounds,double[] expectedMcGlNdcBounds,
++                           float[] actualModelRows,float[] actualViewRows,float[] actualMaterialRows,
++                           Vec3 actualCameraPosition,float actualCameraYaw,float actualCameraPitch) {}
+     record Overlay(NativeProximityKnifePresentation.Cast cast,LivingEntity target,
+                    NativeProximityKnifePresentation.Phase phase,String material,Map<String,float[]> inputs) {}
+     record Source(NativeHudCurve strength,NativeSolarModelOverrides.Definition override,String material,NativeSolarNamedGraph.Vec4 initial) {}
++    private static final Map<Long,ArrayDeque<Diagnostic>> RECENT=new LinkedHashMap<>();
++    private static final Map<Long,ArrayDeque<FinalProjection>> PROJECTED=new LinkedHashMap<>();
++    static Diagnostic latestDiagnostic(long cast){var rows=RECENT.get(cast);return rows==null?null:rows.peekLast();}
++    static List<Diagnostic> diagnosticHistory(long cast){var rows=RECENT.get(cast);return rows==null?List.of():List.copyOf(rows);}
++    static FinalProjection latestFinalProjection(long cast){var rows=PROJECTED.get(cast);return rows==null?null:rows.peekLast();}
++    static List<FinalProjection> finalProjectionHistory(long cast){var rows=PROJECTED.get(cast);return rows==null?List.of():List.copyOf(rows);}
+     static boolean wanted(LivingEntity actor){
+         if(!NativeProximityKnifePresentation.enabled()||actor==null)return false;
+-        for(var cast:NativeProximityKnifePresentation.activeCasts())for(var phase:cast.phases)
++        for(var cast:NativeProximityKnifePresentation.diagnosticCasts())for(var phase:cast.phases)
+             if(phase.scope==3&&phase.sequence==0x80A5B717&&phase.targetId==actor.getId()&&phase.materialActive
+                 &&actor.level()==cast.owner.level()&&actor.level().getEntity(actor.getId())==actor&&!actor.isRemoved()&&actor.isAlive())return true;
+         return false;
+@@ -58,6 +70,57 @@
+     }
+     /** Main-view actual MC vertices, before re-rendering through the source
+      * material. Moving/rotating the camera must not relocate this world bound. */
+-
++    static Diagnostic diagnostic(Overlay overlay,float partial){
++        var target=overlay.target;var surface=NativeSolarMcMeshCapture.current(target,GuardianPoseSockets.View.THIRD_PERSON);if(surface==null||surface.vertices().isEmpty())return null;
++        double minX=Double.POSITIVE_INFINITY,minY=minX,minZ=minX,maxX=Double.NEGATIVE_INFINITY,maxY=maxX,maxZ=maxX;
++        for(var vertex:surface.vertices()){var p=vertex.world();minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);minZ=Math.min(minZ,p.z);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);maxZ=Math.max(maxZ,p.z);}
++        var bounds=new AABB(minX,minY,minZ,maxX,maxY,maxZ);var actual=target.getBoundingBox().move(target.getPosition(partial).subtract(target.position()));var mc=Minecraft.getInstance();
++        // A standing no-AI Husk is the diagnostic's explicit MC scale reference.
++        // Other models can legitimately contain extended limbs/accessories.
++        if(Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness")&&target instanceof net.minecraft.world.entity.monster.Husk husk&&husk.isNoAi()){
++            double scale=target.getScale();var limit=actual.inflate(scale,scale*.6,scale);
++            if(!limit.contains(bounds.minX,bounds.minY,bounds.minZ)||!limit.contains(bounds.maxX,bounds.maxY,bounds.maxZ))throw new IllegalStateException("Actual captured target vertices disagree with the same-frame MC target bound: "+bounds+" vs "+actual);
++        }
++        var result=new Diagnostic(surface.frame(),surface.vertices().size(),target.getId(),bounds,actual,mc.gameRenderer.getMainCamera().getPosition(),mc.gameRenderer.getMainCamera().getYRot(),mc.gameRenderer.getMainCamera().getXRot());
++        if(Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness")){
++            var rows=RECENT.computeIfAbsent(overlay.cast.id.cast(),k->new ArrayDeque<>());var last=rows.peekLast();
++            if(last==null||last.frame()!=result.frame()||last.target()!=result.target()){rows.addLast(result);while(rows.size()>8)rows.removeFirst();}
++            while(RECENT.size()>64)RECENT.remove(RECENT.keySet().iterator().next());
++        }
++        return result;
++    }
++    /** Evaluate the selected VS position equation from the constant buffers
++     * actually bound by this draw. This is a CPU equation diagnostic, not GPU
++     * transform feedback. The same-frame PNG remains the raster evidence. */
++    static void recordFinalProjection(LivingEntity target,NativeSolarMcSpace space,NativeSolarMcMeshCapture.Surface surface,
++            NativeSolarMcFrameBindings.Frame frame,NativeSolarOwnedMaterialBindings.BoundStage bound){
++        if(!Boolean.getBoolean("destiny2mod.proximityKnifeFullHarness"))return;
++        var cb=bound.originalConstantBuffers();float[] model=Objects.requireNonNull(cb.get("C_cb1")),view=Objects.requireNonNull(cb.get("C_cb12")),material=Objects.requireNonNull(cb.get("C_cb0"));
++        if(model.length!=28||view.length!=60||material.length!=16)throw new IllegalStateException("C3A6F1 final position diagnostic requires its exact7/15/4 row ABI");
++        double[] actual={Double.POSITIVE_INFINITY,Double.POSITIVE_INFINITY,Double.POSITIVE_INFINITY,Double.NEGATIVE_INFINITY,Double.NEGATIVE_INFINITY,Double.NEGATIVE_INFINITY},expected=actual.clone();
++        double clipError=0,relativeError=0,ndcError=0;int projected=0;
++        var mcClip=new org.joml.Matrix4f().set(frame.camera().mcClipFromSource());
++        for(var vertex:surface.vertices()){
++            var p=space.positionFromMc(vertex.world());var normal=space.directionFromMc(new Vec3(vertex.nx(),vertex.ny(),vertex.nz())).normalize();
++            float[] local={(float)p.x*model[16]+model[20],(float)p.y*model[17]+model[21],(float)p.z*model[18]+model[22]};float[] relative=new float[3],n=new float[3];
++            double[] xyz={normal.x,normal.y,normal.z};
++            for(int axis=0;axis<3;axis++){relative[axis]=((model[axis]*local[0]+model[4+axis]*local[1])+model[8+axis]*local[2])+(model[12+axis]-view[28+axis]);n[axis]=(float)((model[axis]*xyz[0]+model[4+axis]*xyz[1])+model[8+axis]*xyz[2]);}
++            float length=(float)Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);for(int axis=0;axis<3;axis++)n[axis]=n[axis]/length*material[4];
++            float[] clip=new float[4];for(int lane=0;lane<4;lane++){float base=view[lane]*relative[0]+view[4+lane]*relative[1];base+=view[8+lane]*relative[2];base+=view[56+lane];float offset=view[lane]*n[0]+view[4+lane]*n[1];offset+=view[8+lane]*n[2];clip[lane]=base+offset;}
++            // The MC provider's posed vertices already contain the complete
++            // world transform. Its independent expected projection is the
++            // actual MC matrix and the original .001 source normal offset.
++            var expectedClip=mcClip.transform(new org.joml.Vector4f((float)p.x+(float)normal.x*material[4],(float)p.y+(float)normal.y*material[4],(float)p.z+(float)normal.z*material[4],1));
++            double[] gl={clip[0],clip[1],2.*clip[2]-clip[3],clip[3]},mc={expectedClip.x,expectedClip.y,expectedClip.z,expectedClip.w};
++            for(int lane=0;lane<4;lane++){double error=Math.abs(gl[lane]-mc[lane]);clipError=Math.max(clipError,error);relativeError=Math.max(relativeError,error/(1+Math.abs(mc[lane])));}
++            if(Math.abs(gl[3])>1e-4&&Math.abs(mc[3])>1e-4){projected++;for(int axis=0;axis<3;axis++){double av=gl[axis]/gl[3],ev=mc[axis]/mc[3];actual[axis]=Math.min(actual[axis],av);actual[axis+3]=Math.max(actual[axis+3],av);expected[axis]=Math.min(expected[axis],ev);expected[axis+3]=Math.max(expected[axis+3],ev);ndcError=Math.max(ndcError,Math.abs(av-ev));}}
++        }
++        if(projected==0)return;
++        var mc=Minecraft.getInstance();var result=new FinalProjection(surface.frame(),target.getId(),surface.vertices().size(),projected,clipError,relativeError,ndcError,actual,expected,model,view,material,mc.gameRenderer.getMainCamera().getPosition(),mc.gameRenderer.getMainCamera().getYRot(),mc.gameRenderer.getMainCamera().getXRot());
++        for(var cast:NativeProximityKnifePresentation.diagnosticCasts())if(cast.space()==space&&cast.phases.stream().anyMatch(p->p.scope==3&&p.targetId==target.getId()&&p.materialActive)){
++            var rows=PROJECTED.computeIfAbsent(cast.id.cast(),k->new ArrayDeque<>());var last=rows.peekLast();if(last==null||last.frame()!=result.frame()||last.target()!=result.target()){rows.addLast(result);while(rows.size()>8)rows.removeFirst();}
++            while(PROJECTED.size()>64)PROJECTED.remove(PROJECTED.keySet().iterator().next());
++        }
++    }
+     private NativeProximityKnifeTargetSurface(){}
+ }

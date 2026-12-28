@@ -1,0 +1,79 @@
+// Keep the packer out of the mod classpath and the distribution.
+configurations { clientArrayCompiler }
+dependencies { clientArrayCompiler 'com.google.code.gson:gson:2.10.1' }
+def compiler = tasks.register('compileClientArrayTool', JavaCompile) {
+    source = files('tools/PackClientArrays.java')
+    classpath = configurations.clientArrayCompiler
+    destinationDirectory = layout.buildDirectory.dir('clientArrays/tool')
+    options.release.set(21)
+}
+def root = 'assets/destiny2mod/'
+def authored = file('src/main/resources/' + root)
+def patterns = ['armor_models/*/*/*.json','inspection_ornaments/geometry-assets/models/*.json','guardian_animations/weapons/body_*.json']
+def sources = fileTree(authored) { include patterns }
+def packed = layout.buildDirectory.dir('generated/clientArrays')
+def names = layout.buildDirectory.file('clientArrays/inputs.txt').get().asFile
+def pack = tasks.register('packClientArrays',JavaExec) {
+    dependsOn compiler
+    inputs.files(sources).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(packed)
+    mainClass = 'PackClientArrays'
+    classpath = files(compiler.flatMap { it.destinationDirectory }) + configurations.clientArrayCompiler
+    args authored, packed.get().dir(root).asFile, names
+    doFirst {
+        names.parentFile.mkdirs()
+        names.setText(sources.files.collect { authored.toPath().relativize(it.toPath()).toString().replace(File.separator,'/') }.sort().join('\n'),'UTF-8')
+    }
+}
+sourceSets.main.resources.srcDir(packed)
+tasks.named('processResources', ProcessResources).configure {
+    dependsOn pack
+    exclude patterns.collect { root + it }
+    doLast { task ->
+        def output = task.destinationDir.toPath().toRealPath()
+        def folder = output.resolve(root)
+        def stale = new org.gradle.api.tasks.util.PatternSet()
+        stale.include(patterns + patterns.collect { it.replace('.json','.d2b') })
+        task.outputs.files.asFileTree.matching { include stale.includes.collect { root + it } }.files.each { f ->
+            def path = f.toPath()
+            if (!path.toRealPath().startsWith(output)) throw new GradleException("Invalid client output " + path)
+            if (f.name.endsWith('.json') || !packed.get().file(output.relativize(path).toString()).asFile.isFile())
+                java.nio.file.Files.delete(path)
+        }
+    }
+}
+tasks.named('jar', Jar).configure { exclude patterns.collect { root + it } }
+
+// Keep all ResourceLocation names, including pack overrides. Only the built-in
+// profiles reference the tables produced by this same task.
+def curveCompiler = tasks.register('compileEffectCurveTool', JavaCompile) {
+    source = files('tools/PackEffectCurves.java')
+    classpath = configurations.clientArrayCompiler
+    destinationDirectory = layout.buildDirectory.dir('clientArrays/curveTool')
+    options.release.set(21)
+}
+def profileRoot = 'assets/destiny2_gunpack/native/'
+def profileSource = file('src/main/resources/' + profileRoot)
+def curveInputs = fileTree(profileSource) { include '*_muzzle_flash.json','*_muzzle_links.json','*_world_effects.json' }
+def curves = layout.buildDirectory.dir('generated/effectCurves')
+def packCurves = tasks.register('packEffectCurves',JavaExec) {
+    dependsOn curveCompiler
+    inputs.files(curveInputs).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(curves)
+    mainClass = 'PackEffectCurves'
+    classpath = files(curveCompiler.flatMap { it.destinationDirectory }) + configurations.clientArrayCompiler
+    args profileSource, curves.get().asFile
+}
+sourceSets.main.resources.srcDir(curves)
+tasks.named('processResources', ProcessResources).configure {
+    dependsOn packCurves
+    def original = profileSource.toPath()
+    def generated = curves.get().asFile.toPath()
+    eachFile { item ->
+        if (item.path.startsWith(profileRoot) && item.name ==~ /.*_(muzzle_flash|muzzle_links|world_effects)\.json/) {
+            def input = item.file.toPath()
+            if (input.parent == original || (input.startsWith(generated) && !original.resolve(item.name).toFile().isFile()))
+                item.exclude()
+        }
+    }
+}

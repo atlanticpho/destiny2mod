@@ -1,0 +1,47 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulWaveActions.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulWaveActions.java
+@@ -40,7 +40,11 @@
+             hitTick=level.getGameTime();clock=hitTick;}
+     }
+     private static final Map<Key,Wave> WAVES=new LinkedHashMap<>();
+-
++    private static final Map<Long,List<BurningMaulWavePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    private static final Map<Long,List<Retirement>> RETIRED=new LinkedHashMap<>();
++    public static List<BurningMaulWavePacket> diagnosticPackets(long parent){return List.copyOf(DIAGNOSTIC.getOrDefault(parent,List.of()));}
++    public static List<Retirement> diagnosticRetirements(long parent){return List.copyOf(RETIRED.getOrDefault(parent,List.of()));}
++    public static List<Snapshot> diagnostic(long parent){return WAVES.values().stream().filter(w->w.attack.parent()==parent).map(NativeBurningMaulWaveActions::snapshot).toList();}
+     private static Snapshot snapshot(Wave w){return new Snapshot(w.attack.parent(),w.attack.identity(),w.hitTick,w.born?w.bornTick:null,age(w),
+         w.point,w.forward,w.normal,w.travelled,w.nextEvent,w.born,w.moving,w.stopReason,w.level.getGameTime(),HOST_POLICY);}
+     /** Register the actual185 HitActions source parent; HeavyRegions owns its actual Work2 callback. */
+@@ -185,7 +189,10 @@
+     private static void publish(Wave w,BurningMaulWavePacket p){
+         if(!p.valid())throw new IllegalStateException("Invalid actual Maul wave witness: "+p);
+         if(p.stage()!=BurningMaulWavePacket.DISTANCE)w.latest=p;
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){
++            var rows=DIAGNOSTIC.computeIfAbsent(w.attack.parent(),key->new ArrayList<>());rows.add(p);
++            if(rows.size()>8192)rows.remove(0);while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());
++        }
+         for(var viewer:w.level.players())if(viewer==w.owner||viewer.distanceToSqr(w.point)<96*96)send(viewer,p);
+     }
+     private static void send(ServerPlayer viewer,BurningMaulWavePacket p){
+@@ -195,7 +202,10 @@
+     private static void stop(Wave w,int reason){
+         if(w.stoppedAt>=0)return;w.stoppedAt=w.level.getGameTime();w.stopReason=reason;w.moving=false;
+         if(w.born)publish(w,BurningMaulWavePacket.STOP,-1,0f,w.point,w.normal,reason);
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){
++            RETIRED.computeIfAbsent(w.attack.parent(),key->new ArrayList<>()).add(new Retirement(w.attack.parent(),w.attack.identity(),w.stoppedAt,age(w),w.travelled,w.nextEvent,reason));
++            while(RETIRED.size()>256)RETIRED.remove(RETIRED.keySet().iterator().next());
++        }
+     }
+     @SubscribeEvent public static void tracking(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking event){
+         if(!(event.getEntity() instanceof ServerPlayer viewer))return;
+@@ -203,6 +213,6 @@
+             send(viewer,w.birth);for(var child:w.children)send(viewer,child);if(w.latest!=w.birth)send(viewer,w.latest);
+         }
+     }
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){WAVES.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){WAVES.clear();DIAGNOSTIC.clear();RETIRED.clear();}
+     private NativeBurningMaulWaveActions(){}
+ }

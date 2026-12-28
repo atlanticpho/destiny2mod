@@ -1,0 +1,66 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMaterialGl.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMaterialGl.java
+@@ -32,6 +32,13 @@
+ /** Shared material/device source. Production admission and opt-in development
+  * diagnostics are separate; running a diagnostic never grants acceptance. */
+ final class NativeSolarMaterialGl {
++    // Debug facilities are selected before ordinary draw dispatch. Disabled
++    // probes must not initialize another skill's diagnostic implementation.
++    static final boolean HAMMER_GEOMETRY_DIAGNOSTIC=Boolean.getBoolean("destiny2mod.hammerOfSolFullHarness");
++    static final boolean HAMMER_LAYER_DIAGNOSTIC=HAMMER_GEOMETRY_DIAGNOSTIC&&Boolean.getBoolean("destiny2mod.hammerOfSolLayerProbe");
++    static final boolean MAUL_STREAK_DIAGNOSTIC=Boolean.getBoolean("destiny2mod.guardianFeedbackBatch")&&Boolean.getBoolean("destiny2mod.burningMaulStreakProbe");
++    static final boolean MAUL_DISTORTION_DIAGNOSTIC=Boolean.getBoolean("destiny2mod.burningMaulDistortionProbe")&&Boolean.getBoolean("destiny2mod.burningMaulFullHarness");
++    static final boolean DEVELOPMENT_DIAGNOSTIC=Boolean.getBoolean("destiny2mod.solarGrenadeDevelopmentDiagnostic");
+ 
+     record StageText(String material,String stage,NativeSolarSourceAssets.Wrapper wrapper,
+                      NativeSolarOwnedParticleRuntime.RegisterAbi layout) {
+@@ -1087,6 +1094,7 @@
+                 GL20.glAttachShader(program,fragmentShader);
+             }
+             GL20.glAttachShader(program,shader);
++            NativeHammerOfSolActualFeedback.configureLink(key.linking().capturePosition(),program);
+             GL20.glLinkProgram(program);
+         }
+         void publish(){
+@@ -1220,7 +1228,8 @@
+     }
+     private static final LinkConfiguration DEFAULT_LINK = new LinkConfiguration(false,false);
+     private static LinkConfiguration linking(StageText source){
+-        return DEFAULT_LINK;
++        return new LinkConfiguration(NativeHammerOfSolActualFeedback.capturesPosition(source.material(),source.stage()),
++            NativeHammerOfSolGpuVertexReplay.retainAttachedShader(source.material(),source.stage()));
+     }
+ 
+     int hostRasterProgram(String vertex,String pixel){
+@@ -1729,6 +1738,7 @@
+         if(pendingAmbient!=null||pendingAtmosphere!=null)prepareScene(compute,original.bindings());
+         GL41.glBindProgramPipeline(0);GL20.glUseProgram(compute.program());bind(compute,original.bindings(),0);
+         GL43.glDispatchCompute(groups+extraGroups,original.groupsY(),original.groupsZ());
++        NativeSolarFrameReceipt.compute(original.material(),groups+extraGroups,original.groupsY(),original.groupsZ());
+         for(var binding:original.bindings().originalResourceBindOrder())if(binding.kind().equals("uav"))
+             pendingShaderWrites.add(storage((NativeSolarOwnedMaterialBindings.SourceResourceView)binding.sourceResource()));
+     }
+@@ -1941,7 +1951,9 @@
+         for(int i=0;i<originalDrawBuffers.length;i++)originalDrawBuffers[i]=GL30.GL_COLOR_ATTACHMENT0+i;
+         GL20.glDrawBuffers(originalDrawBuffers);GL11.glViewport(0,0,originalFramebuffer.originalWidth(),originalFramebuffer.originalHeight());
+         GL30.glBindVertexArray(originalVao);
+-        GL31.glDrawArraysInstanced(mode,first,count,instances);
++        var maulFeedback=NativeHammerOfSolActualFeedback.begin(boundRaster,originalVao,mode,count,0,true,instances);
++        try{GL31.glDrawArraysInstanced(mode,first,count,instances);}finally{NativeHammerOfSolActualFeedback.end(maulFeedback);}
++        NativeSolarFrameReceipt.draw(boundRaster.pixel().source().material(),originalFramebuffer.colors().size(),count,instances);
+     }
+ 
+     void drawOriginalIndexed(int originalVao,Framebuffer originalFramebuffer,int mode,int count,int sourceIndexType,
+@@ -1953,7 +1965,11 @@
+         int[] slots=new int[originalFramebuffer.colors().size()];for(int i=0;i<slots.length;i++)slots[i]=GL30.GL_COLOR_ATTACHMENT0+i;
+         GL20.glDrawBuffers(slots);GL11.glViewport(0,0,originalFramebuffer.originalWidth(),originalFramebuffer.originalHeight());
+         GL30.glBindVertexArray(originalVao);
+-        GL32.glDrawElementsInstancedBaseVertex(mode,count,sourceIndexType,originalIndexByteOffset,instances,originalBaseVertex);
++        NativeHammerOfSolActualFeedback.beforeDrawStateProbe();
++        var actualFeedback=NativeHammerOfSolActualFeedback.begin(boundRaster,originalVao,mode,count,originalIndexByteOffset,false,instances);
++        try{GL32.glDrawElementsInstancedBaseVertex(mode,count,sourceIndexType,originalIndexByteOffset,instances,originalBaseVertex);}
++        finally{NativeHammerOfSolActualFeedback.end(actualFeedback);}
++        NativeSolarFrameReceipt.draw(boundRaster.pixel().source().material(),originalFramebuffer.colors().size(),count,instances);
+     }
+ 
+     private void bindMcViewport(Framebuffer target) {

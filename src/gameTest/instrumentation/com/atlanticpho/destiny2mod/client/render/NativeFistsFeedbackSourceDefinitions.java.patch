@@ -1,0 +1,20 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFistsFeedbackSourceDefinitions.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFistsFeedbackSourceDefinitions.java
+@@ -22,7 +22,7 @@
+     }
+     static Definition require(int tag,String schema){return java.util.Objects.requireNonNull(ALL.get(tag));}
+     interface Definition {}
+-    record Row(int mode,int flags,int bank,int vector,int channels,int rgb,int direction){}
++    record Row(int mode,int flags,int bank,int vector,int channels,int rgb,int direction,int offset){}
+     record RequestRows(boolean loop,java.util.List<Row> rows) implements Definition {}
+     record Bank(float duration,int mode,float[] amplitudes,int[] signs,int[][] offsets){}
+     record Banks(float context,Bank[] banks) implements Definition {}
+@@ -41,7 +41,7 @@
+                 var rows=new java.util.ArrayList<Row>();
+                 for(var item:row.getAsJsonArray("rows")){
+                     var r=item.getAsJsonObject();int mode=r.get("mode").getAsInt();
+-                    if(mode!=1)rows.add(new Row(mode,r.get("flags").getAsInt(),tag(r,4),tag(r,8),tag(r,12),tag(r,16),tag(r,20)));
++                    if(mode!=1)rows.add(new Row(mode,r.get("flags").getAsInt(),tag(r,4),tag(r,8),tag(r,12),tag(r,16),tag(r,20),r.get("offset").getAsInt()));
+                 }
+                 yield new RequestRows(row.get("source18").getAsInt()!=0,java.util.List.copyOf(rows));
+             }

@@ -1,0 +1,74 @@
+import groovy.json.JsonSlurper
+import javax.imageio.ImageIO
+import java.nio.file.Files
+
+// Only the tail mip of referenced weapon surfaces is packaged. Full resolution
+// continues to come from the original pack texture.
+def assetRoot = file('src/main/resources/assets')
+def mipOutput = layout.buildDirectory.dir('generated/weapon-body-mips')
+def displays = fileTree(assetRoot) { include '**/display/guns/*.json' }
+def generatedMips = fileTree(mipOutput) { include '**/*.bin' }
+def compileMips = tasks.register('compileWeaponBodyMips') {
+    inputs.files(fileTree(assetRoot) {
+        include '**/display/guns/*.json', '**/*.surface.json', '**/*.opaque_fallback.json', '**/textures/**/*.png'
+    })
+    outputs.dir(mipOutput)
+    doLast {
+        def out = mipOutput.get().asFile
+        def sources = new LinkedHashSet<String>()
+        def json = new JsonSlurper()
+        def toFile = { id -> new File(assetRoot, id.replace(':','/')) }
+        displays.each { display ->
+            def ref = json.parse(display).texture
+            if (!(ref instanceof String)) return
+            def parts = ref.tokenize(':')
+            def base = (parts.size()==2 ? parts[0] : 'minecraft') + ':textures/' + parts.last() + '.png'
+            def roots = [base] as Set
+            def fallback = toFile(base.replaceAll(/\.png$/, '.opaque_fallback.json'))
+            if (fallback.isFile()) roots.add(json.parse(fallback).texture)
+            roots.toList().each { root ->
+                def profile = toFile(root.replaceAll(/\.png$/, '.surface.json'))
+                if (!profile.isFile()) return
+                def definition = json.parse(profile)
+                ([definition] + definition.values().findAll { it instanceof Map }).each { state ->
+                    ['color','emission'].each { key ->
+                        def textures = state[key]
+                        if (textures instanceof String) roots.add(textures)
+                        if (textures instanceof List) roots.addAll(textures.findAll { it instanceof String })
+                    }
+                }
+            }
+            roots.each { root ->
+                sources.add(root)
+                ['_n','_s','_r','_m','_i','_emission'].each { suffix -> sources.add(root.replaceAll(/\.png$/,suffix+'.png')) }
+            }
+        }
+        def expected = new HashSet<File>()
+        sources.each { id ->
+            def source = toFile(id)
+            if (!source.isFile()) return
+            def parts = id.split(':',2)
+            def target = new File(out,"assets/${parts[0]}/weapon_body_mips/${parts[1]}.bin")
+            target.parentFile.mkdirs()
+            ImageIO.createImageInputStream(source).withCloseable { input ->
+                def reader = ImageIO.getImageReaders(input).next()
+                try {
+                    reader.setInput(input,true,true)
+                    int w=reader.getWidth(0), h=reader.getHeight(0), level=0
+                    while (Math.max(w>>level,h>>level)>128) level++
+                    int step=1<<level, tw=Math.max(1,w>>level), th=Math.max(1,h>>level)
+                    def param=reader.defaultReadParam
+                    param.setSourceSubsampling(step,step,Math.min(w-1,step.intdiv(2)),Math.min(h-1,step.intdiv(2)))
+                    def image=reader.read(0,param)
+                    target.withDataOutputStream { data ->
+                        data.writeInt(w); data.writeInt(h); data.writeInt(level)
+                        for(int y=0;y<th;y++) for(int x=0;x<tw;x++) data.writeInt(image.getRGB(x,y))
+                    }
+                    expected.add(target)
+                } finally { reader.dispose() }
+            }
+        }
+        generatedMips.each { if(!expected.contains(it)) Files.delete(it.toPath()) }
+    }
+}
+sourceSets.main.resources.srcDir(compileMips)

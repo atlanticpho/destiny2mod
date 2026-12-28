@@ -1,0 +1,9 @@
+--- a/com/atlanticpho/destiny2mod/client/sound/NativeSoundChannelParameters.java
++++ b/com/atlanticpho/destiny2mod/client/sound/NativeSoundChannelParameters.java
+@@ -5,5 +5,5 @@
+ /** The host's live channel update, including its existing category settings. */
+ public interface NativeSoundChannelParameters {
+     boolean destiny2mod$updateParameters(SoundInstance sound);
+-
++    boolean destiny2mod$probePlaying(SoundInstance sound,java.util.function.Consumer<Boolean> result);
+ }

@@ -1,0 +1,51 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeFistsWholeOwner.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeFistsWholeOwner.java
+@@ -146,6 +146,7 @@
+     final NativeFistsVisualChannels.Context rootContext;
+     final List<Phase> phases=new ArrayList<>();
+     final List<NativeFistsHostFacts.Fact> contacts=new ArrayList<>();
++    final List<Map<String,Object>> allocationFacts=new ArrayList<>();
+     private final Map<Integer,Allocation> attachedModels=new LinkedHashMap<>();
+     private final Map<Allocation,NativeFistsMcModelLifecycle> modelLifecycles=new LinkedHashMap<>();
+     private final Map<Allocation,NativeFistsVisualChannels.Context> modelContexts=new LinkedHashMap<>();
+@@ -217,6 +218,10 @@
+             attachedModels.put(wrapper,actual);
+             var context=bindings.context(this,actual,rootContext,Map.of());
+             context.beginFrame(GuardianPoseSockets.frame());modelContexts.put(actual,context);
++            allocationFacts.add(Map.of("actual_allocation",actual.id(),"wrapper",HEX.toHexDigits(wrapper),
++                "actual_parent_allocation",rootAllocation.id(),"actual_source_actor_uuid",paid.owner.getUUID().toString(),
++                "source_attachment_slot",NativeFistsMcModelLifecycle.slot(wrapper),"creator","MC_same_paid_attached_actor",
++                "native_business_state_publisher_reproduced",false));
+         }
+     }
+     private void modelPhase(int wrapper,int sequence,NativeFistsHostFacts.Fact actual,int state,boolean eventClock){
+@@ -425,6 +430,7 @@
+         var out=new LinkedHashMap<String,Object>();
+         out.put("actual_raw_paid_identity",paid.identity().cast());
+         out.put("actual_owner_uuid",paid.owner.getUUID().toString());
++        out.put("allocations",List.copyOf(allocationFacts));
+         out.put("actual_input_bindings",bindings.snapshot(this));
+         out.put("actual_slam_airborne",slamAirborne.snapshot(partial()));
+         out.put("actual_ability_lifecycle",abilityState.snapshot());
+@@ -478,12 +484,21 @@
+             // parent's start age. No historical child frames are backfilled.
+             var born=NativeFistsHostFacts.Fact.childNow(source,allocation.id(),catchUpSeconds*20);
+             for(int seq:originalSequences)startPhase(allocation,context,seq,born,false,false);
++            allocationFacts.add(Map.of(
++                "actual_allocation",allocation.id(),
++                "wrapper",HEX.toHexDigits(allocation.wrapper()),
++                "actual_parent_allocation",parent.allocation.id(),
++                "actual_source_actor_uuid",allocation.controlledActor().getUUID().toString(),
++                "actual_source_sequences",originalSequences.stream().map(s->HEX.toHexDigits(s)).toList(),
++                "actual_creation_keys",namespace.keySet(),"creator",creator,
++                "native_Work29_entity2C_selected_target_store_captured",allocation.actualContactTarget()));
+         };
+         deferred.add(allocationOperation);
+     }
+ 
+     private void surfaceChild(Phase parent,int wrapper,NativeSolarWork16.Frame frame,Map<Integer,NativeSolarWork33.Pose> external,Map<String,float[]> namespace,Map<String,Object> receipt){
+         var actual=new Allocation(allocateId(),wrapper,parent.allocation.controlledActor(),parent.allocation,frame,null,0,false,NativeSkillClientClock.eventOrdinal(partial()),external);
++        allocationFacts.add(receipt);
+         allocateChildren(parent,actual,namespace,parent.fact,"actual_Work30_selected_surface_creator");
+     }
+     private void retireActualFxAllocation(Allocation actual,String reason){

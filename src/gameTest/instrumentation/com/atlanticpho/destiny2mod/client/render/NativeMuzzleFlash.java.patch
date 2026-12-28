@@ -1,0 +1,58 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeMuzzleFlash.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeMuzzleFlash.java
+@@ -47,7 +47,9 @@
+     private static Object firedWorld;
+     private static long firedAt;
+     private static int variation;
++    public static long renderedLayers;
+     /** Filled only by the opt-in real-client depth acceptance, never read back in normal play. */
++    public static long passedDepthSamples;
+     private record Prepared(Layer layer,float[] sample,ResourceLocation texture){}
+     private static final List<Prepared> FRAME=new ArrayList<>();
+     private record HandFlash(ItemStack stack,PoseStack pose,Matrix4f view,Matrix4f projection,
+@@ -210,7 +212,7 @@
+         try {
+         for(var prepared:layers){
+             if(!MeshShaders.isIrisShaderPackInUse()&&NativeLensDistortion.hasWorldDepth()&&spatialShader!=null){
+-                renderWithSceneDepth(prepared,matrix,scale);continue;
++                renderWithSceneDepth(prepared,matrix,scale);renderedLayers++;continue;
+             }
+             float[] sample=prepared.sample();
+             float radius=sample[1]*scale,cos=(float)Math.cos(sample[2]),sin=(float)Math.sin(sample[2]);
+@@ -226,8 +228,17 @@
+                     .setColor(0xffffffff).setUv(u,v).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+                     .setLight(0xf000f0).setNormal(0,0,1);
+             }
++            boolean probe=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
++            int query=probe?org.lwjgl.opengl.GL15.glGenQueries():0;
++            if(probe)org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,query);
+             buffers.endBatch(type);
+-
++            if(probe){
++                org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);
++                int passed=org.lwjgl.opengl.GL15.glGetQueryObjecti(query,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);
++                passedDepthSamples+=passed;org.lwjgl.opengl.GL15.glDeleteQueries(query);
++                Destiny2Mod.LOGGER.info("[FlashDepthAcceptance] samples={}",passed);
++            }
++            renderedLayers++;
+         }
+         }finally{RenderSystem.setProjectionMatrix(projection,sorting);}
+     }
+@@ -249,8 +260,16 @@
+             var s=prepared.sample;float radius=s[1]*scale,height=prepared.layer.rectangle?s[9]*scale:radius,cos=(float)Math.cos(s[2]),sin=(float)Math.sin(s[2]);
+             for(float[] v:new float[][]{{-1,1,0,0},{-1,-1,0,1},{1,-1,1,1},{1,1,1,0}})
+                 b.addVertex(matrix.m30()+radius*v[0]*cos-height*v[1]*sin,matrix.m31()+radius*v[0]*sin+height*v[1]*cos,matrix.m32()).setUv(v[2],v[3]);
++            boolean probe=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
++            int query=probe?org.lwjgl.opengl.GL15.glGenQueries():0;
++            if(probe)org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,query);
+             BufferUploader.drawWithShader(b.buildOrThrow());
+-
++            if(probe){
++                org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);
++                int passed=org.lwjgl.opengl.GL15.glGetQueryObjecti(query,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);
++                passedDepthSamples+=passed;org.lwjgl.opengl.GL15.glDeleteQueries(query);
++                Destiny2Mod.LOGGER.info("[FlashDepthAcceptance] samples={}",passed);
++            }
+         }finally{
+             RenderSystem.setShader(()->previous);RenderSystem.setShaderTexture(0,texture);
+             RenderSystem.depthMask(write);RenderSystem.depthFunc(df);RenderSystem.blendFuncSeparate(src,dst,srcA,dstA);

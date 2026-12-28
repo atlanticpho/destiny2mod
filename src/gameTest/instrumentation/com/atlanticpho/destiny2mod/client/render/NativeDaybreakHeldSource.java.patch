@@ -1,0 +1,10 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeDaybreakHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeDaybreakHeldSource.java
+@@ -72,6 +72,6 @@
+         // bridge; it changes neither sword geometry nor the accepted grip.
+         int submitted=meshes.heldSource("80C34CE1",pose,inputs,Map.of(),shared,targets,scene,false,NativeHammerOfSolHeldSource.sourceModelToSourceWorld(held,space),false);
+-
++        NativeSkillHeldSourceCapture.submitted(held,"80C34CE1",submitted,false);
+     }
+     private NativeDaybreakHeldSource(){}
+ }

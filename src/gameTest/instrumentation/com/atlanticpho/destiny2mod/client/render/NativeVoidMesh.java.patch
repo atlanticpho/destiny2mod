@@ -1,0 +1,30 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeVoidMesh.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeVoidMesh.java
+@@ -38,6 +38,7 @@
+     private record Mesh(String path,int triangles) {}
+     private record Stream(Route route, Layer layer, float[] samples,Mesh mesh) {}
+     public record Draw(long inventory, String particle, String program, String material, float age) {}
++    public static java.util.function.BiConsumer<Draw,Boolean> drawProbe;
+     private static ShaderInstance meshShader,spriteShader,ringShader,vortexShader,haloShader;
+     private static Resident resident;
+     private static final String[] MAPS={"Surface","Ramp","Warp"};
+@@ -196,7 +197,9 @@
+         }
+         for(int i=0;i<l.kind.textureCount;i++)shader.setSampler(MAPS[i],assets.textures.get(l.textures.get(i)).getId());
+         var buffer=assets.meshes.get(stream.mesh);
+-
++        var probe=drawProbe;
++        var draw=probe==null?null:new Draw(stream.route.inventory,stream.route.particle,l.program,l.material,age);
++        if(probe!=null)probe.accept(draw,false);
+         RenderSystem.enableDepthTest();
+         RenderSystem.depthMask(false);
+         RenderSystem.enableBlend();
+@@ -211,7 +214,7 @@
+             RenderSystem.disableBlend();
+             RenderSystem.depthMask(true);
+         }
+-
++        if(probe!=null)probe.accept(draw,true);
+     }
+     private NativeVoidMesh(){}
+ }

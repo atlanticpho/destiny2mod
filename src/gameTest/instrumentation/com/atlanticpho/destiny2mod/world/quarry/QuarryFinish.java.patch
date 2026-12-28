@@ -1,0 +1,17 @@
+--- a/com/atlanticpho/destiny2mod/world/quarry/QuarryFinish.java
++++ b/com/atlanticpho/destiny2mod/world/quarry/QuarryFinish.java
+@@ -103,6 +103,7 @@
+     public static void finish(ChunkAccess chunk) {
+         CabalSitePiece.finish(chunk);
+         if (!chunk.hasData(CUTS)) return;
++        long start=QuarryStructure.PROFILE?System.nanoTime():0;
+         int[] cuts=chunk.getData(CUTS);
+         var cursor=new BlockPos.MutableBlockPos();
+         for(int i=0;i<cuts.length;i++) {
+@@ -152,5 +153,6 @@
+             }
+         }
+         chunk.removeData(CUTS);
++        if(QuarryStructure.PROFILE) com.mojang.logging.LogUtils.getLogger().info("[MinePerf] finish {} {} {}",chunk.getPos().x,chunk.getPos().z,System.nanoTime()-start);
+     }
+ }

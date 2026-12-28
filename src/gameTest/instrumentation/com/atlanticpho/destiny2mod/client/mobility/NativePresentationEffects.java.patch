@@ -1,0 +1,32 @@
+--- a/com/atlanticpho/destiny2mod/client/mobility/NativePresentationEffects.java
++++ b/com/atlanticpho/destiny2mod/client/mobility/NativePresentationEffects.java
+@@ -58,6 +58,7 @@
+         point.ifPresent(p->GhostTravel.capture(ghost,new Vec3(p).add(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()),partial));
+     }
+     public static long scanDraws,transmatDraws,exhaustDraws,visibleSamples;
++    public static final Set<Integer> pixelVerified=new HashSet<>();
+     private static ResourceLocation texture(String id){return ResourceLocation.parse("destiny2mod:textures/mobility/native_vfx/"+id+".png");}
+     @EventBusSubscriber(modid=Destiny2Mod.MODID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+     public static final class Registration {
+@@ -93,7 +94,21 @@
+         flush(buffers,type,kind,opacity);
+     }
+     static void flush(MultiBufferSource.BufferSource buffers,RenderType type,int kind,float opacity){
++        boolean probe=Boolean.getBoolean("destiny2mod.mobilitySmoke")||Boolean.getBoolean("destiny2mod.ghostClientSmoke");
++        var mc=Minecraft.getInstance();
++        boolean capture=probe&&!pixelVerified.contains(kind)&&opacity>.15f;
++        var before=capture?net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget()):null;
++        int query=probe?org.lwjgl.opengl.GL15.glGenQueries():0;
++        if(query!=0)org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED,query);
+         buffers.endBatch(type);
++        if(before!=null)try(before;var after=net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())){
++            int changed=0;for(int y=0;y<after.getHeight();y++)for(int x=0;x<after.getWidth();x++){
++                int a=before.getPixelRGBA(x,y),b=after.getPixelRGBA(x,y);
++                if(Math.abs((a&255)-(b&255))>8||Math.abs((a>>8&255)-(b>>8&255))>8||Math.abs((a>>16&255)-(b>>16&255))>8)changed++;
++            }
++            if(changed>16){pixelVerified.add(kind);var dir=mc.gameDirectory.toPath().resolve("screenshots");java.nio.file.Files.createDirectories(dir);before.writeToFile(dir.resolve("native-presentation-"+kind+"-before.png"));after.writeToFile(dir.resolve("native-presentation-"+kind+"-after.png"));Destiny2Mod.LOGGER.info("[NativePresentation] material {} changed {} pixels",kind,changed);}
++        }catch(java.io.IOException e){Destiny2Mod.LOGGER.warn("Presentation probe capture",e);}
++        if(query!=0){org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL15.GL_SAMPLES_PASSED);visibleSamples+=org.lwjgl.opengl.GL15.glGetQueryObjecti(query,org.lwjgl.opengl.GL15.GL_QUERY_RESULT);org.lwjgl.opengl.GL15.glDeleteQueries(query);}
+         if(kind==1)transmatDraws++;else if(kind==2)exhaustDraws++;else scanDraws++;
+     }
+     private static float envelope(float age,float duration){if(age<0||age>=duration)return 0;return (float)Math.sin(Math.PI*age/duration);}

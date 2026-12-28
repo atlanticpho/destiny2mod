@@ -1,0 +1,63 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-jei.jar",
+  "bytes": 368473543,
+  "sha256": "760ae5dbef6a52ca19d2f8e86cf178b3719c67183cc779df0d0dc3c2a432d794",
+  "checks": {
+    "jei_real_recipe_gui_and_transfer": {
+      "result": "PASS",
+      "marker": "[BackpackJeiSmoke] PASS",
+      "log": "build/backpack-jei-regression.log"
+    },
+    "backpack_regression_with_jei": {
+      "result": "PASS",
+      "marker": "[BackpackSmoke] PASS",
+      "log": "build/backpack-jei-regression.log"
+    },
+    "no_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-jei-no-optional.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-jei-production.log"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "travelersbackpack": "10.1.39",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "jei": "19.38.0.367"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-jei",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_or_api_bundled": false,
+  "verified": [
+    "Actual JEI recipe screen plus-button transfer and return to same Guardian screen: vanilla 2x2, both backpack fallback 2x2 and both native 3x3",
+    "Dynamic crafting-arrow click area registered on inventory and backpack screens",
+    "Actual server crafting consumes 4 planks per table or 8 per chest; exactly one result in native configured destination",
+    "Fallback 2x2 uses all current-backpack storage pages; max transfer fills complete sets",
+    "Full inventory rejects without mutation when old input has no return space",
+    "Consumption can free a slot for old input; diamond custom name and count preserved",
+    "Missing materials, oversized recipes and stale container IDs rejected",
+    "Both-backpack JEI-enabled regression: feeding, XP pumps, tanks, crafting, creative, reopen and rebound keys",
+    "No JEI or optional backpack mods: startup, inventory, crafting, navigation, vault and rebound keys",
+    "GUI scales 2 and 3 screenshots inspected"
+  ],
+  "test_fixture_notes": [
+    "Isolated integrated-server smoke world, exact installed mod versions; no user-instance changes",
+    "Full-inventory cases mutate isolated fixture stacks before invoking real planner",
+    "Initial native 3x3 assertion corrected to respect backpack-configured result destination",
+    "Test-only JEI subscriber now loads through an optional bootstrap; absent-JEI startup verified afterward",
+    "Missing optional recipes expected when removing optional jars from shared smoke world"
+  ],
+  "limits": [
+    "Full user modpack and remote multiplayer not tested",
+    "Not every third-party special crafting recipe individually tested",
+    "Recipe viewer UI itself remains JEI; crafting fills into the existing Guardian page",
+    "REI/EMI and JEI ghost-ingredient drag to upgrade filters not included",
+    "Placed-backpack screen remains native",
+    "Pathological ingredient combinations have a bounded planning search and can return unavailable fill without mutation"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

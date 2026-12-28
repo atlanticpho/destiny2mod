@@ -1,0 +1,21 @@
+// Independent post-repair smoke run definitions. Keeps the current41 build.gradle receipt unchanged.
+allprojects {
+    afterEvaluate { p ->
+        if (p == p.rootProject) {
+            p.extensions.getByName('neoForge').runs {
+                guardianGlideCancelHostSmoke {
+                    client()
+                    gameDirectory = p.file('E:/destiny2mod-workspace/validation/runs/guardian-glide-cancel-host')
+                    systemProperty 'destiny2mod.guardianGlideCancelClientSmoke', 'host'
+                    programArguments.addAll '--username', 'CancelHost', '--quickPlaySingleplayer', 'ghost-preview', '--width', '960', '--height', '540'
+                }
+                guardianGlideCancelObserverSmoke {
+                    client()
+                    gameDirectory = p.file('E:/destiny2mod-workspace/validation/runs/guardian-glide-cancel-observer')
+                    systemProperty 'destiny2mod.guardianGlideCancelClientSmoke', 'observer'
+                    programArguments.addAll '--username', 'CancelViewer', '--quickPlayMultiplayer', '127.0.0.1:25587', '--width', '960', '--height', '540'
+                }
+            }
+        }
+    }
+}

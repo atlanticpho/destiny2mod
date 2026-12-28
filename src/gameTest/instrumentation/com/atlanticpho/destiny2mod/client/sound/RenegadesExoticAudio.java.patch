@@ -1,0 +1,68 @@
+--- a/com/atlanticpho/destiny2mod/client/sound/RenegadesExoticAudio.java
++++ b/com/atlanticpho/destiny2mod/client/sound/RenegadesExoticAudio.java
+@@ -24,10 +24,12 @@
+ public final class RenegadesExoticAudio {
+     private static final Map<LivingEntity,Session> SESSIONS=new WeakHashMap<>();
+     private static final List<Voice> TAILS=new ArrayList<>();
++    private static final List<Voice> STOPPED=new ArrayList<>();private static long stoppedConfirmed;
++    private static final Map<String,Long> PLAYED=new TreeMap<>(),OBSERVED=new TreeMap<>(),HARDWARE=new TreeMap<>();
+     private static Object world,resources;private static long ticks;
+     private static final class Voice {
+-        final GunSoundInstance sound;final long started=ticks;boolean observed;
+-        Voice(GunSoundInstance sound){this.sound=sound;}
++        final GunSoundInstance sound;final String role;long started=ticks,stoppedAt;boolean observed,countedHardware;volatile boolean hardwarePlaying,stillPlaying;
++        Voice(GunSoundInstance sound,String role){this.sound=sound;this.role=role;}
+     }
+     private static final class Session {
+         final LivingEntity owner;final ItemStack identity;final int slot;final NativeWeaponAudioResources.ExoticProfile profile;
+@@ -78,15 +80,20 @@
+             var event=row.event();
+             var sound=new GunSoundInstance(SoundEvent.createVariableRangeEvent(event),SoundSource.PLAYERS,1,1,session.owner,32,event);
+             sound.setLooping(row.loop());mc.getSoundManager().play(sound);
+-            result.add(new Voice(sound));
+-
++            var voice=new Voice(sound,session.profile.inventoryHash()+":"+role+":"+phase);result.add(voice);PLAYED.merge(voice.role,1L,Long::sum);
++            if(Boolean.getBoolean("destiny2mod.renegadesClientValidation"))Destiny2Mod.LOGGER.info("RENEGADES_EXOTIC_AUDIO_START role={} event={} loop={}",voice.role,event,row.loop());
+         }
+         return result;
+     }
+     private static void observe(Voice v){
+-        if(!v.observed)v.observed=Minecraft.getInstance().getSoundManager().isActive(v.sound);
++        if(!v.observed&&Minecraft.getInstance().getSoundManager().isActive(v.sound)){v.observed=true;OBSERVED.merge(v.role,1L,Long::sum);}
++        if(v.hardwarePlaying&&!v.countedHardware){v.countedHardware=true;HARDWARE.merge(v.role,1L,Long::sum);}
++        if(!v.countedHardware&&!v.sound.isStopped()){
++            var engine=((com.atlanticpho.destiny2mod.mixin.client.SoundManagerAccessor)Minecraft.getInstance().getSoundManager()).destiny2mod$soundEngine();
++            ((NativeSoundChannelParameters)engine).destiny2mod$probePlaying(v.sound,playing->{if(playing)v.hardwarePlaying=true;});
++        }
+     }
+-    private static void stop(Voice v){v.sound.setStop();}
++    private static void stop(Voice v){observe(v);v.sound.setStop();v.stoppedAt=ticks;STOPPED.add(v);}
+     public static void shoot(LivingEntity owner,ItemStack stack){
+         changed();if(!NativeWeaponInstance.same(stack,owner.getMainHandItem()))return;
+         var session=session(owner);if(session!=null){
+@@ -104,7 +111,7 @@
+         if(old==null){var p=profile(owner.getMainHandItem());if(p!=null){old=new Session(owner,owner.getMainHandItem(),p);SESSIONS.put(owner,old);}}
+         return old;
+     }
+-    public static void clear(){SESSIONS.values().forEach(s->s.close(false));SESSIONS.clear();TAILS.forEach(v->v.sound.setStop());TAILS.clear();world=null;resources=null;}
++    public static void clear(){SESSIONS.values().forEach(s->s.close(false));SESSIONS.clear();TAILS.forEach(v->v.sound.setStop());TAILS.clear();STOPPED.clear();world=null;resources=null;}
+     private static void changed(){var mc=Minecraft.getInstance();if(world!=mc.level||resources!=mc.getResourceManager()){clear();world=mc.level;resources=mc.getResourceManager();}}
+     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
+         changed();var mc=Minecraft.getInstance();if(mc.level==null||mc.isPaused())return;ticks++;
+@@ -112,7 +119,15 @@
+         for(var player:mc.level.players()){var s=session(player);if(s!=null)s.update();}
+         TAILS.removeIf(v->{observe(v);if(ticks-v.started>600){v.sound.setStop();return true;}return v.sound.isStopped()||v.observed&&!mc.getSoundManager().isActive(v.sound);});
+         while(TAILS.size()>128)TAILS.removeFirst().sound.setStop();
++        var engine=((com.atlanticpho.destiny2mod.mixin.client.SoundManagerAccessor)mc.getSoundManager()).destiny2mod$soundEngine();
++        STOPPED.removeIf(v->{if(ticks-v.stoppedAt<8)return false;
++            boolean exists=((NativeSoundChannelParameters)engine).destiny2mod$probePlaying(v.sound,playing->v.stillPlaying=playing);
++            if(!exists){stoppedConfirmed++;return true;}return false;});
+     }
+-
++    public static Map<String,Object> diagnostics(){
++        int loops=0;for(var s:SESSIONS.values())for(var voices:s.active.values())for(var v:voices)if(v.sound.isLooping()&&!v.sound.isStopped())loops++;
++        return Map.of("played",new TreeMap<>(PLAYED),"sound_engine_observed",new TreeMap<>(OBSERVED),"openal_playing",new TreeMap<>(HARDWARE),"sessions",SESSIONS.size(),"loops",loops,"tails",TAILS.size(),
++            "stopped_channels_released",stoppedConfirmed,"stopped_channels_pending",STOPPED.size());
++    }
+     private RenegadesExoticAudio(){}
+ }

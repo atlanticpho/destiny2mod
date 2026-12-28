@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadeParticles.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadeParticles.java
+@@ -58,6 +58,7 @@
+     final NativeArcGrenadePhases.Definition definition;
+     private final Map<String,float[]> materialInputs=new HashMap<>();
+     boolean rigidOverlayVisible;
++    static final boolean TRACK_PRESENTATION=Boolean.getBoolean("destiny2mod.arcSuperPresentationSmoke");
+     int opaqueFlightDraws,transparentFlightDraws;
+     private Entity beamTarget,recipient;
+     private Vec3 beamOrigin;
+@@ -533,6 +534,7 @@
+         var modelPose=rigidPose();
+         var additions=rigidOverlayVisible?definition.rigidOverlay().stages():Map.<Integer,String>of();
+         int submitted=meshes.rigidSource(definition.rigidModel(),modelPose,materialInputs,additions,frame,targets,scene,transparent,null);
++        if(TRACK_PRESENTATION){if(transparent)transparentFlightDraws+=submitted;else opaqueFlightDraws+=submitted;}
+     }
+     NativeSolarMcFrameTargets.Target distortion(NativeSolarMcMeshRenderer meshes,NativeSolarMcSharedBindings.Frame frame,
+             NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target previous)throws java.io.IOException{
+@@ -585,7 +587,7 @@
+     public NativeSkillParticleBatch particles(){return batch;}
+     public void refreshParticlePlacements(){batch.refreshPlacements();}
+     public int scope(){return 0;}
+-
++    @Override public long probeInventory(){return inventory;}
+     public int sequence(){return sequence;}
+     public int actorId(){return 1;}
+     @Override public double currentSeconds(){return NativeSolarWorkClock.ticksToSeconds(now);}

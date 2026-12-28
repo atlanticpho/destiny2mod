@@ -1,0 +1,75 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSongOfFlamePaidBodySurface.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSongOfFlamePaidBodySurface.java
+@@ -22,6 +22,7 @@
+ final class NativeSongOfFlamePaidBodySurface {
+     private static final List<String> PARENT_KEYS=List.of("6A1BA590","A7A7FE43","B2EBA402");
+     private static float strength;
++    private static final SurfaceDraw[] actualSurfaceDraws=new SurfaceDraw[2];
+     record Frame(String material,Map<String,float[]> inputs,Map<String,Boolean> queryFound,
+                  NativeSolarObjectChannels.Snapshot objectChannels) {}
+ 
+@@ -79,6 +80,7 @@
+         private final NativeSolarMcSpace space;
+         private final Vec3 actualRootWorld,actualRootSource;
+         private final long actualPoseFrame;
++        private final long actualReceiptSerial;
+         private final UUID actualOwner;
+         private final Vec3 actualLinearVelocitySource;
+         private final boolean actualCrouching;
+@@ -86,7 +88,7 @@
+         private McSurfaceFrame(NativeSolarMcSpace space,LivingEntity owner,float partialTick,long frame){
+             Vec3 rootWorld=owner.getPosition(partialTick);
+             this.space=space;actualRootWorld=rootWorld;actualRootSource=space.positionFromMc(rootWorld);
+-            actualPoseFrame=frame;actualOwner=owner.getUUID();
++            actualPoseFrame=frame;actualOwner=owner.getUUID();actualReceiptSerial=NativeSolarFrameReceipt.pendingSerial();
+             // The native physics getter26EE10 returns a world vector with W0.
+             // MC's collision-resolved tick displacement supplies its rate;
+             // getDeltaMovement may retain gravity after a ground collision.
+@@ -109,7 +111,47 @@
+         UUID actualOwner(){return actualOwner;}
+         Vec3 actualRootWorld(){return actualRootWorld;}
+         Vec3 actualRootSource(){return actualRootSource;}
++        boolean feedbackEnabled(){return actualReceiptSerial>0;}
++        long actualReceiptSerial(){return actualReceiptSerial;}
+         Frame materialFrame(){return materialFrame;}
++    }
++    record SurfaceDraw(long actualPoseFrame,long actualReceiptSerial,UUID actualOwner,boolean firstPerson,
++            Vec3 actualRootWorld,Vec3 actualRootSource,int uploadedVertexCount,double maximumSourceReconstructionError,
++            Vec3 actualLinearVelocitySource,boolean actualCrouching,float actualViewPerspectiveClass,
++            Map<String,Boolean> actualQueryFound,byte[] actualObjectChannels,int actualDrawCommands,
++            int actualBindVertices,int actualLegacyVertices,int actualUvSurfaceVertices,int actualUvSurfaceCommands) {}
++    /** Called only after the actual material draw returned successfully. The
++     * existing upload loop supplies its measured float reconstruction error;
++     * no mesh traversal, root capture or source sampling is repeated here.
++     * Two local-player view receipts bound this opt-in feedback evidence. */
++    private static byte[] diagnosticChannels(NativeSolarObjectChannels.Snapshot channels){
++        var rows=channels.rows();
++        int values=(4+rows.size()*4+15)&~15;
++        var out=java.nio.ByteBuffer.allocate(values+rows.size()*16).order(java.nio.ByteOrder.LITTLE_ENDIAN);
++        out.putInt(rows.size());
++        for(var row:rows)out.putInt(row.name());
++        out.position(values);
++        for(var row:rows){
++            var v=row.value();
++            out.putInt(v.xBits()).putInt(v.yBits()).putInt(v.zBits()).putInt(v.wBits());
++        }
++        return out.array();
++    }
++    static void recordSurfaceDraw(McSurfaceFrame frame,boolean firstPerson,int actualVertexCount,double actualMaximumError,float actualViewPerspectiveClass){
++        recordSurfaceDraw(frame,firstPerson,actualVertexCount,actualMaximumError,actualViewPerspectiveClass,1,0,actualVertexCount);
++    }
++    static void recordSurfaceDraw(McSurfaceFrame frame,boolean firstPerson,int actualVertexCount,double actualMaximumError,float actualViewPerspectiveClass,
++            int actualCommands,int actualBindVertices,int actualLegacyVertices){
++        recordSurfaceDraw(frame,firstPerson,actualVertexCount,actualMaximumError,actualViewPerspectiveClass,actualCommands,actualBindVertices,actualLegacyVertices,0,0);
++    }
++    static void recordSurfaceDraw(McSurfaceFrame frame,boolean firstPerson,int actualVertexCount,double actualMaximumError,float actualViewPerspectiveClass,
++            int actualCommands,int actualBindVertices,int actualLegacyVertices,int actualUvSurfaceVertices,int actualUvSurfaceCommands){
++        if(!frame.feedbackEnabled())return;
++        var local=Minecraft.getInstance().player;if(local==null||!local.getUUID().equals(frame.actualOwner()))return;
++        actualSurfaceDraws[firstPerson?1:0]=new SurfaceDraw(frame.actualPoseFrame(),frame.actualReceiptSerial(),frame.actualOwner(),firstPerson,
++                frame.actualRootWorld(),frame.actualRootSource(),actualVertexCount,actualMaximumError,
++                frame.actualLinearVelocitySource,frame.actualCrouching,actualViewPerspectiveClass,
++                frame.materialFrame.queryFound(),diagnosticChannels(frame.materialFrame.objectChannels()),actualCommands,actualBindVertices,actualLegacyVertices,actualUvSurfaceVertices,actualUvSurfaceCommands);
+     }
+     private static NativeSolarObjectChannels.Row vectorRow(int key,Vec3 xyz,float w){
+         return new NativeSolarObjectChannels.Row(key,new NativeSolarNamedGraph.Vec4(

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-02",
+  "artifact": "E:\\destiny2mod-template-1.21.10\\build\\releases\\destiny2mod-1.0.0-sparrow-exhaust-revision-20261002.jar",
+  "bytes": 349363242,
+  "sha256": "6acc268c94d9d02c8a34636ecbca8d09f2d989dd76b132ccd03faa6e8813cc82",
+  "screenshot": "E:\\destiny2mod-template-1.21.10\\build\\releases\\sparrow-exhaust-side-20261002.png",
+  "verified": [
+    "Idle/cruise/boost distinction and high-speed response",
+    "Monotonic brake decay, blocked boost, 30/60/144 FPS response",
+    "Normal mobility client flow",
+    "Iris + ComplementaryUnbound_r5.7.1 mobility flow and final side-view inspection",
+    "Original texture hashes unchanged in release",
+    "Artist BB and rider JSON unchanged",
+    "Normal build; no gametest fixtures in JAR"
+  ],
+  "logs": [
+    {
+      "path": "build\\sparrow-exhaust-revision.log",
+      "sha256": "5b063452ab4ee369b635c29f9840f45ca5ef52fe2f0debfea9f2d27960705171"
+    },
+    {
+      "path": "build\\sparrow-exhaust-side-final.log",
+      "sha256": "2c620bd8ff52987624fbc2bc56abbf26c42d0285816a632e743aa0b11d36db70"
+    },
+    {
+      "path": "build\\sparrow-exhaust-release.log",
+      "sha256": "499798ce454465f49ec348ce99bd510e4901386fc35db9cf52a24f062b91804a"
+    }
+  ],
+  "protected_files": {
+    "art/mobility/sparrow_rider_waist_20261001/sparrow_rider_waist.bbmodel": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8",
+    "src/main/resources/assets/destiny2mod/guardian_animations/sparrow/rider.json": "d68d7fb61254573490b7f99311140a02a358779e3dc3557de803149ad40879cf"
+  },
+  "validation_notes": [
+    "Side camera corrected to track the vehicle and LivingEntity head rotation; final capture inspected.",
+    "One intermediate client startup failed while scanning an unrelated gun resource (UnionFileSystem NoSuchFileException); file existed on recheck and subsequent startup/flow passed."
+  ],
+  "limits": [
+    "MC-calibrated length/response/UV clock, not native D2 emitter scheduling parity",
+    "No claim of every shader pack or multiplayer visual validation"
+  ]
+}

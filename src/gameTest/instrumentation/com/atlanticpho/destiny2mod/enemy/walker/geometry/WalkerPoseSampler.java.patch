@@ -1,0 +1,18 @@
+--- a/com/atlanticpho/destiny2mod/enemy/walker/geometry/WalkerPoseSampler.java
++++ b/com/atlanticpho/destiny2mod/enemy/walker/geometry/WalkerPoseSampler.java
+@@ -32,12 +32,15 @@
+      */
+     public record LocalPose(Vec3 translationBlocks, Vec3 rotationRadians, Vec3 scale) {}
+     private final WalkerGeometryData data;
++    private static int defaultSourceReads;
++    public static int defaultSourceReads(){return defaultSourceReads;}
+     private WalkerPoseSampler(WalkerGeometryData data) { this.data = data; }
+     private static class DefaultHolder {
+         static final WalkerPoseSampler INSTANCE = read();
+         private static WalkerPoseSampler read() {
+             InputStream in = WalkerPoseSampler.class.getResourceAsStream(RESOURCE);
+             if (in == null) throw new IllegalStateException("Missing packaged Walker geometry " + RESOURCE);
++            defaultSourceReads++;
+             try { return load(in); } catch (IOException e) { throw new IllegalStateException("Invalid packaged Walker geometry", e); }
+         }
+     }

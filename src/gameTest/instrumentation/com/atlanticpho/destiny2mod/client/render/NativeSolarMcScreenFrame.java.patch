@@ -1,0 +1,27 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeSolarMcScreenFrame.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeSolarMcScreenFrame.java
+@@ -130,8 +130,9 @@
+                 facing=((inverse.m20()*dx+inverse.m21()*dy)+inverse.m22()*dz)/(distance*axisLength)*0.5f+0.5f;
+                 if(distance>inner)range=falloff>=SOURCE_EPSILON?clamp((distance-inner)/falloff):1;
+             }
++            var probe=instance.source().sourceScreen()==0x80D8DA21?NativeArcGrenadePhases.pulseViewProbe:null;
+             if(range>=1){
+-
++                if(probe!=null)probe.sample(selected,actualViewerActor,distance,facing,instance.work().originalElapsed(instance.clock()),0,0);
+                 continue;
+             }
+             float cylinder=cylinderGate(definition,pose,dx,dy,dz);
+@@ -147,11 +148,11 @@
+             providers=NativeRenderBindings.overlay(view.frame().scalarProviders(),providers);
+             float[] weightRows=source.weight().bind(providers,math);
+             float weight=NativeSolarAd9eScreen.instanceWeight(weightRows,cylinder,1,1);
+-
++            float[] rows=probe!=null||weight>SOURCE_EPSILON?source.effect().bind(providers,math):null;
++            if(probe!=null)probe.sample(selected,actualViewerActor,distance,facing,age,weight,rows[50]);
+             if(!(weight>SOURCE_EPSILON))continue;
+             int category=definition.category()==-1?(inner+falloff>0?(instance.selectedDuration()>0?2:1)
+                     :(instance.selectedDuration()>0?0:3)):definition.category();
+-            float[] rows=source.effect().bind(providers,math);
+             boolean parameterMode=colourMode(rows);
+             // Stable MC resource allocation order replaces the native pointer
+             // tie-breaker only. Equal source tags still merge as one resource.

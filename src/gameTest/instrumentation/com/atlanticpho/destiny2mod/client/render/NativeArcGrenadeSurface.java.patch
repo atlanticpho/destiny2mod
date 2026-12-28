@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadeSurface.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcGrenadeSurface.java
+@@ -147,7 +147,7 @@
+     public boolean actualAllocationRetired(){return closed;}
+     public void allocateActualSurfaceChild(int wrapper,NativeSolarWork16.Frame frame,Map<Integer,NativeSolarWork33.Pose> external,
+                                           Map<String,float[]> creation,Map<String,Object> source){
+-
++        if(NativeArcGrenadePhases.surfaceProbe!=null)NativeArcGrenadePhases.surfaceProbe.accept(sequence(),wrapper,source);
+         NativeArcGrenadePhases.surfaceChild(owner,inventory,paid,particles.space,children,particles.aspectOwner,wrapper,frame,external);
+     }
+     public float[] currentBoundInput(int index){

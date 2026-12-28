@@ -1,0 +1,57 @@
+package com.atlanticpho.destiny2mod.client.resource.index;
+
+import com.atlanticpho.destiny2mod.client.bedrock.BedrockAttachmentModel;
+import com.atlanticpho.destiny2mod.client.resource.pojo.skin.attachment.AttachmentSkin;
+import com.google.common.base.Preconditions;
+import net.minecraft.resources.ResourceLocation;
+import org.apache.commons.lang3.StringUtils;
+
+/** 与 TACZ com.tacz.guns.client.resource.index.ClientAttachmentSkinIndex 逐字一致。 */
+public class ClientAttachmentSkinIndex {
+    private BedrockAttachmentModel model;
+    private ResourceLocation texture;
+    private String name;
+
+    private ClientAttachmentSkinIndex() {
+    }
+
+    public static ClientAttachmentSkinIndex getInstance(AttachmentSkin skinPojo) {
+        ClientAttachmentSkinIndex index = new ClientAttachmentSkinIndex();
+        ClientAttachmentSkinIndex.checkIndex(skinPojo, index);
+        ClientAttachmentSkinIndex.checkTextureAndModel(skinPojo, index);
+        return index;
+    }
+
+    private static void checkIndex(AttachmentSkin skinPojo, ClientAttachmentSkinIndex index) {
+        Preconditions.checkArgument(skinPojo != null, "skin index file is empty");
+    }
+
+    private static void checkName(AttachmentSkin skinPojo, ClientAttachmentSkinIndex index) {
+        index.name = skinPojo.getName();
+        if (StringUtils.isBlank(index.name)) {
+            index.name = "custom.tacz.error.no_name";
+        }
+    }
+
+    private static void checkTextureAndModel(AttachmentSkin skinPojo, ClientAttachmentSkinIndex index) {
+        ResourceLocation modelLocation = skinPojo.getModel();
+        Preconditions.checkArgument(modelLocation != null, "display object missing model field");
+        index.model = ClientAttachmentIndex.getOrLoadAttachmentModel(modelLocation);
+        Preconditions.checkArgument(index.model != null, "there is no model data in the model file");
+        ResourceLocation textureLocation = skinPojo.getTexture();
+        Preconditions.checkArgument(textureLocation != null, "missing default texture");
+        index.texture = textureLocation;
+    }
+
+    public BedrockAttachmentModel getModel() {
+        return this.model;
+    }
+
+    public ResourceLocation getTexture() {
+        return this.texture;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+}

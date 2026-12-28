@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeParticlePresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeStormsEdgeParticlePresentation.java
+@@ -160,7 +160,7 @@
+             scene=new NativeStormsEdgeParticleScene(this);
+         }
+         NativeSolarMcSpace space(){return space;}
+-
++        @Override public long probeInventory(){return 3769507635L;}
+         @Override public int sequence(){return NativeStormsEdgeParticleScene.SEQUENCE;}
+         void recordStart(int index){accepted.startedWorks.add(index);}
+         List<NativeSolarWork33.Pose> palmPoses(){

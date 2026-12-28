@@ -1,0 +1,82 @@
+{
+  "material": "80CF64DF",
+  "shader": "80CF64E1",
+  "channel": "C9759679",
+  "cbuffer_output": 10,
+  "source_clips": {
+    "summon": {
+      "clip": "80A8A445",
+      "sha256": "085553317dd4ee82ed20b3809b29ed31e584c867bc87089eec5cfe0395a4014e",
+      "samples": 16,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "idle": {
+      "clip": "80A8A444",
+      "sha256": "cf332cf760a79386239792d99bdd004356cef8125f61c521b5098bebb1a5e22d",
+      "samples": 100,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "recall": {
+      "clip": "80A8A446",
+      "sha256": "32c7797fb30c780787e47807d75036bd76975fe1568f221e3b05f57cb7bea56d",
+      "samples": 31,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "scan_start": {
+      "clip": "80A8A45D",
+      "sha256": "66fe94fff850e6f6d6f6f3f7502cf91b6020c4dee792df404adb9b921ad191db",
+      "samples": 55,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "scan_loop": {
+      "clip": "80A8A45E",
+      "sha256": "075ec4a2ebabcb2555d28db87c523192c28837b260a8e5bc495b91c062cc992c",
+      "samples": 201,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "scan_end": {
+      "clip": "80A8A45F",
+      "sha256": "5389d7df9344e345f367cdb9c23956dc0a6f90c06df1f7a99ca08193a4e45859",
+      "samples": 11,
+      "scalar_channel": 0,
+      "name_table_index": 1,
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "textures": {
+    "4": {
+      "tag": "80CEAA53",
+      "sha256": "2e9aed638e14fa32227ceb67d7345660f775d584a462382f50ad6efd0ed52980"
+    },
+    "5": {
+      "tag": "80CEAA51",
+      "sha256": "03dc111bcfe9e35d5506da539402fbe0e0b619bdf895543c2d42033e255700c2"
+    }
+  },
+  "runtime_sha256": "6ec1e27de1c235622d683fadb90aa9bdc998781bbc4084694e5e7773760ac2f7",
+  "material_tfx_sha256": "a43afeea101387436d659b2ef65f9927ec831f98ce19a16d006f49cce7f26024",
+  "binding_bytecode": "5cc97596795c5f98e6fd0129002a290042060f2a290015520a",
+  "adaptations": [
+    "30 FPS and linear interpolation between original dense samples match the existing MC pose clock.",
+    "16-bit threshold packed in per-vertex colour RG; different Ghosts never share a mutable uniform.",
+    "External blink/additive override channels remain zero; secondary threshold remains source cb0[11]=0.",
+    "Exposure, emotional colour TFX, HDR/Bloom and scan particles remain outside this change.",
+    "Dense storage is checked; latest executable sampling parity is not claimed."
+  ]
+}

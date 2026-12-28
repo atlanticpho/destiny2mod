@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBladeBarrageHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBladeBarrageHeldSource.java
+@@ -96,7 +96,10 @@
+             NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException {
+         var mc=Minecraft.getInstance();if(!supports(held.inventoryHash())||held.actionKind()!=141||held.view()!=NativeSkillMeshAssets.View.TP||!ready(held.ownerId(),held.cast())
+             ||held.frame()!=GuardianPoseSockets.frame()||held.level()!=mc.level)return;
+         float[] phase=transparent?phaseForCast(held.cast()):null;
++        var owner=(AbstractClientPlayer)mc.level.getEntity(held.ownerId());
++        long sourceOwnerHandle=GuardianActionIdentity.cast(held.cast());float[] suppliedD3583E54=phase;
++        String inputPolicy=transparent?PHASE_INPUT_POLICY:"OPAQUE_MATERIAL_HAS_NO_NAMED_OBJECT_INPUT";
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});var affine=NativeHunterSolarKnifeHeldSource.sourceToCommon(held,space);
+         var override=NativeBladeBarrageFxPresentation.heldOverride(held,currentPrepared);
+         Map<String,float[]> inputs;
+@@ -106,6 +109,9 @@
+         int passes=override==null?meshes.heldSource(MODEL,pose,inputs,Map.of(),shared,targets,scene,transparent,affine,false)
+             :meshes.heldSourceOverrides(MODEL,pose,inputs,override.replacements(),override.additions(),shared,targets,scene,transparent,affine,false);
+         if(passes!=(transparent&&override!=null?2:1))throw new IOException("Selected Blade main-view/Work5 pass count differs");
+-
++        NativeSkillHeldSourceCapture.submitted(held,MODEL,passes,transparent);
++        NativeBladeBarrageSalvoClient.nativeDrawn(owner,held.cast(),held.bodyClip(),"RIGHT",held.sourceTime(),MODEL,passes,transparent,held.frame(),
++            held.heldLocalBlocksToWorldRelative().get(new float[16]),affine,new double[]{held.cameraOrigin().x,held.cameraOrigin().y,held.cameraOrigin().z},
++            sourceOwnerHandle,suppliedD3583E54,inputPolicy);
+     }
+     private NativeBladeBarrageHeldSource(){}

@@ -1,0 +1,46 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeLensDistortion.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeLensDistortion.java
+@@ -17,7 +17,8 @@
+     static final class Layer {
+         String program,material;String[] bones;
+         boolean runtime_enabled;
+-        boolean enabled(){return runtime_enabled;}
++        boolean enabled(){return runtime_enabled || (Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")
++            && Boolean.getBoolean("destiny2mod.experimentalLensDistortion"));}
+         float strength,depth_scale,depth_bias,model_units_per_metre;
+     }
+     private record Draw(Layer layer,Matrix4f pose,Matrix3f normal,Matrix4f projection,float[] vertices,int[] indices){}
+@@ -28,6 +29,7 @@
+     private static final SceneDepth WORLD=new SceneDepth(),HAND=new SceneDepth();
+     private static final Matrix4f worldProjection=new Matrix4f();
+     private static boolean depthReady;
++    static boolean probe;
+     private NativeLensDistortion(){}
+     static void begin(){queue.clear();depthReady=false;}
+     static void worldProjection(Matrix4f projection){worldProjection.set(projection);}
+@@ -51,6 +53,7 @@
+     }
+     static void finish(){
+         if(queue.isEmpty()||fieldShader==null||resolveShader==null)return;
++        if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")&&Boolean.getBoolean("destiny2mod.suppressLensDistortion")){queue.clear();return;}
+         var main=Minecraft.getInstance().getMainRenderTarget();
+         var state=new PostProcess.State();
+         var projection=new Matrix4f(RenderSystem.getProjectionMatrix());
+@@ -75,7 +78,16 @@
+                 }
+                 BufferUploader.drawWithShader(b.buildOrThrow());
+             }
+-
++            if(probe){
++                probe=false;
++                var values=org.lwjgl.BufferUtils.createFloatBuffer(main.width*main.height*4);
++                RenderSystem.bindTexture(field.getColorTextureId());GL11.glGetTexImage(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA,GL11.GL_FLOAT,values);
++                float maximum=0;int affected=0;for(int i=0;i<values.limit();i++){float v=values.get(i);maximum=java.lang.Math.max(maximum,v);if(v>1e-6)affected++;}
++                RenderSystem.bindTexture(field.getDepthTextureId());var depths=org.lwjgl.BufferUtils.createFloatBuffer(main.width*main.height);GL11.glGetTexImage(GL11.GL_TEXTURE_2D,0,GL11.GL_DEPTH_COMPONENT,GL11.GL_FLOAT,depths);
++                var d=queue.getFirst();var inv=new Matrix4f(d.projection).invert();var samples=new ArrayList<String>();
++                for(int offset:new int[]{0,80,95,105,113,120}){int x=main.width/2+offset,y=main.height/2;float z=depths.get(y*main.width+x);var v=new Vector4f(2f*x/main.width-1,2f*y/main.height-1,2*z-1,1).mul(inv);samples.add(offset+":"+z+"/"+v.z/v.w);}
++                com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[LensDistortion] max={} channels={} depth={} GL={}",maximum,affected,samples,GL11.glGetError());
++            }
+             main.bindWrite(true);RenderSystem.disableDepthTest();RenderSystem.disableBlend();
+             RenderSystem.setShaderTexture(0,scene.getColorTextureId());RenderSystem.setShaderTexture(1,field.getColorTextureId());
+             // D2's final compositor multiplies (positive-negative) by cb0[28].xy.

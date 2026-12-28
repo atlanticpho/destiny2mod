@@ -1,0 +1,144 @@
+{
+  "manifest_version": "244213.26.06.29.2000-1-bnet.65864",
+  "inventory_hash": 3993415705,
+  "equipment_bucket": 1498876634,
+  "pool": {
+    "origin": [],
+    "archetypes": [
+      "destiny2mod:micro_missile_frame"
+    ],
+    "barrels": [
+      "destiny2mod:hard_launch",
+      "destiny2mod:volatile_launch"
+    ],
+    "magazines": [
+      "destiny2mod:spike_grenades",
+      "destiny2mod:sticky_grenades"
+    ],
+    "trait1": [
+      "destiny2mod:rangefinder"
+    ],
+    "trait2": [
+      "destiny2mod:rampage"
+    ],
+    "fixed_archetype": "destiny2mod:micro_missile_frame",
+    "masterwork_stats": [
+      "velocity"
+    ],
+    "initial_plugs": {
+      "barrel": "destiny2mod:hard_launch",
+      "magazine": "destiny2mod:spike_grenades"
+    },
+    "source_inventory_hash": 3993415705
+  },
+  "source_stats": {
+    "zoom": 13,
+    "rpm": 90,
+    "blast_radius": 100,
+    "velocity": 75,
+    "stability": 23,
+    "magazine": 1,
+    "reload": 63,
+    "handling": 69,
+    "aim_assistance": 75,
+    "recoil_direction": 62,
+    "airborne_effectiveness": 32
+  },
+  "icons": {
+    "perk/micro_missile_frame": {
+      "inventory_hash": 3758615625,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/0362f949c16fe72358a5c7bb93be3f60.png",
+      "source_sha256": "8cc1cbe0b32d3c9003b99c3e81f24d031de3a7b15be3717bfde4e94aa9845e12"
+    },
+    "perk/hard_launch": {
+      "inventory_hash": 981914802,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/8bedf618841b334417b8f95c2aa35d57.png",
+      "source_sha256": "a1594117b37c6530c5ede94bd9354657bbb5784ae34ef8a1a468f34239d11ae8"
+    },
+    "perk/volatile_launch": {
+      "inventory_hash": 1478423395,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/d255c9140cf640cfc820f995d1c1e96a.png",
+      "source_sha256": "22de61314470c3278dc66d67d4649fb5583a6381c84a711e7f765bd2abc2403f"
+    },
+    "perk/spike_grenades": {
+      "inventory_hash": 3301904089,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/05302d5b12e5f68541622766f18d3797.png",
+      "source_sha256": "24c35e33cf9310e37acbe23caafac4feab079e33acfef5deba6c5b166d02b1b4"
+    },
+    "perk/sticky_grenades": {
+      "inventory_hash": 3373736292,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/c2daa7ba870ad24bca0c6c1d2ac5db74.png",
+      "source_sha256": "98fc5f577fcd7f962c700c51cf66b6a79a8c8a4fca9cd76cf53e2f96071f9937"
+    },
+    "perk/rangefinder": {
+      "inventory_hash": 2846385770,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/74270d52bec24f1f5f4c987f5f37fce9.png",
+      "source_sha256": "851f08c7f871419663f80627f9221a733876db504f92b746c00e1870b0b7a794"
+    },
+    "perk/rampage": {
+      "inventory_hash": 3425386926,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/8976ead57430e4f5f8af1b3005de4f83.png",
+      "source_sha256": "11403c95859838b52f792a8448092daababcdd15d1fe97536619d8415125168c"
+    },
+    "weapon/mountaintop": {
+      "inventory_hash": 3993415705,
+      "url": "https://www.bungie.net/common/destiny2_content/icons/b3c36491cf5876c9784311d0a5c0d012.jpg",
+      "source_sha256": "b1cc0b444513b165485033bbbca06d560fbc05b1070cae407963f0d897b4ca6d"
+    }
+  },
+  "mc_perk_adaptation": {
+    "micro_missile_frame": [
+      "PERK1",
+      "FRAME",
+      {}
+    ],
+    "hard_launch": [
+      "PERK2",
+      "UTILITY",
+      {
+        "velocity": 0.15,
+        "recoil": 0.1,
+        "blast_radius": -0.05
+      }
+    ],
+    "volatile_launch": [
+      "PERK2",
+      "UTILITY",
+      {
+        "blast_radius": 0.15,
+        "velocity": -0.05,
+        "handling": -0.05
+      }
+    ],
+    "spike_grenades": [
+      "PERK2",
+      "UTILITY",
+      {
+        "direct_damage": 0.125,
+        "recoil": -0.1
+      }
+    ],
+    "sticky_grenades": [
+      "PERK2",
+      "UTILITY",
+      {
+        "sticky_grenades": 1
+      }
+    ],
+    "rangefinder": [
+      "PERK2",
+      "UTILITY",
+      {
+        "aim_velocity": 0.1,
+        "aim_range": 0.1,
+        "aim_zoom": 0.1
+      }
+    ],
+    "rampage": [
+      "PERK3",
+      "DAMAGE",
+      {}
+    ]
+  },
+  "source": "https://www.bungie.net/Platform/Destiny2/Manifest/"
+}

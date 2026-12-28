@@ -1,0 +1,18 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeArcStaffHeldSource.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeArcStaffHeldSource.java
+@@ -114,6 +114,6 @@
+             var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+             int submitted=meshes.heldSourceOverrides("80C33608",pose,inputs,passes.replacement(),passes.addition(),shared,targets,scene,transparent,NativeHammerOfSolHeldSource.sourceModelToSourceWorld(held,space),false);
+-
++            NativeSkillHeldSourceCapture.submitted(held,"80C33608",submitted,transparent);
+             return;
+         }
+         var cast=NativeArcStaffEnergyPresentation.heldMaterialCast(held);
+@@ -122,6 +122,6 @@
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+         int submitted=meshes.heldSource("80C33608",pose,active?cast.materialInputs():Map.of(),active?additions:Map.of(),shared,targets,scene,transparent,NativeHammerOfSolHeldSource.sourceModelToSourceWorld(held,space),false);
+-
++        NativeSkillHeldSourceCapture.submitted(held,"80C33608",submitted,transparent);
+     }
+     private NativeArcStaffHeldSource(){}
+ }

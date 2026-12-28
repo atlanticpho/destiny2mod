@@ -1,0 +1,39 @@
+--- a/com/atlanticpho/destiny2mod/ability/NativeBurningMaulEvents.java
++++ b/com/atlanticpho/destiny2mod/ability/NativeBurningMaulEvents.java
+@@ -19,14 +19,17 @@
+         Cast(ServerPlayer p,GuardianActionPacket a,int maximum){owner=p;level=p.serverLevel();id=a.instance();start=a.start();this.maximum=maximum;remaining=maximum;deadline=start+maximum+400;}
+     }
+     private static final Map<Key,Cast> CASTS=new LinkedHashMap<>();
+-
++    private static final Map<Long,List<BurningMaulLifecyclePacket>> DIAGNOSTIC=new LinkedHashMap<>();
++    private static final Map<Long,List<BurningMaulActorPacket>> ACTOR_DIAGNOSTIC=new LinkedHashMap<>();
++    public static List<BurningMaulLifecyclePacket> diagnosticPackets(long cast){return List.copyOf(DIAGNOSTIC.getOrDefault(cast,List.of()));}
++    public static List<BurningMaulActorPacket> diagnosticActors(long cast){return List.copyOf(ACTOR_DIAGNOSTIC.getOrDefault(cast,List.of()));}
+     public static void actor(ServerPlayer owner,NativeBurningMaulAttackActions.Attack attack,int stage,int definition,int ordinal,
+             net.minecraft.world.phys.Vec3 point,net.minecraft.world.phys.Vec3 forward,net.minecraft.world.phys.Vec3 normal){
+         var c=find(owner,attack.parent());if(c==null||c.ended)return;
+         var key=attack.identity()+":"+stage+":"+definition+":"+ordinal;if(c.actors.containsKey(key))return;
+         long tick=c.level.getGameTime();var packet=new BurningMaulActorPacket(owner.getId(),c.id,attack.identity(),attack.action(),stage,definition,ordinal,tick,tick,point,forward,normal);
+         c.actors.put(key,packet);
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){ACTOR_DIAGNOSTIC.computeIfAbsent(c.id,k->new ArrayList<>()).add(packet);while(ACTOR_DIAGNOSTIC.size()>256)ACTOR_DIAGNOSTIC.remove(ACTOR_DIAGNOSTIC.keySet().iterator().next());}
+         for(var viewer:c.level.players())if(viewer==owner||viewer.distanceToSqr(point)<96*96)sendActor(viewer,packet);
+     }
+     private static void sendActor(ServerPlayer viewer,BurningMaulActorPacket p){if(!(viewer instanceof net.neoforged.neoforge.common.util.FakePlayer)&&viewer.connection.hasChannel(BurningMaulActorPacket.TYPE))NetworkHandler.sendToClientPlayer(p.publishedAt(viewer.serverLevel().getGameTime()),viewer);}
+@@ -46,7 +49,7 @@
+     private static void publish(Cast c,int phase,int ordinal,long tick){
+         long key=Integer.toUnsignedLong(phase)<<32|Integer.toUnsignedLong(ordinal);if(c.events.containsKey(key))return;
+         var p=new BurningMaulLifecyclePacket(c.owner.getId(),c.id,phase,ordinal,tick,Math.max(tick,c.deadline),c.owner.getEyePosition(),c.owner.getLookAngle(),c.remaining,c.maximum,c.level.getGameTime());c.events.put(key,p);
+-
++        if(Boolean.getBoolean("destiny2mod.burningMaulFullHarness")){DIAGNOSTIC.computeIfAbsent(c.id,k->new ArrayList<>()).add(p);while(DIAGNOSTIC.size()>256)DIAGNOSTIC.remove(DIAGNOSTIC.keySet().iterator().next());}
+         for(var viewer:c.level.players())if(viewer==c.owner||viewer.distanceToSqr(c.owner)<96*96)c.delivery.publish(viewer,c.events.values(),p,NativeBurningMaulEvents::send);
+     }
+     private static void send(ServerPlayer viewer,BurningMaulLifecyclePacket p){if(!(viewer instanceof net.neoforged.neoforge.common.util.FakePlayer)&&viewer.connection.hasChannel(BurningMaulLifecyclePacket.TYPE))NetworkHandler.sendToClientPlayer(p.publishedAt(viewer.serverLevel().getGameTime()),viewer);}
+@@ -62,6 +65,6 @@
+             }
+         }
+     }
+-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){CASTS.clear();}
++    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){CASTS.clear();DIAGNOSTIC.clear();ACTOR_DIAGNOSTIC.clear();}
+     private NativeBurningMaulEvents(){}
+ }

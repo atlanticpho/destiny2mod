@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/armor/ArmorPlayerLayer.java
++++ b/com/atlanticpho/destiny2mod/client/render/armor/ArmorPlayerLayer.java
+@@ -52,7 +52,7 @@
+             PlayerModel<AbstractClientPlayer> model) {
+         renderParts(pose,buffers,light,player,model,bone->bone.endsWith("_leg"),0,false);
+     }
+-    private static void renderParts(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
++    public static void renderParts(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
+         PlayerModel<AbstractClientPlayer> model,java.util.function.Predicate<String> included,float partial,boolean actualThirdPerson) {
+         boolean cloak=VoidCloakClient.visibleToViewer(player);
+         ArmorClothRenderer.Frame clothFrame=null;

@@ -1,0 +1,60 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-compacting.jar",
+  "bytes": 368473804,
+  "sha256": "8b2513dd910d84283c329c4a77c60998d155660d08206d2b9879a34bd4378f2a",
+  "checks": {
+    "native_compacting": {
+      "result": "PASS",
+      "log": "build/backpack-compacting-regression.log",
+      "marker": "[CompactingSmoke] PASS"
+    },
+    "both_backpack_regression": {
+      "result": "PASS",
+      "log": "build/backpack-compacting-regression.log",
+      "marker": "[BackpackSmoke] PASS"
+    },
+    "no_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-compacting-no-optional.log",
+      "marker": "[MenuSmoke] PASS"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-compacting-production.log",
+      "marker": "BUILD SUCCESSFUL"
+    }
+  },
+  "optional_versions": {
+    "sophisticatedcore": "1.5.2.2343",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "travelersbackpack": "10.1.39"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-compacting",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_or_api_bundled": false,
+  "verified": [
+    "Native basic 2x2 and advanced 3x3 recipe range; advanced 18 iron ingots produces exactly 2 iron blocks",
+    "Original GUI and irreversible-compaction defaults preserved on open; native mode packets reach server",
+    "Manual GUI quick move remains unchanged with GUI mode off; on produces exactly 2 quartz blocks from 8 quartz",
+    "Allow/block samples do not consume source items and affect actual native compaction",
+    "Advanced durability/components and tag controls use native packets; mode flags and samples persist across reopen",
+    "Upgrade disable leaves ingredients untouched; simulated insertion does not mutate storage",
+    "Full output storage retains all input; clearing space and reinserting resumes with conserved total",
+    "Existing both-backpack regression passed including feeding, XP, tanks, recipes, keys and creative",
+    "Without optional backpack mods or JEI: menu startup, crafting, vault navigation and rebound keys passed",
+    "GUI scale 2 and 3 screenshots inspected"
+  ],
+  "test_fixture_notes": [
+    "Isolated integrated-server smoke world; no user instance changes",
+    "Full-capacity fixture created before invoking native input/output insertion",
+    "First test stopped because it clicked an advanced control before the next UI rebuild; phase boundary added and full suite rerun successfully"
+  ],
+  "limits": [
+    "User full modpack and remote multiplayer not tested",
+    "Not every configured compaction recipe or remaining-item variant individually tested; native implementation retained",
+    "Remaining upgrade types and placed-backpack UI not completed in this increment",
+    "JEI-specific suite was not rerun for this controls-only change; absent-JEI/backpack startup checked"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

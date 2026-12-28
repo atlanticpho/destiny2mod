@@ -1,0 +1,74 @@
+--- a/com/atlanticpho/destiny2mod/client/render/IrisWeaponMotionBridge.java
++++ b/com/atlanticpho/destiny2mod/client/render/IrisWeaponMotionBridge.java
+@@ -47,6 +47,7 @@
+     private static long textureFrame = Long.MIN_VALUE, validFrame = Long.MIN_VALUE;
+     private static Object textureWorld;
+     private static long sourceGeneration, appliedGeneration;
++    private static final boolean AUDIT_RESTORES=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke");
+     public static long patchedPairs, samplerRegistrations, ownedDraws, validDraws, armDraws, meshDraws;
+     public static long rejectedPrograms, rejectedTargets, attachmentRestores, textureClears, compositeReads;
+     public static long restoresFailed, restoreAudits, shaderApplies;
+@@ -197,7 +198,11 @@
+             ensureTexture(viewport.get(2),viewport.get(3),draw.world);
+             var mask=stack.malloc(4);GL30.glGetBooleani_v(GL11.GL_COLOR_WRITEMASK,SLOT,mask);
+             for(int i=0;i<4;i++)scratch.mask[i]=mask.get(i)!=0;
+-            scratch.fbo=fbo;scratch.uniform=locations.enabled;scratch.skinUniform=locations.skin;
++            if(AUDIT_RESTORES){
++            scratch.readFbo=GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
++            scratch.readBuffer=GL11.glGetInteger(GL11.GL_READ_BUFFER);
++        }
++        scratch.fbo=fbo;scratch.uniform=locations.enabled;scratch.skinUniform=locations.skin;
+             scratch.blend=GL30.glIsEnabledi(GL11.GL_BLEND,SLOT);
+             scratch.storage=null;
+             lease=scratch;
+@@ -261,14 +266,41 @@
+         GL20.glDrawBuffers(saved.buffers);
+         if(saved.blend)GL30.glEnablei(GL11.GL_BLEND,SLOT);else GL30.glDisablei(GL11.GL_BLEND,SLOT);
+         GL30.glColorMaski(SLOT,saved.mask[0],saved.mask[1],saved.mask[2],saved.mask[3]);
++        if(AUDIT_RESTORES)auditRestoredState(saved);
+         if(bound!=saved.fbo)GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,bound);
+         attachmentRestores++;
+     }
+     /** The fixture audits actual driver state. Normal draws perform the same
+      * restoration without repeatedly reading it back solely for counters. */
+-
++    private static void auditRestoredState(Lease saved){
++        restoreAudits++;
++        if(saved.storage!=null){
++            var s=saved.storage;
++            if(GL30.glGetIntegeri(GL43.GL_SHADER_STORAGE_BUFFER_BINDING,s.point)!=s.buffer
++                || GL11.glGetInteger(GL43.GL_SHADER_STORAGE_BUFFER_BINDING)!=s.generic
++                || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_START,s.point)!=s.start
++                || GL32.glGetInteger64i(GL43.GL_SHADER_STORAGE_BUFFER_SIZE,s.point)!=s.size)restoresFailed++;
++            try(var stack=MemoryStack.stackPush()){
++                var prior=stack.mallocInt(1);
++                GL43.glGetProgramResourceiv(s.program,GL43.GL_SHADER_STORAGE_BLOCK,s.block,
++                    stack.ints(GL43.GL_BUFFER_BINDING),null,prior);
++                if(prior.get(0)!=s.blockBinding)restoresFailed++;
++            }
++        }
++        if(GL30.glGetFramebufferAttachmentParameteri(GL30.GL_DRAW_FRAMEBUFFER,GL30.GL_COLOR_ATTACHMENT0+SLOT,
++            GL30.GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE)!=GL11.GL_NONE)restoresFailed++;
++        for(int i=0;i<saved.buffers.length;i++)if(GL11.glGetInteger(GL20.GL_DRAW_BUFFER0+i)!=saved.buffers[i])restoresFailed++;
++        if(GL30.glIsEnabledi(GL11.GL_BLEND,SLOT)!=saved.blend)restoresFailed++;
++        try(var stack=MemoryStack.stackPush()){
++            var mask=stack.malloc(4);GL30.glGetBooleani_v(GL11.GL_COLOR_WRITEMASK,SLOT,mask);
++            for(int i=0;i<4;i++)if((mask.get(i)!=0)!=saved.mask[i])restoresFailed++;
++        }
++        if(GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING)!=saved.readFbo
++            || GL11.glGetInteger(GL11.GL_READ_BUFFER)!=saved.readBuffer)restoresFailed++;
++    }
+     private record Storage(int point,int buffer,long start,long size,int generic,int program,int block,int blockBinding) {}
+     private static final class Lease {
++        int readFbo,readBuffer;
+         int fbo,uniform,skinUniform;
+         final int[] buffers;
+         boolean blend;
+@@ -355,6 +387,7 @@
+         values.put("valid_arm_draws",validArmDraws);values.put("valid_fp_mesh_draws",validFirstPersonMeshDraws);values.put("valid_world_mesh_draws",validWorldMeshDraws);
+         values.put("rejected_programs",rejectedPrograms);values.put("rejected_program_names",new java.util.ArrayList<>(REJECTED_NAMES));
+         values.put("rejected_targets",rejectedTargets);values.put("attachment_restores",attachmentRestores);
++        values.put("restore_audit_enabled",AUDIT_RESTORES);values.put("restore_audits",restoreAudits);
+         values.put("restores_failed",restoresFailed);values.put("texture_clears",textureClears);values.put("composite_reads",compositeReads);
+         values.put("target_resizes",targetResizes);values.put("texture_frame",textureFrame);values.put("valid_frame",validFrame);
+         values.put("skin_prepared",skinPrepared);values.put("skin_draws",skinDraws);values.put("valid_skin_draws",validSkinDraws);

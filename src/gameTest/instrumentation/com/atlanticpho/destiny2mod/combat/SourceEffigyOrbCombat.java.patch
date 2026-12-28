@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/combat/SourceEffigyOrbCombat.java
++++ b/com/atlanticpho/destiny2mod/combat/SourceEffigyOrbCombat.java
+@@ -140,7 +140,7 @@
+     private static void sync(ServerPlayer player){player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();}
+     private static void finish(ServerPlayer player,ItemStack orb){
+         if(orb.isEmpty()||!(orb.getItem() instanceof SourceEffigyOrbItem))return;
+-
++        if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[EffigyRelic] finish selected={} alive={} held={} orb={} energy={} caller={}",player.getInventory().selected,player.isAlive(),ShotContext.weaponId(player.getMainHandItem()),ShotContext.weaponId(orb),orb.getOrDefault(ModDataComponents.GUN_AMMO.get(),0),StackWalker.getInstance().walk(frames->frames.skip(1).limit(4).map(StackWalker.StackFrame::toString).toList()));
+         var old=ItemStack.parseOptional(player.registryAccess(),data(orb).getCompound("effigy_stowed"));
+         int slot=-1;for(int i=0;i<player.getInventory().getContainerSize();i++)if(player.getInventory().getItem(i)==orb){slot=i;break;}
+         GUARDS.remove(player.getUUID());orb.shrink(orb.getCount());

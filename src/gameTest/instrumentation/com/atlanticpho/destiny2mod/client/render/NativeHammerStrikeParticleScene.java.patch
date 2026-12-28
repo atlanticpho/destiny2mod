@@ -1,0 +1,40 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHammerStrikeParticleScene.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHammerStrikeParticleScene.java
+@@ -35,12 +35,15 @@
+         private final IntSupplier seeds;
+         private final NativeSolarGrenadeOwner.Identity mcCast;
+         private final Map<Integer,Entry> entries=new LinkedHashMap<>();
++        private final Set<String> diagnosticAllocated=new TreeSet<>();
+         private int nextHandle=1;
+         Batch(NativeSolarSourceAssets assets,IntSupplier mcCastRandomSeed,NativeSolarGrenadeOwner.Identity mcCast) {
+             this.assets=Objects.requireNonNull(assets);seeds=Objects.requireNonNull(mcCastRandomSeed);this.mcCast=Objects.requireNonNull(mcCast);
+         }
+         @Override public NativeSolarSourceAssets sourceAssets(){return assets;}
+         @Override public NativeSolarWork4.Effects effects(){return effects;}
++        Set<String> diagnosticAllocatedTags(){return Set.copyOf(diagnosticAllocated);}
++        int diagnosticScope(NativeSolarWork4.Effect effect){var entry=entries.get(effect.identity.poolHandle());return entry==null?-1:entry.owner.phase.scope;}
+         @Override public boolean initialBirthPending(NativeSolarWork4.Effect effect){return require(effect).initialBirthPending;}
+         @Override public void consumeInitialBirth(NativeSolarWork4.Effect effect){require(effect).initialBirthPending=false;}
+         void refreshPlacements(){for(var e:entries.values())e.owner.originalPlacement77Bc10(e.effect);}
+@@ -69,7 +72,7 @@
+         }
+         private NativeSolarWork4.SpawnResult allocate(NativeHammerStrikeParticleScene owner,NativeSolarWork4.SpawnRequest request) {
+             try {
+-                String tag=java.util.HexFormat.of().withUpperCase().toHexDigits(request.resolvedParticle());
++                String tag=java.util.HexFormat.of().withUpperCase().toHexDigits(request.resolvedParticle());long diagnosticBefore=System.nanoTime();
+                 var source=assets.particle(tag);var cpu=assets.cpu(source.requireSlot(0));
+             int[] selectors=request.row().selectors();
+             String particle=request.row().particleTag();
+@@ -106,7 +109,11 @@
+                     request.sourceActor(),handle,handle,flags,cpu.flags(),owner.phase.cast.sourceNow(),tail,request.effectDuration());
+                 var entry=new Entry(owner,request,selectors,particle,effect,source,cpu,locations);entry.published=true;
+                 entry.viewClass=owner.phase.cast.inputs.ownerViewClass();entry.viewMask=owner.phase.cast.inputs.ownerViewMask();entries.put(handle,entry);
+-
++                if(Boolean.getBoolean("destiny2mod.hammerStrikeFullHarness"))diagnosticAllocated.add(tag);NativeHammerStrikeDiagnosticPoints.once(owner.phase.cast,"actual_particle_allocated_"+tag,"wallAllocateMs="+(System.nanoTime()-diagnosticBefore)/1_000_000.);
++                if(NativeSolarMaterialGl.DEVELOPMENT_DIAGNOSTIC)
++                    com.atlanticpho.destiny2mod.Destiny2Mod.LOGGER.info("[SolarDiagnostic] cast={} wrapper={} particle={} cpu={} parentToken={} handle={} flags={} tick={}",
++                            mcCast,String.format("%08X",owner.phase.sequence),tag,source.requireSlot(0),
++                            request.originalParent13F5AF0(),handle,Integer.toHexString(flags),net.minecraft.client.Minecraft.getInstance().level.getGameTime());
+                 return new NativeSolarWork4.SpawnResult(true,identity,effect);
+             } catch(IOException error){throw new UncheckedIOException("Complete grenade source assets are required",error);}
+         }

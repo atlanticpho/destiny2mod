@@ -1,0 +1,60 @@
+{
+  "artifact": "build/releases/destiny2mod-1.0.0-backpack-void.jar",
+  "bytes": 368447451,
+  "sha256": "651ccdde22315a0fa0dea7686b5dcaf955eb3ca4ac33e0f0f7f44aa12d784ca7",
+  "checks": {
+    "native_void_controls_and_transactions": {
+      "result": "PASS",
+      "log": "build/backpack-void-smoke.log"
+    },
+    "existing_backpack_controls": {
+      "result": "PASS",
+      "log": "build/backpack-void-regression.log"
+    },
+    "without_optional_mods": {
+      "result": "PASS",
+      "log": "build/backpack-void-no-optional.log"
+    },
+    "production_build": {
+      "result": "PASS",
+      "log": "build/backpack-void-production.log"
+    }
+  },
+  "optional_versions": {
+    "travelersbackpack": "10.1.39",
+    "sophisticatedbackpacks": "3.26.6.2174",
+    "sophisticatedcore": "1.5.2.2343"
+  },
+  "previews": "docs/menu/previews/2026-10-01-backpack-void",
+  "user_instance_replaced": false,
+  "gametest_bundled": false,
+  "optional_mods_bundled": false,
+  "verified": [
+    "Basic and advanced native void controls; basic version excludes advanced matching controls",
+    "Allow/block filters; native durability/component setting packets",
+    "Shared slot: fluid clears item, item clears fluid, empty cursor clears; sample items and buckets conserved",
+    "Right-click fluid input consumes release to prevent accidental item-sample overwrite",
+    "TAGS mode hides mixed-fluid overlay and interception, preserves native stored fluid settings",
+    "Real GUI quick moves retain items with GUI voiding off, and void only matching items when on",
+    "Real native input/output capability: ALWAYS simulated and executed insertions; rejected items retained",
+    "SLOT_OVERFLOW retains existing stack; STORAGE_OVERFLOW retains while space exists, voids matching full-bag overflow and returns nonmatching remainder",
+    "Real native tank capability: water filter voids water, stores lava; fills capacity before overflow; nonmatching overflow rejected",
+    "Server config disables ALWAYS; UI still cycles both allowed overflow modes",
+    "Reopen persists mode, GUI setting and shared fluid sample; GUI scales 2 and 3 inspected",
+    "Regression: both backpacks, feeding, XP pumps, tanks, crafting, creative inventory, shortcuts and rebound hints",
+    "Without optional mods: base inventory, four tabs and vertical vault navigation"
+  ],
+  "test_fixture_notes": [
+    "Tests run in isolated ghost-preview world; capability transfer fixtures use native handlers, not a substitute void algorithm",
+    "Native server config cache temporarily disables ALWAYS and is restored; no user-instance config changed",
+    "The first run detected fluid-overwrite-on-release; successful run includes the production input fix",
+    "Removing optional jars from the shared isolated world produces expected missing-recipe warnings"
+  ],
+  "limits": [
+    "Remote multiplayer and full user modpack not tested",
+    "Default native slot counts and one tank tested; multi-tank routing remains owned by original mod",
+    "Native advanced tag add/remove any/all control path reuses previous filtered-upgrade implementation; new smoke checks tag-mode fluid isolation",
+    "Other special upgrades, sleeping bag/tools and recipe-viewer filling remain pending"
+  ],
+  "preserved_rider_bb_sha256": "35e7d40c9b65a19c0262a1d741b0ec244623188d80b91956f588ef26f3bf75c8"
+}

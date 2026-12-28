@@ -1,0 +1,11 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeBurningMaulPresentation.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeBurningMaulPresentation.java
+@@ -140,7 +140,7 @@
+    return new float[]{(float)v.x,(float)v.y,(float)v.z,0};
+   }
+  }
+-
++ static List<Cast> diagnosticCasts(){return List.copyOf(CASTS.values());}
+  static String diagnosticRetirement(NativeSolarGrenadeOwner.Identity id){return RETIRED.get(id);}
+  static boolean hasActiveMcSurface(AbstractClientPlayer player){return CASTS.values().stream().anyMatch(c->c.owner==player&&c.phases.stream().anyMatch(p->!p.materials.isEmpty()));}
+  record BodyOverlay(Cast cast,int sequence,int work,int sourceStage,String material,Map<String,float[]> inputs){}

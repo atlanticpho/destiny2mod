@@ -1,0 +1,17 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterDefaultHeldFactory.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterDefaultHeldFactory.java
+@@ -110,12 +110,12 @@
+             NativeSolarMcSharedBindings.Frame shared,NativeSolarMcFrameTargets targets,NativeSolarMcFrameTargets.Target scene,boolean transparent)throws IOException {
+         if(!supports(held.inventoryHash())||!ready())throw new IOException("Own source-selected held factory is not installed");
+         if(held.frame()!=GuardianPoseSockets.frame()||held.level()!=Minecraft.getInstance().level)throw new IOException("Actual same-frame selected held capture required");
+-        if(transparent){return;}
++        if(transparent){NativeSkillHeldSourceCapture.submitted(held,MODEL,0,true);return;}
+         var pose=new NativeSolarWork33.Pose(new float[]{0,0,0,1},new float[]{0,0,0,1});
+         int passes=meshes.heldSource(MODEL,pose,Map.of(),Map.of(),shared,targets,scene,false,
+             sourceToCommon(held,actualHeldAffine(held),space),held.view()==NativeSkillMeshAssets.View.FP);
+         if(passes!=1)throw new IOException("Selected held actor must submit its one original stage0 pass");
+-
++        NativeSkillHeldSourceCapture.submitted(held,MODEL,passes,false);
+     }
+     private static float[] sourceToCommon(NativeSkillHeldSourceCapture.Held held,Matrix4f matrix,NativeSolarMcSpace space){
+         float scale=1f/NativeSkillMetric.SOURCE_UNITS_PER_BLOCK;var out=new Matrix4f();

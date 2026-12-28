@@ -1,0 +1,23 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeWarlockSuperAudio.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeWarlockSuperAudio.java
+@@ -23,6 +23,7 @@
+     private static Map<Long,NativeSolarWork6.Definition> SOURCES=Map.of();
+     /** Read-only source dispatch witness; it does not prove audible acceptance. */
+     public record SourceEvent(Entity owner,long parent,int sequence,int work,String phase,Vec3 point){}
++    public static java.util.function.Consumer<SourceEvent> sourceEventProbe;
+     static Map<Long,NativeSolarWork6.Definition> prepare(ResourceLocation resource,JsonObject data)throws IOException {
+         boolean carrier=resource.equals(CARRIER_PROFILE);
+         boolean initial=resource.equals(DAYBREAK_START_PROFILE);
+@@ -104,10 +105,10 @@
+             var params=NativeSolarAudioParameters.ownedWork6(parametersNow(),-1,null);
+             if(source.companionEvent()==NativeSolarWork6.EMPTY_NAME)audio.playOneShot(source,null,params);else handle=audio.startControlled(source,null,params);
+             requested=false;started=true;
+-
++            if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,parent,sequence,source.workIndex(),"start",lastPoint));
+         }
+         void parameters(){if(audio!=null&&handle!=-1)for(var p:parametersNow())audio.parameter(handle,p.name(),p.value());}
+-        void end(){requested=false;if(audio!=null&&handle!=-1){audio.stop(handle,-1,4);handle=-1;}}
++        void end(){requested=false;if(audio!=null&&handle!=-1){audio.stop(handle,-1,4);handle=-1;if(sourceEventProbe!=null)sourceEventProbe.accept(new SourceEvent(owner,parent,sequence,source.workIndex(),"companion",lastPoint));}}
+         void frame(float dt){tryStart();parameters();if(audio!=null)audio.frame(dt);}
+     }
+ }

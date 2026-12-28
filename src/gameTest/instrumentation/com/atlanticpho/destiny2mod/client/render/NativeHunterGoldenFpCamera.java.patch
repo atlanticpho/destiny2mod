@@ -1,0 +1,24 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeHunterGoldenFpCamera.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeHunterGoldenFpCamera.java
+@@ -10,6 +10,10 @@
+  * endpoints are admitted here, without a made-up easing duration. */
+ final class NativeHunterGoldenFpCamera {
+     private final Matrix4f targetView;
++    private final Matrix4f sourceEye=new Matrix4f();
++    private final Matrix4f targetEye;
++    Matrix4f sourceEye(){return new Matrix4f(sourceEye);}
++    Matrix4f targetEye(){return new Matrix4f(targetEye);}
+ 
+     NativeHunterGoldenFpCamera(JsonObject data){
+         if(data.get("schema").getAsInt()!=1||!data.get("actor").getAsString().equals("80C3C21E")
+@@ -31,6 +35,10 @@
+         var targetEye=new Matrix4f().set(values);
+         if(!targetEye.isAffine()||Math.abs(targetEye.determinant()-1)>.0001f)
+             throw new IllegalArgumentException("Golden target eye is not a rigid camera");
++        var original=data.getAsJsonArray("source_ADS_eye_matrix");
++        for(int row=0;row<4;row++)for(int col=0;col<4;col++)
++            sourceEye.set(col,row,original.get(row).getAsJsonArray().get(col).getAsFloat());
++        this.targetEye=new Matrix4f(targetEye);
+         targetView=targetEye.invert();
+     }
+     Matrix4f view(boolean aiming){return aiming?new Matrix4f(targetView):new Matrix4f();}

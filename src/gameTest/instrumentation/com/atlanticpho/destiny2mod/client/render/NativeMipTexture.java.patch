@@ -1,0 +1,37 @@
+--- a/com/atlanticpho/destiny2mod/client/render/NativeMipTexture.java
++++ b/com/atlanticpho/destiny2mod/client/render/NativeMipTexture.java
+@@ -204,12 +204,18 @@
+         var transfers=PreparedTextureUploads.current();
+         if(transfers!=null){
+             int texture=getId();
+-            for(int level=0;level<key.levels.size();level++)
+-                transfers.image(images.get(key.levels.get(level)),texture,level,key.anisotropy>0&&key.srgb?GL21.GL_SRGB8_ALPHA8:GL11.GL_RGBA8,false,false,false);
++            int[] sizes=Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke")?new int[2*key.levels.size()]:null;
++            for(int level=0;level<key.levels.size();level++){
++                var image=images.get(key.levels.get(level));
++                if(sizes!=null){sizes[2*level]=image.getWidth();sizes[2*level+1]=image.getHeight();}
++                transfers.image(image,texture,level,key.anisotropy>0&&key.srgb?GL21.GL_SRGB8_ALPHA8:GL11.GL_RGBA8,false,false,false);
++            }
+             transfers.after(()->{
+                 int previous=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+                 try{
+                     GlStateManager._bindTexture(texture);
++                    if(sizes!=null)for(int level=0;level<key.levels.size();level++)
++                        sampleDimensions(level,sizes[2*level],sizes[2*level+1]);
+                     configure();
+                 }finally{GlStateManager._bindTexture(previous);}
+             });
+@@ -228,6 +234,13 @@
+         // Authored rectangular chains continue with a one-texel short side.
+         GL11.glTexImage2D(GL11.GL_TEXTURE_2D,level,key.anisotropy>0&&key.srgb?GL21.GL_SRGB8_ALPHA8:GL11.GL_RGBA8,image.getWidth(),image.getHeight(),0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,(java.nio.ByteBuffer)null);
+         image.upload(level,0,0,false);
++        if(Boolean.getBoolean("destiny2mod.sourceWeaponClientSmoke"))sampleDimensions(level,image.getWidth(),image.getHeight());
++    }
++    private void sampleDimensions(int level,int sourceWidth,int sourceHeight){
++        int width=GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D,level,GL11.GL_TEXTURE_WIDTH);
++        int height=GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D,level,GL11.GL_TEXTURE_HEIGHT);
++        if(width!=sourceWidth||height!=sourceHeight)throw new AssertionError("Native mip allocation differs from source "+key.levels.get(level));
++        System.out.println("[NativeMipDimensions] level="+level+" source="+sourceWidth+"x"+sourceHeight+" allocated="+width+"x"+height);
+     }
+     // These generated IDs are retired by NativeLensRenderer when the resource generation changes.
+     @Override public void reset(TextureManager textures,ResourceManager manager,ResourceLocation id,java.util.concurrent.Executor executor){}
