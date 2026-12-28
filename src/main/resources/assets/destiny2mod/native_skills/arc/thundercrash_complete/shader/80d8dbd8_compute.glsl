@@ -1,0 +1,258 @@
+#version 430
+layout(local_size_x=64,local_size_y=1,local_size_z=1)in;
+uniform vec4 C_cb0[92];
+uniform vec4 C_cb9[64];
+uniform vec4 C_cb10[3];
+layout(std430,binding=0)writeonly buffer OriginalUav_u0{vec4 nativeU_u0[];};
+
+float sourceMin(float a,float b){if(isnan(a))return b;if(isnan(b))return a;return a<b?a:b;}
+float sourceMax(float a,float b){if(isnan(a))return b;if(isnan(b))return a;return a>=b?a:b;}
+vec4 sourceMin(vec4 a,vec4 b){return vec4(sourceMin(a.x,b.x),sourceMin(a.y,b.y),sourceMin(a.z,b.z),sourceMin(a.w,b.w));}
+vec4 sourceMax(vec4 a,vec4 b){return vec4(sourceMax(a.x,b.x),sourceMax(a.y,b.y),sourceMax(a.z,b.z),sourceMax(a.w,b.w));}
+vec4 sourceSat(vec4 a){return sourceMin(vec4(1.0),sourceMax(vec4(0.0),a));}
+int sourceFtoi(float a){if(isnan(a))return 0;if(a>=2147483648.0)return 2147483647;if(a<=-2147483648.0)return (-2147483647-1);return int(a);}
+ivec4 sourceFtoi(vec4 a){return ivec4(sourceFtoi(a.x),sourceFtoi(a.y),sourceFtoi(a.z),sourceFtoi(a.w));}
+uint sourceFtou(float a){if(isnan(a)||a<=0.0)return 0u;if(a>=4294967296.0)return 0xffffffffu;return uint(a);}
+uvec4 sourceFtou(vec4 a){return uvec4(sourceFtou(a.x),sourceFtou(a.y),sourceFtou(a.z),sourceFtou(a.w));}
+uint sourceUdiv(uint a,uint b){return b==0u?0xffffffffu:a/b;}
+uint sourceUrem(uint a,uint b){return b==0u?0xffffffffu:a%b;}
+uvec4 sourceUdiv(uvec4 a,uvec4 b){return uvec4(sourceUdiv(a.x,b.x),sourceUdiv(a.y,b.y),sourceUdiv(a.z,b.z),sourceUdiv(a.w,b.w));}
+uvec4 sourceUrem(uvec4 a,uvec4 b){return uvec4(sourceUrem(a.x,b.x),sourceUrem(a.y,b.y),sourceUrem(a.z,b.z),sourceUrem(a.w,b.w));}
+uint sourceBfi(uint width,uint offset,uint insertValue,uint original){width&=31u;offset&=31u;uint mask=width==0u?0u:((1u<<width)-1u)<<offset;return (original&~mask)|((insertValue<<offset)&mask);}
+uvec4 sourceBfi(uvec4 w,uvec4 o,uvec4 i,uvec4 b){return uvec4(sourceBfi(w.x,o.x,i.x,b.x),sourceBfi(w.y,o.y,i.y,b.y),sourceBfi(w.z,o.z,i.z,b.z),sourceBfi(w.w,o.w,i.w,b.w));}
+
+void d2SourceCompute(){
+vec4 r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11;
+vec4 nativeValue0=(uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x3f000000u,0x3f000000u)))+((C_cb0[89]).xxxx);r0.x=nativeValue0.x;
+vec4 nativeValue1=uintBitsToFloat(sourceFtou((r0).xxxx));r0.x=nativeValue1.x;
+vec4 nativeValue2=uintBitsToFloat(uvec4(lessThan(floatBitsToUint((uintBitsToFloat(uvec4(gl_GlobalInvocationID,0u))).xxxx),floatBitsToUint((r0).xxxx)))*0xffffffffu);r0.x=nativeValue2.x;
+if(floatBitsToUint((r0).xxxx).x!=0u){
+vec4 nativeValue3=uintBitsToFloat(sourceFtou((C_cb0[91]).xxxx));r0.x=nativeValue3.x;
+vec4 nativeValue4=(uintBitsToFloat(uvec4(0x3e800000u,0x3e800000u,0x3e800000u,0x3e800000u)))+((C_cb10[2]).xxxx);r0.y=nativeValue4.y;
+vec4 nativeValue5=uintBitsToFloat(uvec4(lessThan((C_cb0[23]).xxxx,(C_cb0[24]).xxxx))*0xffffffffu);r0.z=nativeValue5.z;
+vec4 nativeValue6=uintBitsToFloat((floatBitsToUint((r0).zzzz))&(floatBitsToUint((C_cb0[23]).xxxx)));r0.z=nativeValue6.z;
+vec4 nativeValue7=intBitsToFloat(sourceFtoi((r0).yyzy));r0.yz=nativeValue7.yz;
+vec4 nativeValue8=uintBitsToFloat((floatBitsToUint((r0).zzzz))+(floatBitsToUint((r0).yyyy)));r0.y=nativeValue8.y;
+vec4 nativeValue9=vec4(floatBitsToUint((uintBitsToFloat(uvec4(gl_GlobalInvocationID,0u))).xxxx));r0.z=nativeValue9.z;
+vec4 nativeValue10=((r0).zzzz)+((C_cb0[19]).xxxx);r1.z=nativeValue10.z;
+vec4 nativeValue11=((r1).zzzz)+((C_cb0[21]).xxxx);r0.z=nativeValue11.z;
+vec4 nativeValue12=uintBitsToFloat(sourceFtou((r0).zzzz));r0.z=nativeValue12.z;
+vec4 nativeValue13=uintBitsToFloat((floatBitsToUint((r0).zzzz))^(floatBitsToUint(uintBitsToFloat(uvec4(0x0000003du,0x0000003du,0x0000003du,0x0000003du)))));r0.w=nativeValue13.w;
+vec4 nativeValue14=uintBitsToFloat((floatBitsToUint((r0).zzzz))>>(floatBitsToUint(uintBitsToFloat(uvec4(0x00000010u,0x00000010u,0x00000010u,0x00000010u)))&uvec4(31u)));r0.z=nativeValue14.z;
+vec4 nativeValue15=uintBitsToFloat((floatBitsToUint((r0).zzzz))^(floatBitsToUint((r0).wwww)));r0.z=nativeValue15.z;
+vec4 nativeValue16=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x00000009u,0x00000009u,0x00000009u,0x00000009u))));r0.z=nativeValue16.z;
+vec4 nativeValue17=uintBitsToFloat((floatBitsToUint((r0).zzzz))>>(floatBitsToUint(uintBitsToFloat(uvec4(0x00000004u,0x00000004u,0x00000004u,0x00000004u)))&uvec4(31u)));r0.w=nativeValue17.w;
+vec4 nativeValue18=uintBitsToFloat((floatBitsToUint((r0).wwww))^(floatBitsToUint((r0).zzzz)));r0.z=nativeValue18.z;
+vec4 nativeValue19=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x27d4eb2du,0x27d4eb2du,0x27d4eb2du,0x27d4eb2du))));r0.z=nativeValue19.z;
+vec4 nativeValue20=uintBitsToFloat((floatBitsToUint((r0).zzzz))>>(floatBitsToUint(uintBitsToFloat(uvec4(0x0000000fu,0x0000000fu,0x0000000fu,0x0000000fu)))&uvec4(31u)));r0.w=nativeValue20.w;
+vec4 nativeValue21=uintBitsToFloat((floatBitsToUint((r0).wwww))^(floatBitsToUint((r0).zzzz)));r0.z=nativeValue21.z;
+vec4 nativeValue22=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue22.z;
+vec4 nativeValue23=vec4(floatBitsToUint((r0).zzzz));r0.w=nativeValue23.w;
+vec4 nativeValue24=((r0).wwww)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r2.x=nativeValue24.x;
+vec4 nativeValue25=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue25.z;
+vec4 nativeValue26=vec4(floatBitsToUint((r0).zzzz));r0.w=nativeValue26.w;
+vec4 nativeValue27=((r0).wwww)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r2.y=nativeValue27.y;
+vec4 nativeValue28=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue28.z;
+vec4 nativeValue29=vec4(floatBitsToUint((r0).zzzz));r3.x=nativeValue29.x;
+vec4 nativeValue30=((r3).xxxx)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r2.z=nativeValue30.z;
+vec4 nativeValue31=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue31.z;
+vec4 nativeValue32=vec4(floatBitsToUint((r0).zzzz));r3.x=nativeValue32.x;
+vec4 nativeValue33=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue33.z;
+vec4 nativeValue34=vec4(floatBitsToUint((r0).zzzz));r3.y=nativeValue34.y;
+vec4 nativeValue35=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue35.z;
+vec4 nativeValue36=vec4(floatBitsToUint((r0).zzzz));r3.z=nativeValue36.z;
+vec4 nativeValue37=((r3).yzyy)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x00000000u,0x00000000u)));r4.xy=nativeValue37.xy;
+vec4 nativeValue38=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue38.z;
+vec4 nativeValue39=vec4(floatBitsToUint((r0).zzzz));r3.z=nativeValue39.z;
+vec4 nativeValue40=((r3).zzzz)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r4.z=nativeValue40.z;
+vec4 nativeValue41=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue41.z;
+vec4 nativeValue42=vec4(floatBitsToUint((r0).zzzz));r3.z=nativeValue42.z;
+vec4 nativeValue43=((r3).zzzz)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r4.w=nativeValue43.w;
+vec4 nativeValue44=fma((r0).wwww,uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)),(r2).zzzz);r0.w=nativeValue44.w;
+vec4 nativeValue45=((r0).wwww)*(uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x3f000000u,0x3f000000u)));r3.z=nativeValue45.z;
+vec4 nativeValue46=fma((r0).wwww,uintBitsToFloat(uvec4(0x3ed2a6c2u,0xc156260cu,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0xbe48c6d6u,0x428295f4u,0x00000000u,0x00000000u)));r5.xy=nativeValue46.xy;
+vec4 nativeValue47=fma((r0).wwww,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3e000000u,0xc1c91ec0u)),uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x414c176cu)));r5.zw=nativeValue47.zw;
+vec4 nativeValue48=((r3).zzzz)*((r3).zzzz);r3.z=nativeValue48.z;
+vec4 nativeValue49=fma((r5).xxxy,(r3).zzzz,(r5).zzzw);r3.zw=nativeValue49.zw;
+vec4 nativeValue50=uintBitsToFloat(uvec4(greaterThanEqual((r0).wwww,uintBitsToFloat(uvec4(0x00000000u,0x3faaaab0u,0x40000000u,0x00000000u))))*0xffffffffu);r5.xyz=nativeValue50.xyz;
+vec4 nativeValue51=uintBitsToFloat((floatBitsToUint((r5).xyxz))&(floatBitsToUint(uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x00000000u,0x3f800000u)))));r5.xyw=nativeValue51.xyw;
+vec4 nativeValue52=((r5).ywwy)+((r5).xywx);r5.xyz=nativeValue52.xyz;
+vec4 nativeValue53=((r5).xyzx)+(uintBitsToFloat(uvec4(0x358637bdu,0x358637bdu,0x358637bdu,0x00000000u)));r5.xyz=nativeValue53.xyz;
+vec4 nativeValue54=((r5).xyzx)*(uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x3f000000u,0x00000000u)));r5.xyz=nativeValue54.xyz;
+vec4 nativeValue55=fract((r5).xyzx);r5.xyz=nativeValue55.xyz;
+vec4 nativeValue56=((r3).zzzw)*((r5).xxxy);r3.zw=nativeValue56.zw;
+vec4 nativeValue57=((r3).zzzw)*(uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x40000000u,0x40000000u)));r3.zw=nativeValue57.zw;
+vec4 nativeValue58=((r3).wwww)+((r3).zzzz);r0.w=nativeValue58.w;
+vec4 nativeValue59=fma((r5).zzzz,uintBitsToFloat(uvec4(0x40000000u,0x40000000u,0x40000000u,0x40000000u)),(r0).wwww);r0.w=nativeValue59.w;
+vec4 nativeValue60=sourceSat(fma((r5).wwww,uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)),(r0).wwww));r0.w=nativeValue60.w;
+vec4 nativeValue61=fma((r0).wwww,uintBitsToFloat(uvec4(0x4099999au,0x4099999au,0x4099999au,0x4099999au)),uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)));r0.w=nativeValue61.w;
+vec4 nativeValue62=((r3).xxxx)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r2.w=nativeValue62.w;
+vec4 nativeValue63=fma((r3).xxxx,uintBitsToFloat(uvec4(0xafabe2bdu,0x00000000u,0xaed6b5b3u,0x00000000u)),uintBitsToFloat(uvec4(0x3eaf8af4u,0x00000000u,0x3fb5ad6du,0x00000000u)));r3.xz=nativeValue63.xz;
+vec4 nativeValue64=((r2).wwww)*((r2).wwww);r3.w=nativeValue64.w;
+vec4 nativeValue65=((r3).wwww)*((r3).zzzz);r3.z=nativeValue65.z;
+vec4 nativeValue66=fma((r3).xxxx,(r3).wwww,uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)));r3.x=nativeValue66.x;
+vec4 nativeValue67=sourceMin((r3).xxxx,uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)));r3.x=nativeValue67.x;
+vec4 nativeValue68=fma((r3).xxxx,uintBitsToFloat(uvec4(0x40200000u,0x40200000u,0x40200000u,0x40200000u)),uintBitsToFloat(uvec4(0x40200000u,0x40200000u,0x40200000u,0x40200000u)));r3.x=nativeValue68.x;
+vec4 nativeValue69=((r0).wwww)*((r3).xxxx);r0.w=nativeValue69.w;
+vec4 nativeValue70=sourceMin((r3).zzzz,uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x3f800000u)));r3.x=nativeValue70.x;
+vec4 nativeValue71=fma((r3).yyyy,uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0xb034d652u,0xae885fafu)),uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x3e885fafu)));r3.zw=nativeValue71.zw;
+vec4 nativeValue72=uintBitsToFloat(uvec4(greaterThanEqual((r3).yyyy,uintBitsToFloat(uvec4(0x00000000u,0x4e92c604u,0x4f800000u,0x00000000u))))*0xffffffffu);r5.xyz=nativeValue72.xyz;
+vec4 nativeValue73=uintBitsToFloat((floatBitsToUint((r5).xyzx))&(floatBitsToUint(uintBitsToFloat(uvec4(0x3f800000u,0x3f800000u,0x3f800000u,0x00000000u)))));r5.xyz=nativeValue73.xyz;
+vec4 nativeValue74=((r5).yzyy)+((r5).xyxx);r5.xy=nativeValue74.xy;
+vec4 nativeValue75=((r5).xyxx)+(uintBitsToFloat(uvec4(0x358637bdu,0x358637bdu,0x00000000u,0x00000000u)));r5.xy=nativeValue75.xy;
+vec4 nativeValue76=((r5).xyxx)*(uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x00000000u,0x00000000u)));r5.xy=nativeValue76.xy;
+vec4 nativeValue77=fract((r5).xyxx);r5.xy=nativeValue77.xy;
+vec4 nativeValue78=((r3).zzwz)*((r5).xxyx);r3.yz=nativeValue78.yz;
+vec4 nativeValue79=((r3).yyzy)+((r3).yyzy);r3.yz=nativeValue79.yz;
+vec4 nativeValue80=sourceSat(((r3).zzzz)+((r3).yyyy));r3.y=nativeValue80.y;
+vec4 nativeValue81=fma((r3).yyyy,uintBitsToFloat(uvec4(0x3f4ccccdu,0x3f4ccccdu,0x3f4ccccdu,0x3f4ccccdu)),uintBitsToFloat(uvec4(0x3f333333u,0x3f333333u,0x3f333333u,0x3f333333u)));r1.w=nativeValue81.w;
+vec4 nativeValue82=(uintBitsToFloat(uvec4(0x3e800000u,0x3e800000u,0x3e800000u,0x3e800000u)))+((C_cb10[1]).xxxx);r3.y=nativeValue82.y;
+vec4 nativeValue83=(uintBitsToFloat(uvec4(0x3e800000u,0x3e800000u,0x3e800000u,0x3e800000u)))+((C_cb10[0]).xxxx);r3.z=nativeValue83.z;
+vec4 nativeValue84=intBitsToFloat(sourceFtoi((r3).yyzy));r3.yz=nativeValue84.yz;
+vec4 nativeValue85=((r2).yzyy)+((C_cb0[4]).xyxx);r5.xy=nativeValue85.xy;
+vec4 nativeValue86=fma((r5).xyxx,uintBitsToFloat(uvec4(0x41200000u,0x41200000u,0x00000000u,0x00000000u)),uintBitsToFloat(uvec4(0x3f800000u,0x40400000u,0x00000000u,0x00000000u)));r5.xy=nativeValue86.xy;
+vec4 nativeValue87=floor((r5).xyxx);r5.xy=nativeValue87.xy;
+vec4 nativeValue88=vec4(dot(((r5).xxxx).xyzw,(uintBitsToFloat(uvec4(0x3f7553f7u,0x3fa11d0eu,0x410ca03fu,0x4284710au))).xyzw));r3.w=nativeValue88.w;
+vec4 nativeValue89=fract((r3).wwww);r3.w=nativeValue89.w;
+vec4 nativeValue90=((r3).wwww)*((r3).wwww);r3.w=nativeValue90.w;
+vec4 nativeValue91=((r3).xxxw)*(uintBitsToFloat(uvec4(0x3d0ef998u,0x00000000u,0x00000000u,0x437b0000u)));r3.xw=nativeValue91.xw;
+vec4 nativeValue92=fract((r3).wwww);r3.w=nativeValue92.w;
+vec4 nativeValue93=fma((r3).wwww,uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x3f000000u,0x3f000000u)),uintBitsToFloat(uvec4(0xbe800000u,0xbe800000u,0xbe800000u,0xbe800000u)));r3.w=nativeValue93.w;
+vec4 nativeValue94=((r3).wwww)*(uintBitsToFloat(uvec4(0x40490fdau,0x40490fdau,0x40490fdau,0x40490fdau)));r3.w=nativeValue94.w;
+vec4 nativeAngle95=(r3).wwww;
+vec4 nativeValue95=sin(nativeAngle95);r5.x=nativeValue95.x;
+vec4 nativeValue96=cos(nativeAngle95);r6.x=nativeValue96.x;
+vec4 nativeValue97=((r5).xxxx)*(uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x3f800000u,0x00000000u)));r7.xyz=nativeValue97.xyz;
+vec4 nativeValue98=vec4(dot(((r5).yyyy).xyzw,(uintBitsToFloat(uvec4(0x3f7553f7u,0x3fa11d0eu,0x410ca03fu,0x4284710au))).xyzw));r3.w=nativeValue98.w;
+vec4 nativeValue99=fract((r3).wwww);r3.w=nativeValue99.w;
+vec4 nativeValue100=((r3).wwww)*((r3).wwww);r3.w=nativeValue100.w;
+vec4 nativeValue101=((r3).wwww)*(uintBitsToFloat(uvec4(0x437b0000u,0x437b0000u,0x437b0000u,0x437b0000u)));r3.w=nativeValue101.w;
+vec4 nativeValue102=fract((r3).wwww);r3.w=nativeValue102.w;
+vec4 nativeValue103=sourceSat(fma((r3).wwww,uintBitsToFloat(uvec4(0x3fb8e393u,0x3fb8e393u,0x3fb8e393u,0x3fb8e393u)),uintBitsToFloat(uvec4(0xbe638e2au,0xbe638e2au,0xbe638e2au,0xbe638e2au))));r3.w=nativeValue103.w;
+vec4 nativeValue104=fma((r3).wwww,uintBitsToFloat(uvec4(0x3f000000u,0x3f000000u,0x3f000000u,0x3f000000u)),uintBitsToFloat(uvec4(0xbe800000u,0xbe800000u,0xbe800000u,0xbe800000u)));r3.w=nativeValue104.w;
+vec4 nativeValue105=((r3).wwww)*(uintBitsToFloat(uvec4(0x40490fdau,0x40490fdau,0x40490fdau,0x40490fdau)));r3.w=nativeValue105.w;
+vec4 nativeAngle106=(r3).wwww;
+vec4 nativeValue106=sin(nativeAngle106);r5.x=nativeValue106.x;
+vec4 nativeValue107=cos(nativeAngle106);r8.x=nativeValue107.x;
+vec4 nativeValue108=((r5).xxxx)*(uintBitsToFloat(uvec4(0x00000000u,0x3f800000u,0x00000000u,0x00000000u)));r5.xyz=nativeValue108.xyz;
+vec4 nativeValue109=((C_cb9[int(floatBitsToInt(r3).y)+32]).yyzx)*(-((C_cb9[int(floatBitsToInt(r3).z)+32]).zzxy));r6.yzw=nativeValue109.yzw;
+vec4 nativeValue110=fma(-((C_cb9[int(floatBitsToInt(r3).z)+32]).yyzx),(C_cb9[int(floatBitsToInt(r3).y)+32]).zzxy,-((r6).yyzw));r6.yzw=nativeValue110.yzw;
+vec4 nativeValue111=vec4(dot((-((C_cb9[int(floatBitsToInt(r3).z)+32]).xyzx)).xyz,((C_cb9[int(floatBitsToInt(r3).y)+32]).xyzx).xyz));r3.w=nativeValue111.w;
+vec4 nativeValue112=-((r3).wwww);r9.w=nativeValue112.w;
+vec4 nativeValue113=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).wwww,(C_cb9[int(floatBitsToInt(r3).y)+32]).xyzx,(r6).yzwy);r9.xyz=nativeValue113.xyz;
+vec4 nativeValue114=(uintBitsToFloat(uvec4(0xbf800000u,0xbf800000u,0xbf800000u,0x3f800000u)))*((C_cb9[int(floatBitsToInt(r3).z)+32]).xyzw);r10.xyzw=nativeValue114.xyzw;
+vec4 nativeValue115=fma((C_cb9[int(floatBitsToInt(r3).y)+32]).wwww,(r10).xyzw,(r9).xyzw);r9.xyzw=nativeValue115.xyzw;
+vec4 nativeValue116=((r7).yzyz)*((r9).zxyz);r11.xyzw=nativeValue116.xyzw;
+vec4 nativeValue117=fma(-((r7).zzyy),(r9).yyzx,(r11).xxyz);r6.yzw=nativeValue117.yzw;
+vec4 nativeValue118=-((r11).wwww);r11.w=nativeValue118.w;
+vec4 nativeValue119=fma((r6).xxxx,(r9).xyzx,(r6).yzwy);r11.xyz=nativeValue119.xyz;
+vec4 nativeValue120=(r6).xxxx;r7.w=nativeValue120.w;
+vec4 nativeValue121=fma((r9).wwww,(r7).xyzw,(r11).xyzw);r6.xyzw=nativeValue121.xyzw;
+vec4 nativeValue122=((r6).yzxy)*((C_cb9[int(floatBitsToInt(r3).z)+32]).zxyz);r7.xyz=nativeValue122.xyz;
+vec4 nativeValue123=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).yzxy,(r6).zxyz,-((r7).xyzx));r7.xyz=nativeValue123.xyz;
+vec4 nativeValue124=vec4(dot(((C_cb9[int(floatBitsToInt(r3).z)+32]).xyzx).xyz,((r6).xyzx).xyz));r3.w=nativeValue124.w;
+vec4 nativeValue125=-((r3).wwww);r9.w=nativeValue125.w;
+vec4 nativeValue126=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).wwww,(r6).xyzx,(r7).xyzx);r9.xyz=nativeValue126.xyz;
+vec4 nativeValue127=fma((r6).wwww,(C_cb9[int(floatBitsToInt(r3).z)+32]).xyzw,(r9).xyzw);r6.xyzw=nativeValue127.xyzw;
+vec4 nativeValue128=((r6).yzxy)*(-((C_cb9[int(floatBitsToInt(r3).z)+32]).zxyz));r7.xyz=nativeValue128.xyz;
+vec4 nativeValue129=fma(-((C_cb9[int(floatBitsToInt(r3).z)+32]).yzxy),(r6).zxyz,-((r7).xyzx));r7.xyz=nativeValue129.xyz;
+vec4 nativeValue130=vec4(dot((-((C_cb9[int(floatBitsToInt(r3).z)+32]).xyzx)).xyz,((r6).xyzx).xyz));r3.w=nativeValue130.w;
+vec4 nativeValue131=-((r3).wwww);r9.w=nativeValue131.w;
+vec4 nativeValue132=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).wwww,(r6).xyzx,(r7).xyzx);r9.xyz=nativeValue132.xyz;
+vec4 nativeValue133=fma((r6).wwww,(r10).xyzw,(r9).xyzw);r6.xyzw=nativeValue133.xyzw;
+vec4 nativeValue134=((r5).yzzy)*((r6).zxyy);r7.xyzw=nativeValue134.xyzw;
+vec4 nativeValue135=fma(-((r5).zzyz),(r6).yzxy,(r7).xyzx);r7.xyz=nativeValue135.xyz;
+vec4 nativeValue136=-((r7).wwww);r9.w=nativeValue136.w;
+vec4 nativeValue137=fma((r8).xxxx,(r6).xyzx,(r7).xyzx);r9.xyz=nativeValue137.xyz;
+vec4 nativeValue138=(r8).xxxx;r5.w=nativeValue138.w;
+vec4 nativeValue139=fma((r6).wwww,(r5).xyzw,(r9).xyzw);r5.xyzw=nativeValue139.xyzw;
+vec4 nativeValue140=((r5).yzxy)*((C_cb9[int(floatBitsToInt(r3).z)+32]).zxyz);r6.xyz=nativeValue140.xyz;
+vec4 nativeValue141=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).yzxy,(r5).zxyz,-((r6).xyzx));r6.xyz=nativeValue141.xyz;
+vec4 nativeValue142=vec4(dot(((C_cb9[int(floatBitsToInt(r3).z)+32]).xyzx).xyz,((r5).xyzx).xyz));r3.w=nativeValue142.w;
+vec4 nativeValue143=-((r3).wwww);r7.w=nativeValue143.w;
+vec4 nativeValue144=fma((C_cb9[int(floatBitsToInt(r3).z)+32]).wwww,(r5).xyzx,(r6).xyzx);r7.xyz=nativeValue144.xyz;
+vec4 nativeValue145=fma((r5).wwww,(C_cb9[int(floatBitsToInt(r3).z)+32]).xyzw,(r7).xyzw);r5.xyzw=nativeValue145.xyzw;
+vec4 nativeValue146=((r5).wwww)*(uintBitsToFloat(uvec4(0x3f000000u,0x00000000u,0x00000000u,0x00000000u)));r6.xyzw=nativeValue146.xyzw;
+vec4 nativeValue147=fma((r5).zzyx,uintBitsToFloat(uvec4(0x80000000u,0x3f000000u,0xbf000000u,0x3f000000u)),(r6).xyzw);r6.xyzw=nativeValue147.xyzw;
+vec4 nativeValue148=((r5).zxyz)*((r6).yzxy);r7.xyz=nativeValue148.xyz;
+vec4 nativeValue149=fma((r5).yzxy,(r6).zxyz,-((r7).xyzx));r7.xyz=nativeValue149.xyz;
+vec4 nativeValue150=fma((r5).wwww,(r6).xyzx,(r7).xyzx);r6.xyz=nativeValue150.xyz;
+vec4 nativeValue151=fma((r6).wwww,(r5).xyzx,(r6).xyzx);r6.xyz=nativeValue151.xyz;
+vec4 nativeValue152=((r6).xxyz)+((C_cb9[int(floatBitsToInt(r3).y)+0]).xxyz);r3.yzw=nativeValue152.yzw;
+vec4 nativeValue153=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue153.z;
+vec4 nativeValue154=vec4(floatBitsToUint((r0).zzzz));r6.x=nativeValue154.x;
+vec4 nativeValue155=((r6).xxxx)*(uintBitsToFloat(uvec4(0x30c90fdbu,0x30c90fdbu,0x30c90fdbu,0x30c90fdbu)));r6.x=nativeValue155.x;
+vec4 nativeValue156=uintBitsToFloat(floatBitsToUint((r0).zzzz)*floatBitsToUint(uintBitsToFloat(uvec4(0x0019660du,0x0019660du,0x0019660du,0x0019660du)))+floatBitsToUint(uintBitsToFloat(uvec4(0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu,0x3c6ef35fu))));r0.z=nativeValue156.z;
+vec4 nativeValue157=vec4(floatBitsToUint((r0).zzzz));r0.z=nativeValue157.z;
+vec4 nativeValue158=((r3).xxxx)*((r0).zzzz);r0.z=nativeValue158.z;
+vec4 nativeValue159=((r0).zzzz)*(uintBitsToFloat(uvec4(0x2f800000u,0x2f800000u,0x2f800000u,0x2f800000u)));r0.z=nativeValue159.z;
+vec4 nativeAngle160=(r0).zzzz;
+vec4 nativeValue160=sin(nativeAngle160);r3.x=nativeValue160.x;
+vec4 nativeValue161=cos(nativeAngle160);r7.x=nativeValue161.x;
+vec4 nativeAngle162=(r6).xxxx;
+vec4 nativeValue162=sin(nativeAngle162);r6.x=nativeValue162.x;
+vec4 nativeValue163=cos(nativeAngle162);r8.x=nativeValue163.x;
+vec4 nativeValue164=((r3).xxxx)*((r6).xxxx);r7.y=nativeValue164.y;
+vec4 nativeValue165=((r3).xxxx)*((r8).xxxx);r7.z=nativeValue165.z;
+vec4 nativeValue166=((r0).wwww)*((r7).xyzx);r6.xyz=nativeValue166.xyz;
+vec4 nativeValue167=((C_cb9[int(floatBitsToInt(r0).y)+0]).zxyz)*((C_cb9[int(floatBitsToInt(r0).y)+32]).yzxy);r7.xyz=nativeValue167.xyz;
+vec4 nativeValue168=fma((C_cb9[int(floatBitsToInt(r0).y)+0]).yzxy,(C_cb9[int(floatBitsToInt(r0).y)+32]).zxyz,-((r7).xyzx));r7.xyz=nativeValue168.xyz;
+vec4 nativeValue169=vec4(dot(((C_cb9[int(floatBitsToInt(r0).y)+0]).xyzx).xyz,((C_cb9[int(floatBitsToInt(r0).y)+32]).xyzx).xyz));r0.z=nativeValue169.z;
+vec4 nativeValue170=-((r0).zzzz);r7.w=nativeValue170.w;
+vec4 nativeValue171=(C_cb9[int(floatBitsToInt(r0).y)+0]).xyzx;r8.xyz=nativeValue171.xyz;
+vec4 nativeValue172=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));r8.w=nativeValue172.w;
+vec4 nativeValue173=fma((C_cb9[int(floatBitsToInt(r0).y)+32]).wwww,(r8).xyzw,(r7).xyzw);r7.xyzw=nativeValue173.xyzw;
+vec4 nativeValue174=((r7).yzxy)*(-((C_cb9[int(floatBitsToInt(r0).y)+32]).zxyz));r8.xyz=nativeValue174.xyz;
+vec4 nativeValue175=fma(-((C_cb9[int(floatBitsToInt(r0).y)+32]).yzxy),(r7).zxyz,-((r8).xyzx));r8.xyz=nativeValue175.xyz;
+vec4 nativeValue176=fma((C_cb9[int(floatBitsToInt(r0).y)+32]).wwww,(r7).xyzx,(r8).xyzx);r7.xyz=nativeValue176.xyz;
+vec4 nativeValue177=fma((r7).wwww,-((C_cb9[int(floatBitsToInt(r0).y)+32]).xyzx),(r7).xyzx);r7.xyz=nativeValue177.xyz;
+vec4 nativeValue178=((r5).yzxy)*(-((C_cb9[int(floatBitsToInt(r0).y)+32]).zxyz));r8.xyz=nativeValue178.xyz;
+vec4 nativeValue179=fma(-((C_cb9[int(floatBitsToInt(r0).y)+32]).yzxy),(r5).zxyz,-((r8).xyzx));r8.xyz=nativeValue179.xyz;
+vec4 nativeValue180=vec4(dot((-((C_cb9[int(floatBitsToInt(r0).y)+32]).xyzx)).xyz,((r5).xyzx).xyz));r0.z=nativeValue180.z;
+vec4 nativeValue181=-((r0).zzzz);r9.w=nativeValue181.w;
+vec4 nativeValue182=fma((C_cb9[int(floatBitsToInt(r0).y)+32]).wwww,(r5).xyzx,(r8).xyzx);r9.xyz=nativeValue182.xyz;
+vec4 nativeValue183=(uintBitsToFloat(uvec4(0xbf800000u,0xbf800000u,0xbf800000u,0x3f800000u)))*((C_cb9[int(floatBitsToInt(r0).y)+32]).xyzw);r8.xyzw=nativeValue183.xyzw;
+vec4 nativeValue184=fma((r5).wwww,(r8).xyzw,(r9).xyzw);r5.xyzw=nativeValue184.xyzw;
+vec4 nativeValue185=((r3).wyzw)*((C_cb9[int(floatBitsToInt(r0).y)+32]).yzxy);r8.xyz=nativeValue185.xyz;
+vec4 nativeValue186=fma((r3).zwyz,(C_cb9[int(floatBitsToInt(r0).y)+32]).zxyz,-((r8).xyzx));r8.xyz=nativeValue186.xyz;
+vec4 nativeValue187=vec4(dot(((r3).yzwy).xyz,((C_cb9[int(floatBitsToInt(r0).y)+32]).xyzx).xyz));r0.z=nativeValue187.z;
+vec4 nativeValue188=-((r0).zzzz);r8.w=nativeValue188.w;
+vec4 nativeValue189=((r3).yzwy)*((C_cb9[int(floatBitsToInt(r0).y)+32]).wwww);r3.xyz=nativeValue189.xyz;
+vec4 nativeValue190=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));r3.w=nativeValue190.w;
+vec4 nativeValue191=((r3).xyzw)+((r8).xyzw);r3.xyzw=nativeValue191.xyzw;
+vec4 nativeValue192=((r3).yzxy)*(-((C_cb9[int(floatBitsToInt(r0).y)+32]).zxyz));r8.xyz=nativeValue192.xyz;
+vec4 nativeValue193=fma(-((C_cb9[int(floatBitsToInt(r0).y)+32]).yzxy),(r3).zxyz,-((r8).xyzx));r8.xyz=nativeValue193.xyz;
+vec4 nativeValue194=fma((C_cb9[int(floatBitsToInt(r0).y)+32]).wwww,(r3).xyzx,(r8).xyzx);r3.xyz=nativeValue194.xyz;
+vec4 nativeValue195=fma((r3).wwww,-((C_cb9[int(floatBitsToInt(r0).y)+32]).xxyz),(r3).xxyz);r0.yzw=nativeValue195.yzw;
+vec4 nativeValue196=((r0).yzwy)+(-((r7).xyzx));r3.xyz=nativeValue196.xyz;
+vec4 nativeValue197=(-((r5).yyzx))*((r6).zzxy);r0.yzw=nativeValue197.yzw;
+vec4 nativeValue198=fma((r6).yzxy,-((r5).zxyz),-((r0).yzwy));r7.xyz=nativeValue198.xyz;
+vec4 nativeValue199=vec4(dot(((r6).xyzx).xyz,(-((r5).xyzx)).xyz));r0.y=nativeValue199.y;
+vec4 nativeValue200=-((r0).yyyy);r7.w=nativeValue200.w;
+vec4 nativeValue201=((r6).xyzx)*((r5).wwww);r6.xyz=nativeValue201.xyz;
+vec4 nativeValue202=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));r6.w=nativeValue202.w;
+vec4 nativeValue203=((r6).xyzw)+((r7).xyzw);r6.xyzw=nativeValue203.xyzw;
+vec4 nativeValue204=((r5).zzxy)*((r6).yyzx);r0.yzw=nativeValue204.yzw;
+vec4 nativeValue205=fma((r5).yyzx,(r6).zzxy,-((r0).yyzw));r0.yzw=nativeValue205.yzw;
+vec4 nativeValue206=fma((r5).wwww,(r6).xxyz,(r0).yyzw);r0.yzw=nativeValue206.yzw;
+vec4 nativeValue207=fma((r6).wwww,(r5).xyzx,(r0).yzwy);r5.xyz=nativeValue207.xyz;
+vec4 nativeValue208=uintBitsToFloat(floatBitsToUint(uintBitsToFloat(uvec4(0x00000005u,0x00000005u,0x00000005u,0x00000005u)))*floatBitsToUint((uintBitsToFloat(uvec4(gl_GlobalInvocationID,0u))).xxxx)+floatBitsToUint((r0).xxxx));r0.x=nativeValue208.x;
+vec4 nativeValue209=uintBitsToFloat(uvec4(0x47c35000u,0x47c35000u,0x47c35000u,0x47c35000u));r5.w=nativeValue209.w;
+uint nativeUavAddress210=(floatBitsToUint((r0).xxxx)).x;
+if(nativeUavAddress210<uint(nativeU_u0.length()))nativeU_u0[nativeUavAddress210]=(r5).xyzw;
+vec4 nativeValue211=uintBitsToFloat((floatBitsToUint((r0).xxxx))+(floatBitsToUint(uintBitsToFloat(uvec4(0x00000001u,0x00000002u,0x00000003u,0x00000004u)))));r5.xyzw=nativeValue211.xyzw;
+vec4 nativeValue212=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));r3.w=nativeValue212.w;
+uint nativeUavAddress213=(floatBitsToUint((r5).xxxx)).x;
+if(nativeUavAddress213<uint(nativeU_u0.length()))nativeU_u0[nativeUavAddress213]=(r3).xyzw;
+vec4 nativeValue214=uintBitsToFloat(uvec4(0x00000000u,0x00000000u,0x00000000u,0x00000000u));r1.xy=nativeValue214.xy;
+uint nativeUavAddress215=(floatBitsToUint((r5).yyyy)).x;
+if(nativeUavAddress215<uint(nativeU_u0.length()))nativeU_u0[nativeUavAddress215]=(r1).xyzw;
+uint nativeUavAddress216=(floatBitsToUint((r5).zzzz)).x;
+if(nativeUavAddress216<uint(nativeU_u0.length()))nativeU_u0[nativeUavAddress216]=(r2).xyzw;
+uint nativeUavAddress217=(floatBitsToUint((r5).wwww)).x;
+if(nativeUavAddress217<uint(nativeU_u0.length()))nativeU_u0[nativeUavAddress217]=(r4).xyzw;
+}
+return;
+}
+
+void main(){d2SourceCompute();}
